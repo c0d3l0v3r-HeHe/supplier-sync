@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupplierSync · Multi-supplier hotel platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#BAF91A; --lime-l:#E2FF99; --violet:#876DFF; --ink:#101312; --white:#FFFFFF; --bg:#EEF0F2;
+  --muted:#6E7472; --line:rgba(16,19,18,.08); --card:#FFFFFF;
+  --sA:#21A68D; --sB:#876DFF; --sC:#E39A1B;
+  --display:"Geist","Neue Montreal","Inter",system-ui,sans-serif; --body:"Geist","Inter",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box} html,body{margin:0;height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:240px 1fr;gap:18px;padding:18px;min-height:100vh}
+.side{background:var(--white);border-radius:26px;padding:22px 14px;display:flex;flex-direction:column;gap:3px;position:sticky;top:18px;height:calc(100vh - 36px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.03em;margin:0 8px 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brand .dot{width:30px;height:30px;border-radius:50%;background:var(--ink);position:relative}
+.brand .dot:after{content:"";position:absolute;inset:8px;border-radius:50%;border:3px solid var(--lime);border-right-color:transparent}
+.grp{font-size:12px;color:var(--muted);margin:14px 12px 6px}
+.nav{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:14px;cursor:pointer;font-weight:500;font-size:14px;color:#3a403e;position:relative;overflow:hidden}
+.nav:hover{background:#F3F5F4}
+.nav.on{background:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(16,19,18,.25)}
+.nav.on:after{content:"";position:absolute;right:-20px;bottom:-26px;width:110px;height:50px;background:radial-gradient(closest-side,rgba(186,249,26,.75),transparent);filter:blur(6px)}
+.nav .ic{width:20px;text-align:center;opacity:.85} .nav .tag{margin-left:auto;font-family:var(--mono);font-size:10px;background:#EEF0F2;color:var(--ink);padding:2px 7px;border-radius:6px;position:relative;z-index:1}
+.nav.on .tag{background:var(--lime)}
+.side .foot{margin-top:auto;background:#F4F6F5;border-radius:16px;padding:12px 14px;font-size:12px} .side .foot b{font-weight:600;font-size:14px}
+.main{min-width:0;padding:2px 4px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:var(--white);border-radius:999px;padding:7px 8px 7px 16px}
+.search input{border:0;outline:0;flex:1;font:inherit;font-size:14px;background:transparent}
+.kbd{font-family:var(--mono);font-size:12px;background:var(--lime-l);border-radius:999px;padding:6px 12px;color:var(--ink);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:500;background:var(--white)}
+.pill .led{width:8px;height:8px;border-radius:50%;background:#bbb} .led.ok{background:var(--lime);box-shadow:0 0 0 3px rgba(186,249,26,.3)} .led.bad{background:#E5484D}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:500;font-size:13px;border-radius:999px;padding:10px 16px;background:var(--white)}
+.btn.dark{background:var(--ink);color:#fff} .btn.lime{background:var(--lime);color:var(--ink)} .spacer{flex:1}
+h1.title{font-family:var(--display);font-weight:500;font-size:44px;letter-spacing:-.045em;margin:0;line-height:1.02}
+h1.title em{font-style:normal;color:var(--ink);background:linear-gradient(180deg,transparent 62%,var(--lime) 62%);padding:0 4px}
+.subtitle{color:var(--muted);margin:8px 0 20px;font-size:15px}
+.grid{display:grid;gap:16px} .g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1.6fr 1fr}
+.card{background:var(--card);border-radius:24px;padding:18px 20px}
+.card h3{font-family:var(--display);font-weight:500;font-size:17px;margin:0 0 14px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.card h3:before{content:"";width:28px;height:28px;border-radius:9px;background:var(--lime-l) center/14px no-repeat;flex:none}
+.card h3 .sm{margin-left:auto;font-family:var(--body);font-size:12px;color:var(--muted);font-weight:500;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.card.limeb{background:var(--lime-l)} .card.limeb h3:before{background:#fff}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:24px;min-height:220px;color:#fff;background:var(--ink)}
+.hero:after{content:"";position:absolute;left:10%;right:10%;bottom:-70px;height:140px;background:radial-gradient(closest-side,rgba(186,249,26,.55),transparent);filter:blur(18px)}
+.hero h2{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.03em;margin:0 0 4px;position:relative;z-index:1}
+.hero p{margin:0 0 18px;color:#B6BBB9;font-size:14px;position:relative;z-index:1}
+.hero .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:1}
+.tile{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:18px;padding:14px 16px}
+.tile .l{display:flex;align-items:center;gap:8px;font-size:14px;color:#E7EAE9} .tile .l i{width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.tile .v{font-family:var(--display);font-size:34px;letter-spacing:-.04em;margin-top:10px} .tile .v small{font-size:14px;color:#8d9391;margin-left:4px}
+.side-dark{background:var(--ink);color:#fff;border-radius:26px;padding:20px;position:relative;overflow:hidden}
+.side-dark:before{content:"";position:absolute;width:190px;height:190px;left:50%;top:44px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0%,var(--lime-l) 18%,var(--lime) 45%,#2f7d24 75%,#0b2b10 100%);box-shadow:0 0 70px rgba(186,249,26,.45)}
+.side-dark .in{position:relative;z-index:1} .side-dark h3{font-family:var(--display);font-weight:500;text-align:center;margin:0 0 214px;font-size:17px}
+.side-dark .hl{display:flex;flex-direction:column;gap:8px}
+.side-dark .row{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;font-size:13px}
+.side-dark .row b{font-family:var(--mono);font-weight:600;color:var(--lime)}
+.kpi .v{font-family:var(--display);font-weight:500;font-size:34px;letter-spacing:-.04em} .kpi .l{color:var(--muted);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500;background:#EEF0F2}
+.chip.lime{background:var(--lime);color:var(--ink)} .chip.violet{background:rgba(135,109,255,.14);color:#5a41d9} .chip.dark{background:var(--ink);color:#fff}
+.sup{display:inline-flex;width:22px;height:22px;border-radius:7px;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;font-family:var(--mono)}
+.sup.A{background:var(--sA)} .sup.B{background:var(--sB)} .sup.C{background:var(--sC)}
+.cities{display:flex;flex-wrap:wrap;gap:8px}
+.city{cursor:pointer;border:1px solid var(--line);font:inherit;font-weight:500;font-size:13px;border-radius:999px;padding:8px 14px;background:var(--white);transition:.15s}
+.city:hover{border-color:var(--ink)} .city.on{background:var(--ink);color:#fff;border-color:var(--ink)} .city small{font-family:var(--mono);opacity:.55;margin-left:4px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
+.hcard{background:var(--white);border-radius:22px;overflow:hidden;cursor:pointer;transition:.18s;border:1px solid transparent}
+.hcard:hover{transform:translateY(-3px);border-color:var(--lime);box-shadow:0 14px 30px rgba(16,19,18,.12)}
+.hcard .ph{height:140px;background-size:cover;background-position:center;position:relative}
+.hcard .ph.none{background:repeating-linear-gradient(135deg,var(--lime-l) 0 10px,#f4fbdc 10px 20px);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:36px;color:rgba(16,19,18,.35)}
+.hcard .ph .sups{position:absolute;left:10px;top:10px;display:flex;gap:4px}
+.hcard .b{padding:12px 14px} .hcard .n{font-family:var(--display);font-weight:500;font-size:15px;line-height:1.2;letter-spacing:-.02em}
+.hcard .m{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)}
+.price{font-family:var(--mono);font-weight:600;color:var(--ink)} .hcard .price{margin-left:auto}
+.scrim{position:fixed;inset:0;background:rgba(16,19,18,.4);backdrop-filter:blur(3px);display:none;z-index:9}
+.drawer{position:fixed;top:14px;right:14px;bottom:14px;width:min(980px,calc(100vw - 28px));background:var(--bg);border-radius:28px;z-index:10;
+  overflow:auto;padding:26px 28px;transform:translateX(110%);transition:.28s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px rgba(16,19,18,.35)}
+.drawer.on{transform:none} .scrim.on{display:block}
+.drawer h2{font-family:var(--display);font-weight:500;font-size:34px;letter-spacing:-.045em;margin:8px 0 4px}
+.x{position:sticky;top:0;float:right;border:0;background:var(--ink);color:var(--lime);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:15px;z-index:2}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.gallery figure{margin:0;background:var(--white);border-radius:18px;overflow:hidden}
+.gallery img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover} .gallery figcaption{padding:9px 11px;font-size:11px;color:var(--muted)}
+.dups{display:flex;gap:4px;margin-top:6px} .dups img{width:44px;height:30px;border-radius:6px;object-fit:cover;opacity:.8}
+.tags{display:flex;flex-wrap:wrap;gap:8px} .tag{display:inline-flex;align-items:center;gap:6px;background:var(--white);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:500}
+.tag .src{display:flex;gap:3px} .tag .src i{width:7px;height:7px;border-radius:50%}
+.tag.drop{background:#FFE9E9;color:#b3261e;text-decoration:line-through}
+.sec{margin-top:18px;background:var(--white);border-radius:22px;padding:16px 18px}
+.sec h4{font-family:var(--display);font-weight:500;font-size:18px;margin:0 0 12px;letter-spacing:-.02em;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px} th{text-align:left;font-size:12px;font-weight:500;color:var(--muted);padding:9px 12px;background:#F4F6F5}
+th:first-child{border-radius:12px 0 0 12px} th:last-child{border-radius:0 12px 12px 0} td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.best td{background:rgba(186,249,26,.22)} .na{color:#aaa}
+.note{font-size:12px;color:var(--muted);font-weight:400}
+.bars{display:flex;flex-direction:column;gap:11px} .bar{display:grid;grid-template-columns:62px 1fr 96px;align-items:center;gap:10px;font-size:13px;font-weight:500}
+.bar .t{height:22px;background:#F1F3F2;border-radius:8px;overflow:hidden} .bar .f{height:100%;border-radius:8px}
+.bar .val{font-family:var(--mono);font-size:12px;text-align:right}
+.p1 .f{background:repeating-linear-gradient(135deg,#c7ccca 0 6px,#dde1df 6px 12px)} .p2 .f{background:var(--violet)} .p3 .f{background:var(--lime)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-bottom:12px} .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.stub{display:grid;grid-template-columns:1fr 1fr;gap:16px} .stub .card p{color:#3a403e;line-height:1.6}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0} .flow span{background:var(--lime-l);border-radius:12px;padding:8px 12px;font-weight:500;font-size:13px} .flow b{color:var(--violet)}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g2,.g3,.stub{grid-template-columns:1fr}.app{grid-template-columns:1fr}.side{position:static;height:auto}.hero .tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="dot"></div>SupplierSync</div>
+    <div class="grp">Platform</div>
+    <div class="nav on" data-p="overview"><span class="ic">◎</span>Overview</div>
+    <div class="nav" data-p="hotels"><span class="ic">⌂</span>Hotels<span class="tag">D</span></div>
+    <div class="grp">Ingest</div>
+    <div class="nav" data-p="bulk"><span class="ic">⇶</span>Bulk merge<span class="tag">A</span></div>
+    <div class="nav" data-p="batch"><span class="ic">▤</span>Batch API<span class="tag">B</span></div>
+    <div class="nav" data-p="stream"><span class="ic">≋</span>Event stream<span class="tag">C</span></div>
+    <div class="grp">Evidence</div>
+    <div class="nav" data-p="bench"><span class="ic">▥</span>Benchmarks</div>
+    <div class="foot" id="planbox">Connecting…</div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="search"><span>⌕</span><input id="q" placeholder="Search merged hotels…"><span class="kbd">/ to search</span></div>
+      <div class="spacer"></div>
+      <span class="pill"><span class="led" id="h-pg"></span>PostgreSQL</span>
+      <span class="pill"><span class="led" id="h-rd"></span>Redis</span>
+      <span class="pill"><span class="led" id="h-kf"></span>Kafka</span>
+      <button class="btn dark" onclick="load()">↻ Refresh</button>
+    </div>
+    <section id="view"></section>
+  </main>
+</div>
+<div class="scrim" id="scrim" onclick="closeHotel()"></div>
+<div class="drawer" id="drawer"></div>
+
+<script>
+const $=s=>document.querySelector(s), fmt=n=>n==null?"–":Number(n).toLocaleString("en-IN"), inr=n=>n==null?"–":"₹"+Math.round(n).toLocaleString("en-IN");
+const PLAN={1:"PostgreSQL + workers",2:"Kafka + Spark",3:"Kafka + Rust"};
+const NICE={wifi:"Wi-Fi",air_conditioning:"Air conditioning",front_desk_24h:"24h front desk",room_service:"Room service",airport_shuttle:"Airport shuttle",
+  business_centre:"Business centre",kids_club:"Kids' club",family_rooms:"Family rooms",ev_charging:"EV charging",pet_friendly:"Pet friendly",
+  wheelchair_access:"Wheelchair access",beach_access:"Beach access"};
+const nice=a=>NICE[a]||a[0].toUpperCase()+a.slice(1);
+const SUPC={A:"var(--sA)",B:"var(--sB)",C:"var(--sC)"};
+let OV=null, page="overview", city="", BENCH=null;
+async function j(u){const r=await fetch(u); if(!r.ok) throw new Error(await r.text()); return r.json()}
+
+async function load(){
+  try{OV=await j("/api/overview")}catch(e){$("#view").innerHTML=`<div class="card empty">Cannot reach the store: ${e.message}</div>`;return}
+  const h=OV.health; [["#h-pg",h.postgres],["#h-rd",h.redis],["#h-kf",h.kafka]].forEach(([id,v])=>{$(id).className="led "+(v==null?"bad":"ok");$(id).parentElement.title=v==null?"unreachable":v+" ms"});
+  $("#planbox").innerHTML=`<div class="note">Store built by</div><b>Plan ${OV.plan} · ${OV.plan_name}</b><div class="note" style="margin-top:4px">S1 loaded ${OV.loaded_at||""}${OV.load_s?` in ${OV.load_s} s`:""}</div>`;
+  const [hp,hk]=location.hash.slice(1).split('=');
+  if(hp&&hp!=='hotel'&&hp!==page){go(hp)}else{render()}
+  if(hp==='hotel'&&hk){go('hotels');openHotel(hk)}
+}
+function go(p){page=p;if(location.hash.slice(1).split('=')[0]!==p)history.replaceState(null,'','#'+p);document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("on",n.dataset.p===p));render()}
+document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>go(n.dataset.p));
+$("#q").addEventListener("input",()=>{if(page!=="hotels")go("hotels");else hotelsList()});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()} if(e.key==="Escape")closeHotel()});
+
+function render(){({overview,hotels,bench,bulk:()=>stub("bulk"),batch:()=>stub("batch"),stream:()=>stub("stream")})[page]()}
+
+function overview(){
+  const c=OV.counts, top=OV.cities.slice(0,16), h=OV.health;
+  $("#view").innerHTML=`
+  <h1 class="title">Your supplier <em>board</em></h1><p class="subtitle">Three suppliers, one master catalogue: what the platform holds right now.</p>
+  <div class="grid g2">
+    <div>
+      <div class="hero"><h2>Master catalogue · Plan ${OV.plan}</h2><p>${fmt(c.listings)} supplier listings from A, B and C matched into one record per hotel.</p>
+        <div class="tiles">
+          <div class="tile"><div class="l"><i>⌂</i>Hotels</div><div class="v">${fmt(c.hotels)}</div></div>
+          <div class="tile"><div class="l"><i>⇄</i>Sold by 2+</div><div class="v">${fmt(OV.merged_hotels)}<small>hotels</small></div></div>
+          <div class="tile"><div class="l"><i>₹</i>Bookable offers</div><div class="v">${fmt(c.available)}</div></div>
+        </div></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:16px">
+        <div class="card"><h3>Suppliers <span class="sm">listings in the store</span></h3>
+          <div class="bars">${Object.entries(OV.suppliers).sort().map(([s,n])=>{const mx=Math.max(...Object.values(OV.suppliers));
+            return `<div class="bar"><span><span class="sup ${s}">${s}</span></span><div class="t"><div class="f" style="width:${100*n/mx}%;background:${SUPC[s]}"></div></div><span class="val">${fmt(n)}</span></div>`}).join("")}</div></div>
+        <div class="card limeb"><h3>Catalogue <span class="sm">rooms and prices</span></h3>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+            ${[["Room types",c.room_types],["Supplier rooms",c.rooms],["Offers",c.offers],["Cached rooms",c.cached_rooms]].map(([l,v])=>`<div style="background:#fff;border-radius:14px;padding:10px 12px"><div class="note">${l}</div><div class="kpi"><div class="v" style="font-size:24px">${fmt(v)}</div></div></div>`).join("")}
+          </div></div>
+      </div>
+    </div>
+    <div class="side-dark"><div class="in"><h3>System health</h3>
+      <div class="hl">${[["PostgreSQL","postgres"],["Redis","redis"],["Kafka","kafka"]].map(([n,k])=>`<div class="row"><span>${n}</span><b>${h[k]==null?"down":h[k]+" ms"}</b></div>`).join("")}
+      <div class="row"><span>Store loaded</span><b>${OV.load_s?OV.load_s+" s":"ready"}</b></div></div>
+      <button class="btn lime" style="width:100%;margin-top:12px" onclick="go('hotels')">Browse merged hotels →</button></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Cities <span class="sm">click to browse hotels</span></h3>
+    <div class="cities">${top.map(([n,k])=>`<button class="city" onclick="city='${n}';go('hotels')">${n}<small>${k}</small></button>`).join("")}</div></div>`;
+}
+
+async function hotels(){
+  const cs=OV.cities;
+  $("#view").innerHTML=`<h1 class="title">Merged <em>hotels</em></h1><p class="subtitle">Each card is one hotel built from every supplier that sells it. Photos and amenities come from every supplier that sells the hotel.</p>
+  <div class="cities"><button class="city ${city?"":"on"}" onclick="city='';hotels()">All</button>${cs.map(([n,k])=>`<button class="city ${city===n?"on":""}" onclick="city='${n}';hotels()">${n}<small>${k}</small></button>`).join("")}</div>
+  <div id="hl"></div>`;
+  hotelsList();
+}
+async function hotelsList(){
+  const d=await j(`/api/hotels?limit=120&city=${encodeURIComponent(city)}&q=${encodeURIComponent($("#q").value)}`);
+  $("#hl").innerHTML=d.hotels.length?`<div class="note" style="margin-top:14px">${fmt(d.total)} hotels${d.total>d.hotels.length?`, showing ${d.hotels.length}`:""}</div><div class="hgrid">${d.hotels.map(h=>`
+    <div class="hcard" onclick="openHotel('${encodeURIComponent(h.key)}')">
+      <div class="ph ${h.cover?"":"none"}" style="${h.cover?`background-image:url('/img/${h.cover}')`:""}">${h.cover?"":h.name.split(" ").slice(0,2).map(w=>w[0]).join("")}
+        <div class="sups">${h.suppliers.map(s=>`<span class="sup ${s}">${s}</span>`).join("")}</div></div>
+      <div class="b"><div class="n">${h.name}</div><div class="m">${h.city}${h.stars?` · ★ ${h.stars}`:""}<span class="price">${h.cheapest?"from "+inr(h.cheapest):""}</span></div></div>
+    </div>`).join("")}</div>`:`<div class="card empty" style="margin-top:16px">No hotels match.</div>`;
+}
+
+async function openHotel(k){
+  const h=await j("/api/hotel/"+k); const D=$("#drawer");
+  const gal=h.photos.length?`<div class="gallery">${h.photos.map(p=>`<figure><img src="/img/${p.file}"><figcaption>Kept <span class="sup ${p.supplier}" style="width:18px;height:18px;font-size:10px">${p.supplier}</span> ${p.width}px · ${p.copies.length} cop${p.copies.length>1?"ies":"y"} received
+      ${p.copies.length>1?`<div class="dups">${p.copies.map(c=>`<img title="${c.supplier} · ${c.width}px" src="/img/${c.file}">`).join("")}</div>`:""}</figcaption></figure>`).join("")}</div>`
+      :`<div class="note">No photos for this hotel.</div>`;
+  const am=h.amenities.length?`<div class="tags">${h.amenities.map(a=>`<span class="tag">${nice(a.name)}<span class="src">${a.sources.map(s=>`<i style="background:${SUPC[s]}" title="${s}"></i>`).join("")}</span></span>`).join("")}
+      ${h.amenities_dropped.map(d=>`<span class="tag drop" title="${d.supplier}: describes the area, not the hotel">${d.text}</span>`).join("")}</div>`:"";
+  const sups=["A","B","C"];
+  const bySup=Object.fromEntries(h.listings.map(l=>[l.supplier,l]));
+  const field=(lab,f)=>`<tr><td><b>${lab}</b></td>${sups.map(s=>`<td>${bySup[s]?(bySup[s][f]??'<span class="na">–</span>'):'<span class="na">not sold</span>'}</td>`).join("")}</tr>`;
+  const rooms=h.room_types.map(t=>`<tr><td colspan="7" style="background:#fbf6e6"><b>${t.names.A||t.names.B||t.names.C}</b> ${Object.entries(t.names).map(([s,n])=>`<span class="note" style="margin-left:8px"><span class="sup ${s}" style="width:16px;height:16px;font-size:9px">${s}</span> ${n}</span>`).join("")}</td></tr>`+
+     t.offers.map(o=>`<tr class="${o.offer_id===t.cheapest?"best":""}"><td><span class="sup ${o.supplier}">${o.supplier}</span></td><td class="price">${inr(o.total_inr)}</td><td>${o.board||"–"}</td>
+       <td>${o.free_cancel_h!=null?`free until ${o.free_cancel_h} h`:"non-refundable"}</td><td>${o.pay_at_hotel?"pay at hotel":"prepay"}</td>
+       <td>${o.available?`<span class="chip lime">${o.rooms_left?o.rooms_left+" left":"available"}</span>`:'<span class="chip">sold out</span>'}</td><td>${o.offer_id===t.cheapest?'<span class="chip dark">cheapest</span>':""}</td></tr>`).join("")).join("");
+  D.innerHTML=`<button class="x" onclick="closeHotel()">✕</button>
+    <span class="chip violet">${h.city}</span> ${h.stars?`<span class="chip">★ ${h.stars}</span>`:""} ${h.listings.map(l=>`<span class="sup ${l.supplier}">${l.supplier}</span>`).join(" ")}
+    <h2>${h.name}</h2><div class="note">${h.listings.length} supplier listings merged into one hotel${h.enriched?` · ${h.photos_received} photos received → ${h.photos.length} unique · ${h.amenity_lines} amenity lines → ${h.amenities.length} amenities`:""}</div>
+    <div class="sec"><h4>Photos</h4>${gal}</div>
+    ${am?`<div class="sec"><h4>Amenities <span class="note">dots show which suppliers said it · struck out = dropped (about the area, not the hotel)</span></h4>${am}</div>`:""}
+    <div class="sec"><h4>What each supplier sends</h4><table><tr><th></th>${sups.map(s=>`<th><span class="sup ${s}">${s}</span></th>`).join("")}</tr>
+      ${field("Name","name")}${field("Address","address")}${field("Phone","phone")}${field("Stars","stars")}</table></div>
+    <div class="sec"><h4>Rooms and offers <span class="note">matched across suppliers · cheapest bookable offer highlighted · total stay in ₹</span></h4>
+      ${rooms?`<table><tr><th>Supplier</th><th>Total</th><th>Board</th><th>Cancellation</th><th>Payment</th><th>Availability</th><th></th></tr>${rooms}</table>`:'<div class="note">No rooms.</div>'}</div>`;
+  D.classList.add("on");$("#scrim").classList.add("on");D.scrollTop=0;
+}
+function closeHotel(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")}
+
+function bars(obj,unit,dec=1,lower=true){
+  const vals=Object.entries(obj).filter(([,v])=>v); if(!vals.length) return '<div class="note">Not measured.</div>';
+  const mx=Math.max(...vals.map(([,v])=>v.mean+v.std));
+  return `<div class="bars">${vals.map(([p,v])=>`<div class="bar p${p}"><span>Plan ${p}</span><div class="t"><div class="f" style="width:${Math.max(2,100*v.mean/mx)}%"></div></div>
+    <span class="val">${v.mean.toFixed(dec)}${unit}${v.n>1?` <span class="na">±${v.std.toFixed(dec)}</span>`:""}</span></div>`).join("")}</div>`;
+}
+async function bench(){
+  if(!BENCH) BENCH=await j("/api/benchmarks"); const B=BENCH, e=B.enrichment||{};
+  const pct=x=>x==null?"–":Math.round(100*x)+"%";
+  $("#view").innerHTML=`<h1 class="title">Measured <em>benchmarks</em></h1><p class="subtitle">Mean ± standard deviation over ${B.runs} runs per plan · one laptop limited to 4 hardware threads · lower is better unless marked.</p>
+  <div class="legend"><span><i style="background:#c7ccca"></i>Plan 1 · ${B.plans[1]}</span><span><i style="background:var(--violet)"></i>Plan 2 · ${B.plans[2]}</span><span><i style="background:var(--lime)"></i>Plan 3 · ${B.plans[3]}</span></div>
+  <div class="grid g3">
+    <div class="card"><h3>Bulk merge · S1 <span class="sm">3,337 listings</span></h3>${bars(B.bulk_s1," s")}</div>
+    <div class="card"><h3>Bulk merge · S2 <span class="sm">32,640 listings</span></h3>${bars(B.bulk_s2," s")}</div>
+    <div class="card"><h3>Crash restart · S2 <span class="sm">kill -9 halfway</span></h3>${bars(B.crash_restart," s")}</div>
+    ${[10,100,1000].map(b=>`<div class="card"><h3>Batch of ${b} <span class="sm">p50 until visible</span></h3>${bars(B.batch[b]," s",2)}</div>`).join("")}
+    <div class="card"><h3>Backlog of 200k events <span class="sm">1 consumer</span></h3>${bars(B.backlog[1]," s")}</div>
+    <div class="card"><h3>Backlog of 200k events <span class="sm">8 consumers</span></h3>${bars(B.backlog[8]," s")}</div>
+    <div class="card"><h3>Ingestion <span class="sm">events/s · higher is better</span></h3>${bars(B.ingest,"",0)}</div>
+    <div class="card"><h3>Search · from cache <span class="sm">Q1 p95</span></h3>${bars(Object.fromEntries(Object.entries(B.query).map(([p,v])=>[p,v.cache]))," ms")}</div>
+    <div class="card"><h3>Search · live from suppliers <span class="sm">Q1 p95</span></h3>${bars(Object.fromEntries(Object.entries(B.query).map(([p,v])=>[p,v.live]))," ms",0)}</div>
+    <div class="card"><h3>Hotel F1 <span class="sm">identical in every plan</span></h3>
+      <div class="kpi"><div class="v">${B.f1_s1[3]?B.f1_s1[3].mean.toFixed(4):"–"}</div><div class="note">S1 · S2: ${B.f1_s2[3]?B.f1_s2[3].mean.toFixed(4):"–"}</div></div></div>
+  </div>
+  ${e.hotels?`<div class="card" style="margin-top:16px"><h3>Enrichment · all cities <span class="sm">${e.hotels} hotels · our matcher groups, then suppliers are merged</span></h3>
+    <table><tr><th></th><th>Supplier A</th><th>Supplier B</th><th>Supplier C</th><th>Merged</th></tr>
+    <tr><td><b>Amenities known</b></td>${["A","B","C"].map(s=>`<td>${pct(e.amenity_coverage_single_supplier[s])}</td>`).join("")}<td><span class="chip lime">${pct(e.amenity_coverage_merged)}</span></td></tr>
+    <tr><td><b>Photos</b></td>${["A","B","C"].map(s=>`<td>${pct(e.photo_coverage_single_supplier[s])}</td>`).join("")}<td><span class="chip lime">${pct(e.photo_coverage_merged)}</span></td></tr></table>
+    <div class="note" style="margin-top:8px">${e.duplicates_removed} of ${e.duplicate_copies_in_truth} duplicate photos removed · ${e.nearby_traps} "nearby" traps rejected · ${pct(e.amenity_precision_merged)} of merged amenities correct</div></div>`:""}`;
+}
+
+function stub(k){
+  const S={bulk:["Bulk <em>merge</em>","A","Register a supplier by the address of its full dump, run the merge job, and watch each stage: ingest, match, resolve, rooms.",
+      ["Supplier dump URL","Merge job","Master store"],"Next: run the merge from here, with a live stage timeline and a ‘kill matcher’ button for the crash test."],
+    batch:["Batch <em>API</em>","B","The platform pulls new listings from a supplier's changes feed (GET /changes?since=cursor), in batches of 10, 100 or 1,000.",
+      ["Supplier changes feed","Batch ingest","Match → store"],"Next: ‘Fetch now’ and polling, with each listing shown as joined or created and its time to visible."],
+    stream:["Event <em>stream</em>","C","Suppliers push creates, updates, deletes and price changes to our webhook. Watch events in, backlog and time to visible.",
+      ["Supplier webhook","Event log","Consumers → store and cache"],"Next: start and stop the stream, pause consumers to build a backlog, and watch it drain."]}[k];
+  $("#view").innerHTML=`<h1 class="title">${S[0]}</h1><p class="subtitle">Scenario ${S[1]} · ${S[2]}</p>
+  <div class="stub"><div class="card"><h3>How data flows</h3><div class="flow">${S[3].map((x,i)=>`${i?"<b>→</b>":""}<span>${x}</span>`).join("")}</div><p>${S[4]}</p></div>
+  <div class="card"><h3>Measured so far</h3><p>See <a href="#" onclick="go('bench');return false">Benchmarks</a> for the ${k==="bulk"?"bulk merge and crash-restart":k==="batch"?"batch latency":"event capacity and backlog"} results of all three plans.</p></div></div>`;
+}
+load();
+</script>
+</body>
+</html>

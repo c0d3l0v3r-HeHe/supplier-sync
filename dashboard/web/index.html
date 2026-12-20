@@ -212,63 +212,76 @@ pre.json{background:#F4F6F5;border-radius:12px;padding:10px;font-size:11px;max-h
 .back .ar{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--lime);display:inline-flex;align-items:center;justify-content:center;transition:.15s}
 .back .ar .i{width:16px;height:16px} .back:hover{border-color:var(--ink);box-shadow:0 6px 18px rgba(16,19,18,.12)} .back:hover .ar{transform:translateX(-3px)}
 .btn .i{width:15px;height:15px;vertical-align:-3px} .btn.sm{padding:5px 10px;font-size:12px}
-.mapbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
-.srcs{display:flex;gap:8px;flex-wrap:wrap}
-.src{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:8px 13px;background:#F3F5F4;font-size:12.5px;font-weight:500}
-.src .i{width:14px;height:14px;color:var(--violet)} .src b{font-weight:600} .src.bad{background:#FFE9E9;color:#b3261e} .src.bad .i{color:#b3261e}
-.mprog{display:flex;align-items:center;gap:10px;font-size:13px;color:#3a403e} .mprog b{font-family:var(--display);font-size:17px;color:var(--ink)}
-.mprog .t{width:120px;height:8px;border-radius:99px;background:#EEF0F2;overflow:hidden} .mprog .f{display:block;height:100%;background:var(--lime);border-radius:99px}
-.mtip{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 16px;margin-bottom:16px;font-size:13.5px;color:#3a403e;background:var(--white)}
-.mtip .i{width:18px;height:18px;flex:none;color:var(--violet)} .mtip.lime{background:var(--lime-l)} .mtip.lime .i{color:var(--ink)}
-.mapgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(380px,1fr);gap:16px;align-items:start}
-.mside{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 4px 10px}
-.mside .dotl{width:8px;height:8px;border-radius:50%;background:var(--ink)} .mside.light{color:#E4E7E6;margin:0 2px 12px} .mside.light .dotl{background:var(--lime)}
-.mtable{background:var(--white);border-radius:22px;padding:6px 8px 8px;margin-bottom:14px}
-.mth{display:flex;align-items:center;gap:10px;padding:10px 10px 8px}
-.mth .tn{font-family:var(--mono);font-weight:600;font-size:13px;background:var(--ink);color:var(--lime);border-radius:8px;padding:4px 9px}
-.mrow{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;align-items:center;padding:7px 10px;border-radius:14px;border:1.5px solid transparent;cursor:pointer;transition:background .12s,border-color .12s}
-.mrow:hover{background:#F6F7F6} .mrow.active{border-color:var(--ink);background:var(--lime-l)}
-.mrow.over{border:1.5px dashed var(--violet);background:rgba(135,109,255,.08)} .mrow.hl,.mrow.flash{background:rgba(135,109,255,.12)}
-.mrow.locked{cursor:default;opacity:.5} .mrow.locked:hover{background:none}
-.mcol{display:flex;align-items:center;gap:8px;min-width:0} .cn{font-family:var(--mono);font-size:13px;font-weight:600}
-.ty{font-family:var(--mono);font-size:10.5px;color:var(--muted);background:#F1F3F2;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.ty{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--muted);background:#F1F3F2;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.pill{background:#F1EEFF;color:var(--ink)} .pill .g{color:#5a41d9}
+.mhead{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:18px}
+.mhead .mono{background:var(--ink);color:var(--lime);border-radius:6px;padding:1px 6px;font-size:11.5px}
+.feeds{display:inline-flex;gap:6px;margin-left:10px;vertical-align:1px}
+.fdot{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#3a403e;background:var(--white);border-radius:999px;padding:4px 10px 4px 8px}
+.fdot:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(186,249,26,.3)} .fdot.bad:before{background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.2)}
+.mstat{display:flex;align-items:center;gap:12px;background:var(--white);border-radius:18px;padding:8px 16px 8px 10px}
+.mstat b{display:block;font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.03em;line-height:1} .mstat b small{font-size:14px;color:var(--muted)}
+.mstat span{font-size:12px;color:var(--muted)}
+.ring .rb{fill:none;stroke:#EEF0F2;stroke-width:5} .ring .rf{fill:none;stroke:var(--lime);stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .4s}
+.mtip{display:flex;align-items:center;gap:12px;border-radius:16px;padding:11px 16px;margin-bottom:14px;font-size:13.5px;color:#3a403e;background:var(--white)}
+.mtip .i{width:18px;height:18px;flex:none} .mtip.lime{background:var(--lime-l)}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mtab{display:inline-flex;align-items:center;gap:10px;border:0;background:var(--white);border-radius:999px;padding:9px 10px 9px 16px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:.15s}
+.mtab:hover{box-shadow:0 0 0 1px var(--ink) inset} .mtab.on{background:var(--ink);color:#fff}
+.mt-n{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:22px;border-radius:999px;background:#EEF0F2;color:#3a403e;font-size:11px;padding:0 7px}
+.mt-n.full{background:var(--lime);color:var(--ink)} .mt-n .i{width:13px;height:13px} .mtab.on .mt-n{background:rgba(255,255,255,.14);color:#fff} .mtab.on .mt-n.full{background:var(--lime);color:var(--ink)}
+.mcard{padding:0;overflow:hidden}
+.minsp{display:flex;flex-direction:column;gap:12px;padding:16px 20px;background:var(--ink);color:#fff}
+.minsp.idle{flex-direction:row;align-items:center;gap:14px;background:#F6F7F6;color:var(--muted);font-size:13px;padding:12px 20px}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:12px} .lg i{width:16px;height:3px;border-radius:2px}
+.lg i.st-ok,.stt.st-ok i{background:var(--lime)} .lg i.st-check,.stt.st-check i{background:#E39A1B} .lg i.st-man,.stt.st-man i{background:var(--violet)}
+.mi-h{display:flex;align-items:center;gap:10px} .mi-k{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--lime)}
+.minsp .ty{background:rgba(255,255,255,.1);color:#cfd3d1} .minsp .req{color:#FFA3A5}
+.minsp .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff} .minsp .btn.dark{background:var(--lime);color:var(--ink)}
+.mi-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px} .minsp .fl{display:block;margin-bottom:8px;color:#8d9391}
+.mi-now{display:flex;flex-wrap:wrap;align-items:center;gap:8px} .mi-now .fl{width:100%;margin:0} .minsp .note{color:#9aa09e}
+.minsp .pill{background:rgba(255,255,255,.1);color:#fff} .minsp .pill .g{color:var(--lime)}
+.stt{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#cfd3d1} .stt i{width:16px;height:3px;border-radius:2px}
+.mi-note{display:flex;gap:8px;align-items:flex-start;width:100%;font-size:12.5px;color:#FFD58A;background:rgba(227,154,27,.12);border-radius:10px;padding:8px 10px}
+.mi-note .i{width:14px;height:14px;flex:none;margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.bm{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);background:transparent;border-radius:12px;padding:3px 10px 3px 3px;cursor:pointer;font:inherit;color:#fff}
+.bm b{font-size:11.5px;color:var(--lime)} .bm:hover{border-color:var(--lime)} .bm.on{border-color:var(--lime);background:rgba(186,249,26,.12)}
+.mcanvas{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr);padding:18px 20px 20px}
+.mwires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.w{fill:none;stroke-width:2;opacity:.75;transition:opacity .15s,stroke-width .15s} .w.st-ok{stroke:#9ED40F} .w.st-check{stroke:#E39A1B;stroke-dasharray:6 5} .w.st-man{stroke:var(--violet)}
+.w.hl,.w.on{stroke-width:3.5;opacity:1}
+.mch{display:flex;align-items:center;gap:10px;min-height:34px;margin-bottom:8px}
+.mlab{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)} .mlab.v{color:#5a41d9}
+.mch .tn{font-family:var(--mono);font-weight:600;font-size:13px;background:var(--ink);color:var(--lime);border-radius:8px;padding:3px 9px}
+.lrow,.rrow{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;cursor:pointer;transition:background .12s,opacity .12s}
+.lrow{padding-right:22px} .lrow:hover,.lrow.hl{background:#F4F6F5} .lrow.active{background:var(--lime-l)} .lrow.over{background:rgba(135,109,255,.1);outline:1.5px dashed var(--violet)}
+.cn{font-family:var(--mono);font-size:13.5px;font-weight:600} .rq{font-style:normal;color:#E5484D;font-weight:700;margin-left:-4px}
+.nm{font-size:12px;color:#B0B5B3;font-style:italic} .cv{display:inline-flex;color:#C27F0E} .cv .i{width:15px;height:15px}
+.node{position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;border:2px solid #C9CECC;background:#fff;transition:.15s}
+.lrow .node{right:-6px} .rrow .node{left:-6px}
+.lrow.st-ok .node{border-color:#9ED40F;background:var(--lime)} .lrow.st-check .node{border-color:#E39A1B;background:#FFD58A} .lrow.st-man .node{border-color:var(--violet);background:#C9BDFF}
+.rrow{padding-left:20px} .rrow:hover,.rrow.hl{background:#F3F1FF} .rrow.used .node{border-color:var(--violet);background:#C9BDFF}
+.rrow.dim{opacity:.4} .rrow.cand:hover{background:var(--lime-l)} .rrow.cand .node{border-color:#9ED40F}
+.fn{font-family:var(--mono);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0} .fn .pp{color:#A3A8A6;font-weight:500}
+.fn .gt{font-family:var(--body);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#5a41d9;background:#F1EEFF;border-radius:5px;padding:2px 5px;margin-right:6px}
+.rrow .ex{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:#A3A8A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.rrow .sc{margin-left:auto;font-size:11.5px;font-weight:700;background:var(--lime);border-radius:999px;padding:2px 8px}
+.only{font-size:10.5px;font-weight:600;color:#8a5a00;background:#FFF1D6;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.lockd{font-size:12px;color:#A3A8A6;padding:10px 14px 0;cursor:help}
+.lnk{border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:#5a41d9;cursor:pointer;padding:4px 6px;border-radius:8px} .lnk:hover{background:#F1EEFF}
+.msearch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:0 0 8px 6px;background:#FAFBFA}
+.msearch .i{width:15px;height:15px;color:var(--muted)} .msearch input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:13px;padding:9px 0}
+.mraw{margin-top:14px;background:var(--white);border-radius:20px;padding:14px 20px}
+.mraw summary{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:14px;list-style:none} .mraw summary::-webkit-details-marker{display:none}
+.mraw summary .i{width:16px;height:16px;color:var(--violet)} .mraw summary .note{font-weight:400}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg.light button{border:1px solid var(--line);background:transparent;color:#3a403e;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.seg.light button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;border-radius:10px;padding:5px 10px;font-family:var(--mono);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill .g{font-family:var(--body);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .req{font-size:10.5px;font-weight:600;color:#b3261e}
-.mslot{display:flex;align-items:center;gap:8px;min-width:0;min-height:34px}
-.drop{flex:1;border:1.5px dashed #D5D9D7;border-radius:10px;padding:7px 11px;font-size:12px;color:#9aa09e}
-.mrow.active .drop{border-color:var(--ink);color:var(--ink);font-weight:500}
-.pill{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;background:#F1EEFF;color:var(--ink);border-radius:10px;padding:6px 10px;font-family:var(--mono);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill .g{font-family:var(--body);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5a41d9}
-.conf{font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap} .conf.hi{background:var(--lime);color:var(--ink)}
-.conf.mid{background:#FFF1D6;color:#8a5a00} .conf.man{background:var(--ink);color:#fff}
-.conv{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;background:#FFF1D6;color:#8a5a00;white-space:nowrap;cursor:help}
-.conv .i{width:12px;height:12px}
-.iconbtn.sm{width:28px;height:28px} .iconbtn.sm .i{width:14px;height:14px}
-.spanel{position:sticky;top:18px;max-height:calc(100vh - 36px);display:flex;flex-direction:column;background:var(--ink);color:#fff;border-radius:24px;padding:16px 14px 10px;overflow:hidden}
-.ssearch{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:0 12px}
-.ssearch .i{width:15px;height:15px;color:#8d9391;flex:none}
-.ssearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:13px;padding:10px 0}
-.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.seg button{border:1px solid rgba(255,255,255,.16);background:transparent;color:#cfd3d1;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:500;cursor:pointer}
-.seg button.on{background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.seg.light{margin:0} .seg.light button{border-color:var(--line);color:#3a403e} .seg.light button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.pick{background:rgba(186,249,26,.1);border:1px solid rgba(186,249,26,.35);border-radius:16px;padding:12px;margin-bottom:10px;font-size:13px}
-.btn.ghostd{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff}
-.cand{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;cursor:pointer;font-size:12px}
-.cand:hover{background:rgba(255,255,255,.08)} .cand .pill{background:rgba(255,255,255,.1);color:#fff} .cand .pill .g{color:var(--lime)}
-.cand .bar{width:54px;height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;flex:none} .cand .bar i{display:block;height:100%;background:var(--lime)}
-.cand .mono{width:34px;text-align:right;color:#cfd3d1}
-.slist{flex:1;overflow:auto;margin:0 -6px;padding:0 6px 6px}
-.sgh{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;gap:8px;background:var(--ink);padding:10px 6px 6px}
-.sgh b{font-family:var(--mono);font-size:13px;color:var(--lime)} .sgh span{font-size:12px;color:#8d9391}
-.sfield{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:7px 8px;border-radius:10px;border:1px solid transparent;cursor:grab}
-.sfield:hover{background:rgba(255,255,255,.06)} .sfield.pickable{cursor:pointer} .sfield.pickable:hover{border-color:rgba(186,249,26,.5)}
-.sfield.hl{background:rgba(186,249,26,.14);border-color:rgba(186,249,26,.45)}
-.sfield .fname{display:flex;align-items:center;gap:7px;min-width:0;font-family:var(--mono);font-size:12.5px;color:#fff}
-.sfield.obj .fname{color:#B6BBB9} .sfield .ty{background:rgba(255,255,255,.08);color:#B6BBB9}
-.sfield .ex{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:#8d9391;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fd{display:flex;gap:3px} .fd i{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:5px;padding:2px 5px;background:rgba(255,255,255,.08);color:#B6BBB9}
-.usedc{font-family:var(--body);font-size:10.5px;font-weight:700;color:var(--ink);background:var(--lime);border-radius:999px;padding:1px 7px}
-@media(max-width:1100px){.mapgrid{grid-template-columns:1fr}.spanel{position:static;max-height:70vh}.mrow{grid-template-columns:1fr}}
+@media(max-width:1100px){.mcanvas{grid-template-columns:1fr}.mcanvas>div:nth-child(3),.mwires{display:none}.mi-b{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -676,7 +689,7 @@ async function mapPage(code) {
   MP = {code, d, F: Object.fromEntries(d.fields.map(f => [f.id, f])),
     cols: Object.fromEntries(d.tbo.flatMap(t => t.columns.map(c => [t.table + "." + c.name, c]))),
     links: new Map((saved ? saved.links : d.suggested).map(l => [l.tbo, l])),
-    saved_at: saved && saved.saved_at, dirty: !saved, fresh: !saved, active: null, q: "", group: "all",
+    saved_at: saved && saved.saved_at, dirty: !saved, fresh: !saved, active: null, q: "", all: false, table: null, raw: false,
     sg: Object.keys(d.groups)[0], sf: null};
   renderMap();
 }
@@ -691,115 +704,134 @@ function setLink(key, src, how = "manual") {
   MP.dirty = true; MP.active = null; renderMap();
 }
 
+const linkState = l => !l ? "none" : l.how === "manual" ? "man" : (l.note || (l.score != null && l.score < 0.9)) ? "check" : "ok";
+const STATE_TXT = {ok: "Linked, the matcher is sure", check: "Linked, needs a conversion or a look", man: "Linked by hand", none: "Not mapped"};
+function ring(p, size = 44) {
+  const r = size / 2 - 4, c = 2 * Math.PI * r;
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="rb"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="rf" stroke-dasharray="${c * p} ${c}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg>`;
+}
+
 function renderMap() {
-  const {d, links} = MP, sup = d.supplier;
-  const open = d.tbo.flatMap(t => t.columns.filter(c => !c.locked).map(c => t.table + "." + c.name));
-  const nMap = open.filter(k => links.has(k)).length, nConv = [...links.values()].filter(l => l.note).length;
-  const used = {}; links.forEach(l => used[l.src] = (used[l.src] || 0) + 1);
-  const keep = (V.querySelector(".slist") || {}).scrollTop || 0;
-  const pct = open.length ? Math.round(100 * nMap / open.length) : 0;
+  const {d, links} = MP, sup = d.supplier, T0 = d.tbo;
+  if (!MP.table || !T0.find(t => t.table === MP.table)) MP.table = T0[0].table;
+  const T = T0.find(t => t.table === MP.table);
+  const open = t => t.columns.filter(c => !c.locked), key = (t, c) => t.table + "." + c.name;
+  const all = T0.flatMap(t => open(t).map(c => key(t, c)));
+  const nMap = all.filter(k => links.has(k)).length, nConv = [...links.values()].filter(l => l.note).length;
 
-  const row = (t, c) => {
-    const key = t.table + "." + c.name, l = links.get(key);
-    const slot = c.locked ? `<span class="note">set by TBO</span>`
-      : l ? `${srcPill(l.src)}${l.how === "auto" ? `<span class="conf ${l.score >= 0.9 ? "hi" : "mid"}" title="Suggested by the matcher">auto · ${Math.round(100 * l.score)}%</span>`
-              : `<span class="conf man">manual</span>`}${l.note ? `<span class="conv" title="${esc(l.note)}">${ico("alert")}convert</span>` : ""}
-            <span class="spacer"></span><button class="iconbtn sm" data-unl="${esc(key)}" title="Unlink">${ico("x")}</button>`
-      : `<span class="drop">${MP.active === key ? "Now pick a supplier field on the right" : "Drop a supplier field here, or click to pick"}</span>`;
-    return `<div class="mrow ${c.locked ? "locked" : ""} ${l ? "linked" : ""} ${MP.active === key ? "active" : ""}" data-t="${esc(key)}" ${l ? `data-src="${esc(l.src)}"` : ""}>
-      <div class="mcol"><span class="cn">${esc(c.name)}</span><span class="ty" title="${esc(c.type)}">${esc(SHORT_T[c.type] || c.type)}</span>${!c.nullable && !c.locked ? `<span class="req" title="TBO requires a value">required</span>` : ""}</div>
-      <div class="mslot">${slot}</div></div>`;
-  };
-  const tables = d.tbo.map(t => { const o = t.columns.filter(c => !c.locked), m = o.filter(c => links.has(t.table + "." + c.name)).length;
-    return `<div class="mtable"><div class="mth"><span class="tn">${esc(t.table)}</span><span class="note">${esc(t.about)}</span><span class="spacer"></span>
-      <span class="chip ${m === o.length ? "lime" : ""}">${m} / ${o.length}</span></div>${t.columns.map(c => row(t, c)).join("")}</div>`; }).join("");
-
+  // supplier fields shown for this table: the part of the record its data lives in, plus anything already linked here
+  const ctx = (T.ctx || []).map(([g, p]) => g + "|" + p);
+  const parentOf = f => { if (f.path === "$") return ""; if (f.path.endsWith("[]") && !f.path.slice(0, -2).includes("[]")) return f.path;
+    const i = f.path.lastIndexOf("."); return i < 0 ? "" : f.path.slice(0, i); };
+  const linkedHere = new Set(open(T).map(c => links.get(key(T, c))).filter(Boolean).map(l => l.src));
   const q = MP.q.toLowerCase();
-  const fields = d.fields.filter(f => (MP.group === "all" || f.group === MP.group) && (!q || f.path.toLowerCase().includes(q)));
-  const groups = [...new Set(fields.map(f => f.group))];
-  const sfield = f => `<div class="sfield ${f.types[0] === "object" ? "obj" : ""} ${MP.active ? "pickable" : ""}" draggable="true" data-f="${esc(f.id)}"
-      style="padding-left:${8 + Math.max(0, f.depth - 1) * 16}px" title="${esc(f.group + " › " + f.path)}">
-      <span class="fname">${esc(fLabel(f.path))}<span class="ty">${esc(f.types.join(" | "))}</span>${used[f.id] ? `<span class="usedc" title="Linked to ${used[f.id]} TBO field(s)">→ ${used[f.id]}</span>` : ""}</span>
-      <span class="fd">${f.feeds.map(k => `<i title="${esc(KINDS[k].label)}">${k}</i>`).join("")}</span>
-      ${f.examples.length ? `<span class="ex">${f.examples.map(e => esc(JSON.stringify(e))).join("  ·  ")}</span>` : ""}</div>`;
-  const list = groups.map(g => `<div class="sgh"><b>${esc(g)}</b><span>${esc(KIND_ABOUT[g] || "record")} · ${num(d.groups[g].records)} in sample</span></div>
-      ${fields.filter(f => f.group === g).map(sfield).join("")}`).join("") || `<div class="note" style="padding:20px;color:#9aa09e">No field matches “${esc(MP.q)}”.</div>`;
+  let fields = d.fields.filter(f => MP.all ? (!q || (f.group + ":" + f.path).toLowerCase().includes(q))
+    : linkedHere.has(f.id) || ((f.types[0] !== "object" || f.path === "$") && ctx.includes(f.group + "|" + parentOf(f))));
+  if (!MP.all) {                    // line fields up with the columns they feed, so the wires run straight across
+    const at = {}; open(T).forEach((c, i) => { const l = links.get(key(T, c)); if (l && !(l.src in at)) at[l.src] = i; });
+    const base = new Map(fields.map((f, i) => [f.id, i]));
+    fields.sort((a, b) => ((a.id in at ? at[a.id] : 1000 + base.get(a.id)) - (b.id in at ? at[b.id] : 1000 + base.get(b.id))));
+  }
+  const ak = MP.active, cand = ak ? Object.fromEntries((d.candidates[ak] || []).map(c => [c.src, c])) : {};
 
-  const ak = MP.active, cands = ak ? (d.candidates[ak] || []) : [];
-  const pick = ak ? `<div class="pick"><div class="row-btns" style="margin-bottom:6px"><span>Pick a field for <b class="mono" style="color:var(--lime)">${esc(ak)}</b></span>
-      <span class="spacer"></span><button class="btn sm ghostd" id="m-cancel">Esc</button></div>
-      ${cands.length ? `<div class="note" style="color:#9aa09e;margin:2px 0 4px">Best matches</div>` + cands.map(c => `<div class="cand" data-c="${esc(c.src)}">${srcPill(c.src)}<span class="spacer"></span>
-        ${c.note ? `<span class="conv" title="${esc(c.note)}">${ico("alert")}</span>` : ""}<span class="bar"><i style="width:${Math.round(100 * c.score)}%"></i></span><span class="mono">${Math.round(100 * c.score)}%</span></div>`).join("")
-        : `<div class="note" style="color:#9aa09e">No likely match. Pick any field below.</div>`}</div>` : "";
+  const lrow = c => { const k = key(T, c), l = links.get(k), st = linkState(l);
+    return `<div class="lrow ${ak === k ? "active" : ""} st-${st}" data-t="${esc(k)}" ${l ? `data-src="${esc(l.src)}"` : ""}>
+      <span class="cn">${esc(c.name)}</span>${!c.nullable ? `<i class="rq" title="TBO requires a value">*</i>` : ""}<span class="ty" title="${esc(c.type)}">${esc(SHORT_T[c.type] || c.type)}</span>
+      <span class="spacer"></span>${l ? (l.note ? `<span class="cv" title="${esc(l.note)}">${ico("alert")}</span>` : "") : `<span class="nm">not mapped</span>`}
+      <span class="node" title="${esc(STATE_TXT[st])}"></span></div>`; };
+  const rrow = f => { const [g, p] = [f.group, f.path], i = p.lastIndexOf("."), c = cand[f.id];
+    const label = p === "$" ? `<span class="pp">${esc(g)} ·</span> whole record` : i < 0 ? esc(p) : `<span class="pp">${esc(p.slice(0, i + 1))}</span>${esc(p.slice(i + 1))}`;
+    const ex = f.examples.length ? JSON.stringify(f.examples[0]) : "";
+    const partial = f.feeds.length < d.feeds.filter(x => x.ok).length;
+    return `<div class="rrow ${linkedHere.has(f.id) ? "used" : ""} ${ak ? (c ? "cand" : "dim") : ""}" data-f="${esc(f.id)}" draggable="true" title="${esc(g + " › " + p)}">
+      <span class="node"></span><span class="fn">${MP.all && p !== "$" ? `<span class="gt">${esc(g)}</span>` : ""}${label}</span><span class="ty">${esc(f.types.join(" | "))}</span>
+      ${partial ? `<span class="only" title="Only seen in: ${esc(f.feeds.join(", "))}">${esc(f.feeds.join("+"))} only</span>` : ""}
+      ${c ? `<span class="sc">${Math.round(100 * c.score)}%</span>` : ex ? `<span class="ex">${esc(ex.length > 34 ? ex.slice(0, 33) + "…\"" : ex)}</span>` : ""}</div>`; };
 
-  const sel = MP.d.examples[MP.sg] || {}, feedsHere = Object.keys(sel), sf = feedsHere.includes(MP.sf) ? MP.sf : feedsHere[0];
+  const locked = T.columns.filter(c => c.locked);
+  const al = ak ? links.get(ak) : null, ac = ak ? MP.cols[ak] : null, ast = linkState(al);
+  const insp = ak ? `<div class="minsp">
+      <div class="mi-h"><span class="mi-k">${esc(ak)}</span><span class="ty">${esc(ac.type)}</span>${!ac.nullable ? `<span class="req">required</span>` : ""}
+        <span class="spacer"></span>${al ? `<button class="btn ghost sm" id="m-unlink">Unlink</button>` : ""}<button class="btn dark sm" id="m-done">Done</button></div>
+      <div class="mi-b">
+        <div class="mi-now"><span class="fl">Now</span>${al ? `${srcPill(al.src)}<span class="stt st-${ast}"><i></i>${STATE_TXT[ast]}${al.how === "auto" && al.score != null ? ` · ${Math.round(100 * al.score)}%` : ""}</span>`
+          : `<span class="note">Not mapped. Pick a field on the right, or one of these.</span>`}
+          ${al && al.note ? `<div class="mi-note">${ico("alert")}<span>${esc(al.note)}</span></div>` : ""}</div>
+        <div class="mi-best"><span class="fl">Best matches</span><div class="chips">${(d.candidates[ak] || []).map(c => `<button class="bm ${al && al.src === c.src ? "on" : ""}" data-c="${esc(c.src)}">
+          ${srcPill(c.src)}<b>${Math.round(100 * c.score)}%</b></button>`).join("") || `<span class="note">No likely match in the sample.</span>`}</div></div>
+      </div></div>`
+    : `<div class="minsp idle"><span>Click a column to see its best matches and any conversion. Drag a field onto a column to link it.</span><span class="spacer"></span>
+      <span class="lg"><i class="st-ok"></i>sure</span><span class="lg"><i class="st-check"></i>convert / check</span><span class="lg"><i class="st-man"></i>by hand</span></div>`;
+
+  const sel = d.examples[MP.sg] || {}, feedsHere = Object.keys(sel), sf = feedsHere.includes(MP.sf) ? MP.sf : feedsHere[0];
   V.innerHTML = `<button class="back" onclick="go('suppliers')"><span class="ar">${ico("left")}</span>Back to suppliers</button>
-    <h1 class="title">Schema mapping</h1>
-    <p class="subtitle">Match what <b>${esc(sup.name)}</b> (${esc(sup.code)}) sends to TBO's tables: TBO's fields on the left, the supplier's on the right.</p>
-    <div class="card mapbar">
-      <div class="srcs">${d.feeds.map(f => `<span class="src ${f.ok ? "" : "bad"}" title="${esc(f.ok ? f.url : f.error)}">${ico(KINDS[f.kind].icon)}${KINDS[f.kind].label}
-        <b>${f.ok ? num(f.records) + " records" : "no answer"}</b></span>`).join("")}</div>
+    <div class="mhead">
+      <div><h1 class="title">Schema mapping</h1>
+        <p class="subtitle" style="margin-bottom:0"><b>${esc(sup.name)}</b> <span class="mono">${esc(sup.code)}</span> → TBO
+          <span class="feeds">${d.feeds.map(f => `<span class="fdot ${f.ok ? "ok" : "bad"}" title="${esc(f.ok ? `${KINDS[f.kind].label}: ${num(f.records)} records sampled` : f.error)}">${esc(KINDS[f.kind].label)}</span>`).join("")}</span></p></div>
       <span class="spacer"></span>
-      <div class="mprog"><span><b>${nMap}</b> of ${open.length} TBO fields mapped</span><span class="t"><span class="f" style="width:${pct}%"></span></span>
-        ${nConv ? `<span class="conv">${ico("alert")}${nConv} need conversion</span>` : ""}</div>
-      <div class="row-btns"><button class="btn ghost" id="m-auto" title="Fill empty TBO fields with the matcher's suggestions">Auto-map</button>
+      <div class="mstat">${ring(all.length ? nMap / all.length : 0)}<div><b>${nMap}<small> / ${all.length}</small></b><span>fields mapped${nConv ? ` · ${nConv} with a conversion` : ""}</span></div></div>
+      <div class="row-btns"><button class="btn ghost" id="m-auto" title="Fill empty columns with the matcher's suggestions">${ico("bolt")} Auto-map</button>
         <button class="btn ghost" id="m-clear">Clear</button>
         <button class="btn ${MP.dirty ? "dark" : "ghost"}" id="m-save">${MP.dirty ? "Save mapping" : ico("check") + " Saved"}</button></div>
     </div>
-    ${MP.fresh ? `<div class="mtip lime">${ico("bolt")}<span><b>Auto-mapped ${nMap} of ${open.length} fields</b> from ${num(d.fields.length)} fields seen in real records. Check the ones marked <i>convert</i>, link what is missing, then save.</span></div>`
-      : `<div class="mtip">${ico("link")}<span>Click a TBO field, then a supplier field. Or drag a supplier field onto a TBO field.${MP.saved_at ? ` Last saved ${esc(new Date(MP.saved_at).toLocaleString())}.` : ""}</span></div>`}
-    <div class="mapgrid">
-      <div><div class="mside"><span class="dotl"></span>TBO</div>${tables}</div>
-      <div class="spanel"><div class="mside light"><span class="dotl"></span>${esc(sup.name)}<span class="spacer"></span><span class="note" style="color:#9aa09e">${num(d.fields.length)} fields</span></div>
-        <div class="ssearch">${ico("eye")}<input id="m-q" placeholder="Search fields, e.g. price" value="${esc(MP.q)}" spellcheck="false"></div>
-        <div class="seg">${["all", ...Object.keys(d.groups)].map(g => `<button data-g="${g}" class="${MP.group === g ? "on" : ""}">${g}</button>`).join("")}</div>
-        ${pick}<div class="slist">${list}</div></div>
+    ${MP.fresh ? `<div class="mtip lime">${ico("bolt")}<span><b>Auto-mapped ${nMap} of ${all.length} columns</b> from real records. Review each table, then save.</span></div>` : ""}
+    <div class="mtabs">${T0.map(t => { const o = open(t), m = o.filter(c => links.has(key(t, c))).length;
+      return `<button class="mtab ${t.table === MP.table ? "on" : ""}" data-tab="${esc(t.table)}">${esc(t.table)}<span class="mt-n ${m === o.length ? "full" : ""}">${m === o.length ? ico("check") : `${m}/${o.length}`}</span></button>`; }).join("")}</div>
+    <div class="card mcard">
+      ${insp}
+      <div class="mcanvas" id="mcanvas">
+        <svg class="mwires" id="mwires"></svg>
+        <div class="mcl"><div class="mch"><span class="mlab">TBO</span><span class="tn">${esc(T.table)}</span><span class="note">${esc(T.about)}</span></div>
+          ${open(T).map(lrow).join("")}
+          ${locked.length ? `<div class="lockd" title="${esc(locked.map(c => c.name).join(", "))}">+ ${locked.length} column${locked.length > 1 ? "s" : ""} TBO fills itself</div>` : ""}</div>
+        <div></div>
+        <div class="mcr"><div class="mch"><span class="mlab v">Supplier</span><span class="note">${MP.all ? `all ${num(d.fields.length)} fields` : `${fields.length} fields for ${esc(T.table)}`}</span><span class="spacer"></span>
+          <button class="lnk" id="m-all">${MP.all ? "Only this table's" : "Show all"}</button></div>
+          ${MP.all ? `<div class="msearch">${ico("eye")}<input id="m-q" placeholder="Search, e.g. price" value="${esc(MP.q)}" spellcheck="false"></div>` : ""}
+          ${fields.map(rrow).join("") || `<div class="note" style="padding:14px">Nothing here.</div>`}</div>
+      </div>
     </div>
-    <div class="card" style="margin-top:16px"><h3 class="wire">Sample records <span class="sm">as the supplier sent them</span></h3>
-      <div class="row-btns" style="margin-bottom:10px"><div class="seg light">${Object.keys(d.examples).map(g => `<button data-sg="${g}" class="${MP.sg === g ? "on" : ""}">${g}</button>`).join("")}</div>
+    <details class="mraw" ${MP.raw ? "open" : ""}><summary>${ico("layers")} Raw sample records <span class="note">exactly as the supplier sent them</span></summary>
+      <div class="row-btns" style="margin:12px 0 10px"><div class="seg light">${Object.keys(d.examples).map(g => `<button data-sg="${g}" class="${MP.sg === g ? "on" : ""}">${g}</button>`).join("")}</div>
         <span class="spacer"></span><div class="seg light">${feedsHere.map(k => `<button data-sf="${k}" class="${sf === k ? "on" : ""}">${KINDS[k].label}</button>`).join("")}</div></div>
-      <pre class="json" style="max-height:380px">${esc(JSON.stringify(sel[sf] || {}, null, 2))}</pre></div>`;
+      <pre class="json" style="max-height:360px">${esc(JSON.stringify(sel[sf] || {}, null, 2))}</pre></details>`;
 
-  const S = V.querySelector(".slist"); S.scrollTop = keep;
-  const rows = () => V.querySelectorAll(".mrow"), sfs = () => V.querySelectorAll(".sfield");
-  rows().forEach(r => {
-    const key = r.dataset.t;
-    if (!r.classList.contains("locked")) {
-      r.onclick = e => { if (e.target.closest("[data-unl]")) return; MP.active = MP.active === key ? null : key; renderMap(); };
-      r.ondragover = e => { e.preventDefault(); r.classList.add("over"); };
-      r.ondragleave = () => r.classList.remove("over");
-      r.ondrop = e => { e.preventDefault(); const src = e.dataTransfer.getData("text/plain"); if (MP.F[src]) setLink(key, src); };
-    }
-    if (r.dataset.src) {
-      r.onmouseenter = () => sfs().forEach(s => s.classList.toggle("hl", s.dataset.f === r.dataset.src));
-      r.onmouseleave = () => sfs().forEach(s => s.classList.remove("hl"));
-    }
+  // ---- wiring
+  const lrows = () => V.querySelectorAll(".lrow"), rrows = () => V.querySelectorAll(".rrow");
+  const hl = (k, src, on) => { V.querySelectorAll(`.w[data-k="${CSS.escape(k)}"]`).forEach(p => p.classList.toggle("hl", on));
+    rrows().forEach(r => r.dataset.f === src && r.classList.toggle("hl", on)); lrows().forEach(r => r.dataset.t === k && r.classList.toggle("hl", on)); };
+  lrows().forEach(r => {
+    const k = r.dataset.t;
+    r.onclick = () => { MP.active = MP.active === k ? null : k; renderMap(); };
+    r.ondragover = e => { e.preventDefault(); r.classList.add("over"); };
+    r.ondragleave = () => r.classList.remove("over");
+    r.ondrop = e => { e.preventDefault(); const src = e.dataTransfer.getData("text/plain"); if (MP.F[src]) setLink(k, src); };
+    if (r.dataset.src) { r.onmouseenter = () => hl(k, r.dataset.src, true); r.onmouseleave = () => hl(k, r.dataset.src, false); }
   });
-  V.querySelectorAll("[data-unl]").forEach(b => b.onclick = () => { MP.links.delete(b.dataset.unl); MP.dirty = true; renderMap(); });
-  sfs().forEach(s => {
-    const id = s.dataset.f;
-    s.ondragstart = e => { e.dataTransfer.setData("text/plain", id); e.dataTransfer.effectAllowed = "link"; };
-    s.onmouseenter = () => rows().forEach(r => r.classList.toggle("hl", r.dataset.src === id));
-    s.onmouseleave = () => rows().forEach(r => r.classList.remove("hl"));
-    s.onclick = () => {
-      if (MP.active) return setLink(MP.active, id);
-      const r = [...rows()].find(r => r.dataset.src === id);
-      if (r) { r.scrollIntoView({behavior: "smooth", block: "center"}); r.classList.add("flash"); setTimeout(() => r.classList.remove("flash"), 1200); }
-    };
+  rrows().forEach(r => {
+    const id = r.dataset.f;
+    r.ondragstart = e => { e.dataTransfer.setData("text/plain", id); e.dataTransfer.effectAllowed = "link"; };
+    r.onclick = () => { if (MP.active) setLink(MP.active, id); };
+    r.onmouseenter = () => lrows().forEach(l => l.dataset.src === id && hl(l.dataset.t, id, true));
+    r.onmouseleave = () => lrows().forEach(l => l.dataset.src === id && hl(l.dataset.t, id, false));
   });
+  V.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { MP.table = b.dataset.tab; MP.active = null; renderMap(); });
   V.querySelectorAll("[data-c]").forEach(c => c.onclick = () => setLink(MP.active, c.dataset.c));
-  const qi = el("m-q");
-  qi.oninput = () => { MP.q = qi.value; const pos = qi.selectionStart; renderMap(); const n = el("m-q"); n.focus(); n.setSelectionRange(pos, pos); };
-  V.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { MP.group = b.dataset.g; renderMap(); });
   V.querySelectorAll("[data-sg]").forEach(b => b.onclick = () => { MP.sg = b.dataset.sg; renderMap(); });
   V.querySelectorAll("[data-sf]").forEach(b => b.onclick = () => { MP.sf = b.dataset.sf; renderMap(); });
-  if (el("m-cancel")) el("m-cancel").onclick = () => { MP.active = null; renderMap(); };
+  V.querySelector(".mraw").ontoggle = e => { MP.raw = e.target.open; };
+  el("m-all").onclick = () => { MP.all = !MP.all; MP.q = ""; renderMap(); };
+  if (el("m-q")) { const qi = el("m-q"); qi.oninput = () => { MP.q = qi.value; const p = qi.selectionStart; renderMap(); const n = el("m-q"); n.focus(); n.setSelectionRange(p, p); }; }
+  if (el("m-done")) el("m-done").onclick = () => { MP.active = null; renderMap(); };
+  if (el("m-unlink")) el("m-unlink").onclick = () => { MP.links.delete(MP.active); MP.dirty = true; renderMap(); };
   el("m-auto").onclick = () => { let n = 0; d.suggested.forEach(l => { if (!MP.links.has(l.tbo)) { MP.links.set(l.tbo, l); n++; } });
-    if (n) { MP.dirty = true; renderMap(); } else notice("Nothing to add", "Every field the matcher is sure about is already linked. Link the rest by hand."); };
+    if (n) { MP.dirty = true; renderMap(); } else notice("Nothing to add", "Every column the matcher is sure about is already linked. Link the rest by hand."); };
   el("m-clear").onclick = async () => {
     if (!MP.links.size) return;
     if (await dialog({title: "Clear every link?", icon: "trash", ok: "Clear links",
-        body: `All ${MP.links.size} links on this page are removed. Nothing is saved until you press <b>Save mapping</b>.`})) {
+        body: `All ${MP.links.size} links, in every table, are removed. Nothing is saved until you press <b>Save mapping</b>.`})) {
       MP.links.clear(); MP.dirty = true; MP.fresh = false; renderMap(); } };
   el("m-save").onclick = async () => {
     if (!MP.dirty) return;
@@ -807,7 +839,25 @@ function renderMap() {
       MP.dirty = false; MP.fresh = false; MP.saved_at = r.saved_at; renderMap(); }
     catch (e) { notice("Could not save the mapping", e.message); }
   };
+  drawWires();
 }
+
+// curved lines from each linked TBO column to its supplier field
+function drawWires() {
+  const svg = el("mwires");
+  if (!svg) return;
+  const o = svg.getBoundingClientRect(), mid = n => { const b = n.getBoundingClientRect(); return [b.left + b.width / 2 - o.left, b.top + b.height / 2 - o.top]; };
+  let out = "";
+  V.querySelectorAll(".lrow[data-src]").forEach(r => {
+    const f = V.querySelector(`.rrow[data-f="${CSS.escape(r.dataset.src)}"]`);
+    if (!f) return;
+    const [x1, y1] = mid(r.querySelector(".node")), [x2, y2] = mid(f.querySelector(".node")), dx = Math.max(40, (x2 - x1) * 0.5);
+    const st = [...r.classList].find(c => c.startsWith("st-"));
+    out += `<path class="w ${st} ${r.classList.contains("active") ? "on" : ""}" data-k="${esc(r.dataset.t)}" d="M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}"/>`;
+  });
+  svg.innerHTML = out;
+}
+window.addEventListener("resize", () => { if (page.startsWith("map/")) drawWires(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && MP && MP.active && page.startsWith("map/") && !document.getElementById("modal").classList.contains("on")) { MP.active = null; renderMap(); } });
 
 // ---------------------------------------------------------------- tables

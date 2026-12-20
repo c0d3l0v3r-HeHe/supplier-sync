@@ -847,7 +847,8 @@ def tbo_columns(c):
     by = {}
     for t, col, typ, null in rows:
         by.setdefault(t, []).append(dict(name=col, type=typ, nullable=null == "YES", locked=col in SET_BY_TBO))
-    return [dict(table=t, about=MAP_TABLES[t], columns=by[t], kinds=sorted({k for k, _ in CONTEXT.get(t, [])}))
+    return [dict(table=t, about=MAP_TABLES[t], columns=by[t], kinds=sorted({k for k, _ in CONTEXT.get(t, [])}),
+                 ctx=[[k, p] for k, p in CONTEXT.get(t, [])])
             for t in MAP_TABLES if t in by], (mapping[0] if mapping else None)
 
 

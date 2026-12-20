@@ -67,11 +67,7 @@ CREATE TABLE IF NOT EXISTS supplier (
     base_url text,                                    -- where its /db, /batch, /stream live
     enabled  boolean NOT NULL DEFAULT true
 );
-INSERT INTO supplier VALUES
-    ('A', 'Supplier 1 - wholesaler', 'http://supplier1:8000', true),
-    ('B', 'Supplier 2 - OTA feed',   'http://supplier2:8000', true),
-    ('C', 'Supplier 3 - bed bank',   'http://supplier3:8000', true)
-ON CONFLICT (code) DO NOTHING;
+-- starts empty: suppliers are added from the dashboard (Suppliers -> Add supplier)
 
 CREATE TABLE IF NOT EXISTS supplier_listing (
     listing_id   text PRIMARY KEY,                    -- the supplier's own id, e.g. C-00002

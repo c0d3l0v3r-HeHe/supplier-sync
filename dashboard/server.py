@@ -17,6 +17,11 @@ the password is never sent back to the browser.
   GET    /api/tables               tables in the schema with columns and row counts
   GET    /api/table/<name>         rows of one table (paged)
   POST   /api/sql                  run one query in a read-only transaction (5 s limit, 500 rows)
+  GET    /api/suppliers            registered suppliers, sync state, and whether each one answers now
+  POST   /api/suppliers/probe      ask a supplier URL who it is (its / endpoint)
+  POST   /api/suppliers            register a supplier (it must answer, unless force is set)
+  PATCH  /api/suppliers/<code>     enable or disable
+  DELETE /api/suppliers/<code>     remove (refused while TBO holds listings from it)
   GET    /img/<file>               photo files, when Settings names a local photo folder
 """
 import argparse
@@ -30,7 +35,7 @@ import time
 from urllib.parse import urlsplit
 
 import psycopg
-from aiohttp import web
+from aiohttp import ClientSession, ClientTimeout, web
 from psycopg import sql
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +43,7 @@ WEB = os.path.join(HERE, "web")
 DATA = os.environ.get("DATA_DIR") or os.path.join(HERE, "data")
 CONN_FILE = os.path.join(DATA, "connection.json")
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+CODE = re.compile(r"^[A-Za-z0-9_-]{1,16}$")
 EXPECTED = ["meta", "hotel", "room_type", "photo", "amenity", "supplier", "supplier_listing", "supplier_room",
             "offer", "review_queue", "sync_state"]
 SQL_ROWS, SQL_TIMEOUT_MS = 500, 5000
@@ -139,7 +145,7 @@ def count(conn, t):
 # ------------------------------------------------------------------ API: connection
 async def get_connection(req):
     c = load_conn()
-    return web.json_response(public(c) if c else {"connected": False})
+    return web.json_response(public(c) if c else {"connected": False, "photos_default": os.environ.get("PHOTOS_DIR", "")})
 
 
 async def _body(req):
@@ -325,6 +331,126 @@ async def run_sql(req):
         return web.json_response({"error": str(e).strip() or type(e).__name__}, status=400)
 
 
+# ------------------------------------------------------------------ API: suppliers
+def jerr(status, msg):
+    return web.json_response({"error": msg}, status=status)
+
+
+async def probe(base_url, timeout=3):
+    """GET <base_url>/ : a supplier service answers with its code, name and counts."""
+    if not re.match(r"^https?://[^\s/]+", base_url or ""):
+        raise ValueError("Use an http:// or https:// URL, e.g. http://supplier1:8000")
+    url = base_url.rstrip("/") + "/"
+    t = time.perf_counter()
+    try:
+        async with ClientSession(timeout=ClientTimeout(total=timeout)) as s:
+            async with s.get(url) as r:
+                body = await r.json(content_type=None)
+                if r.status != 200 or not isinstance(body, dict):
+                    raise ValueError(f"{url} answered HTTP {r.status}")
+    except ValueError:
+        raise
+    except asyncio.TimeoutError:
+        raise ValueError(f"No answer from {url} (timed out)")
+    except Exception as e:
+        why = "host not found" if "DNS" in type(e).__name__ else "not a supplier service" if "JSON" in type(e).__name__ \
+            else "connection refused" if "Connect" in type(e).__name__ else type(e).__name__
+        raise ValueError(f"No answer from {url} ({why})")
+    return dict(ms=round(1000 * (time.perf_counter() - t), 1), code=body.get("code"), name=body.get("supplier"),
+                hotels=body.get("hotels"), offers=body.get("offers"), position=body.get("position"))
+
+
+async def list_suppliers(req):
+    c = need_conn(req)
+
+    def q():
+        with connect(c) as conn:
+            cols, rows = rows_out(conn.execute(
+                "SELECT s.code, s.name, s.base_url, s.enabled, st.mode, st.position, st.updated_at, st.last_error, "
+                "(SELECT count(*) FROM supplier_listing l WHERE l.supplier = s.code) AS listings, "
+                "(SELECT count(*) FROM supplier_listing l WHERE l.supplier = s.code AND l.tbo_hotel_id IS NOT NULL) AS matched "
+                "FROM supplier s LEFT JOIN sync_state st ON st.supplier = s.code ORDER BY s.code"))
+            return [dict(zip(cols, r)) for r in rows]
+    out = await run(q)
+
+    async def live(s):
+        try:
+            s["live"] = dict(ok=True, **await probe(s["base_url"], timeout=2))
+        except ValueError as e:
+            s["live"] = dict(ok=False, error=str(e))
+    await asyncio.gather(*(live(s) for s in out))
+    return web.json_response(out)
+
+
+async def probe_supplier(req):
+    b = await req.json()
+    try:
+        return web.json_response(dict(ok=True, **await probe((b.get("base_url") or "").strip())))
+    except ValueError as e:
+        return jerr(400, str(e))
+
+
+async def add_supplier(req):
+    c = need_conn(req)
+    b = await req.json()
+    code, name = (b.get("code") or "").strip(), (b.get("name") or "").strip()
+    base_url = (b.get("base_url") or "").strip().rstrip("/")
+    if not CODE.match(code):
+        return jerr(400, "Code: 1-16 letters, digits, - or _")
+    if not name:
+        return jerr(400, "Name is required")
+    try:
+        info = await probe(base_url)
+    except ValueError as e:
+        if not b.get("force"):
+            return jerr(400, str(e))
+        info = None
+
+    def q():
+        with connect(c) as conn:
+            if conn.execute("SELECT 1 FROM supplier WHERE code = %s", (code,)).fetchone():
+                return False
+            conn.execute("INSERT INTO supplier (code, name, base_url, enabled) VALUES (%s, %s, %s, %s)",
+                         (code, name, base_url, bool(b.get("enabled", True))))
+            return True
+    if not await run(q):
+        return jerr(409, f"A supplier with code {code} already exists")
+    return web.json_response(dict(ok=True, code=code, probe=info))
+
+
+async def patch_supplier(req):
+    c = need_conn(req)
+    code = req.match_info["code"]
+    b = await req.json()
+
+    def q():
+        with connect(c) as conn:
+            return conn.execute("UPDATE supplier SET enabled = %s WHERE code = %s", (bool(b.get("enabled")), code)).rowcount
+    if not await run(q):
+        return jerr(404, "unknown supplier")
+    return web.json_response({"ok": True})
+
+
+async def delete_supplier(req):
+    c = need_conn(req)
+    code = req.match_info["code"]
+
+    def q():
+        with connect(c) as conn:
+            n = conn.execute("SELECT count(*) FROM supplier_listing WHERE supplier = %s", (code,)).fetchone()[0]
+            if n:
+                return f"TBO holds {n} listings from {code}; it can be disabled but not removed"
+            with conn.transaction():
+                conn.execute("DELETE FROM sync_state WHERE supplier = %s", (code,))
+                if not conn.execute("DELETE FROM supplier WHERE code = %s", (code,)).rowcount:
+                    return "unknown supplier"
+            return None
+    msg = await run(q)
+    if msg:
+        return jerr(409 if "holds" in msg else 404, msg)
+    return web.json_response({"ok": True})
+
+
 async def img(req):
     c = load_conn()
     if not c:
@@ -340,7 +466,7 @@ async def img(req):
 
 
 async def index(req):
-    return web.FileResponse(os.path.join(WEB, "index.html"))
+    return web.FileResponse(os.path.join(WEB, "index.html"), headers={"Cache-Control": "no-cache"})
 
 
 def main():
@@ -360,6 +486,11 @@ def main():
     app.router.add_get("/api/tables", tables)
     app.router.add_get("/api/table/{name}", table)
     app.router.add_post("/api/sql", run_sql)
+    app.router.add_get("/api/suppliers", list_suppliers)
+    app.router.add_post("/api/suppliers/probe", probe_supplier)
+    app.router.add_post("/api/suppliers", add_supplier)
+    app.router.add_patch("/api/suppliers/{code}", patch_supplier)
+    app.router.add_delete("/api/suppliers/{code}", delete_supplier)
     app.router.add_get("/img/{file}", img)
     print(f"SupplierSync console on http://{a.host}:{a.port}", flush=True)
     web.run_app(app, host=a.host, port=a.port, print=None)

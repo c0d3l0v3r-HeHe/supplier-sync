@@ -39,7 +39,7 @@ It only creates what is missing, and loads the catalogue only into an empty `hot
 | `room_type` | room types per hotel, in a standard style ("Deluxe Room, 1 King Bed, Sea View") | 4,306 |
 | `photo` | photo file paths per hotel; `source` = catalogue or a supplier code | 3,750 |
 | `amenity` | amenities per hotel; `source` as above | 9,365 |
-| `supplier` | the suppliers and where their `/db`, `/batch`, `/stream` live | 3 |
+| `supplier` | the suppliers and where their `/db`, `/batch`, `/stream` live; added from the dashboard | empty |
 | `supplier_listing` | every hotel a supplier sent: raw data, version, deleted flag, and the TBO hotel it was matched to | empty |
 | `supplier_room` | suppliers' rooms ("DLX KNG SV") and the TBO room type each maps to | empty |
 | `offer` | suppliers' prices: raw, plus converted (total INR, board, free cancellation, pay at hotel, availability) | empty |

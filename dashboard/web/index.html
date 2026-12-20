@@ -15,19 +15,19 @@
 }
 *{box-sizing:border-box} html,body{margin:0;height:100%}
 body{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-.app{display:grid;grid-template-columns:240px 1fr;gap:18px;padding:18px;min-height:100vh}
+.app{display:grid;grid-template-columns:290px 1fr;gap:22px;padding:18px;min-height:100vh}
 .side{background:var(--white);border-radius:26px;padding:22px 14px;display:flex;flex-direction:column;gap:3px;position:sticky;top:18px;height:calc(100vh - 36px)}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.03em;margin:0 8px 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.03em;margin:0 8px 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .brand .dot{width:30px;height:30px;border-radius:50%;background:var(--ink);position:relative}
 .brand .dot:after{content:"";position:absolute;inset:8px;border-radius:50%;border:3px solid var(--lime);border-right-color:transparent}
-.grp{font-size:12px;color:var(--muted);margin:14px 12px 6px}
-.nav{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:14px;cursor:pointer;font-weight:500;font-size:14px;color:#3a403e;position:relative;overflow:hidden}
+.grp{font-size:13.5px;color:var(--muted);margin:16px 12px 6px}
+.nav{display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:14px;cursor:pointer;font-weight:500;font-size:16px;color:#3a403e;position:relative;overflow:hidden}
 .nav:hover{background:#F3F5F4}
 .nav.on{background:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(16,19,18,.25)}
-.nav.on:after{content:"";position:absolute;right:-20px;bottom:-26px;width:110px;height:50px;background:radial-gradient(closest-side,rgba(186,249,26,.75),transparent);filter:blur(6px)}
-.nav .ic{width:20px;text-align:center;opacity:.85} .nav .tag{margin-left:auto;font-family:var(--mono);font-size:10px;background:#EEF0F2;color:var(--ink);padding:2px 7px;border-radius:6px;position:relative;z-index:1}
+.nav.on{isolation:isolate} .nav.on:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(60% 140% at 15% 20%,rgba(186,249,26,.30),transparent 70%),radial-gradient(55% 140% at 85% 90%,rgba(186,249,26,.36),transparent 70%),radial-gradient(45% 120% at 55% 50%,rgba(226,255,153,.16),transparent 70%);background-size:150% 150%;animation:aurora 6s ease-in-out infinite alternate}
+.nav .ic{width:22px;font-size:16px;text-align:center;opacity:.85} .nav .tag{margin-left:auto;font-family:var(--mono);font-size:10px;background:#EEF0F2;color:var(--ink);padding:2px 7px;border-radius:6px;position:relative;z-index:1}
 .nav.on .tag{background:var(--lime)}
-.side .foot{margin-top:auto;background:#F4F6F5;border-radius:16px;padding:12px 14px;font-size:12px} .side .foot b{font-weight:600;font-size:14px}
+.side .foot{margin-top:auto;background:#F4F6F5;border-radius:16px;padding:14px 16px;font-size:13.5px} .side .foot b{font-weight:600;font-size:16px}
 .main{min-width:0;padding:2px 4px 40px}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:22px}
 .search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:var(--white);border-radius:999px;padding:7px 8px 7px 16px}
@@ -45,9 +45,10 @@ h1.title em{font-style:normal;color:var(--ink);background:linear-gradient(180deg
 .card h3{font-family:var(--display);font-weight:500;font-size:17px;margin:0 0 14px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 .card h3:before{content:"";width:28px;height:28px;border-radius:9px;background:var(--lime-l) center/14px no-repeat;flex:none}
 .card h3 .sm{margin-left:auto;font-family:var(--body);font-size:12px;color:var(--muted);font-weight:500;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.card h3.wire:before{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 2v4M15 2v4'/><path d='M6 6h12v4a6 6 0 0 1-12 0z'/><path d='M12 16v2a4 4 0 0 1-4 4H6'/></svg>");background-size:18px}
 .card.limeb{background:var(--lime-l)} .card.limeb h3:before{background:#fff}
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:24px;min-height:220px;color:#fff;background:var(--ink)}
-.hero:after{content:"";position:absolute;left:10%;right:10%;bottom:-70px;height:140px;background:radial-gradient(closest-side,rgba(186,249,26,.55),transparent);filter:blur(18px)}
+.hero{isolation:isolate} .hero:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(38% 60% at 12% 18%,rgba(186,249,26,.26),transparent 70%),radial-gradient(42% 70% at 88% 25%,rgba(226,255,153,.18),transparent 70%),radial-gradient(45% 75% at 30% 95%,rgba(186,249,26,.30),transparent 70%),radial-gradient(40% 65% at 78% 88%,rgba(150,220,20,.24),transparent 70%);background-size:140% 140%;animation:aurora 11s ease-in-out infinite alternate}
 .hero h2{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.03em;margin:0 0 4px;position:relative;z-index:1}
 .hero p{margin:0 0 18px;color:#B6BBB9;font-size:14px;position:relative;z-index:1}
 .hero .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:1}
@@ -127,6 +128,46 @@ tr.best td{background:rgba(186,249,26,.22)} .na{color:#aaa}
 .cols{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px} .cols .chip{font-family:var(--mono);font-size:11px}
 .split{display:grid;grid-template-columns:240px 1fr;gap:16px}
 pre.json{background:#F4F6F5;border-radius:12px;padding:10px;font-size:11px;max-height:220px;overflow:auto;margin:6px 0 0}
+.setgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;align-items:start}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:-2px 0 18px}
+.preset{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#F7F8F7;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
+.preset:hover{border-color:var(--ink);background:#fff} .preset .i{width:15px;height:15px;color:var(--violet)}
+.fld{display:grid;gap:7px} .fl{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.inp{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:16px;padding:0 14px;background:#FAFBFA;transition:.15s}
+.inp:focus-within{border-color:var(--ink);background:#fff;box-shadow:0 0 0 4px rgba(186,249,26,.35)}
+.inp .i{width:18px;height:18px;color:var(--muted);flex:none} .inp input{border:0;outline:0;background:transparent;font:inherit;font-size:15px;padding:13px 0;flex:1;min-width:0}
+.eye{border:0;background:transparent;cursor:pointer;color:var(--muted);padding:4px;display:flex} .eye:hover{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn.ghost{background:transparent;border:1px solid var(--line)} .btn.ghost:hover{border-color:var(--ink)} .btn.danger{color:#b3261e}
+.status{background:var(--ink);color:#fff;border-radius:26px;padding:32px 30px 36px;position:relative;overflow:hidden;min-height:100%}
+.setgrid{align-items:stretch} .setgrid .form{max-width:none}
+.status{isolation:isolate} .status>*{position:relative} .status:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(38% 60% at 12% 18%,rgba(255,255,255,.05),transparent 70%),radial-gradient(42% 70% at 88% 25%,rgba(255,255,255,.04),transparent 70%),radial-gradient(45% 75% at 30% 95%,rgba(255,255,255,.05),transparent 70%),radial-gradient(40% 65% at 78% 88%,rgba(255,255,255,.04),transparent 70%);background-size:140% 140%;animation:aurora 11s ease-in-out infinite alternate}
+.status.on:after{background:radial-gradient(38% 60% at 12% 18%,rgba(186,249,26,.26),transparent 70%),radial-gradient(42% 70% at 88% 25%,rgba(226,255,153,.18),transparent 70%),radial-gradient(45% 75% at 30% 95%,rgba(186,249,26,.30),transparent 70%),radial-gradient(40% 65% at 78% 88%,rgba(150,220,20,.24),transparent 70%)} .status.bad:after{background:radial-gradient(40% 65% at 15% 20%,rgba(229,72,77,.14),transparent 70%),radial-gradient(45% 75% at 80% 90%,rgba(229,72,77,.16),transparent 70%)}
+.orb{width:76px;height:76px;border-radius:24px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);margin-bottom:18px}
+.orb .i{width:36px;height:36px;color:#C9CECC} .status.on .orb{background:var(--lime);border-color:var(--lime)} .status.on .orb .i{color:var(--ink)}
+.status.bad .orb{background:#E5484D;border-color:#E5484D} .status.bad .orb .i{color:#fff}
+.sl{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#D4D8D6;font-weight:700} .status.on .sl{color:var(--lime)} .status.bad .sl{color:#FFA3A5}
+.sh{font-family:var(--display);font-size:34px;color:#fff;font-weight:500;letter-spacing:-.03em;margin-top:6px} .sm2{color:#E4E7E6;font-size:15px;margin-top:8px;line-height:1.5}
+.chks{display:flex;flex-direction:column;gap:10px;margin-top:26px;position:relative;z-index:1}
+.chk{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;font-size:15px;font-weight:500;color:#fff}
+.chk .i{width:20px;height:20px;color:var(--lime);flex:none} .chk.no .i{color:#FFA3A5} .chk span{word-break:break-word}
+@media(max-width:1100px){.setgrid,.two{grid-template-columns:1fr}}
+@keyframes aurora{0%{background-position:0% 0%}33%{background-position:100% 30%}66%{background-position:40% 100%}100%{background-position:90% 70%}}
+@media(prefers-reduced-motion:reduce){.nav.on:after,.hero:after,.status:after{animation:none}}
+.supgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:16px}
+.supcard{background:var(--white);border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:16px;border:1px solid transparent;transition:.15s}
+.supcard:hover{border-color:var(--lime)} .supcard.off{opacity:.6}
+.sc-top{display:flex;align-items:center;gap:14px}
+.sc-code{width:48px;height:48px;flex:none;border-radius:16px;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:18px}
+.sc-name{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.02em} .sc-url{color:var(--muted);margin-top:3px}
+.sc-live{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;background:#F3F5F4;white-space:nowrap}
+.sc-live.ok{background:rgba(186,249,26,.25)} .sc-live.bad{background:#FFE9E9;color:#b3261e}
+.sc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sc-stats div{background:#F6F7F6;border-radius:14px;padding:12px} .sc-stats b{display:block;font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.03em}
+.sc-stats span{font-size:12px;color:var(--muted)}
+.sc-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#3a403e}
+.probe{display:flex;align-items:center;gap:10px;border-radius:14px;padding:11px 14px;font-size:14px} .probe .i{width:18px;height:18px;flex:none}
+.probe.ok{background:rgba(186,249,26,.25)} .probe.bad{background:#FFE9E9;color:#b3261e} .probe span{color:inherit;opacity:.85}
 </style>
 </head>
 <body>
@@ -194,7 +235,7 @@ async function refreshConn() {
     ? `<b>${esc(conn.label)}</b><br><span class="mono">${esc(conn.host)}:${conn.port}/${esc(conn.database)}</span><br>schema <span class="mono">${esc(conn.schema)}</span>`
     : "Not connected";
 }
-function go(p) { page = p; document.querySelectorAll(".nav").forEach(n => n.classList.toggle("on", n.dataset.p === p)); show(p); }
+function go(p) { page = p; history.replaceState(null, "", "#" + p); document.querySelectorAll(".nav").forEach(n => n.classList.toggle("on", n.dataset.p === p)); show(p); }
 document.querySelectorAll(".nav").forEach(n => n.onclick = () => go(n.dataset.p));
 
 async function show(p) {
@@ -205,7 +246,7 @@ async function show(p) {
   try { await ({overview, hotels, suppliers, tables, sql: sqlPage})[p](); } catch (e) { V.innerHTML = head(p) + err(e); }
 }
 const TITLES = {overview: ["Overview", "What is in the connected database."], hotels: ["Hotels", "TBO's hotels with their rooms, photos and amenities."],
-  suppliers: ["Suppliers", "Registered suppliers and how far TBO has read each one."], tables: ["Tables", "Browse every table in the schema."],
+  suppliers: ["Suppliers", "Where TBO reads hotel data from, and how far it has read each one."], tables: ["Tables", "Browse every table in the schema."],
   sql: ["SQL console", "Read-only queries against the connected schema."], settings: ["Settings", "Connect the database this console reads."]};
 const head = p => `<h1 class="title">${TITLES[p][0]}</h1><p class="subtitle">${TITLES[p][1]}</p>`;
 
@@ -276,12 +317,78 @@ async function openHotel(id) {
 function closeDrawer() { document.getElementById("drawer").classList.remove("on"); document.getElementById("scrim").classList.remove("on"); }
 
 // ---------------------------------------------------------------- suppliers
+let supForm = false;
+const SUP_PRESETS = ["http://supplier1:8000", "http://supplier2:8000", "http://supplier3:8000"];
 async function suppliers() {
-  const d = await api("/api/overview"), s = d.suppliers || [];
-  V.innerHTML = head("suppliers") + `<div class="card">${s.length
-    ? table(["code", "name", "base_url", "enabled", "mode", "position", "last read", "listings", "matched", "last_error"],
-        s.map(x => [x.code, x.name, x.base_url, x.enabled, x.mode, x.position, x.updated_at, x.listings, x.matched, x.last_error]))
-    : '<div class="empty">No suppliers registered in this database.</div>'}</div>`;
+  const list = await api("/api/suppliers");
+  V.innerHTML = head("suppliers") + `
+    <div class="row-btns" style="margin:-6px 0 16px"><span class="note">${list.length} registered</span><span class="spacer"></span>
+      <button class="btn ${supForm ? "" : "lime"}" id="sup-toggle">${supForm ? "Cancel" : "+ Add supplier"}</button></div>
+    ${supForm ? supFormHtml() : ""}
+    ${list.length ? `<div class="supgrid">${list.map(supCard).join("")}</div>`
+      : supForm ? "" : `<div class="blank"><div class="big">⇄</div><h2>No suppliers yet</h2><p>Add a supplier by its URL. TBO reads its /db, /batch and /stream from there.</p>
+          <button class="btn dark" onclick="supForm=true;show('suppliers')">+ Add supplier</button></div>`}`;
+  document.getElementById("sup-toggle").onclick = () => { supForm = !supForm; show("suppliers"); };
+  if (supForm) wireSupForm();
+  V.querySelectorAll("[data-en]").forEach(b => b.onclick = async () => {
+    try { await post("/api/suppliers/" + encodeURIComponent(b.dataset.en), {enabled: b.dataset.v === "1"}, "PATCH"); show("suppliers"); } catch (e) { alert(e.message); } });
+  V.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {
+    if (!confirm(`Remove supplier ${b.dataset.rm}?`)) return;
+    try { await api("/api/suppliers/" + encodeURIComponent(b.dataset.rm), {method: "DELETE"}); show("suppliers"); } catch (e) { alert(e.message); } });
+}
+function supCard(s) {
+  const L = s.live || {};
+  return `<div class="supcard ${s.enabled ? "" : "off"}">
+    <div class="sc-top"><span class="sc-code">${esc(s.code)}</span>
+      <div style="min-width:0"><div class="sc-name">${esc(s.name)}</div><div class="mono sc-url">${esc(s.base_url)}</div></div>
+      <span class="spacer"></span><span class="sc-live ${L.ok ? "ok" : "bad"}" title="${esc(L.ok ? "" : L.error || "")}"><span class="led ${L.ok ? "ok" : "bad"}"></span>${L.ok ? `Online · ${L.ms} ms` : "Offline"}</span></div>
+    <div class="sc-stats">
+      <div><b>${L.ok ? num(L.hotels) : "—"}</b><span>hotels at supplier</span></div>
+      <div><b>${L.ok ? num(L.offers) : "—"}</b><span>offers at supplier</span></div>
+      <div><b>${num(s.listings)}</b><span>listings in TBO</span></div>
+      <div><b>${num(s.matched)}</b><span>matched</span></div>
+    </div>
+    <div class="sc-sync"><span>${s.position == null ? "Not read by TBO yet" : `TBO has read up to <b class="mono">${num(s.position)}</b>`}${s.mode ? ` via ${esc(s.mode)}` : ""}${L.ok && L.position != null ? ` · supplier is at <b class="mono">${num(L.position)}</b>` : ""}</span>
+      ${s.last_error ? `<span class="chip" style="background:#FFE9E9;color:#b3261e">${esc(s.last_error)}</span>` : ""}</div>
+    <div class="row-btns"><button class="btn ghost" data-en="${esc(s.code)}" data-v="${s.enabled ? 0 : 1}">${s.enabled ? "Disable" : "Enable"}</button>
+      <span class="spacer"></span><button class="btn ghost danger" data-rm="${esc(s.code)}">Remove</button></div></div>`;
+}
+function supFormHtml() {
+  return `<div class="card" style="margin-bottom:16px"><h3 class="wire">Add supplier</h3>
+    <div class="presets">${SUP_PRESETS.map(u => `<button class="preset" data-u="${u}">${ico("db")}${u.replace("http://", "").replace(":8000", "")}</button>`).join("")}</div>
+    <div class="form">
+      <label class="fld"><span class="fl">Supplier URL</span><span class="inp">${ico("link")}<input id="f-url" placeholder="http://supplier1:8000" spellcheck="false">
+        <button class="btn ghost" id="f-check" type="button" style="padding:7px 14px">Check</button></span></label>
+      <div id="f-probe"></div>
+      <div class="two">
+        <label class="fld"><span class="fl">Code</span><span class="inp">${ico("tag")}<input id="f-code" placeholder="A" maxlength="16"></span></label>
+        <label class="fld"><span class="fl">Name</span><span class="inp">${ico("layers")}<input id="f-name" placeholder="Supplier 1 - wholesaler"></span></label>
+      </div>
+      <div class="row-btns"><button class="btn dark" id="f-add">Add supplier</button>
+        <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="f-force"> add even if it does not answer</label></div>
+      <div class="msg" id="f-msg"></div></div></div>`;
+}
+function wireSupForm() {
+  const $ = id => document.getElementById(id), pr = $("f-probe");
+  const check = async () => {
+    pr.innerHTML = '<span class="note">Checking…</span>';
+    try {
+      const d = await post("/api/suppliers/probe", {base_url: $("f-url").value.trim()});
+      if (!$("f-code").value && d.code) $("f-code").value = d.code;
+      if (!$("f-name").value && d.name) $("f-name").value = d.name;
+      pr.innerHTML = `<div class="probe ok">${ico("check")}<b>${esc(d.name || "Answers")}</b><span>${num(d.hotels)} hotels · ${num(d.offers)} offers · position ${num(d.position)} · ${d.ms} ms</span></div>`;
+    } catch (e) { pr.innerHTML = `<div class="probe bad">${ico("x")}<span>${esc(e.message)}</span></div>`; }
+  };
+  document.querySelectorAll(".preset[data-u]").forEach(b => b.onclick = () => { $("f-url").value = b.dataset.u; $("f-code").value = ""; $("f-name").value = ""; check(); });
+  $("f-check").onclick = check;
+  $("f-url").onkeydown = e => { if (e.key === "Enter") check(); };
+  $("f-add").onclick = async () => {
+    const m = $("f-msg");
+    try {
+      await post("/api/suppliers", {base_url: $("f-url").value.trim(), code: $("f-code").value.trim(), name: $("f-name").value.trim(), force: $("f-force").checked});
+      supForm = false; show("suppliers");
+    } catch (e) { m.className = "msg bad"; m.textContent = e.message; }
+  };
 }
 
 // ---------------------------------------------------------------- tables
@@ -324,34 +431,73 @@ async function sqlPage() {
 }
 
 // ---------------------------------------------------------------- settings
-function settings() {
+const ICO = {
+  tag: "<path d='M20 12l-8 8-9-9V3h8z'/><circle cx='7.5' cy='7.5' r='1.5'/>",
+  link: "<path d='M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1'/><path d='M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1'/>",
+  layers: "<path d='M12 3l9 5-9 5-9-5z'/><path d='M3 13l9 5 9-5'/>",
+  image: "<rect x='3' y='4' width='18' height='16' rx='3'/><circle cx='9' cy='10' r='2'/><path d='M21 16l-5-5-9 9'/>",
+  eye: "<path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>",
+  db: "<ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5'/><path d='M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/>",
+  check: "<path d='M5 12l5 5 9-10'/>", x: "<path d='M6 6l12 12M18 6L6 18'/>"};
+const ico = (k, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
+const PRESETS = [["Bundled TBO · Docker", "postgresql://tbo:PASSWORD@tbo-db:5432/tbo"], ["This machine", "postgresql://tbo:PASSWORD@host.docker.internal:5433/tbo"],
+  ["Supabase", "postgresql://postgres.PROJECT:PASSWORD@aws-0-REGION.pooler.supabase.com:5432/postgres"]];
+function settings(result) {
   const c = conn;
-  V.innerHTML = head("settings") + `<div class="card"><h3>Database connection</h3>
-    <div class="form">
-      <label>Name<input id="s-label" placeholder="TBO local" value="${esc(c.label || "")}"><span class="hint">Only shown in this console.</span></label>
-      <label>PostgreSQL URL<input id="s-url" type="password" autocomplete="off" placeholder="${c.connected ? "saved — leave empty to keep it" : "postgresql://user:password@host:5432/database"}">
-        <span class="hint">Local, Docker or hosted (Supabase: Project settings → Database → connection string). Inside the console's Docker container use
-        <span class="mono">tbo-db:5432</span> for the bundled TBO database or <span class="mono">host.docker.internal</span> for the host. The password is stored on this server only.</span></label>
-      <label>Schema<input id="s-schema" value="${esc(c.schema || "tbo")}"><span class="hint">Where the TBO tables live.</span></label>
-      <label>Photo location<input id="s-photos" placeholder="${esc(c.photos_default || "folder on this server, or https://… URL prefix")}" value="${esc(c.photos || "")}">
-        <span class="hint">The photo table stores file names. Give the folder (or URL) that holds them${c.photos_default ? `; empty uses ${esc(c.photos_default)}` : ""}.</span></label>
-      <div class="row-btns"><button class="btn" id="s-test">Test connection</button><button class="btn dark" id="s-save">Save &amp; connect</button>
-        ${c.connected ? '<span class="spacer"></span><button class="btn" id="s-del" style="color:#b3261e">Disconnect</button>' : ""}</div>
-      <div class="msg" id="s-msg"></div>
-    </div></div>`;
-  const body = () => ({label: v("s-label"), url: v("s-url"), schema: v("s-schema") || "tbo", photos: v("s-photos")});
+  const field = (id, icon, label, attrs, extra = "") => `<label class="fld"><span class="fl">${label}</span>
+    <span class="inp">${ico(icon)}<input id="${id}" ${attrs}>${extra}</span></label>`;
+  V.innerHTML = head("settings") + `<div class="setgrid">
+    <div class="card"><h3 class="wire">Database connection</h3>
+      <div class="presets">${PRESETS.map(([n, u], i) => `<button class="preset" data-i="${i}">${ico("db")}${n}</button>`).join("")}</div>
+      <div class="form">
+        ${field("s-label", "tag", "Name", `placeholder="TBO local" value="${esc(c.label || "")}"`)}
+        ${field("s-url", "link", "PostgreSQL URL", `type="password" autocomplete="off" spellcheck="false" placeholder="${c.connected ? "Saved · leave empty to keep" : "postgresql://user:password@host:5432/db"}"`,
+          `<button class="eye" type="button" title="Show / hide">${ico("eye")}</button>`)}
+        <div class="two">
+          ${field("s-schema", "layers", "Schema", `value="${esc(c.schema || "tbo")}"`)}
+          ${field("s-photos", "image", "Photos", `placeholder="${esc(c.photos_default ? "Default (" + c.photos_default + ")" : "Folder or https:// prefix")}" value="${esc(c.photos || "")}"`)}
+        </div>
+        <div class="row-btns"><button class="btn ghost" id="s-test">Test</button><button class="btn dark" id="s-save">Save &amp; connect</button>
+          ${c.connected ? '<span class="spacer"></span><button class="btn ghost danger" id="s-del">Disconnect</button>' : ""}</div>
+      </div></div>
+    <div class="status ${c.connected ? "on" : ""}" id="s-status"></div></div>`;
   const v = id => document.getElementById(id).value.trim();
-  const msg = (ok, html) => { const m = document.getElementById("s-msg"); m.className = "msg " + (ok ? "ok" : "bad"); m.innerHTML = html; };
-  const info = d => `Connected · PostgreSQL ${esc(d.server_version)} · ${d.tables} tables in the schema` +
-    (d.tbo_schema ? " · TBO schema found" : ` · missing: ${d.missing.map(esc).join(", ")}`);
-  document.getElementById("s-test").onclick = async () => { try { msg(true, info(await post("/api/connection/test", body()))); } catch (e) { msg(false, esc(e.message)); } };
+  const body = () => ({label: v("s-label"), url: v("s-url"), schema: v("s-schema") || "tbo", photos: v("s-photos")});
+  const st = document.getElementById("s-status");
+  const status = (state, d) => {
+    const conn_ = conn.connected;
+    let rows = "";
+    if (d && d.ok !== false) rows = [[true, "PostgreSQL " + esc(String(d.server_version).split(" ")[0])], [true, d.tables + " tables"],
+      [d.tbo_schema, d.tbo_schema ? "TBO schema found" : "Missing " + d.missing.length + " TBO tables"]]
+      .map(([ok, t]) => `<div class="chk ${ok ? "" : "no"}">${ico(ok ? "check" : "x")}${t}</div>`).join("");
+    else if (d && d.error) rows = `<div class="chk no">${ico("x")}<span>${esc(d.error)}</span></div>`;
+    st.className = "status " + (state === "bad" ? "bad" : (conn_ || state === "ok") ? "on" : "");
+    st.innerHTML = `<div class="orb">${ico("db")}</div>
+      <div class="sl">${state === "bad" ? "Connection failed" : state === "ok" ? "Connection works" : conn_ ? "Connected" : "Not connected"}</div>
+      ${conn_ ? `<div class="sh">${esc(conn.label)}</div><div class="sm2 mono">${esc(conn.host)}:${conn.port}/${esc(conn.database)} · ${esc(conn.schema)}</div>`
+              : state === "ok" ? `<div class="sh">Ready to save</div><div class="sm2">Press Save &amp; connect to use this database.</div>`
+              : state === "bad" ? `<div class="sh">Check the URL</div>`
+              : `<div class="sh">No database</div><div class="sm2">Pick a preset or paste a URL, then Test.</div>`}
+      <div class="chks">${rows}</div>`;
+  };
+  status(result ? "ok" : null, result);
+  if (!result && c.connected)                         // show live checks for the saved connection
+    post("/api/connection/test", {url: "", schema: c.schema}).then(d => status(null, d)).catch(e => status("bad", {error: e.message}));
+  document.querySelectorAll(".preset").forEach(b => b.onclick = () => {
+    const u = document.getElementById("s-url"); u.type = "text"; u.value = PRESETS[b.dataset.i][1]; u.focus();
+    const i = u.value.indexOf("PASSWORD"); u.setSelectionRange(i, i + 8);
+    if (!v("s-label")) document.getElementById("s-label").value = PRESETS[b.dataset.i][0].split(" ·")[0];
+  });
+  document.querySelector(".eye").onclick = () => { const u = document.getElementById("s-url"); u.type = u.type === "password" ? "text" : "password"; };
+  document.getElementById("s-test").onclick = async () => {
+    try { status("ok", await post("/api/connection/test", body())); } catch (e) { status("bad", {error: e.message}); } };
   document.getElementById("s-save").onclick = async () => {
-    try { const d = await post("/api/connection", body()); await refreshConn(); settings(); msg(true, "Saved. " + info(d)); } catch (e) { msg(false, esc(e.message)); } };
+    try { const d = await post("/api/connection", body()); await refreshConn(); settings(d); } catch (e) { status("bad", {error: e.message}); } };
   const del = document.getElementById("s-del");
   if (del) del.onclick = async () => { if (!confirm("Forget this database connection?")) return; await api("/api/connection", {method: "DELETE"}); await refreshConn(); settings(); };
 }
 
-go("overview");
+go(TITLES[location.hash.slice(1)] ? location.hash.slice(1) : "overview");
 </script>
 </body>
 </html>

@@ -19,7 +19,4 @@ Scenarios: **A** bulk merge of a supplier's full dump · **B** batch of changes 
 
 | Folder | What | Start |
 |---|---|---|
-| [suppliers/](suppliers/README.md) | Three simulated suppliers, each with its own database and three ways to hand data out: `/db` (full dump), `/batch` (changes since a position), `/stream` (live events) | `cd suppliers && docker compose up -d --build` |
-| [tbo/](tbo/README.md) | TBO's database (PostgreSQL 16, schema `tbo`), loaded with TBO's own catalogue on first start | `cd tbo && cp .env.example .env && docker compose up -d` |
-
-Start the suppliers first: they create the `supplier-net` network that both use.
+| [databases/](databases/README.md) | The three mock suppliers (`/db`, `/batch`, `/stream`) and TBO's database (PostgreSQL 16, schema `tbo`) | `cd databases && docker compose up -d --build` |

@@ -29,10 +29,11 @@ services:
     networks: [supplier-net]
 
 # Same network as the suppliers, so a TBO service can reach both (supplier1:8000 ... and tbo-db:5432).
+# Created by whichever starts first.
 networks:
   supplier-net:
     name: supplier-net
-    external: true
 
+# Fixed name, so starting from here or from ../docker-compose.yml uses the same data.
 volumes:
-  tbo-db-data:
+  tbo-db-data: { name: tbo_tbo-db-data }

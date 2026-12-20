@@ -1,0 +1,34 @@
+name: dashboard
+
+services:
+  dashboard:
+    build: .
+    image: supplier-sync-dashboard
+    container_name: dashboard
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8810}:8800"
+    environment:
+      PHOTOS_DIR: /photos
+    volumes:
+      - dashboard-data:/var/lib/dashboard
+      - ${PHOTOS_HOST_DIR:-../databases/tbo/catalogue/images}:/photos:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - supplier-net
+    cpuset: "${CPUSET:-8-11}"
+    mem_limit: ${MEM_LIMIT:-256m}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8800/api/connection')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  dashboard-data:
+    name: dashboard_dashboard-data
+
+networks:
+  supplier-net:
+    name: supplier-net

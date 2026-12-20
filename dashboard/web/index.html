@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SupplierSync · Multi-supplier hotel platform</title>
+<title>SupplierSync · Developer console</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -106,182 +106,252 @@ tr.best td{background:rgba(186,249,26,.22)} .na{color:#aaa}
 .stub{display:grid;grid-template-columns:1fr 1fr;gap:16px} .stub .card p{color:#3a403e;line-height:1.6}
 .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0} .flow span{background:var(--lime-l);border-radius:12px;padding:8px 12px;font-weight:500;font-size:13px} .flow b{color:var(--violet)}
 @media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g2,.g3,.stub{grid-template-columns:1fr}.app{grid-template-columns:1fr}.side{position:static;height:auto}.hero .tiles{grid-template-columns:1fr}}
+.form{display:grid;gap:14px;max-width:720px}
+.form label{display:grid;gap:6px;font-size:13px;font-weight:500}
+.form input,.sqlbox{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#FAFBFA;outline:0}
+.form input:focus,.sqlbox:focus{border-color:var(--ink);background:#fff}
+.form .hint{font-size:12px;color:var(--muted);font-weight:400}
+.row-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.msg{font-size:13px;border-radius:14px;padding:10px 14px;display:none} .msg.ok{display:block;background:rgba(186,249,26,.3)} .msg.bad{display:block;background:#FFE9E9;color:#b3261e}
+.blank{background:var(--white);border-radius:26px;padding:56px 30px;text-align:center}
+.blank .big{width:64px;height:64px;border-radius:20px;background:var(--lime-l);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.blank h2{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.03em;margin:0 0 6px} .blank p{color:var(--muted);margin:0 0 18px}
+.mono{font-family:var(--mono);font-size:12px}
+.tlist{display:flex;flex-direction:column;gap:4px}
+.titem{display:flex;justify-content:space-between;padding:9px 12px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:500}
+.titem:hover{background:#F3F5F4} .titem.on{background:var(--ink);color:#fff} .titem span{font-family:var(--mono);font-size:11px;opacity:.6}
+.scroll{overflow:auto;max-height:62vh;border-radius:14px}
+.scroll td{white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);font-size:12px}
+.sqlbox{width:100%;min-height:130px;font-family:var(--mono);font-size:13px;resize:vertical}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px;color:var(--muted)}
+.cols{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px} .cols .chip{font-family:var(--mono);font-size:11px}
+.split{display:grid;grid-template-columns:240px 1fr;gap:16px}
+pre.json{background:#F4F6F5;border-radius:12px;padding:10px;font-size:11px;max-height:220px;overflow:auto;margin:6px 0 0}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="side">
     <div class="brand"><div class="dot"></div>SupplierSync</div>
-    <div class="grp">Platform</div>
+    <div class="grp">Data</div>
     <div class="nav on" data-p="overview"><span class="ic">◎</span>Overview</div>
-    <div class="nav" data-p="hotels"><span class="ic">⌂</span>Hotels<span class="tag">D</span></div>
-    <div class="grp">Ingest</div>
-    <div class="nav" data-p="bulk"><span class="ic">⇶</span>Bulk merge<span class="tag">A</span></div>
-    <div class="nav" data-p="batch"><span class="ic">▤</span>Batch API<span class="tag">B</span></div>
-    <div class="nav" data-p="stream"><span class="ic">≋</span>Event stream<span class="tag">C</span></div>
-    <div class="grp">Evidence</div>
-    <div class="nav" data-p="bench"><span class="ic">▥</span>Benchmarks</div>
-    <div class="foot" id="planbox">Connecting…</div>
+    <div class="nav" data-p="hotels"><span class="ic">⌂</span>Hotels</div>
+    <div class="nav" data-p="suppliers"><span class="ic">⇄</span>Suppliers</div>
+    <div class="grp">Developer</div>
+    <div class="nav" data-p="tables"><span class="ic">▤</span>Tables</div>
+    <div class="nav" data-p="sql"><span class="ic">›_</span>SQL console</div>
+    <div class="grp">Project</div>
+    <div class="nav" data-p="settings"><span class="ic">⚙</span>Settings</div>
+    <div class="foot" id="connbox">Not connected</div>
   </aside>
   <main class="main">
     <div class="top">
-      <div class="search"><span>⌕</span><input id="q" placeholder="Search merged hotels…"><span class="kbd">/ to search</span></div>
       <div class="spacer"></div>
-      <span class="pill"><span class="led" id="h-pg"></span>PostgreSQL</span>
-      <span class="pill"><span class="led" id="h-rd"></span>Redis</span>
-      <span class="pill"><span class="led" id="h-kf"></span>Kafka</span>
-      <button class="btn dark" onclick="load()">↻ Refresh</button>
+      <span class="pill"><span class="led" id="led"></span><span id="ledtxt">No database</span></span>
+      <button class="btn dark" onclick="show(page)">↻ Refresh</button>
     </div>
     <section id="view"></section>
   </main>
 </div>
-<div class="scrim" id="scrim" onclick="closeHotel()"></div>
+<div class="scrim" id="scrim" onclick="closeDrawer()"></div>
 <div class="drawer" id="drawer"></div>
-
 <script>
-const $=s=>document.querySelector(s), fmt=n=>n==null?"–":Number(n).toLocaleString("en-IN"), inr=n=>n==null?"–":"₹"+Math.round(n).toLocaleString("en-IN");
-const PLAN={1:"PostgreSQL + workers",2:"Kafka + Spark",3:"Kafka + Rust"};
-const NICE={wifi:"Wi-Fi",air_conditioning:"Air conditioning",front_desk_24h:"24h front desk",room_service:"Room service",airport_shuttle:"Airport shuttle",
-  business_centre:"Business centre",kids_club:"Kids' club",family_rooms:"Family rooms",ev_charging:"EV charging",pet_friendly:"Pet friendly",
-  wheelchair_access:"Wheelchair access",beach_access:"Beach access"};
-const nice=a=>NICE[a]||a[0].toUpperCase()+a.slice(1);
-const SUPC={A:"var(--sA)",B:"var(--sB)",C:"var(--sC)"};
-let OV=null, page="overview", city="", BENCH=null;
-async function j(u){const r=await fetch(u); if(!r.ok) throw new Error(await r.text()); return r.json()}
-
-async function load(){
-  try{OV=await j("/api/overview")}catch(e){$("#view").innerHTML=`<div class="card empty">Cannot reach the store: ${e.message}</div>`;return}
-  const h=OV.health; [["#h-pg",h.postgres],["#h-rd",h.redis],["#h-kf",h.kafka]].forEach(([id,v])=>{$(id).className="led "+(v==null?"bad":"ok");$(id).parentElement.title=v==null?"unreachable":v+" ms"});
-  $("#planbox").innerHTML=`<div class="note">Store built by</div><b>Plan ${OV.plan} · ${OV.plan_name}</b><div class="note" style="margin-top:4px">S1 loaded ${OV.loaded_at||""}${OV.load_s?` in ${OV.load_s} s`:""}</div>`;
-  const [hp,hk]=location.hash.slice(1).split('=');
-  if(hp&&hp!=='hotel'&&hp!==page){go(hp)}else{render()}
-  if(hp==='hotel'&&hk){go('hotels');openHotel(hk)}
+let conn = {connected:false}, page = "overview";
+const V = document.getElementById("view");
+const esc = s => s == null ? "" : String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = n => n == null ? "—" : Number(n).toLocaleString("en-IN");
+async function api(path, opt) {
+  const r = await fetch(path, opt);
+  let d = null; try { d = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error((d && d.error) || r.statusText);
+  return d;
 }
-function go(p){page=p;if(location.hash.slice(1).split('=')[0]!==p)history.replaceState(null,'','#'+p);document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("on",n.dataset.p===p));render()}
-document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>go(n.dataset.p));
-$("#q").addEventListener("input",()=>{if(page!=="hotels")go("hotels");else hotelsList()});
-document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()} if(e.key==="Escape")closeHotel()});
+const post = (path, body, method = "POST") => api(path, {method, headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+function photoSrc(file) {
+  const base = conn.photos || conn.photos_default || "";
+  if (!base || !file) return null;
+  return /^https?:\/\//.test(base) ? base.replace(/\/$/, "") + "/" + encodeURIComponent(file) : "/img/" + encodeURIComponent(file);
+}
+function table(cols, rows, cls = "") {
+  return `<div class="scroll ${cls}"><table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+    rows.length ? rows.map(r => `<tr>${r.map(v => `<td title="${esc(typeof v === "object" && v !== null ? JSON.stringify(v) : v)}">${
+      v == null ? '<span class="na">null</span>' : esc(typeof v === "object" ? JSON.stringify(v) : v)}</td>`).join("")}</tr>`).join("")
+    : `<tr><td colspan="${cols.length || 1}" class="na">No rows</td></tr>`}</tbody></table></div>`;
+}
+function blank() {
+  return `<div class="blank"><div class="big">⛁</div><h2>No database connected</h2>
+    <p>Connect your TBO database in Settings. Until then there is nothing to show.</p>
+    <button class="btn dark" onclick="go('settings')">Open Settings</button></div>`;
+}
+function err(e) { return `<div class="blank"><h2>Could not read the database</h2><p>${esc(e.message)}</p>
+  <button class="btn" onclick="go('settings')">Check Settings</button></div>`; }
 
-function render(){({overview,hotels,bench,bulk:()=>stub("bulk"),batch:()=>stub("batch"),stream:()=>stub("stream")})[page]()}
+async function refreshConn() {
+  conn = await api("/api/connection");
+  document.getElementById("led").className = "led " + (conn.connected ? "ok" : "");
+  document.getElementById("ledtxt").textContent = conn.connected ? `${conn.label} · ${conn.schema}` : "No database";
+  document.getElementById("connbox").innerHTML = conn.connected
+    ? `<b>${esc(conn.label)}</b><br><span class="mono">${esc(conn.host)}:${conn.port}/${esc(conn.database)}</span><br>schema <span class="mono">${esc(conn.schema)}</span>`
+    : "Not connected";
+}
+function go(p) { page = p; document.querySelectorAll(".nav").forEach(n => n.classList.toggle("on", n.dataset.p === p)); show(p); }
+document.querySelectorAll(".nav").forEach(n => n.onclick = () => go(n.dataset.p));
 
-function overview(){
-  const c=OV.counts, top=OV.cities.slice(0,16), h=OV.health;
-  $("#view").innerHTML=`
-  <h1 class="title">Your supplier <em>board</em></h1><p class="subtitle">Three suppliers, one master catalogue: what the platform holds right now.</p>
-  <div class="grid g2">
-    <div>
-      <div class="hero"><h2>Master catalogue · Plan ${OV.plan}</h2><p>${fmt(c.listings)} supplier listings from A, B and C matched into one record per hotel.</p>
-        <div class="tiles">
-          <div class="tile"><div class="l"><i>⌂</i>Hotels</div><div class="v">${fmt(c.hotels)}</div></div>
-          <div class="tile"><div class="l"><i>⇄</i>Sold by 2+</div><div class="v">${fmt(OV.merged_hotels)}<small>hotels</small></div></div>
-          <div class="tile"><div class="l"><i>₹</i>Bookable offers</div><div class="v">${fmt(c.available)}</div></div>
-        </div></div>
-      <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:16px">
-        <div class="card"><h3>Suppliers <span class="sm">listings in the store</span></h3>
-          <div class="bars">${Object.entries(OV.suppliers).sort().map(([s,n])=>{const mx=Math.max(...Object.values(OV.suppliers));
-            return `<div class="bar"><span><span class="sup ${s}">${s}</span></span><div class="t"><div class="f" style="width:${100*n/mx}%;background:${SUPC[s]}"></div></div><span class="val">${fmt(n)}</span></div>`}).join("")}</div></div>
-        <div class="card limeb"><h3>Catalogue <span class="sm">rooms and prices</span></h3>
-          <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
-            ${[["Room types",c.room_types],["Supplier rooms",c.rooms],["Offers",c.offers],["Cached rooms",c.cached_rooms]].map(([l,v])=>`<div style="background:#fff;border-radius:14px;padding:10px 12px"><div class="note">${l}</div><div class="kpi"><div class="v" style="font-size:24px">${fmt(v)}</div></div></div>`).join("")}
-          </div></div>
-      </div>
+async function show(p) {
+  await refreshConn();
+  if (p === "settings") return settings();
+  if (!conn.connected) { V.innerHTML = head(p) + blank(); return; }
+  V.innerHTML = head(p) + `<div class="empty">Loading…</div>`;
+  try { await ({overview, hotels, suppliers, tables, sql: sqlPage})[p](); } catch (e) { V.innerHTML = head(p) + err(e); }
+}
+const TITLES = {overview: ["Overview", "What is in the connected database."], hotels: ["Hotels", "TBO's hotels with their rooms, photos and amenities."],
+  suppliers: ["Suppliers", "Registered suppliers and how far TBO has read each one."], tables: ["Tables", "Browse every table in the schema."],
+  sql: ["SQL console", "Read-only queries against the connected schema."], settings: ["Settings", "Connect the database this console reads."]};
+const head = p => `<h1 class="title">${TITLES[p][0]}</h1><p class="subtitle">${TITLES[p][1]}</p>`;
+
+// ---------------------------------------------------------------- overview
+async function overview() {
+  const d = await api("/api/overview"), c = d.counts;
+  const tiles = [["Hotels", c.hotel], ["Room types", c.room_type], ["Photos", c.photo], ["Amenities", c.amenity]];
+  const merge = [["Supplier listings", c.supplier_listing], ["Supplier rooms", c.supplier_room], ["Offers", c.offer], ["Review queue", c.review_queue]];
+  V.innerHTML = head("overview") + (d.missing.length ? `<div class="msg bad" style="margin-bottom:16px">This schema is missing TBO tables: ${d.missing.map(esc).join(", ")}</div>` : "") + `
+    <div class="hero"><h2>${esc(d.connection.label)}</h2><p>${esc(d.connection.host)}:${d.connection.port}/${esc(d.connection.database)} · schema ${esc(d.connection.schema)}</p>
+      <div class="tiles" style="grid-template-columns:repeat(4,1fr)">${tiles.map(([l, v]) => `<div class="tile"><div class="l">${l}</div><div class="v">${num(v)}</div></div>`).join("")}</div></div>
+    <div class="grid g4" style="margin-top:16px">${merge.map(([l, v]) => `<div class="card kpi"><div class="v">${num(v)}</div><div class="l">${l}</div></div>`).join("")}</div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Hotels by city</h3><div class="cities">${(d.cities || []).map(([city, n]) =>
+        `<button class="city" onclick="hotelCity='${esc(city)}';go('hotels')">${esc(city)}<small>${n}</small></button>`).join("") || '<span class="na">No hotels</span>'}</div></div>
+      <div class="card"><h3>Database info</h3>${table(["key", "value"], Object.entries(d.meta || {}))}</div>
+    </div>`;
+}
+
+// ---------------------------------------------------------------- hotels
+let hotelCity = "", hotelQ = "", hotelOff = 0;
+async function hotels() {
+  const d = await api(`/api/hotels?city=${encodeURIComponent(hotelCity)}&q=${encodeURIComponent(hotelQ)}&limit=60&offset=${hotelOff}`);
+  const ov = await api("/api/overview");
+  V.innerHTML = head("hotels") + `
+    <div class="row-btns" style="margin-bottom:14px">
+      <div class="search" style="max-width:360px"><span>⌕</span><input id="hq" placeholder="Name or TBO id" value="${esc(hotelQ)}"></div>
+      <div class="cities"><button class="city ${hotelCity ? "" : "on"}" data-c="">All<small>${num(ov.counts.hotel)}</small></button>${
+        (ov.cities || []).map(([c, n]) => `<button class="city ${c === hotelCity ? "on" : ""}" data-c="${esc(c)}">${esc(c)}<small>${n}</small></button>`).join("")}</div>
     </div>
-    <div class="side-dark"><div class="in"><h3>System health</h3>
-      <div class="hl">${[["PostgreSQL","postgres"],["Redis","redis"],["Kafka","kafka"]].map(([n,k])=>`<div class="row"><span>${n}</span><b>${h[k]==null?"down":h[k]+" ms"}</b></div>`).join("")}
-      <div class="row"><span>Store loaded</span><b>${OV.load_s?OV.load_s+" s":"ready"}</b></div></div>
-      <button class="btn lime" style="width:100%;margin-top:12px" onclick="go('hotels')">Browse merged hotels →</button></div></div>
-  </div>
-  <div class="card" style="margin-top:16px"><h3>Cities <span class="sm">click to browse hotels</span></h3>
-    <div class="cities">${top.map(([n,k])=>`<button class="city" onclick="city='${n}';go('hotels')">${n}<small>${k}</small></button>`).join("")}</div></div>`;
+    <div class="note">${num(d.total)} hotels</div>
+    <div class="hgrid">${d.hotels.map(h => { const src = photoSrc(h.cover); return `
+      <div class="hcard" onclick="openHotel('${esc(h.tbo_hotel_id)}')">
+        <div class="ph ${src ? "" : "none"}" ${src ? `style="background-image:url('${src}')"` : ""}>${src ? "" : esc((h.name || "?")[0])}
+          <div class="sups">${(h.suppliers || []).map(s => `<span class="sup ${esc(s)}">${esc(s)}</span>`).join("")}</div></div>
+        <div class="b"><div class="n">${esc(h.name)}</div>
+          <div class="m"><span class="mono">${esc(h.tbo_hotel_id)}</span><span>${esc(h.city)}</span>${h.stars ? `<span>${h.stars}★</span>` : ""}</div>
+          <div class="m"><span>${h.rooms} rooms</span><span>${h.photos} photos</span><span>${h.amenities} amenities</span></div></div>
+      </div>`; }).join("") || '<div class="empty">No hotels</div>'}</div>
+    <div class="pager"><button class="btn" ${hotelOff ? "" : "disabled"} onclick="hotelOff=Math.max(0,hotelOff-60);show('hotels')">← Prev</button>
+      ${num(Math.min(d.total, hotelOff + 1))}–${num(Math.min(d.total, hotelOff + 60))} of ${num(d.total)}
+      <button class="btn" ${hotelOff + 60 < d.total ? "" : "disabled"} onclick="hotelOff+=60;show('hotels')">Next →</button></div>`;
+  const q = document.getElementById("hq");
+  q.onkeydown = e => { if (e.key === "Enter") { hotelQ = q.value; hotelOff = 0; show("hotels"); } };
+  V.querySelectorAll(".city").forEach(b => b.onclick = () => { hotelCity = b.dataset.c; hotelOff = 0; show("hotels"); });
+}
+async function openHotel(id) {
+  const D = document.getElementById("drawer");
+  D.innerHTML = `<button class="x" onclick="closeDrawer()">✕</button><div class="empty">Loading…</div>`;
+  D.classList.add("on"); document.getElementById("scrim").classList.add("on");
+  try {
+    const d = await api("/api/hotel/" + encodeURIComponent(id)), h = d.hotel;
+    D.innerHTML = `<button class="x" onclick="closeDrawer()">✕</button>
+      <span class="chip dark mono">${esc(h.tbo_hotel_id)}</span> <span class="chip">${esc(h.source)}</span>
+      <h2>${esc(h.name)}</h2><p class="subtitle">${esc([h.address, h.locality, h.city].filter(Boolean).join(" · "))}</p>
+      <div class="sec"><h4>Hotel row</h4>${table(Object.keys(h), [Object.values(h)])}</div>
+      <div class="sec"><h4>Photos <span class="chip">${d.photos.length}</span></h4><div class="gallery">${d.photos.map(p => { const s = photoSrc(p.file); return `
+        <figure>${s ? `<img loading="lazy" src="${s}">` : ""}<figcaption class="mono">${esc(p.file)} · ${esc(p.kind || "")} · ${p.width}×${p.height}</figcaption></figure>`; }).join("") || '<span class="na">None</span>'}</div>
+        ${d.photos.length && !photoSrc(d.photos[0].file) ? '<p class="note">Set a photo location in Settings to see the images.</p>' : ""}</div>
+      <div class="sec"><h4>Room types <span class="chip">${d.rooms.length}</span></h4>${d.rooms.length ? table(Object.keys(d.rooms[0]), d.rooms.map(Object.values)) : '<span class="na">None</span>'}</div>
+      <div class="sec"><h4>Amenities <span class="chip">${d.amenities.length}</span></h4><div class="tags">${d.amenities.map(a => `<span class="tag">${esc(a.amenity)}</span>`).join("") || '<span class="na">None</span>'}</div></div>
+      <div class="sec"><h4>Supplier listings linked <span class="chip">${d.listings.length}</span></h4>${d.listings.map(l => `
+        <div style="margin-bottom:10px"><span class="sup ${esc(l.supplier)}">${esc(l.supplier)}</span> <span class="mono">${esc(l.listing_id)}</span>
+          <span class="note">v${l.version} · match ${l.match_prob == null ? "—" : l.match_prob.toFixed(3)}${l.deleted ? " · deleted" : ""}</span>
+          <pre class="json">${esc(JSON.stringify(l.data, null, 2))}</pre></div>`).join("") || '<span class="na">No supplier listings linked to this hotel yet.</span>'}</div>`;
+  } catch (e) { D.innerHTML = `<button class="x" onclick="closeDrawer()">✕</button>` + err(e); }
+}
+function closeDrawer() { document.getElementById("drawer").classList.remove("on"); document.getElementById("scrim").classList.remove("on"); }
+
+// ---------------------------------------------------------------- suppliers
+async function suppliers() {
+  const d = await api("/api/overview"), s = d.suppliers || [];
+  V.innerHTML = head("suppliers") + `<div class="card">${s.length
+    ? table(["code", "name", "base_url", "enabled", "mode", "position", "last read", "listings", "matched", "last_error"],
+        s.map(x => [x.code, x.name, x.base_url, x.enabled, x.mode, x.position, x.updated_at, x.listings, x.matched, x.last_error]))
+    : '<div class="empty">No suppliers registered in this database.</div>'}</div>`;
 }
 
-async function hotels(){
-  const cs=OV.cities;
-  $("#view").innerHTML=`<h1 class="title">Merged <em>hotels</em></h1><p class="subtitle">Each card is one hotel built from every supplier that sells it. Photos and amenities come from every supplier that sells the hotel.</p>
-  <div class="cities"><button class="city ${city?"":"on"}" onclick="city='';hotels()">All</button>${cs.map(([n,k])=>`<button class="city ${city===n?"on":""}" onclick="city='${n}';hotels()">${n}<small>${k}</small></button>`).join("")}</div>
-  <div id="hl"></div>`;
-  hotelsList();
-}
-async function hotelsList(){
-  const d=await j(`/api/hotels?limit=120&city=${encodeURIComponent(city)}&q=${encodeURIComponent($("#q").value)}`);
-  $("#hl").innerHTML=d.hotels.length?`<div class="note" style="margin-top:14px">${fmt(d.total)} hotels${d.total>d.hotels.length?`, showing ${d.hotels.length}`:""}</div><div class="hgrid">${d.hotels.map(h=>`
-    <div class="hcard" onclick="openHotel('${encodeURIComponent(h.key)}')">
-      <div class="ph ${h.cover?"":"none"}" style="${h.cover?`background-image:url('/img/${h.cover}')`:""}">${h.cover?"":h.name.split(" ").slice(0,2).map(w=>w[0]).join("")}
-        <div class="sups">${h.suppliers.map(s=>`<span class="sup ${s}">${s}</span>`).join("")}</div></div>
-      <div class="b"><div class="n">${h.name}</div><div class="m">${h.city}${h.stars?` · ★ ${h.stars}`:""}<span class="price">${h.cheapest?"from "+inr(h.cheapest):""}</span></div></div>
-    </div>`).join("")}</div>`:`<div class="card empty" style="margin-top:16px">No hotels match.</div>`;
-}
-
-async function openHotel(k){
-  const h=await j("/api/hotel/"+k); const D=$("#drawer");
-  const gal=h.photos.length?`<div class="gallery">${h.photos.map(p=>`<figure><img src="/img/${p.file}"><figcaption>Kept <span class="sup ${p.supplier}" style="width:18px;height:18px;font-size:10px">${p.supplier}</span> ${p.width}px · ${p.copies.length} cop${p.copies.length>1?"ies":"y"} received
-      ${p.copies.length>1?`<div class="dups">${p.copies.map(c=>`<img title="${c.supplier} · ${c.width}px" src="/img/${c.file}">`).join("")}</div>`:""}</figcaption></figure>`).join("")}</div>`
-      :`<div class="note">No photos for this hotel.</div>`;
-  const am=h.amenities.length?`<div class="tags">${h.amenities.map(a=>`<span class="tag">${nice(a.name)}<span class="src">${a.sources.map(s=>`<i style="background:${SUPC[s]}" title="${s}"></i>`).join("")}</span></span>`).join("")}
-      ${h.amenities_dropped.map(d=>`<span class="tag drop" title="${d.supplier}: describes the area, not the hotel">${d.text}</span>`).join("")}</div>`:"";
-  const sups=["A","B","C"];
-  const bySup=Object.fromEntries(h.listings.map(l=>[l.supplier,l]));
-  const field=(lab,f)=>`<tr><td><b>${lab}</b></td>${sups.map(s=>`<td>${bySup[s]?(bySup[s][f]??'<span class="na">–</span>'):'<span class="na">not sold</span>'}</td>`).join("")}</tr>`;
-  const rooms=h.room_types.map(t=>`<tr><td colspan="7" style="background:#fbf6e6"><b>${t.names.A||t.names.B||t.names.C}</b> ${Object.entries(t.names).map(([s,n])=>`<span class="note" style="margin-left:8px"><span class="sup ${s}" style="width:16px;height:16px;font-size:9px">${s}</span> ${n}</span>`).join("")}</td></tr>`+
-     t.offers.map(o=>`<tr class="${o.offer_id===t.cheapest?"best":""}"><td><span class="sup ${o.supplier}">${o.supplier}</span></td><td class="price">${inr(o.total_inr)}</td><td>${o.board||"–"}</td>
-       <td>${o.free_cancel_h!=null?`free until ${o.free_cancel_h} h`:"non-refundable"}</td><td>${o.pay_at_hotel?"pay at hotel":"prepay"}</td>
-       <td>${o.available?`<span class="chip lime">${o.rooms_left?o.rooms_left+" left":"available"}</span>`:'<span class="chip">sold out</span>'}</td><td>${o.offer_id===t.cheapest?'<span class="chip dark">cheapest</span>':""}</td></tr>`).join("")).join("");
-  D.innerHTML=`<button class="x" onclick="closeHotel()">✕</button>
-    <span class="chip violet">${h.city}</span> ${h.stars?`<span class="chip">★ ${h.stars}</span>`:""} ${h.listings.map(l=>`<span class="sup ${l.supplier}">${l.supplier}</span>`).join(" ")}
-    <h2>${h.name}</h2><div class="note">${h.listings.length} supplier listings merged into one hotel${h.enriched?` · ${h.photos_received} photos received → ${h.photos.length} unique · ${h.amenity_lines} amenity lines → ${h.amenities.length} amenities`:""}</div>
-    <div class="sec"><h4>Photos</h4>${gal}</div>
-    ${am?`<div class="sec"><h4>Amenities <span class="note">dots show which suppliers said it · struck out = dropped (about the area, not the hotel)</span></h4>${am}</div>`:""}
-    <div class="sec"><h4>What each supplier sends</h4><table><tr><th></th>${sups.map(s=>`<th><span class="sup ${s}">${s}</span></th>`).join("")}</tr>
-      ${field("Name","name")}${field("Address","address")}${field("Phone","phone")}${field("Stars","stars")}</table></div>
-    <div class="sec"><h4>Rooms and offers <span class="note">matched across suppliers · cheapest bookable offer highlighted · total stay in ₹</span></h4>
-      ${rooms?`<table><tr><th>Supplier</th><th>Total</th><th>Board</th><th>Cancellation</th><th>Payment</th><th>Availability</th><th></th></tr>${rooms}</table>`:'<div class="note">No rooms.</div>'}</div>`;
-  D.classList.add("on");$("#scrim").classList.add("on");D.scrollTop=0;
-}
-function closeHotel(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")}
-
-function bars(obj,unit,dec=1,lower=true){
-  const vals=Object.entries(obj).filter(([,v])=>v); if(!vals.length) return '<div class="note">Not measured.</div>';
-  const mx=Math.max(...vals.map(([,v])=>v.mean+v.std));
-  return `<div class="bars">${vals.map(([p,v])=>`<div class="bar p${p}"><span>Plan ${p}</span><div class="t"><div class="f" style="width:${Math.max(2,100*v.mean/mx)}%"></div></div>
-    <span class="val">${v.mean.toFixed(dec)}${unit}${v.n>1?` <span class="na">±${v.std.toFixed(dec)}</span>`:""}</span></div>`).join("")}</div>`;
-}
-async function bench(){
-  if(!BENCH) BENCH=await j("/api/benchmarks"); const B=BENCH, e=B.enrichment||{};
-  const pct=x=>x==null?"–":Math.round(100*x)+"%";
-  $("#view").innerHTML=`<h1 class="title">Measured <em>benchmarks</em></h1><p class="subtitle">Mean ± standard deviation over ${B.runs} runs per plan · one laptop limited to 4 hardware threads · lower is better unless marked.</p>
-  <div class="legend"><span><i style="background:#c7ccca"></i>Plan 1 · ${B.plans[1]}</span><span><i style="background:var(--violet)"></i>Plan 2 · ${B.plans[2]}</span><span><i style="background:var(--lime)"></i>Plan 3 · ${B.plans[3]}</span></div>
-  <div class="grid g3">
-    <div class="card"><h3>Bulk merge · S1 <span class="sm">3,337 listings</span></h3>${bars(B.bulk_s1," s")}</div>
-    <div class="card"><h3>Bulk merge · S2 <span class="sm">32,640 listings</span></h3>${bars(B.bulk_s2," s")}</div>
-    <div class="card"><h3>Crash restart · S2 <span class="sm">kill -9 halfway</span></h3>${bars(B.crash_restart," s")}</div>
-    ${[10,100,1000].map(b=>`<div class="card"><h3>Batch of ${b} <span class="sm">p50 until visible</span></h3>${bars(B.batch[b]," s",2)}</div>`).join("")}
-    <div class="card"><h3>Backlog of 200k events <span class="sm">1 consumer</span></h3>${bars(B.backlog[1]," s")}</div>
-    <div class="card"><h3>Backlog of 200k events <span class="sm">8 consumers</span></h3>${bars(B.backlog[8]," s")}</div>
-    <div class="card"><h3>Ingestion <span class="sm">events/s · higher is better</span></h3>${bars(B.ingest,"",0)}</div>
-    <div class="card"><h3>Search · from cache <span class="sm">Q1 p95</span></h3>${bars(Object.fromEntries(Object.entries(B.query).map(([p,v])=>[p,v.cache]))," ms")}</div>
-    <div class="card"><h3>Search · live from suppliers <span class="sm">Q1 p95</span></h3>${bars(Object.fromEntries(Object.entries(B.query).map(([p,v])=>[p,v.live]))," ms",0)}</div>
-    <div class="card"><h3>Hotel F1 <span class="sm">identical in every plan</span></h3>
-      <div class="kpi"><div class="v">${B.f1_s1[3]?B.f1_s1[3].mean.toFixed(4):"–"}</div><div class="note">S1 · S2: ${B.f1_s2[3]?B.f1_s2[3].mean.toFixed(4):"–"}</div></div></div>
-  </div>
-  ${e.hotels?`<div class="card" style="margin-top:16px"><h3>Enrichment · all cities <span class="sm">${e.hotels} hotels · our matcher groups, then suppliers are merged</span></h3>
-    <table><tr><th></th><th>Supplier A</th><th>Supplier B</th><th>Supplier C</th><th>Merged</th></tr>
-    <tr><td><b>Amenities known</b></td>${["A","B","C"].map(s=>`<td>${pct(e.amenity_coverage_single_supplier[s])}</td>`).join("")}<td><span class="chip lime">${pct(e.amenity_coverage_merged)}</span></td></tr>
-    <tr><td><b>Photos</b></td>${["A","B","C"].map(s=>`<td>${pct(e.photo_coverage_single_supplier[s])}</td>`).join("")}<td><span class="chip lime">${pct(e.photo_coverage_merged)}</span></td></tr></table>
-    <div class="note" style="margin-top:8px">${e.duplicates_removed} of ${e.duplicate_copies_in_truth} duplicate photos removed · ${e.nearby_traps} "nearby" traps rejected · ${pct(e.amenity_precision_merged)} of merged amenities correct</div></div>`:""}`;
+// ---------------------------------------------------------------- tables
+let curTable = null, tOff = 0;
+async function tables() {
+  const list = await api("/api/tables");
+  if (!curTable || !list.find(t => t.name === curTable)) curTable = list.length ? list[0].name : null;
+  const meta = list.find(t => t.name === curTable);
+  const d = curTable ? await api(`/api/table/${encodeURIComponent(curTable)}?limit=50&offset=${tOff}`) : null;
+  V.innerHTML = head("tables") + `<div class="split">
+    <div class="card"><div class="tlist">${list.map(t => `<div class="titem ${t.name === curTable ? "on" : ""}" data-t="${esc(t.name)}">${esc(t.name)}<span>${num(t.rows)}</span></div>`).join("") || '<span class="na">No tables</span>'}</div></div>
+    <div class="card">${d ? `<h3>${esc(curTable)} <span class="sm">${num(d.total)} rows</span></h3>
+      <div class="cols">${meta.columns.map(c => `<span class="chip">${esc(c.name)} · ${esc(c.type)}${c.nullable ? "" : " · not null"}</span>`).join("")}</div>
+      ${table(d.columns, d.rows)}
+      <div class="pager"><button class="btn" ${tOff ? "" : "disabled"} onclick="tOff=Math.max(0,tOff-50);show('tables')">← Prev</button>
+        ${num(d.total ? tOff + 1 : 0)}–${num(Math.min(d.total, tOff + 50))} of ${num(d.total)}
+        <button class="btn" ${tOff + 50 < d.total ? "" : "disabled"} onclick="tOff+=50;show('tables')">Next →</button></div>` : '<div class="empty">This schema has no tables.</div>'}</div></div>`;
+  V.querySelectorAll(".titem").forEach(i => i.onclick = () => { curTable = i.dataset.t; tOff = 0; show("tables"); });
 }
 
-function stub(k){
-  const S={bulk:["Bulk <em>merge</em>","A","Register a supplier by the address of its full dump, run the merge job, and watch each stage: ingest, match, resolve, rooms.",
-      ["Supplier dump URL","Merge job","Master store"],"Next: run the merge from here, with a live stage timeline and a ‘kill matcher’ button for the crash test."],
-    batch:["Batch <em>API</em>","B","The platform pulls new listings from a supplier's changes feed (GET /changes?since=cursor), in batches of 10, 100 or 1,000.",
-      ["Supplier changes feed","Batch ingest","Match → store"],"Next: ‘Fetch now’ and polling, with each listing shown as joined or created and its time to visible."],
-    stream:["Event <em>stream</em>","C","Suppliers push creates, updates, deletes and price changes to our webhook. Watch events in, backlog and time to visible.",
-      ["Supplier webhook","Event log","Consumers → store and cache"],"Next: start and stop the stream, pause consumers to build a backlog, and watch it drain."]}[k];
-  $("#view").innerHTML=`<h1 class="title">${S[0]}</h1><p class="subtitle">Scenario ${S[1]} · ${S[2]}</p>
-  <div class="stub"><div class="card"><h3>How data flows</h3><div class="flow">${S[3].map((x,i)=>`${i?"<b>→</b>":""}<span>${x}</span>`).join("")}</div><p>${S[4]}</p></div>
-  <div class="card"><h3>Measured so far</h3><p>See <a href="#" onclick="go('bench');return false">Benchmarks</a> for the ${k==="bulk"?"bulk merge and crash-restart":k==="batch"?"batch latency":"event capacity and backlog"} results of all three plans.</p></div></div>`;
+// ---------------------------------------------------------------- SQL
+let lastSql = "SELECT city, count(*) AS hotels\nFROM hotel\nGROUP BY city\nORDER BY hotels DESC;";
+async function sqlPage() {
+  V.innerHTML = head("sql") + `<div class="card">
+    <textarea class="sqlbox" id="sqlt" spellcheck="false">${esc(lastSql)}</textarea>
+    <div class="row-btns" style="margin-top:10px"><button class="btn dark" id="runb">Run ▸</button>
+      <span class="note">Ctrl+Enter to run · read-only transaction · ${5} s limit · first 500 rows · search_path = ${esc(conn.schema)}</span></div>
+    <div id="sqlout" style="margin-top:14px"></div></div>`;
+  const t = document.getElementById("sqlt"), out = document.getElementById("sqlout");
+  const go_ = async () => {
+    lastSql = t.value; out.innerHTML = '<div class="empty">Running…</div>';
+    try {
+      const d = await post("/api/sql", {sql: t.value});
+      out.innerHTML = `<div class="note" style="margin-bottom:8px">${d.columns.length ? `${num(d.rows.length)} rows${d.truncated ? " (more not shown)" : ""}` : `done, ${d.rowcount} rows affected`} · ${d.ms} ms</div>` +
+        (d.columns.length ? table(d.columns, d.rows) : "");
+    } catch (e) { out.innerHTML = `<div class="msg bad">${esc(e.message)}</div>`; }
+  };
+  document.getElementById("runb").onclick = go_;
+  t.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go_(); } };
 }
-load();
+
+// ---------------------------------------------------------------- settings
+function settings() {
+  const c = conn;
+  V.innerHTML = head("settings") + `<div class="card"><h3>Database connection</h3>
+    <div class="form">
+      <label>Name<input id="s-label" placeholder="TBO local" value="${esc(c.label || "")}"><span class="hint">Only shown in this console.</span></label>
+      <label>PostgreSQL URL<input id="s-url" type="password" autocomplete="off" placeholder="${c.connected ? "saved — leave empty to keep it" : "postgresql://user:password@host:5432/database"}">
+        <span class="hint">Local, Docker or hosted (Supabase: Project settings → Database → connection string). Inside the console's Docker container use
+        <span class="mono">tbo-db:5432</span> for the bundled TBO database or <span class="mono">host.docker.internal</span> for the host. The password is stored on this server only.</span></label>
+      <label>Schema<input id="s-schema" value="${esc(c.schema || "tbo")}"><span class="hint">Where the TBO tables live.</span></label>
+      <label>Photo location<input id="s-photos" placeholder="${esc(c.photos_default || "folder on this server, or https://… URL prefix")}" value="${esc(c.photos || "")}">
+        <span class="hint">The photo table stores file names. Give the folder (or URL) that holds them${c.photos_default ? `; empty uses ${esc(c.photos_default)}` : ""}.</span></label>
+      <div class="row-btns"><button class="btn" id="s-test">Test connection</button><button class="btn dark" id="s-save">Save &amp; connect</button>
+        ${c.connected ? '<span class="spacer"></span><button class="btn" id="s-del" style="color:#b3261e">Disconnect</button>' : ""}</div>
+      <div class="msg" id="s-msg"></div>
+    </div></div>`;
+  const body = () => ({label: v("s-label"), url: v("s-url"), schema: v("s-schema") || "tbo", photos: v("s-photos")});
+  const v = id => document.getElementById(id).value.trim();
+  const msg = (ok, html) => { const m = document.getElementById("s-msg"); m.className = "msg " + (ok ? "ok" : "bad"); m.innerHTML = html; };
+  const info = d => `Connected · PostgreSQL ${esc(d.server_version)} · ${d.tables} tables in the schema` +
+    (d.tbo_schema ? " · TBO schema found" : ` · missing: ${d.missing.map(esc).join(", ")}`);
+  document.getElementById("s-test").onclick = async () => { try { msg(true, info(await post("/api/connection/test", body()))); } catch (e) { msg(false, esc(e.message)); } };
+  document.getElementById("s-save").onclick = async () => {
+    try { const d = await post("/api/connection", body()); await refreshConn(); settings(); msg(true, "Saved. " + info(d)); } catch (e) { msg(false, esc(e.message)); } };
+  const del = document.getElementById("s-del");
+  if (del) del.onclick = async () => { if (!confirm("Forget this database connection?")) return; await api("/api/connection", {method: "DELETE"}); await refreshConn(); settings(); };
+}
+
+go("overview");
 </script>
 </body>
 </html>

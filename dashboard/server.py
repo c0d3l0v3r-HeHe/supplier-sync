@@ -1,274 +1,368 @@
 """
-Dashboard: one web page over the running system.
+SupplierSync developer console.
 
-  python -m dashboard.server [--plan 3] [--load] [--port 8800]
+  python dashboard/server.py [--host 127.0.0.1] [--port 8810]
 
-On start it makes sure the master store holds S1 (a bulk merge with the chosen plan if the store is empty, or always
-with --load), then serves:
+Starts with no database. Connect one in Settings (a PostgreSQL URL: local, Docker, Supabase, ...) and the
+console reads the TBO schema in it. The connection is kept in dashboard/data/connection.json (git-ignored);
+the password is never sent back to the browser.
 
-  /                      the dashboard (dashboard/web/)
-  /img/<file>            supplier photos from dataset/enrichment/images
-  /api/overview          store counts, cities, health of PostgreSQL / Redis / Kafka
-  /api/hotels            merged hotels (filter: city, q), cheapest available offer each
-  /api/hotel/<key>       one merged hotel: supplier listings, rooms with every supplier's offers, amenities, photos
-  /api/benchmarks        the measured results (mean, std over runs) for the charts
-
-Every number comes from the store or from results/*.json; nothing is mocked.
+  GET    /api/connection           current connection (password hidden), or connected=false
+  POST   /api/connection/test      try a URL + schema without saving
+  POST   /api/connection           test, then save
+  DELETE /api/connection           forget the connection
+  GET    /api/overview             row counts per table, suppliers, sync state
+  GET    /api/hotels               hotels (filter: city, q; paged)
+  GET    /api/hotel/<id>           one hotel: rooms, photos, amenities, supplier listings linked to it
+  GET    /api/tables               tables in the schema with columns and row counts
+  GET    /api/table/<name>         rows of one table (paged)
+  POST   /api/sql                  run one query in a read-only transaction (5 s limit, 500 rows)
+  GET    /img/<file>               photo files, when Settings names a local photo folder
 """
 import argparse
 import asyncio
+import datetime
+import decimal
 import json
 import os
-import sys
+import re
 import time
-from collections import Counter, defaultdict
+from urllib.parse import urlsplit
 
-import pandas as pd
+import psycopg
 from aiohttp import web
+from psycopg import sql
 
-SYSTEM = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, SYSTEM)
-
-import infra                                                     # noqa: E402
-from core.common import load_listings                            # noqa: E402
-from core import enrich as E                                     # noqa: E402
-
-WEB = os.path.join(SYSTEM, "dashboard", "web")
-ENR = os.path.join(os.path.dirname(SYSTEM), "dataset", "enrichment")
-RESULTS = os.path.join(SYSTEM, "results")
-PLANS = {1: "PostgreSQL + workers", 2: "Kafka + Spark", 3: "Kafka + Rust"}
+HERE = os.path.dirname(os.path.abspath(__file__))
+WEB = os.path.join(HERE, "web")
+DATA = os.environ.get("DATA_DIR") or os.path.join(HERE, "data")
+CONN_FILE = os.path.join(DATA, "connection.json")
+IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+EXPECTED = ["meta", "hotel", "room_type", "photo", "amenity", "supplier", "supplier_listing", "supplier_room",
+            "offer", "review_queue", "sync_state"]
+SQL_ROWS, SQL_TIMEOUT_MS = 500, 5000
 
 
-class State:
-    def __init__(self, plan):
-        self.plan, self.loaded_at, self.load_s = plan, None, None
-        L = load_listings("s1")
-        self.listing = {r["listing_id"]: r for r in L.to_dict("records")}
-        # enrichment (every city): supplier texts and photos per listing, photo hashes computed once
-        self.amen = defaultdict(list)
-        self.photos = defaultdict(list)
-        if os.path.exists(os.path.join(ENR, "supplier_amenities.csv")):
-            for r in pd.read_csv(os.path.join(ENR, "supplier_amenities.csv")).itertuples():
-                self.amen[r.listing_id].append((r.supplier, r.text))
-            for r in pd.read_csv(os.path.join(ENR, "supplier_photos.csv")).itertuples():
-                self.photos[r.listing_id].append(dict(file=r.file, supplier=r.supplier, width=int(r.width), height=int(r.height),
-                                                      hash=E.dhash(os.path.join(ENR, "images", r.file))))
-
-    def refresh(self):
-        """Read the store's mapping into memory (fast: a few thousand rows)."""
-        with infra.pg() as c:
-            hm = c.execute("SELECT listing_id, hotel_key, supplier, city FROM hotel_map WHERE hotel_key <> ''").fetchall()
-            self.cheapest = dict(c.execute(
-                "SELECT h.hotel_key, min(o.total_inr) FROM offer_conv o JOIN room_listing r USING (room_listing_id) "
-                "JOIN hotel_map h ON h.listing_id = r.listing_id WHERE o.available GROUP BY h.hotel_key").fetchall())
-        self.hotel_listings = defaultdict(list)
-        self.city_of = {}
-        for l, h, s, city in hm:
-            self.hotel_listings[h].append(l)
-            self.city_of[h] = city
+# ------------------------------------------------------------------ connection settings
+def load_conn():
+    try:
+        with open(CONN_FILE) as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
 
 
-def name_of(st, lids):
-    """Display name: supplier A's (the cleanest feed) if present, else the first listing's."""
-    for sup in ("A", "B", "C"):
-        for l in lids:
-            r = st.listing.get(l)
-            if r and r["supplier"] == sup:
-                return r["name"]
-    return lids[0]
+def save_conn(c):
+    os.makedirs(DATA, exist_ok=True)
+    tmp = CONN_FILE + ".tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        json.dump(c, f, indent=2)
+    os.replace(tmp, CONN_FILE)
 
 
-def stars_of(st, lids):
-    s = [st.listing[l]["stars"] for l in lids if l in st.listing and pd.notna(st.listing[l]["stars"])]
-    return float(max(s)) if s else None
+def public(c):
+    """What the browser may see: everything but the password."""
+    u = urlsplit(c["url"])
+    return dict(connected=True, label=c.get("label") or u.hostname, host=u.hostname, port=u.port or 5432,
+                database=(u.path or "/").lstrip("/") or None, user=u.username, schema=c["schema"],
+                photos=c.get("photos") or "", photos_default=os.environ.get("PHOTOS_DIR", ""), saved_at=c.get("saved_at"))
 
 
-def clean(v):
-    return None if isinstance(v, float) and v != v else v
+def connect(c):
+    conn = psycopg.connect(c["url"], connect_timeout=5, autocommit=True)
+    conn.execute(sql.SQL("SET search_path TO {}").format(sql.Identifier(c["schema"])))
+    return conn
 
 
-# ------------------------------------------------------------------ API
+def check(url, schema):
+    """Connect and look at the schema. Raises ValueError with a readable message."""
+    if not url.startswith(("postgres://", "postgresql://")):
+        raise ValueError("Use a PostgreSQL URL: postgresql://user:password@host:5432/database")
+    if not IDENT.match(schema):
+        raise ValueError("Schema name: letters, digits and _ only")
+    try:
+        with connect(dict(url=url, schema=schema)) as conn:
+            version = conn.execute("SHOW server_version").fetchone()[0]
+            tables = [r[0] for r in conn.execute(
+                "SELECT table_name FROM information_schema.tables WHERE table_schema = %s AND table_type = 'BASE TABLE'",
+                (schema,)).fetchall()]
+    except psycopg.Error as e:
+        raise ValueError(str(e).strip().splitlines()[0] if str(e).strip() else type(e).__name__)
+    missing = [t for t in EXPECTED if t not in tables]
+    return dict(server_version=version, tables=len(tables), missing=missing, tbo_schema=not missing)
+
+
+# ------------------------------------------------------------------ helpers
+def jsonable(v):
+    if isinstance(v, decimal.Decimal):
+        return float(v)
+    if isinstance(v, (datetime.datetime, datetime.date, datetime.time)):
+        return v.isoformat()
+    if isinstance(v, (bytes, memoryview)):
+        return f"<{len(bytes(v))} bytes>"
+    if isinstance(v, (dict, list, str, int, float, bool)) or v is None:
+        return v
+    return str(v)
+
+
+def rows_out(cur):
+    cols = [d.name for d in cur.description] if cur.description else []
+    return cols, [[jsonable(v) for v in r] for r in cur.fetchall()]
+
+
+def need_conn(req):
+    c = load_conn()
+    if not c:
+        raise web.HTTPConflict(text=json.dumps({"error": "No database connected"}), content_type="application/json")
+    return c
+
+
+async def run(fn, *a):
+    try:
+        return await asyncio.to_thread(fn, *a)
+    except psycopg.Error as e:
+        msg = str(e).strip().splitlines()[0] if str(e).strip() else type(e).__name__
+        raise web.HTTPBadGateway(text=json.dumps({"error": msg}), content_type="application/json")
+
+
+def table_names(conn, schema):
+    return [r[0] for r in conn.execute(
+        "SELECT table_name FROM information_schema.tables WHERE table_schema = %s AND table_type = 'BASE TABLE' "
+        "ORDER BY table_name", (schema,)).fetchall()]
+
+
+def count(conn, t):
+    return conn.execute(sql.SQL("SELECT count(*) FROM {}").format(sql.Identifier(t))).fetchone()[0]
+
+
+# ------------------------------------------------------------------ API: connection
+async def get_connection(req):
+    c = load_conn()
+    return web.json_response(public(c) if c else {"connected": False})
+
+
+async def _body(req):
+    try:
+        b = await req.json()
+    except Exception:
+        raise web.HTTPBadRequest(text=json.dumps({"error": "JSON body expected"}), content_type="application/json")
+    url = (b.get("url") or "").strip()
+    schema = (b.get("schema") or "tbo").strip()
+    cur = load_conn()
+    if not url and cur:                       # keep the saved URL (and password) when only other fields change
+        url = cur["url"]
+    return b, url, schema
+
+
+async def test_connection(req):
+    _, url, schema = await _body(req)
+    try:
+        return web.json_response(dict(ok=True, **await asyncio.to_thread(check, url, schema)))
+    except ValueError as e:
+        return web.json_response({"ok": False, "error": str(e)}, status=400)
+
+
+async def put_connection(req):
+    b, url, schema = await _body(req)
+    try:
+        info = await asyncio.to_thread(check, url, schema)
+    except ValueError as e:
+        return web.json_response({"ok": False, "error": str(e)}, status=400)
+    c = dict(url=url, schema=schema, label=(b.get("label") or "").strip(), photos=(b.get("photos") or "").strip(),
+             saved_at=datetime.datetime.now().isoformat(timespec="seconds"))
+    save_conn(c)
+    return web.json_response(dict(ok=True, **info, connection=public(c)))
+
+
+async def delete_connection(req):
+    if os.path.exists(CONN_FILE):
+        os.remove(CONN_FILE)
+    return web.json_response({"connected": False})
+
+
+# ------------------------------------------------------------------ API: data
 async def overview(req):
-    st = req.app["st"]
-    health = {}
-    t = time.perf_counter()
-    try:
-        with infra.pg() as c:
-            n = dict(listings=c.execute("SELECT count(*) FROM hotel_map").fetchone()[0],
-                     hotels=c.execute("SELECT count(DISTINCT hotel_key) FROM hotel_map WHERE hotel_key <> ''").fetchone()[0],
-                     rooms=c.execute("SELECT count(*) FROM room_listing").fetchone()[0],
-                     room_types=c.execute("SELECT count(DISTINCT room_type_key) FROM room_map").fetchone()[0],
-                     offers=c.execute("SELECT count(*) FROM offer_conv").fetchone()[0],
-                     available=c.execute("SELECT count(*) FROM offer_conv WHERE available").fetchone()[0],
-                     review=c.execute("SELECT count(*) FROM review_queue").fetchone()[0])
-            sup = dict(c.execute("SELECT supplier, count(*) FROM hotel_map GROUP BY supplier").fetchall())
-        health["postgres"] = round(1000 * (time.perf_counter() - t), 1)
-    except Exception as e:
-        return web.json_response({"error": f"PostgreSQL unreachable: {e}"}, status=503)
-    t = time.perf_counter()
-    try:
-        r = infra.redis(); r.ping(); health["redis"] = round(1000 * (time.perf_counter() - t), 1)
-        n["cached_rooms"] = sum(1 for _ in r.scan_iter("rates:*", count=5000))
-    except Exception:
-        health["redis"] = None
-    t = time.perf_counter()
-    try:
-        import kafka_common as K
-        K.end_offsets("events.rates"); health["kafka"] = round(1000 * (time.perf_counter() - t), 1)
-    except Exception:
-        health["kafka"] = None
-    cities = Counter(st.city_of.values())
-    multi = sum(1 for ls in st.hotel_listings.values() if len({st.listing[l]["supplier"] for l in ls if l in st.listing}) > 1)
-    return web.json_response(dict(plan=st.plan, plan_name=PLANS[st.plan], loaded_at=st.loaded_at, load_s=st.load_s,
-                                  counts=n, suppliers=sup, cities=sorted(cities.items(), key=lambda x: -x[1]),
-                                  merged_hotels=multi, health=health))
+    c = need_conn(req)
+
+    def q():
+        with connect(c) as conn:
+            names = table_names(conn, c["schema"])
+            counts = {t: count(conn, t) for t in names}
+            out = dict(connection=public(c), counts=counts, missing=[t for t in EXPECTED if t not in names])
+            if "hotel" in names:
+                out["cities"] = conn.execute("SELECT city, count(*) FROM hotel GROUP BY city ORDER BY 2 DESC, 1").fetchall()
+            if "supplier" in names:
+                cols, rows = rows_out(conn.execute(
+                    "SELECT s.code, s.name, s.base_url, s.enabled, st.mode, st.position, st.updated_at, st.last_error, "
+                    "(SELECT count(*) FROM supplier_listing l WHERE l.supplier = s.code) AS listings, "
+                    "(SELECT count(*) FROM supplier_listing l WHERE l.supplier = s.code AND l.tbo_hotel_id IS NOT NULL) AS matched "
+                    "FROM supplier s LEFT JOIN sync_state st ON st.supplier = s.code ORDER BY s.code"))
+                out["suppliers"] = [dict(zip(cols, r)) for r in rows]
+            if "meta" in names:
+                out["meta"] = dict(conn.execute("SELECT k, v FROM meta ORDER BY k").fetchall())
+            return out
+    return web.json_response(await run(q))
 
 
 async def hotels(req):
-    st = req.app["st"]
-    city, q = req.query.get("city", ""), req.query.get("q", "").lower().strip()
-    limit = int(req.query.get("limit", "60"))
-    out = []
-    for h, lids in st.hotel_listings.items():
-        if city and st.city_of.get(h) != city:
-            continue
-        nm = name_of(st, lids)
-        if q and q not in nm.lower():
-            continue
-        sups = sorted({st.listing[l]["supplier"] for l in lids if l in st.listing})
-        cover = next((p["file"] for s in ("A", "B", "C") for l in lids for p in st.photos.get(l, []) if p["supplier"] == s), None)
-        out.append(dict(key=h, name=nm, city=st.city_of.get(h), stars=stars_of(st, lids), suppliers=sups,
-                        listings=len(lids), cheapest=st.cheapest.get(h), cover=cover))
-    out.sort(key=lambda x: (-len(x["suppliers"]), x["cover"] is None, x["name"]))
-    return web.json_response(dict(total=len(out), hotels=out[:limit]))
+    c = need_conn(req)
+    city, text = req.query.get("city", ""), req.query.get("q", "").strip()
+    limit = max(1, min(int(req.query.get("limit", "60")), 500))
+    offset = max(0, int(req.query.get("offset", "0")))
+
+    def q():
+        where, args = [], []
+        if city:
+            where.append("h.city = %s"); args.append(city)
+        if text:
+            where.append("(h.name ILIKE %s OR h.tbo_hotel_id ILIKE %s)"); args += [f"%{text}%"] * 2
+        w = ("WHERE " + " AND ".join(where)) if where else ""
+        with connect(c) as conn:
+            total = conn.execute(f"SELECT count(*) FROM hotel h {w}", args).fetchone()[0]
+            cols, rows = rows_out(conn.execute(
+                f"SELECT h.tbo_hotel_id, h.name, h.chain, h.city, h.locality, h.stars, h.source, "
+                f"(SELECT count(*) FROM room_type r WHERE r.tbo_hotel_id = h.tbo_hotel_id) AS rooms, "
+                f"(SELECT count(*) FROM photo p WHERE p.tbo_hotel_id = h.tbo_hotel_id) AS photos, "
+                f"(SELECT count(*) FROM amenity a WHERE a.tbo_hotel_id = h.tbo_hotel_id) AS amenities, "
+                f"(SELECT array_agg(DISTINCT l.supplier) FROM supplier_listing l WHERE l.tbo_hotel_id = h.tbo_hotel_id "
+                f"  AND NOT l.deleted) AS suppliers, "
+                f"(SELECT p.file FROM photo p WHERE p.tbo_hotel_id = h.tbo_hotel_id ORDER BY (p.kind = 'facade') DESC, p.file "
+                f"  LIMIT 1) AS cover "
+                f"FROM hotel h {w} ORDER BY h.city, h.name LIMIT %s OFFSET %s", args + [limit, offset]))
+            return dict(total=total, hotels=[dict(zip(cols, r)) for r in rows])
+    return web.json_response(await run(q))
 
 
 async def hotel(req):
-    st = req.app["st"]
-    key = req.match_info["key"]
-    lids = st.hotel_listings.get(key)
-    if not lids:
-        raise web.HTTPNotFound(text="unknown hotel")
-    with infra.pg() as c:
-        rooms = c.execute("SELECT r.room_listing_id, r.listing_id, r.supplier, r.room_name, m.room_type_key FROM room_listing r "
-                          "LEFT JOIN room_map m USING (room_listing_id) WHERE r.listing_id = ANY(%s)", (lids,)).fetchall()
-        offers = c.execute("SELECT offer_id, room_listing_id, supplier, total_inr, free_cancel_h, pay_at_hotel, board, available, "
-                           "rooms_left FROM offer_conv WHERE room_listing_id = ANY(%s)", ([r[0] for r in rooms],)).fetchall()
-    by_room = defaultdict(list)
-    for o in offers:
-        by_room[o[1]].append(dict(offer_id=o[0], supplier=o[2], total_inr=o[3], free_cancel_h=o[4], pay_at_hotel=o[5],
-                                  board=o[6], available=o[7], rooms_left=o[8]))
-    types = defaultdict(lambda: dict(names={}, offers=[]))
-    for rid, lid, sup, rname, tkey in rooms:
-        t = types[tkey or rid]
-        t["names"][sup] = rname
-        t["offers"] += by_room.get(rid, [])
-    room_types = []
-    for tkey, t in types.items():
-        av = [o for o in t["offers"] if o["available"]]
-        best = min(av, key=lambda o: o["total_inr"]) if av else None
-        room_types.append(dict(key=tkey, names=t["names"], offers=sorted(t["offers"], key=lambda o: o["total_inr"]),
-                               cheapest=best["offer_id"] if best else None, from_inr=best["total_inr"] if best else None))
-    room_types.sort(key=lambda t: (t["from_inr"] is None, t["from_inr"] or 0))
-    listings = []
-    for l in sorted(lids, key=lambda l: st.listing.get(l, {}).get("supplier", "Z")):
-        r = st.listing.get(l, {})
-        listings.append(dict(listing_id=l, supplier=r.get("supplier"), name=r.get("name"), address=clean(r.get("address")),
-                             phone=clean(r.get("phone")), stars=clean(r.get("stars")), lat=clean(r.get("lat")), lon=clean(r.get("lon")),
-                             amenities=[t for _, t in st.amen.get(l, [])], photos=[p["file"] for p in st.photos.get(l, [])]))
-    # enrichment
-    texts = [(s, t) for l in lids for s, t in st.amen.get(l, [])]
-    am = defaultdict(set)
-    dropped = []
-    for s, t in texts:
-        a = E.amenity(t)
-        if a:
-            am[a].add(s)
-        else:
-            dropped.append(dict(supplier=s, text=t))
-    allp = [p for l in lids for p in st.photos.get(l, [])]
-    groups = E.merge_photos(allp)
-    photos = [dict(file=g["keep"]["file"], supplier=g["keep"]["supplier"], width=g["keep"]["width"],
-                   copies=[dict(file=c["file"], supplier=c["supplier"], width=c["width"]) for c in g["copies"]]) for g in groups]
-    return web.json_response(dict(
-        key=key, name=name_of(st, lids), city=st.city_of.get(key), stars=stars_of(st, lids), listings=listings,
-        room_types=room_types, amenities=[dict(name=a, sources=sorted(s)) for a, s in sorted(am.items())],
-        amenities_dropped=dropped, amenity_lines=len(texts), photos=photos, photos_received=len(allp),
-        enriched=bool(texts or allp)))
+    c = need_conn(req)
+    hid = req.match_info["id"]
 
-
-def _summ(d, key):
-    s = d.get("summary", {}).get(key)
-    return None if not s else dict(mean=s["mean"], std=s.get("std", 0), n=s.get("n", 1))
-
-
-async def benchmarks(req):
-    def load(n):
-        p = os.path.join(RESULTS, f"{n}.json")
-        return json.load(open(p)) if os.path.exists(p) else {}
-    out = {}
-    for ds in ("s1", "s2"):
-        d = load(f"scenario_a_{ds}")
-        out[f"bulk_{ds}"] = {p: _summ(d.get(f"plan{p}", {}), "timings.total_with_startup_s") for p in PLANS}
-        out[f"f1_{ds}"] = {p: _summ(d.get(f"plan{p}", {}), "quality.hotels.f1") for p in PLANS}
-    d = load("scenario_a_crash_s2")
-    out["crash_restart"] = {p: _summ(d.get(f"plan{p}", {}), "restart_to_finish_s") for p in PLANS}
-    d = load("scenario_b")
-    out["batch"] = {b: {p: _summ(d.get(f"plan{p}", {}), f"batch_{b}.latency_p50_s") for p in PLANS} for b in (10, 100, 1000)}
-    d = load("scenario_c_capacity")
-    out["backlog"] = {c: {p: _summ(d.get(f"plan{p}_drain_{c}", {}), "restart_to_empty_s") for p in PLANS} for c in (1, 2, 4, 8)}
-    out["ingest"] = {p: _summ(d.get(f"plan{p}_ingest", {}), "ingest_events_per_s") for p in PLANS}
-    d = load("scenario_d")
-    out["query"] = {p: dict(cache=_summ(d.get(f"plan{p}", {}), "hit_Q1_p95_ms"), live=_summ(d.get(f"plan{p}", {}), "miss_Q1_p95_ms"))
-                    for p in PLANS}
-    e = load("enrichment")
-    out["enrichment"] = e
-    n = max((v or {}).get("n", 0) for v in out["bulk_s1"].values()) if out["bulk_s1"] else 0
-    out["runs"] = n
-    out["plans"] = PLANS
+    def q():
+        with connect(c) as conn:
+            cols, rows = rows_out(conn.execute("SELECT * FROM hotel WHERE tbo_hotel_id = %s", (hid,)))
+            if not rows:
+                return None
+            out = dict(hotel=dict(zip(cols, rows[0])))
+            for key, query in (
+                    ("rooms", "SELECT * FROM room_type WHERE tbo_hotel_id = %s ORDER BY tbo_room_id"),
+                    ("photos", "SELECT * FROM photo WHERE tbo_hotel_id = %s ORDER BY file"),
+                    ("amenities", "SELECT * FROM amenity WHERE tbo_hotel_id = %s ORDER BY amenity"),
+                    ("listings", "SELECT listing_id, supplier, version, deleted, match_prob, matched_at, received_at, data "
+                                 "FROM supplier_listing WHERE tbo_hotel_id = %s ORDER BY supplier, listing_id")):
+                cl, rw = rows_out(conn.execute(query, (hid,)))
+                out[key] = [dict(zip(cl, r)) for r in rw]
+            return out
+    out = await run(q)
+    if out is None:
+        raise web.HTTPNotFound(text=json.dumps({"error": "unknown hotel"}), content_type="application/json")
     return web.json_response(out)
+
+
+async def tables(req):
+    c = need_conn(req)
+
+    def q():
+        with connect(c) as conn:
+            names = table_names(conn, c["schema"])
+            cols = conn.execute(
+                "SELECT table_name, column_name, data_type, is_nullable FROM information_schema.columns "
+                "WHERE table_schema = %s ORDER BY table_name, ordinal_position", (c["schema"],)).fetchall()
+            by = {t: [] for t in names}
+            for t, col, typ, nullable in cols:
+                if t in by:
+                    by[t].append(dict(name=col, type=typ, nullable=nullable == "YES"))
+            return [dict(name=t, rows=count(conn, t), columns=by[t]) for t in names]
+    return web.json_response(await run(q))
+
+
+async def table(req):
+    c = need_conn(req)
+    name = req.match_info["name"]
+    limit = max(1, min(int(req.query.get("limit", "50")), 500))
+    offset = max(0, int(req.query.get("offset", "0")))
+
+    def q():
+        with connect(c) as conn:
+            if name not in table_names(conn, c["schema"]):
+                return None
+            total = count(conn, name)
+            cols, rows = rows_out(conn.execute(
+                sql.SQL("SELECT * FROM {} LIMIT %s OFFSET %s").format(sql.Identifier(name)), (limit, offset)))
+            return dict(name=name, total=total, offset=offset, columns=cols, rows=rows)
+    out = await run(q)
+    if out is None:
+        raise web.HTTPNotFound(text=json.dumps({"error": "unknown table"}), content_type="application/json")
+    return web.json_response(out)
+
+
+async def run_sql(req):
+    c = need_conn(req)
+    b = await req.json()
+    text = (b.get("sql") or "").strip().rstrip(";")
+    if not text:
+        return web.json_response({"error": "Empty query"}, status=400)
+
+    def q():
+        with psycopg.connect(c["url"], connect_timeout=5) as conn:       # not autocommit: one read-only transaction
+            conn.execute("SET TRANSACTION READ ONLY")
+            conn.execute(sql.SQL("SET LOCAL statement_timeout = {}").format(sql.Literal(SQL_TIMEOUT_MS)))
+            conn.execute(sql.SQL("SET LOCAL search_path TO {}").format(sql.Identifier(c["schema"])))
+            t = time.perf_counter()
+            cur = conn.execute(text)
+            ms = round(1000 * (time.perf_counter() - t), 1)
+            if not cur.description:
+                conn.rollback()
+                return dict(columns=[], rows=[], rowcount=cur.rowcount, ms=ms, truncated=False)
+            cols = [d.name for d in cur.description]
+            rows = cur.fetchmany(SQL_ROWS + 1)
+            conn.rollback()
+            return dict(columns=cols, rows=[[jsonable(v) for v in r] for r in rows[:SQL_ROWS]], ms=ms,
+                        truncated=len(rows) > SQL_ROWS)
+    try:
+        return web.json_response(await asyncio.to_thread(q))
+    except psycopg.Error as e:
+        return web.json_response({"error": str(e).strip() or type(e).__name__}, status=400)
+
+
+async def img(req):
+    c = load_conn()
+    if not c:
+        raise web.HTTPNotFound()
+    folder = c.get("photos") or os.environ.get("PHOTOS_DIR", "")
+    if not folder or folder.startswith(("http://", "https://")):
+        raise web.HTTPNotFound()
+    folder = os.path.realpath(os.path.join(HERE, folder) if not os.path.isabs(folder) else folder)
+    path = os.path.realpath(os.path.join(folder, req.match_info["file"]))
+    if not path.startswith(folder + os.sep) or not os.path.isfile(path):
+        raise web.HTTPNotFound()
+    return web.FileResponse(path)
 
 
 async def index(req):
     return web.FileResponse(os.path.join(WEB, "index.html"))
 
 
-# ------------------------------------------------------------------ start
-def ensure_store(st, force):
-    with infra.pg() as c:
-        try:
-            n = c.execute("SELECT count(*) FROM hotel_map").fetchone()[0]
-        except Exception:
-            n = 0
-    if force or n == 0:
-        from bench.plans import bulk
-        print(f"loading S1 into the store with Plan {st.plan} ({PLANS[st.plan]}) ...", flush=True)
-        t = time.time()
-        bulk(st.plan, "s1")
-        st.load_s = round(time.time() - t, 1)
-    st.loaded_at = time.strftime("%Y-%m-%d %H:%M:%S")
-    st.refresh()
-    print(f"store ready: {len(st.hotel_listings)} hotels", flush=True)
-
-
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--plan", type=int, default=3, choices=[1, 2, 3])
-    ap.add_argument("--load", action="store_true", help="always reload S1 with this plan on start")
-    ap.add_argument("--port", type=int, default=8800)
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=8810)
     a = ap.parse_args()
-    st = State(a.plan)
-    ensure_store(st, a.load)
     app = web.Application()
-    app["st"] = st
     app.router.add_get("/", index)
+    app.router.add_get("/api/connection", get_connection)
+    app.router.add_post("/api/connection/test", test_connection)
+    app.router.add_post("/api/connection", put_connection)
+    app.router.add_delete("/api/connection", delete_connection)
     app.router.add_get("/api/overview", overview)
     app.router.add_get("/api/hotels", hotels)
-    app.router.add_get("/api/hotel/{key}", hotel)
-    app.router.add_get("/api/benchmarks", benchmarks)
-    app.router.add_static("/img/", os.path.join(ENR, "images"))
-    app.router.add_static("/static/", WEB)
-    web.run_app(app, host="127.0.0.1", port=a.port)
+    app.router.add_get("/api/hotel/{id}", hotel)
+    app.router.add_get("/api/tables", tables)
+    app.router.add_get("/api/table/{name}", table)
+    app.router.add_post("/api/sql", run_sql)
+    app.router.add_get("/img/{file}", img)
+    print(f"SupplierSync console on http://{a.host}:{a.port}", flush=True)
+    web.run_app(app, host=a.host, port=a.port, print=None)
 
 
 if __name__ == "__main__":

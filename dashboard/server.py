@@ -19,8 +19,9 @@ the password is never sent back to the browser.
   POST   /api/sql                  run one query in a read-only transaction (5 s limit, 500 rows)
   GET    /api/suppliers            registered suppliers, sync state, and whether each one answers now
   POST   /api/suppliers/probe      ask a supplier URL who it is (its / endpoint)
-  POST   /api/suppliers            register a supplier (it must answer, unless force is set)
-  PATCH  /api/suppliers/<code>     enable or disable
+  POST   /api/suppliers/feed-check check one feed URL: {kind: db|batch|stream, url}
+  POST   /api/suppliers            register a supplier with its feeds (each must answer, unless force is set)
+  PATCH  /api/suppliers/<code>     enable or disable, rename, or replace its feeds
   DELETE /api/suppliers/<code>     remove (refused while TBO holds listings from it)
   GET    /img/<file>               photo files, when Settings names a local photo folder
 """
@@ -32,11 +33,12 @@ import json
 import os
 import re
 import time
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import psycopg
 from aiohttp import ClientSession, ClientTimeout, web
 from psycopg import sql
+from psycopg.types.json import Jsonb
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
@@ -336,9 +338,19 @@ def jerr(status, msg):
     return web.json_response({"error": msg}, status=status)
 
 
+URL = re.compile(r"^https?://[^\s/]+")
+FEED_KINDS = {"db": "Whole database", "batch": "Batch", "stream": "Stream"}
+
+
+def why(e):
+    n = type(e).__name__
+    return "host not found: is that supplier's container running?" if "DNS" in n \
+        else "connection refused: is the service up on that port?" if "Connect" in n else n
+
+
 async def probe(base_url, timeout=3):
     """GET <base_url>/ : a supplier service answers with its code, name and counts."""
-    if not re.match(r"^https?://[^\s/]+", base_url or ""):
+    if not URL.match(base_url or ""):
         raise ValueError("Use an http:// or https:// URL, e.g. http://supplier1:8000")
     url = base_url.rstrip("/") + "/"
     t = time.perf_counter()
@@ -348,16 +360,121 @@ async def probe(base_url, timeout=3):
                 body = await r.json(content_type=None)
                 if r.status != 200 or not isinstance(body, dict):
                     raise ValueError(f"{url} answered HTTP {r.status}")
+    except json.JSONDecodeError:
+        raise ValueError(f"No answer from {url} (not a supplier service)")
     except ValueError:
         raise
     except asyncio.TimeoutError:
         raise ValueError(f"No answer from {url} (timed out)")
     except Exception as e:
-        why = "host not found" if "DNS" in type(e).__name__ else "not a supplier service" if "JSON" in type(e).__name__ \
-            else "connection refused" if "Connect" in type(e).__name__ else type(e).__name__
-        raise ValueError(f"No answer from {url} ({why})")
+        raise ValueError(f"No answer from {url} ({why(e)})")
     return dict(ms=round(1000 * (time.perf_counter() - t), 1), code=body.get("code"), name=body.get("supplier"),
                 hotels=body.get("hotels"), offers=body.get("offers"), position=body.get("position"))
+
+
+def _one_event(url):
+    """A batch check asks for one event, so a long backlog is not downloaded."""
+    p = urlsplit(url)
+    q = dict(parse_qsl(p.query))
+    q.setdefault("since", "0")
+    q["limit"] = "1"
+    return urlunsplit(p._replace(query=urlencode(q)))
+
+
+async def probe_feed(kind, url, timeout=4):
+    """Check that one feed URL answers the way its kind should; read only its first line or event."""
+    if kind not in FEED_KINDS:
+        raise ValueError("Type must be db, batch or stream")
+    if not URL.match(url or ""):
+        raise ValueError("Use an http:// or https:// URL")
+    t = time.perf_counter()
+    info = dict(kind=kind)
+    try:
+        async with ClientSession(timeout=ClientTimeout(total=timeout)) as s:
+            hdrs = {"Accept": "text/event-stream"} if kind == "stream" else {}
+            async with s.get(_one_event(url) if kind == "batch" else url, headers=hdrs) as r:
+                if r.status != 200:
+                    raise ValueError(f"answered HTTP {r.status}")
+                ctype = r.headers.get("Content-Type", "")
+                if kind == "db":                                  # NDJSON dump: only its header line is read
+                    head = json.loads(await r.content.readline() or b"null")
+                    if not isinstance(head, dict):
+                        raise ValueError("first line is not a JSON object")
+                    info.update(name=head.get("supplier"), code=head.get("code"), hotels=head.get("hotels"),
+                                offers=head.get("offers"), position=head.get("position"))
+                elif kind == "batch":
+                    body = await r.json(content_type=None)
+                    if not isinstance(body, dict) or "events" not in body:
+                        raise ValueError("not a batch feed (no events in the answer)")
+                    info.update(position=body.get("position"), pending=body.get("has_more") or bool(body.get("events")))
+                else:
+                    if "text/event-stream" not in ctype:
+                        raise ValueError(f"not an event stream (Content-Type {ctype or 'missing'})")
+                    try:
+                        first = (await asyncio.wait_for(r.content.readline(), 2)).decode(errors="replace")
+                    except asyncio.TimeoutError:
+                        first = ""
+                    m = re.search(r"position (\d+)", first)
+                    info.update(position=int(m.group(1)) if m else None)
+    except json.JSONDecodeError:
+        raise ValueError("answer is not JSON")
+    except ValueError:
+        raise
+    except asyncio.TimeoutError:
+        raise ValueError("no answer (timed out)")
+    except Exception as e:
+        raise ValueError(f"no answer ({why(e)})")
+    info["ms"] = round(1000 * (time.perf_counter() - t), 1)
+    return info
+
+
+def clean_feeds(raw):
+    """[{kind, url}] -> validated list, one feed per kind, in db/batch/stream order."""
+    if not isinstance(raw, list):
+        raise ValueError("feeds must be a list of {kind, url}")
+    out = {}
+    for f in raw:
+        kind = str((f or {}).get("kind") or "").strip()
+        url = str((f or {}).get("url") or "").strip()
+        if kind not in FEED_KINDS:
+            raise ValueError(f"Unknown feed type '{kind}': use db, batch or stream")
+        if kind in out:
+            raise ValueError(f"{FEED_KINDS[kind]} is listed twice")
+        if not URL.match(url):
+            raise ValueError(f"{FEED_KINDS[kind]}: use an http:// or https:// URL")
+        out[kind] = url
+    if not out:
+        raise ValueError("Add at least one feed: whole database, batch or stream")
+    return [dict(kind=k, url=out[k]) for k in FEED_KINDS if k in out]
+
+
+def origin(url):
+    p = urlsplit(url)
+    return f"{p.scheme}://{p.netloc}"
+
+
+async def check_feeds(feeds, timeout=4):
+    """Probe every feed at once; returns (results, problems)."""
+    res = await asyncio.gather(*(probe_feed(f["kind"], f["url"], timeout) for f in feeds), return_exceptions=True)
+    out, bad = [], []
+    for f, r in zip(feeds, res):
+        if isinstance(r, Exception):
+            out.append(dict(kind=f["kind"], ok=False, error=str(r)))
+            bad.append(f"{FEED_KINDS[f['kind']]}: {r}")
+        else:
+            out.append(dict(ok=True, **r))
+    return out, bad
+
+
+_FEEDS_READY = set()
+
+
+def ensure_feeds_column(conn, c):
+    """Databases created before feeds existed get the column the first time a supplier is written."""
+    key = (c["url"], c["schema"])
+    if key not in _FEEDS_READY:
+        conn.execute("ALTER TABLE supplier ADD COLUMN IF NOT EXISTS feeds jsonb NOT NULL DEFAULT '[]'")
+        _FEEDS_READY.add(key)
 
 
 async def list_suppliers(req):
@@ -366,7 +483,8 @@ async def list_suppliers(req):
     def q():
         with connect(c) as conn:
             cols, rows = rows_out(conn.execute(
-                "SELECT s.code, s.name, s.base_url, s.enabled, st.mode, st.position, st.updated_at, st.last_error, "
+                "SELECT s.code, s.name, s.base_url, s.enabled, COALESCE(to_jsonb(s) -> 'feeds', '[]') AS feeds, "
+                "st.mode, st.position, st.updated_at, st.last_error, "
                 "(SELECT count(*) FROM supplier_listing l WHERE l.supplier = s.code) AS listings, "
                 "(SELECT count(*) FROM supplier_listing l WHERE l.supplier = s.code AND l.tbo_hotel_id IS NOT NULL) AS matched "
                 "FROM supplier s LEFT JOIN sync_state st ON st.supplier = s.code ORDER BY s.code"))
@@ -374,10 +492,13 @@ async def list_suppliers(req):
     out = await run(q)
 
     async def live(s):
+        if not s["feeds"] and s["base_url"]:          # registered before feeds existed
+            s["feeds"] = [dict(kind=k, url=s["base_url"].rstrip("/") + "/" + k) for k in FEED_KINDS]
         try:
             s["live"] = dict(ok=True, **await probe(s["base_url"], timeout=2))
         except ValueError as e:
             s["live"] = dict(ok=False, error=str(e))
+        s["feed_status"], _ = await check_feeds(s["feeds"], timeout=2)
     await asyncio.gather(*(live(s) for s in out))
     return web.json_response(out)
 
@@ -390,42 +511,80 @@ async def probe_supplier(req):
         return jerr(400, str(e))
 
 
+async def feed_check(req):
+    b = await req.json()
+    try:
+        return web.json_response(dict(ok=True, **await probe_feed((b.get("kind") or "").strip(), (b.get("url") or "").strip())))
+    except ValueError as e:
+        return jerr(400, str(e))
+
+
 async def add_supplier(req):
     c = need_conn(req)
     b = await req.json()
     code, name = (b.get("code") or "").strip(), (b.get("name") or "").strip()
     base_url = (b.get("base_url") or "").strip().rstrip("/")
-    if not CODE.match(code):
-        return jerr(400, "Code: 1-16 letters, digits, - or _")
     if not name:
         return jerr(400, "Name is required")
+    if not CODE.match(code):
+        return jerr(400, "Code: 1-16 letters, digits, - or _")
+    raw = b.get("feeds")
+    if raw is None and base_url:                     # older clients send only the service root
+        raw = [dict(kind=k, url=base_url + "/" + k) for k in FEED_KINDS]
     try:
-        info = await probe(base_url)
+        feeds = clean_feeds(raw)
     except ValueError as e:
-        if not b.get("force"):
-            return jerr(400, str(e))
-        info = None
+        return jerr(400, str(e))
+    base_url = base_url or origin(feeds[0]["url"])
+    status, bad = await check_feeds(feeds)
+    if bad and not b.get("force"):
+        return jerr(400, "; ".join(bad))
 
     def q():
         with connect(c) as conn:
+            ensure_feeds_column(conn, c)
             if conn.execute("SELECT 1 FROM supplier WHERE code = %s", (code,)).fetchone():
                 return False
-            conn.execute("INSERT INTO supplier (code, name, base_url, enabled) VALUES (%s, %s, %s, %s)",
-                         (code, name, base_url, bool(b.get("enabled", True))))
+            conn.execute("INSERT INTO supplier (code, name, base_url, enabled, feeds) VALUES (%s, %s, %s, %s, %s)",
+                         (code, name, base_url, bool(b.get("enabled", True)), Jsonb(feeds)))
             return True
     if not await run(q):
         return jerr(409, f"A supplier with code {code} already exists")
-    return web.json_response(dict(ok=True, code=code, probe=info))
+    return web.json_response(dict(ok=True, code=code, feeds=status))
 
 
 async def patch_supplier(req):
     c = need_conn(req)
     code = req.match_info["code"]
     b = await req.json()
+    sets, args = [], []
+    if "enabled" in b:
+        sets.append("enabled = %s")
+        args.append(bool(b["enabled"]))
+    if "name" in b:
+        name = (b.get("name") or "").strip()
+        if not name:
+            return jerr(400, "Name is required")
+        sets.append("name = %s")
+        args.append(name)
+    if "feeds" in b:
+        try:
+            feeds = clean_feeds(b["feeds"])
+        except ValueError as e:
+            return jerr(400, str(e))
+        _, bad = await check_feeds(feeds)
+        if bad and not b.get("force"):
+            return jerr(400, "; ".join(bad))
+        sets += ["feeds = %s", "base_url = %s"]
+        args += [Jsonb(feeds), origin(feeds[0]["url"])]
+    if not sets:
+        return jerr(400, "Nothing to change")
 
     def q():
         with connect(c) as conn:
-            return conn.execute("UPDATE supplier SET enabled = %s WHERE code = %s", (bool(b.get("enabled")), code)).rowcount
+            if "feeds" in b:
+                ensure_feeds_column(conn, c)
+            return conn.execute(f"UPDATE supplier SET {', '.join(sets)} WHERE code = %s", (*args, code)).rowcount
     if not await run(q):
         return jerr(404, "unknown supplier")
     return web.json_response({"ok": True})
@@ -488,6 +647,7 @@ def main():
     app.router.add_post("/api/sql", run_sql)
     app.router.add_get("/api/suppliers", list_suppliers)
     app.router.add_post("/api/suppliers/probe", probe_supplier)
+    app.router.add_post("/api/suppliers/feed-check", feed_check)
     app.router.add_post("/api/suppliers", add_supplier)
     app.router.add_patch("/api/suppliers/{code}", patch_supplier)
     app.router.add_delete("/api/suppliers/{code}", delete_supplier)

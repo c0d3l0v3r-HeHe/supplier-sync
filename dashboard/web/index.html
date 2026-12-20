@@ -158,7 +158,7 @@ pre.json{background:#F4F6F5;border-radius:12px;padding:10px;font-size:11px;max-h
 .supcard{background:var(--white);border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:16px;border:1px solid transparent;transition:.15s}
 .supcard:hover{border-color:var(--lime)} .supcard.off{opacity:.6}
 .sc-top{display:flex;align-items:center;gap:14px}
-.sc-code{width:48px;height:48px;flex:none;border-radius:16px;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:18px}
+.sc-code{min-width:48px;padding:0 10px;height:48px;flex:none;border-radius:16px;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:18px}
 .sc-name{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.02em} .sc-url{color:var(--muted);margin-top:3px}
 .sc-live{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;background:#F3F5F4;white-space:nowrap}
 .sc-live.ok{background:rgba(186,249,26,.25)} .sc-live.bad{background:#FFE9E9;color:#b3261e}
@@ -168,6 +168,46 @@ pre.json{background:#F4F6F5;border-radius:12px;padding:10px;font-size:11px;max-h
 .sc-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#3a403e}
 .probe{display:flex;align-items:center;gap:10px;border-radius:14px;padding:11px 14px;font-size:14px} .probe .i{width:18px;height:18px;flex:none}
 .probe.ok{background:rgba(186,249,26,.25)} .probe.bad{background:#FFE9E9;color:#b3261e} .probe span{color:inherit;opacity:.85}
+.two.nc{grid-template-columns:minmax(0,1fr) 200px} .two>*,.form>*,.fld>.inp{min-width:0} .inp.ro{background:#F1F3F2} .inp.ro input{color:var(--muted)}
+.fl .cnt{display:inline-flex;min-width:20px;justify-content:center;margin-left:6px;border-radius:999px;background:var(--ink);color:var(--lime);font-size:11px;padding:1px 7px;letter-spacing:0} .fl .cnt:empty{display:none}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kind{display:flex;align-items:flex-start;gap:12px;text-align:left;border:1px solid var(--line);background:#FAFBFA;border-radius:18px;padding:14px;font:inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.kind:hover{border-color:var(--ink);background:#fff}
+.kind .box{width:22px;height:22px;flex:none;border-radius:7px;border:1.5px solid #C9CECC;background:#fff;display:flex;align-items:center;justify-content:center;transition:.15s}
+.kind .box .i{width:14px;height:14px;opacity:0} .kind.on{background:var(--lime-l);border-color:var(--ink)}
+.kind.on .box{background:var(--ink);border-color:var(--ink);color:var(--lime)} .kind.on .box .i{opacity:1}
+.kind .kt b{display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px} .kind .kt b .i{width:15px;height:15px;color:var(--violet)}
+.kind .kt small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.35}
+.feeds{display:flex;flex-direction:column;gap:10px}
+.feed{border:1px solid var(--line);border-radius:18px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.feed-main{display:grid;grid-template-columns:200px 1fr auto;gap:10px;align-items:center}
+.ksel,.form .ksel{display:flex;align-items:center;gap:8px;height:100%;min-height:48px;border-radius:14px;background:#F3F5F4;padding:0 12px;cursor:pointer}
+.ksel .i{width:16px;height:16px;color:var(--violet);flex:none}
+.ksel select{border:0;outline:0;background:transparent;font:inherit;font-weight:600;font-size:14px;flex:1;min-width:0;cursor:pointer;color:var(--ink)}
+.iconbtn{border:0;background:transparent;width:38px;height:38px;border-radius:50%;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;transition:.15s}
+.iconbtn:hover{background:#FFE9E9;color:#b3261e} .iconbtn .i{width:16px;height:16px}
+.fst:empty{display:none} .probe.wait{background:#F3F5F4;color:var(--muted)}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid #C9CECC;border-top-color:var(--ink);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.feed-empty{display:flex;align-items:center;gap:14px;border:1.5px dashed #D5D9D7;border-radius:18px;padding:18px 20px;color:var(--muted);font-size:13px}
+.feed-empty .i{width:22px;height:22px;flex:none} .feed-empty b{display:block;color:var(--ink);font-size:14px;font-weight:600;margin-bottom:2px}
+.btn:disabled{opacity:.4;cursor:not-allowed} .chk.wait .i{color:#8d9391}
+.sc-feeds{display:flex;flex-direction:column;gap:6px}
+.sc-feed{display:flex;align-items:center;gap:10px;min-width:0;background:#F6F7F6;border-radius:12px;padding:9px 12px;font-size:13px}
+.kchip{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap} .kchip .i{width:14px;height:14px;color:var(--violet)}
+.sc-furl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)} .sc-feed .note{white-space:nowrap}
+@media(max-width:1100px){.kinds{grid-template-columns:1fr}.feed-main{grid-template-columns:1fr auto}.feed-main .inp{grid-column:1/-1;grid-row:2}.two.nc{grid-template-columns:1fr}}
+.mscrim{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(16,19,18,.45);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .18s}
+.mscrim.on{opacity:1;pointer-events:auto}
+.modal{width:min(460px,100%);background:var(--white);border-radius:26px;padding:26px 26px 22px;box-shadow:0 24px 70px rgba(16,19,18,.35);transform:translateY(10px) scale(.98);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.mscrim.on .modal{transform:none}
+.modal .mi{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#FFE9E9;color:#b3261e;margin-bottom:18px}
+.modal .mi .i{width:24px;height:24px} .modal.info .mi{background:var(--lime-l);color:var(--ink)}
+.modal h3{font-family:var(--display);font-weight:500;font-size:23px;letter-spacing:-.03em;margin:0 0 8px}
+.modal p{color:var(--muted);margin:0;font-size:14px;line-height:1.55} .modal p b{color:var(--ink);font-weight:600}
+.modal .merr{margin-top:16px} .modal .merr:empty{display:none}
+.modal .mbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.btn.red{background:#E5484D;color:#fff} .btn.red:hover{background:#d63c41}
 </style>
 </head>
 <body>
@@ -196,6 +236,7 @@ pre.json{background:#F4F6F5;border-radius:12px;padding:10px;font-size:11px;max-h
 </div>
 <div class="scrim" id="scrim" onclick="closeDrawer()"></div>
 <div class="drawer" id="drawer"></div>
+<div class="mscrim" id="modal"></div>
 <script>
 let conn = {connected:false}, page = "overview";
 const V = document.getElementById("view");
@@ -208,6 +249,36 @@ async function api(path, opt) {
   return d;
 }
 const post = (path, body, method = "POST") => api(path, {method, headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+// Themed dialog in place of the browser's alert/confirm. action (optional) runs on OK; if it throws, the error
+// shows inside the dialog and it stays open. Resolves true once OK went through, false when dismissed.
+function dialog({title, body = "", icon = "alert", tone = "danger", ok = "OK", cancel = "Cancel", action}) {
+  const M = document.getElementById("modal");
+  M.innerHTML = `<div class="modal ${tone}" role="alertdialog" aria-modal="true" aria-labelledby="m-t" aria-describedby="m-b">
+    <div class="mi">${ico(icon)}</div><h3 id="m-t">${esc(title)}</h3><p id="m-b">${body}</p><div class="merr"></div>
+    <div class="mbtns">${cancel ? `<button class="btn ghost" data-m="no">${esc(cancel)}</button>` : ""}
+      <button class="btn ${tone === "danger" ? "red" : "dark"}" data-m="ok">${esc(ok)}</button></div></div>`;
+  const back = document.activeElement;
+  requestAnimationFrame(() => M.classList.add("on"));
+  return new Promise(res => {
+    const okb = M.querySelector('[data-m="ok"]'), nob = M.querySelector('[data-m="no"]');
+    const close = v => { M.classList.remove("on"); document.removeEventListener("keydown", key, true); if (back && back.focus) back.focus(); res(v); };
+    const key = e => { if (e.key === "Escape") { e.stopPropagation(); close(false); }
+      if (e.key === "Tab") { const f = [nob, okb].filter(Boolean), i = f.indexOf(document.activeElement);
+        e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } };
+    document.addEventListener("keydown", key, true);
+    M.onclick = e => { if (e.target === M) close(false); };
+    if (nob) nob.onclick = () => close(false);
+    okb.onclick = async () => {
+      if (!action) return close(true);
+      okb.disabled = true; if (nob) nob.disabled = true; const label = okb.textContent; okb.textContent = "Working…";
+      try { await action(); close(true); }
+      catch (e) { M.querySelector(".merr").innerHTML = `<div class="probe bad">${ico("x")}<span>${esc(e.message)}</span></div>`;
+        okb.disabled = false; if (nob) nob.disabled = false; okb.textContent = label; }
+    };
+    setTimeout(() => (nob || okb).focus(), 30);           // a destructive dialog focuses Cancel, so Enter does not delete
+  });
+}
+const notice = (title, msg) => dialog({title, body: esc(msg), icon: "alert", ok: "OK", cancel: null});
 function photoSrc(file) {
   const base = conn.photos || conn.photos_default || "";
   if (!base || !file) return null;
@@ -317,31 +388,62 @@ async function openHotel(id) {
 function closeDrawer() { document.getElementById("drawer").classList.remove("on"); document.getElementById("scrim").classList.remove("on"); }
 
 // ---------------------------------------------------------------- suppliers
-let supForm = false;
-const SUP_PRESETS = ["http://supplier1:8000", "http://supplier2:8000", "http://supplier3:8000"];
+let supForm = null;   // null, {mode: "add"} or {mode: "edit", code}
+let SF = null;        // the form being filled: {name, code, codeTouched, feeds: [{kind, url, st}]}
+const KINDS = {
+  db:     {label: "Whole database", path: "/db",     hint: "Full dump, read once to start", icon: "db"},
+  batch:  {label: "Batch",          path: "/batch",  hint: "Changes since a position, on demand", icon: "layers"},
+  stream: {label: "Stream",         path: "/stream", hint: "Live changes as they happen", icon: "bolt"}};
+const KORDER = Object.keys(KINDS);
+// the three bundled suppliers (databases/suppliers/supplierN/Dockerfile), as the dashboard container reaches them on supplier-net
+const SUP_PRESETS = [
+  {label: "supplier1", name: "Supplier 1 - wholesaler", code: "A", base: "http://supplier1:8000"},
+  {label: "supplier2", name: "Supplier 2 - OTA feed",   code: "B", base: "http://supplier2:8000"},
+  {label: "supplier3", name: "Supplier 3 - bed bank",   code: "C", base: "http://supplier3:8000"}];
+const el = id => document.getElementById(id);
+const urlOrigin = u => { try { return new URL(u).origin; } catch (e) { return ""; } };
+
 async function suppliers() {
   const list = await api("/api/suppliers");
+  const editing = supForm && supForm.mode === "edit" ? list.find(s => s.code === supForm.code) : null;
+  if (supForm && supForm.mode === "edit" && !editing) supForm = null;
+  if (supForm && !SF) SF = editing
+    ? {name: editing.name, code: editing.code, codeTouched: true, feeds: (editing.feeds || []).map(f => ({kind: f.kind, url: f.url, st: null}))}
+    : {name: "", code: "", codeTouched: false, feeds: []};
   V.innerHTML = head("suppliers") + `
     <div class="row-btns" style="margin:-6px 0 16px"><span class="note">${list.length} registered</span><span class="spacer"></span>
       <button class="btn ${supForm ? "" : "lime"}" id="sup-toggle">${supForm ? "Cancel" : "+ Add supplier"}</button></div>
     ${supForm ? supFormHtml() : ""}
     ${list.length ? `<div class="supgrid">${list.map(supCard).join("")}</div>`
-      : supForm ? "" : `<div class="blank"><div class="big">⇄</div><h2>No suppliers yet</h2><p>Add a supplier by its URL. TBO reads its /db, /batch and /stream from there.</p>
-          <button class="btn dark" onclick="supForm=true;show('suppliers')">+ Add supplier</button></div>`}`;
-  document.getElementById("sup-toggle").onclick = () => { supForm = !supForm; show("suppliers"); };
+      : supForm ? "" : `<div class="blank"><div class="big">⇄</div><h2>No suppliers yet</h2><p>Add a supplier and list what it provides: its whole database, batches of changes, or a live stream, each at its own URL.</p>
+          <button class="btn dark" id="sup-first">+ Add supplier</button></div>`}`;
+  const open = mode => { supForm = mode; SF = null; show("suppliers"); };
+  el("sup-toggle").onclick = () => open(supForm ? null : {mode: "add"});
+  if (el("sup-first")) el("sup-first").onclick = () => open({mode: "add"});
   if (supForm) wireSupForm();
+  V.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { open({mode: "edit", code: b.dataset.ed}); window.scrollTo({top: 0, behavior: "smooth"}); });
   V.querySelectorAll("[data-en]").forEach(b => b.onclick = async () => {
-    try { await post("/api/suppliers/" + encodeURIComponent(b.dataset.en), {enabled: b.dataset.v === "1"}, "PATCH"); show("suppliers"); } catch (e) { alert(e.message); } });
+    try { await post("/api/suppliers/" + encodeURIComponent(b.dataset.en), {enabled: b.dataset.v === "1"}, "PATCH"); show("suppliers"); }
+    catch (e) { notice(`Could not ${b.dataset.v === "1" ? "enable" : "disable"} ${b.dataset.en}`, e.message); } });
   V.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {
-    if (!confirm(`Remove supplier ${b.dataset.rm}?`)) return;
-    try { await api("/api/suppliers/" + encodeURIComponent(b.dataset.rm), {method: "DELETE"}); show("suppliers"); } catch (e) { alert(e.message); } });
+    const code = b.dataset.rm, s = list.find(x => x.code === code) || {name: code}, n = (s.feeds || []).length;
+    const done = await dialog({title: "Remove this supplier?", icon: "trash", ok: "Remove supplier",
+      body: `<b>${esc(s.name)}</b> (${esc(code)}) and its ${n === 1 ? "feed" : n + " feeds"} will be removed, and TBO stops reading from it. `
+        + `If TBO already holds listings from it, it can only be disabled.`,
+      action: () => api("/api/suppliers/" + encodeURIComponent(code), {method: "DELETE"})});
+    if (done) show("suppliers"); });
 }
 function supCard(s) {
-  const L = s.live || {};
+  const L = s.live || {}, FS = s.feed_status || [], feeds = s.feeds || [];
+  const up = L.ok || FS.some(f => f.ok), ms = L.ok ? L.ms : (FS.find(f => f.ok) || {}).ms;
   return `<div class="supcard ${s.enabled ? "" : "off"}">
     <div class="sc-top"><span class="sc-code">${esc(s.code)}</span>
       <div style="min-width:0"><div class="sc-name">${esc(s.name)}</div><div class="mono sc-url">${esc(s.base_url)}</div></div>
-      <span class="spacer"></span><span class="sc-live ${L.ok ? "ok" : "bad"}" title="${esc(L.ok ? "" : L.error || "")}"><span class="led ${L.ok ? "ok" : "bad"}"></span>${L.ok ? `Online · ${L.ms} ms` : "Offline"}</span></div>
+      <span class="spacer"></span><span class="sc-live ${up ? "ok" : "bad"}" title="${esc(up ? "" : L.error || "")}"><span class="led ${up ? "ok" : "bad"}"></span>${up ? `Online · ${ms} ms` : "Offline"}</span></div>
+    <div class="sc-feeds">${feeds.map((f, i) => { const st = FS[i] || {}, K = KINDS[f.kind] || {label: f.kind, icon: "link"};
+      return `<div class="sc-feed" title="${esc(st.ok ? "" : st.error || "")}"><span class="led ${st.ok ? "ok" : "bad"}"></span><span class="kchip">${ico(K.icon)}${esc(K.label)}</span>
+        <span class="mono sc-furl">${esc(f.url)}</span><span class="spacer"></span><span class="note">${st.ok ? st.ms + " ms" : "no answer"}</span></div>`; }).join("")
+      || '<span class="note">No feeds listed. Edit the supplier to add one.</span>'}</div>
     <div class="sc-stats">
       <div><b>${L.ok ? num(L.hotels) : "—"}</b><span>hotels at supplier</span></div>
       <div><b>${L.ok ? num(L.offers) : "—"}</b><span>offers at supplier</span></div>
@@ -350,45 +452,131 @@ function supCard(s) {
     </div>
     <div class="sc-sync"><span>${s.position == null ? "Not read by TBO yet" : `TBO has read up to <b class="mono">${num(s.position)}</b>`}${s.mode ? ` via ${esc(s.mode)}` : ""}${L.ok && L.position != null ? ` · supplier is at <b class="mono">${num(L.position)}</b>` : ""}</span>
       ${s.last_error ? `<span class="chip" style="background:#FFE9E9;color:#b3261e">${esc(s.last_error)}</span>` : ""}</div>
-    <div class="row-btns"><button class="btn ghost" data-en="${esc(s.code)}" data-v="${s.enabled ? 0 : 1}">${s.enabled ? "Disable" : "Enable"}</button>
+    <div class="row-btns"><button class="btn ghost" data-ed="${esc(s.code)}">Edit</button><button class="btn ghost" data-en="${esc(s.code)}" data-v="${s.enabled ? 0 : 1}">${s.enabled ? "Disable" : "Enable"}</button>
       <span class="spacer"></span><button class="btn ghost danger" data-rm="${esc(s.code)}">Remove</button></div></div>`;
 }
 function supFormHtml() {
-  return `<div class="card" style="margin-bottom:16px"><h3 class="wire">Add supplier</h3>
-    <div class="presets">${SUP_PRESETS.map(u => `<button class="preset" data-u="${u}">${ico("db")}${u.replace("http://", "").replace(":8000", "")}</button>`).join("")}</div>
-    <div class="form">
-      <label class="fld"><span class="fl">Supplier URL</span><span class="inp">${ico("link")}<input id="f-url" placeholder="http://supplier1:8000" spellcheck="false">
-        <button class="btn ghost" id="f-check" type="button" style="padding:7px 14px">Check</button></span></label>
-      <div id="f-probe"></div>
-      <div class="two">
-        <label class="fld"><span class="fl">Code</span><span class="inp">${ico("tag")}<input id="f-code" placeholder="A" maxlength="16"></span></label>
-        <label class="fld"><span class="fl">Name</span><span class="inp">${ico("layers")}<input id="f-name" placeholder="Supplier 1 - wholesaler"></span></label>
-      </div>
-      <div class="row-btns"><button class="btn dark" id="f-add">Add supplier</button>
-        <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="f-force"> add even if it does not answer</label></div>
-      <div class="msg" id="f-msg"></div></div></div>`;
+  const edit = supForm.mode === "edit";
+  return `<div class="setgrid" style="margin-bottom:16px">
+    <div class="card"><h3 class="wire">${edit ? `Edit supplier <span class="chip dark">${esc(supForm.code)}</span>` : "Add supplier"}</h3>
+      ${edit ? "" : `<div class="presets"><span class="note" style="align-self:center;margin-right:2px">Quick fill</span>${SUP_PRESETS.map((p, i) => `<button class="preset" data-p="${i}">${ico("db")}${p.label}</button>`).join("")}</div>`}
+      <div class="form">
+        <div class="two nc">
+          <label class="fld"><span class="fl">Supplier name</span><span class="inp">${ico("layers")}<input id="f-name" placeholder="Supplier 1 - wholesaler" value="${esc(SF.name)}"></span></label>
+          <label class="fld"><span class="fl">Code</span><span class="inp ${edit ? "ro" : ""}">${ico("tag")}<input id="f-code" placeholder="A" maxlength="16" value="${esc(SF.code)}" ${edit ? "readonly" : ""}></span></label>
+        </div>
+        <div class="fld"><span class="fl">What it provides</span><div class="kinds" id="f-kinds"></div></div>
+        <div class="fld"><span class="fl">Feeds <span class="cnt" id="f-count"></span></span><div class="feeds" id="f-feeds"></div>
+          <div><button class="btn ghost" id="f-addfeed" type="button">+ Add feed</button></div></div>
+        <div class="row-btns" style="border-top:1px solid var(--line);padding-top:16px"><button class="btn dark" id="f-add">${edit ? "Save changes" : "Add supplier"}</button>
+          <button class="btn ghost" id="f-checkall" type="button">Check all feeds</button>
+          <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="f-force"> save even if a feed does not answer</label></div>
+        <div class="msg" id="f-msg"></div></div></div>
+    <div class="status" id="f-status"></div></div>`;
+}
+function feedDetail(d) {
+  const tail = ` · ${d.ms} ms`;
+  if (d.kind === "db") return `${d.name ? esc(d.name) + " · " : ""}${num(d.hotels)} hotels · ${num(d.offers)} offers · position ${num(d.position)}${tail}`;
+  if (d.kind === "batch") return `answers with changes · position ${num(d.position)}${tail}`;
+  return `stream is open${d.position != null ? " from position " + num(d.position) : ""}${tail}`;
+}
+function feedSt(st) {
+  if (!st) return "";
+  if (st === "busy") return `<div class="probe wait"><span class="spin"></span><span>Checking…</span></div>`;
+  return st.ok ? `<div class="probe ok">${ico("check")}<b>Answers</b><span>${feedDetail(st)}</span></div>`
+               : `<div class="probe bad">${ico("x")}<span>${esc(st.error)}</span></div>`;
+}
+function feedRow(f, i, used) {
+  return `<div class="feed" data-i="${i}"><div class="feed-main">
+      <label class="ksel" title="Type of data">${ico(KINDS[f.kind].icon)}<select data-kind="${i}">${KORDER.map(k =>
+        `<option value="${k}" ${k === f.kind ? "selected" : ""} ${k !== f.kind && used.has(k) ? "disabled" : ""}>${KINDS[k].label}</option>`).join("")}</select></label>
+      <span class="inp">${ico("link")}<input data-url="${i}" value="${esc(f.url)}" placeholder="http://supplier1:8000${KINDS[f.kind].path}" spellcheck="false">
+        <button class="btn ghost" data-chk="${i}" type="button" style="padding:7px 14px">Check</button></span>
+      <button class="iconbtn" data-del="${i}" type="button" title="Remove this feed">${ico("x")}</button></div>
+    <div class="fst">${feedSt(f.st)}</div></div>`;
+}
+function supStatus() {
+  const F = SF.feeds, n = F.length, ok = F.filter(f => f.st && f.st.ok).length, bad = F.filter(f => f.st && f.st.ok === false).length;
+  const cls = !n ? "" : bad ? "bad" : ok === n ? "on" : "";
+  const [label, h, sub, icon] = !n ? ["No feeds", "Where does TBO read?", "Tick what this supplier provides. Each feed gets its own URL, and every URL can be checked before you save.", "link"]
+    : bad ? ["Needs attention", `${ok} of ${n} answering`, "Fix the URLs that do not answer, or tick “save even if a feed does not answer”.", "x"]
+    : ok === n ? ["Ready", `${n === 1 ? "The feed answers" : `All ${n} feeds answer`}`, "TBO can read from every feed listed.", "check"]
+    : ["Not checked", `${ok} of ${n} checked`, "Check each URL, or use Check all feeds.", "link"];
+  el("f-status").className = "status " + cls;
+  el("f-status").innerHTML = `<div class="orb">${ico(icon)}</div><div class="sl">${label}</div><div class="sh">${h}</div><div class="sm2">${sub}</div>
+    <div class="chks">${F.map(f => { const s = f.st && f.st !== "busy" ? f.st : null;
+      return `<div class="chk ${s ? (s.ok ? "" : "no") : "wait"}">${ico(s ? (s.ok ? "check" : "x") : KINDS[f.kind].icon)}<span><b>${KINDS[f.kind].label}</b><br>
+        <span class="mono" style="opacity:.75">${esc(f.url || "no URL yet")}</span></span></div>`; }).join("")}</div>`;
 }
 function wireSupForm() {
-  const $ = id => document.getElementById(id), pr = $("f-probe");
-  const check = async () => {
-    pr.innerHTML = '<span class="note">Checking…</span>';
+  const edit = supForm.mode === "edit";
+  const suggest = k => { const base = SF.feeds.map(f => urlOrigin(f.url)).find(Boolean); return base ? base + KINDS[k].path : ""; };
+  const sortFeeds = () => SF.feeds.sort((a, b) => KORDER.indexOf(a.kind) - KORDER.indexOf(b.kind));
+  const addKind = k => { SF.feeds.push({kind: k, url: suggest(k), st: null}); sortFeeds(); render(); };
+  const paint = f => { const i = SF.feeds.indexOf(f); const box = i < 0 ? null : V.querySelector(`.feed[data-i="${i}"] .fst`);
+    if (box) box.innerHTML = feedSt(f.st); supStatus(); };
+  const check = async f => {
+    if (!f.url.trim()) { f.st = {ok: false, error: "Enter a URL first"}; return paint(f); }
+    f.st = "busy"; paint(f);
     try {
-      const d = await post("/api/suppliers/probe", {base_url: $("f-url").value.trim()});
-      if (!$("f-code").value && d.code) $("f-code").value = d.code;
-      if (!$("f-name").value && d.name) $("f-name").value = d.name;
-      pr.innerHTML = `<div class="probe ok">${ico("check")}<b>${esc(d.name || "Answers")}</b><span>${num(d.hotels)} hotels · ${num(d.offers)} offers · position ${num(d.position)} · ${d.ms} ms</span></div>`;
-    } catch (e) { pr.innerHTML = `<div class="probe bad">${ico("x")}<span>${esc(e.message)}</span></div>`; }
+      const d = await post("/api/suppliers/feed-check", {kind: f.kind, url: f.url.trim()});
+      f.st = d;
+      if (d.name && !SF.name) { SF.name = d.name; el("f-name").value = d.name; }
+      if (d.code && !edit && !SF.codeTouched) { SF.code = d.code; el("f-code").value = d.code; }
+    } catch (e) { f.st = {ok: false, error: e.message}; }
+    paint(f);
   };
-  document.querySelectorAll(".preset[data-u]").forEach(b => b.onclick = () => { $("f-url").value = b.dataset.u; $("f-code").value = ""; $("f-name").value = ""; check(); });
-  $("f-check").onclick = check;
-  $("f-url").onkeydown = e => { if (e.key === "Enter") check(); };
-  $("f-add").onclick = async () => {
-    const m = $("f-msg");
+  function render() {
+    const used = new Set(SF.feeds.map(f => f.kind));
+    el("f-kinds").innerHTML = KORDER.map(k => `<button type="button" class="kind ${used.has(k) ? "on" : ""}" data-k="${k}" aria-pressed="${used.has(k)}">
+      <span class="box">${ico("check")}</span><span class="kt"><b>${ico(KINDS[k].icon)}${KINDS[k].label}</b><small>${KINDS[k].hint}</small></span></button>`).join("");
+    el("f-count").textContent = SF.feeds.length ? SF.feeds.length : "";
+    el("f-feeds").innerHTML = SF.feeds.length ? SF.feeds.map((f, i) => feedRow(f, i, used)).join("")
+      : `<div class="feed-empty">${ico("link")}<div><b>No feeds yet</b>Tick what this supplier provides above, or add a feed and pick its type.</div></div>`;
+    el("f-addfeed").disabled = used.size === KORDER.length;
+    el("f-kinds").querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+      const k = b.dataset.k;
+      if (used.has(k)) { SF.feeds = SF.feeds.filter(f => f.kind !== k); render(); } else addKind(k);
+    });
+    el("f-feeds").querySelectorAll("[data-kind]").forEach(s => s.onchange = () => {
+      const f = SF.feeds[+s.dataset.kind], old = KINDS[f.kind].path;
+      if (f.url.endsWith(old)) f.url = f.url.slice(0, -old.length) + KINDS[s.value].path;
+      f.kind = s.value; f.st = null; sortFeeds(); render();
+    });
+    el("f-feeds").querySelectorAll("[data-url]").forEach(inp => {
+      const f = SF.feeds[+inp.dataset.url];
+      inp.oninput = () => { f.url = inp.value; if (f.st) { f.st = null; paint(f); } else supStatus(); };
+      inp.onkeydown = e => { if (e.key === "Enter") check(f); };
+    });
+    el("f-feeds").querySelectorAll("[data-chk]").forEach(b => b.onclick = () => check(SF.feeds[+b.dataset.chk]));
+    el("f-feeds").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { SF.feeds.splice(+b.dataset.del, 1); render(); });
+    supStatus();
+  }
+  const abbrev = n => (n.match(/[A-Za-z0-9]+/g) || []).map(w => /^\d+$/.test(w) ? w : w[0]).join("").toUpperCase().slice(0, 8);
+  el("f-name").oninput = e => { SF.name = e.target.value; if (!edit && !SF.codeTouched) { SF.code = abbrev(SF.name); el("f-code").value = SF.code; } };
+  el("f-code").oninput = e => { SF.code = e.target.value; SF.codeTouched = !!e.target.value; };
+  el("f-addfeed").onclick = () => { const k = KORDER.find(k => !SF.feeds.some(f => f.kind === k)); if (k) addKind(k); };
+  el("f-checkall").onclick = () => SF.feeds.forEach(check);
+  V.querySelectorAll(".preset[data-p]").forEach(b => b.onclick = () => {
+    const p = SUP_PRESETS[+b.dataset.p];
+    SF = {name: p.name, code: p.code, codeTouched: true, feeds: KORDER.map(k => ({kind: k, url: p.base + KINDS[k].path, st: null}))};
+    el("f-name").value = p.name; el("f-code").value = p.code; el("f-msg").className = "msg"; render(); SF.feeds.forEach(check);
+  });
+  el("f-add").onclick = async () => {
+    const m = el("f-msg"), fail = t => { m.className = "msg bad"; m.textContent = t; };
+    if (!SF.name.trim()) return fail("Give the supplier a name.");
+    if (!SF.feeds.length) return fail("Add at least one feed: whole database, batch or stream.");
+    const empty = SF.feeds.find(f => !f.url.trim());
+    if (empty) return fail(`${KINDS[empty.kind].label} has no URL.`);
+    const body = {name: SF.name.trim(), feeds: SF.feeds.map(f => ({kind: f.kind, url: f.url.trim()})), force: el("f-force").checked};
+    el("f-add").disabled = true; m.className = "msg"; 
     try {
-      await post("/api/suppliers", {base_url: $("f-url").value.trim(), code: $("f-code").value.trim(), name: $("f-name").value.trim(), force: $("f-force").checked});
-      supForm = false; show("suppliers");
-    } catch (e) { m.className = "msg bad"; m.textContent = e.message; }
+      if (edit) await post("/api/suppliers/" + encodeURIComponent(supForm.code), body, "PATCH");
+      else await post("/api/suppliers", {...body, code: SF.code.trim()});
+      supForm = null; SF = null; show("suppliers");
+    } catch (e) { fail(e.message); el("f-add").disabled = false; }
   };
+  render();
 }
 
 // ---------------------------------------------------------------- tables
@@ -438,7 +626,11 @@ const ICO = {
   image: "<rect x='3' y='4' width='18' height='16' rx='3'/><circle cx='9' cy='10' r='2'/><path d='M21 16l-5-5-9 9'/>",
   eye: "<path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>",
   db: "<ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5'/><path d='M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/>",
-  check: "<path d='M5 12l5 5 9-10'/>", x: "<path d='M6 6l12 12M18 6L6 18'/>"};
+  check: "<path d='M5 12l5 5 9-10'/>", x: "<path d='M6 6l12 12M18 6L6 18'/>",
+  bolt: "<path d='M13 2L4 14h7l-1 8 9-12h-7z'/>",
+  trash: "<path d='M3 6h18'/><path d='M8 6V4h8v2'/><path d='M6 6l1 14h10l1-14'/><path d='M10 11v5M14 11v5'/>",
+  alert: "<path d='M12 3l10 18H2z'/><path d='M12 10v4M12 17.5v.5'/>",
+  unplug: "<path d='M9 2v4M15 2v4'/><path d='M6 6h12v4a6 6 0 0 1-12 0z'/><path d='M12 16v6'/><path d='M3 3l18 18'/>"};
 const ico = (k, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
 const PRESETS = [["Bundled TBO · Docker", "postgresql://tbo:PASSWORD@tbo-db:5432/tbo"], ["This machine", "postgresql://tbo:PASSWORD@host.docker.internal:5433/tbo"],
   ["Supabase", "postgresql://postgres.PROJECT:PASSWORD@aws-0-REGION.pooler.supabase.com:5432/postgres"]];
@@ -494,7 +686,11 @@ function settings(result) {
   document.getElementById("s-save").onclick = async () => {
     try { const d = await post("/api/connection", body()); await refreshConn(); settings(d); } catch (e) { status("bad", {error: e.message}); } };
   const del = document.getElementById("s-del");
-  if (del) del.onclick = async () => { if (!confirm("Forget this database connection?")) return; await api("/api/connection", {method: "DELETE"}); await refreshConn(); settings(); };
+  if (del) del.onclick = async () => {
+    const done = await dialog({title: "Forget this connection?", icon: "unplug", ok: "Forget connection",
+      body: `The console stops reading <b>${esc(conn.label || "this database")}</b>. Nothing in the database itself is changed; connect it again any time.`,
+      action: () => api("/api/connection", {method: "DELETE"})});
+    if (done) { await refreshConn(); settings(); } };
 }
 
 go(TITLES[location.hash.slice(1)] ? location.hash.slice(1) : "overview");

@@ -64,9 +64,11 @@ CREATE TABLE IF NOT EXISTS amenity (
 CREATE TABLE IF NOT EXISTS supplier (
     code     text PRIMARY KEY,                        -- A, B, C
     name     text NOT NULL,
-    base_url text,                                    -- where its /db, /batch, /stream live
-    enabled  boolean NOT NULL DEFAULT true
+    base_url text,                                    -- the service root (its / answers who it is)
+    enabled  boolean NOT NULL DEFAULT true,
+    feeds    jsonb NOT NULL DEFAULT '[]'              -- what it provides: [{"kind": "db"|"batch"|"stream", "url": "..."}]
 );
+ALTER TABLE supplier ADD COLUMN IF NOT EXISTS feeds jsonb NOT NULL DEFAULT '[]';
 -- starts empty: suppliers are added from the dashboard (Suppliers -> Add supplier)
 
 CREATE TABLE IF NOT EXISTS supplier_listing (

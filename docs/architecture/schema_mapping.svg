@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="58" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">Schema auto-mapping: supplier fields → TBO columns</text>
+<text x="40" y="88" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">What the dashboard&#x27;s Auto-map does (suggest() in dashboard/server.py). Every number here is the one the code uses.</text>
+<rect x="40" y="130" width="560" height="200" rx="14" fill="#E2FF99" stroke="#101312" stroke-width="1.6"/>
+<text x="56" y="158" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">1  Learn the supplier&#x27;s fields from real records</text>
+<text x="56" y="182" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">/db: first 2,500 records · /batch: since 0, 1,000 events</text>
+<text x="56" y="202" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">/stream: replayed from 0 (up to 1,000 or 6 s)</text>
+<text x="56" y="222" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">flatten every record into paths, per record kind:</text>
+<text x="56" y="242" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">upsert:hotel.name   upsert:rooms[].room_name</text>
+<text x="56" y="262" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">rate:offer.price     delete:kind</text>
+<text x="56" y="282" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">keep types, example values, feeds it came from</text>
+<rect x="40" y="360" width="560" height="170" rx="14" fill="#101312" stroke="#101312" stroke-width="1.6"/>
+<text x="56" y="388" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#BAF91A" text-anchor="start" xml:space="preserve">2  Read TBO&#x27;s columns</text>
+<text x="56" y="412" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">information_schema.columns for 7 tables:</text>
+<text x="56" y="432" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">hotel  room_type  photo  amenity</text>
+<text x="56" y="452" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">offer  supplier_listing  supplier_room</text>
+<text x="56" y="472" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">columns TBO fills itself are locked (ids,</text>
+<text x="56" y="492" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">  timestamps, source): never mapped</text>
+<rect x="660" y="240" width="300" height="190" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
+<text x="676" y="268" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">3  Pair them up</text>
+<text x="676" y="292" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">every open TBO column</text>
+<text x="676" y="312" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">× every supplier field</text>
+<text x="676" y="332" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve"></text>
+<text x="676" y="352" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">skip a field from the wrong</text>
+<text x="676" y="372" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">kind of record (a price field</text>
+<text x="676" y="392" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">is never a hotel column)</text>
+<path d="M600,230 L630,230 L630,300 L658,300" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M600,445 L630,445 L630,370 L658,370" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1010" y="130" width="550" height="96" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
+<text x="1026" y="158" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Name</text>
+<rect x="1495.8" y="142" width="52.2" height="22" rx="11" fill="#BAF91A"/>
+<text x="1521.9" y="157" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="11.5" font-weight="600" fill="#101312" text-anchor="middle" xml:space="preserve">× 0.50</text>
+<text x="1140" y="160" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">same after normalising → 1.0 · known synonym → 0.9</text>
+<text x="1140" y="180" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">  (lon~lng, url~file, payment~pay_at_hotel)</text>
+<text x="1140" y="200" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">else 0.8 × string similarity</text>
+<path d="M960,335 L985,335 L985,178.0 L1008,178.0" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1010" y="238" width="550" height="96" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
+<text x="1026" y="266" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Context</text>
+<rect x="1495.8" y="250" width="52.2" height="22" rx="11" fill="#BAF91A"/>
+<text x="1521.9" y="265" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="11.5" font-weight="600" fill="#101312" text-anchor="middle" xml:space="preserve">× 0.35</text>
+<text x="1140" y="268" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">field sits where the table&#x27;s data lives → 1.0</text>
+<text x="1140" y="288" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">  (rooms[].* → room_type, offer.* → offer)</text>
+<text x="1140" y="308" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">same record kind, elsewhere → 0.4</text>
+<path d="M960,335 L985,335 L985,286.0 L1008,286.0" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1010" y="346" width="550" height="96" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
+<text x="1026" y="374" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Type</text>
+<rect x="1495.8" y="358" width="52.2" height="22" rx="11" fill="#BAF91A"/>
+<text x="1521.9" y="373" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="11.5" font-weight="600" fill="#101312" text-anchor="middle" xml:space="preserve">× 0.15</text>
+<text x="1140" y="376" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">fits the column → 1.0</text>
+<text x="1140" y="396" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">only nulls in the sample → 0.7</text>
+<text x="1140" y="416" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">mismatch → 0.3, and a &#x27;convert&#x27; note</text>
+<path d="M960,335 L985,335 L985,394.0 L1008,394.0" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1010" y="454" width="550" height="96" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
+<text x="1026" y="482" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Values</text>
+<rect x="1495.8" y="466" width="52.2" height="22" rx="11" fill="#BAF91A"/>
+<text x="1521.9" y="481" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="11.5" font-weight="600" fill="#101312" text-anchor="middle" xml:space="preserve">+ 0.04</text>
+<text x="1140" y="484" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">example values look like the column</text>
+<text x="1140" y="504" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">  kind = &quot;delete&quot; → deleted</text>
+<text x="1140" y="524" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">  (breaks ties between equal names)</text>
+<path d="M960,335 L985,335 L985,502.0 L1008,502.0" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1010" y="600" width="550" height="150" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.6"/>
+<text x="1026" y="628" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">4  Score</text>
+<text x="1026" y="652" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">score = 0.50·name + 0.35·context + 0.15·type (+0.04)</text>
+<text x="1026" y="672" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">the 5 best fields per TBO column are kept:</text>
+<text x="1026" y="692" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">they are the &#x27;Best matches&#x27; when you click a column</text>
+<path d="M1285,550 L1285,598" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="40" y="600" width="920" height="250" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
+<text x="56" y="628" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">5  Decide: best scores first, one pass</text>
+<text x="56" y="652" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">a link is made automatically only when it is safe; everything else waits for a person</text>
+<rect x="60" y="672" width="880" height="34" rx="10" fill="#BAF91A" stroke="#101312" stroke-width="1"/>
+<text x="76" y="694" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">score ≥ 0.70 and context 1.0</text>
+<text x="370" y="694" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">auto-link</text>
+<rect x="60" y="714" width="880" height="34" rx="10" fill="#BAF91A" stroke="#101312" stroke-width="1"/>
+<text x="76" y="736" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">score ≥ 0.90</text>
+<text x="370" y="736" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">auto-link, even if off-context or the field is already used in that table</text>
+<rect x="60" y="756" width="880" height="34" rx="10" fill="#E2FF99" stroke="#101312" stroke-width="1"/>
+<text x="76" y="778" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">field already used in that table</text>
+<text x="370" y="778" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">only for a designed double use: availability → available + rooms_left</text>
+<rect x="60" y="798" width="880" height="34" rx="10" fill="#F3F4F1" stroke="#101312" stroke-width="1"/>
+<text x="76" y="820" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" font-weight="650" fill="#5C615E" text-anchor="start" xml:space="preserve">anything else</text>
+<text x="370" y="820" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">left empty: shown with its best matches, a person links it</text>
+<path d="M1008,675 L962,675" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="40" y="900" width="560" height="170" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
+<text x="56" y="928" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">6  Flag what needs converting</text>
+<text x="56" y="952" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">known pairs carry a rule, e.g.</text>
+<text x="56" y="972" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">rate:offer.price → offer.total_inr</text>
+<text x="56" y="992" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">  to INR, whole stay, taxes in</text>
+<text x="56" y="1012" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">amenities[] → amenity: &#x27;AC&#x27; → &#x27;Air conditioning&#x27;</text>
+<text x="56" y="1032" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">type mismatches and wrong-kind links too</text>
+<rect x="640" y="900" width="440" height="170" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.6"/>
+<text x="656" y="928" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">7  A person reviews</text>
+<text x="656" y="952" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">auto links show their score (auto · 95%)</text>
+<text x="656" y="972" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">click a column, pick a field, or drag</text>
+<text x="656" y="992" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">a field onto a column (manual)</text>
+<text x="656" y="1012" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">× unlinks; Auto-map refills empty ones</text>
+<rect x="1120" y="900" width="440" height="170" rx="14" fill="#101312" stroke="#101312" stroke-width="1.6"/>
+<text x="1136" y="928" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#BAF91A" text-anchor="start" xml:space="preserve">Saved: supplier.mapping</text>
+<text x="1136" y="952" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">{links: [{tbo: &#x27;hotel.name&#x27;,</text>
+<text x="1136" y="972" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">  src: &#x27;upsert:hotel.name&#x27;,</text>
+<text x="1136" y="992" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">  how: &#x27;auto&#x27;, score: 1.0, note}]}</text>
+<text x="1136" y="1012" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">read later by the sync worker</text>
+<path d="M300,850 L300,898" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M600,985 L638,985" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M1080,985 L1118,985" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="40" y="1100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Measured on supplier 2 (46 fields): 34 of 37 open TBO columns auto-linked; the 3 left empty (hotel.chain, hotel.locality, photo.kind) are not sent by the supplier.</text></svg>

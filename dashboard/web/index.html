@@ -208,6 +208,67 @@ pre.json{background:#F4F6F5;border-radius:12px;padding:10px;font-size:11px;max-h
 .modal .merr{margin-top:16px} .modal .merr:empty{display:none}
 .modal .mbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
 .btn.red{background:#E5484D;color:#fff} .btn.red:hover{background:#d63c41}
+.back{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:11px 20px 11px 14px;margin:0 0 18px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;transition:.15s}
+.back .ar{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--lime);display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+.back .ar .i{width:16px;height:16px} .back:hover{border-color:var(--ink);box-shadow:0 6px 18px rgba(16,19,18,.12)} .back:hover .ar{transform:translateX(-3px)}
+.btn .i{width:15px;height:15px;vertical-align:-3px} .btn.sm{padding:5px 10px;font-size:12px}
+.mapbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.srcs{display:flex;gap:8px;flex-wrap:wrap}
+.src{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:8px 13px;background:#F3F5F4;font-size:12.5px;font-weight:500}
+.src .i{width:14px;height:14px;color:var(--violet)} .src b{font-weight:600} .src.bad{background:#FFE9E9;color:#b3261e} .src.bad .i{color:#b3261e}
+.mprog{display:flex;align-items:center;gap:10px;font-size:13px;color:#3a403e} .mprog b{font-family:var(--display);font-size:17px;color:var(--ink)}
+.mprog .t{width:120px;height:8px;border-radius:99px;background:#EEF0F2;overflow:hidden} .mprog .f{display:block;height:100%;background:var(--lime);border-radius:99px}
+.mtip{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 16px;margin-bottom:16px;font-size:13.5px;color:#3a403e;background:var(--white)}
+.mtip .i{width:18px;height:18px;flex:none;color:var(--violet)} .mtip.lime{background:var(--lime-l)} .mtip.lime .i{color:var(--ink)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(380px,1fr);gap:16px;align-items:start}
+.mside{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 4px 10px}
+.mside .dotl{width:8px;height:8px;border-radius:50%;background:var(--ink)} .mside.light{color:#E4E7E6;margin:0 2px 12px} .mside.light .dotl{background:var(--lime)}
+.mtable{background:var(--white);border-radius:22px;padding:6px 8px 8px;margin-bottom:14px}
+.mth{display:flex;align-items:center;gap:10px;padding:10px 10px 8px}
+.mth .tn{font-family:var(--mono);font-weight:600;font-size:13px;background:var(--ink);color:var(--lime);border-radius:8px;padding:4px 9px}
+.mrow{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;align-items:center;padding:7px 10px;border-radius:14px;border:1.5px solid transparent;cursor:pointer;transition:background .12s,border-color .12s}
+.mrow:hover{background:#F6F7F6} .mrow.active{border-color:var(--ink);background:var(--lime-l)}
+.mrow.over{border:1.5px dashed var(--violet);background:rgba(135,109,255,.08)} .mrow.hl,.mrow.flash{background:rgba(135,109,255,.12)}
+.mrow.locked{cursor:default;opacity:.5} .mrow.locked:hover{background:none}
+.mcol{display:flex;align-items:center;gap:8px;min-width:0} .cn{font-family:var(--mono);font-size:13px;font-weight:600}
+.ty{font-family:var(--mono);font-size:10.5px;color:var(--muted);background:#F1F3F2;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.req{font-size:10.5px;font-weight:600;color:#b3261e}
+.mslot{display:flex;align-items:center;gap:8px;min-width:0;min-height:34px}
+.drop{flex:1;border:1.5px dashed #D5D9D7;border-radius:10px;padding:7px 11px;font-size:12px;color:#9aa09e}
+.mrow.active .drop{border-color:var(--ink);color:var(--ink);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;background:#F1EEFF;color:var(--ink);border-radius:10px;padding:6px 10px;font-family:var(--mono);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill .g{font-family:var(--body);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5a41d9}
+.conf{font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap} .conf.hi{background:var(--lime);color:var(--ink)}
+.conf.mid{background:#FFF1D6;color:#8a5a00} .conf.man{background:var(--ink);color:#fff}
+.conv{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;background:#FFF1D6;color:#8a5a00;white-space:nowrap;cursor:help}
+.conv .i{width:12px;height:12px}
+.iconbtn.sm{width:28px;height:28px} .iconbtn.sm .i{width:14px;height:14px}
+.spanel{position:sticky;top:18px;max-height:calc(100vh - 36px);display:flex;flex-direction:column;background:var(--ink);color:#fff;border-radius:24px;padding:16px 14px 10px;overflow:hidden}
+.ssearch{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:0 12px}
+.ssearch .i{width:15px;height:15px;color:#8d9391;flex:none}
+.ssearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:13px;padding:10px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.seg button{border:1px solid rgba(255,255,255,.16);background:transparent;color:#cfd3d1;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.seg button.on{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.seg.light{margin:0} .seg.light button{border-color:var(--line);color:#3a403e} .seg.light button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick{background:rgba(186,249,26,.1);border:1px solid rgba(186,249,26,.35);border-radius:16px;padding:12px;margin-bottom:10px;font-size:13px}
+.btn.ghostd{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff}
+.cand{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;cursor:pointer;font-size:12px}
+.cand:hover{background:rgba(255,255,255,.08)} .cand .pill{background:rgba(255,255,255,.1);color:#fff} .cand .pill .g{color:var(--lime)}
+.cand .bar{width:54px;height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;flex:none} .cand .bar i{display:block;height:100%;background:var(--lime)}
+.cand .mono{width:34px;text-align:right;color:#cfd3d1}
+.slist{flex:1;overflow:auto;margin:0 -6px;padding:0 6px 6px}
+.sgh{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;gap:8px;background:var(--ink);padding:10px 6px 6px}
+.sgh b{font-family:var(--mono);font-size:13px;color:var(--lime)} .sgh span{font-size:12px;color:#8d9391}
+.sfield{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:7px 8px;border-radius:10px;border:1px solid transparent;cursor:grab}
+.sfield:hover{background:rgba(255,255,255,.06)} .sfield.pickable{cursor:pointer} .sfield.pickable:hover{border-color:rgba(186,249,26,.5)}
+.sfield.hl{background:rgba(186,249,26,.14);border-color:rgba(186,249,26,.45)}
+.sfield .fname{display:flex;align-items:center;gap:7px;min-width:0;font-family:var(--mono);font-size:12.5px;color:#fff}
+.sfield.obj .fname{color:#B6BBB9} .sfield .ty{background:rgba(255,255,255,.08);color:#B6BBB9}
+.sfield .ex{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:#8d9391;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd{display:flex;gap:3px} .fd i{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:5px;padding:2px 5px;background:rgba(255,255,255,.08);color:#B6BBB9}
+.usedc{font-family:var(--body);font-size:10.5px;font-weight:700;color:var(--ink);background:var(--lime);border-radius:999px;padding:1px 7px}
+@media(max-width:1100px){.mapgrid{grid-template-columns:1fr}.spanel{position:static;max-height:70vh}.mrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -306,20 +367,24 @@ async function refreshConn() {
     ? `<b>${esc(conn.label)}</b><br><span class="mono">${esc(conn.host)}:${conn.port}/${esc(conn.database)}</span><br>schema <span class="mono">${esc(conn.schema)}</span>`
     : "Not connected";
 }
-function go(p) { page = p; history.replaceState(null, "", "#" + p); document.querySelectorAll(".nav").forEach(n => n.classList.toggle("on", n.dataset.p === p)); show(p); }
+function go(p) { page = p; history.replaceState(null, "", "#" + p); const base = p.startsWith("map/") ? "suppliers" : p;
+  document.querySelectorAll(".nav").forEach(n => n.classList.toggle("on", n.dataset.p === base)); window.scrollTo(0, 0); show(p); }
 document.querySelectorAll(".nav").forEach(n => n.onclick = () => go(n.dataset.p));
 
 async function show(p) {
   await refreshConn();
   if (p === "settings") return settings();
   if (!conn.connected) { V.innerHTML = head(p) + blank(); return; }
-  V.innerHTML = head(p) + `<div class="empty">Loading…</div>`;
-  try { await ({overview, hotels, suppliers, tables, sql: sqlPage})[p](); } catch (e) { V.innerHTML = head(p) + err(e); }
+  if (!p.startsWith("map/")) V.innerHTML = head(p) + `<div class="empty">Loading…</div>`;
+  try { if (p.startsWith("map/")) await mapPage(decodeURIComponent(p.slice(4)));
+        else await ({overview, hotels, suppliers, tables, sql: sqlPage})[p](); }
+  catch (e) { V.innerHTML = head(p) + err(e); }
 }
 const TITLES = {overview: ["Overview", "What is in the connected database."], hotels: ["Hotels", "TBO's hotels with their rooms, photos and amenities."],
   suppliers: ["Suppliers", "Where TBO reads hotel data from, and how far it has read each one."], tables: ["Tables", "Browse every table in the schema."],
   sql: ["SQL console", "Read-only queries against the connected schema."], settings: ["Settings", "Connect the database this console reads."]};
-const head = p => `<h1 class="title">${TITLES[p][0]}</h1><p class="subtitle">${TITLES[p][1]}</p>`;
+TITLES.map = ["Schema mapping", "Match the fields a supplier sends to TBO's tables."];
+const head = p => { const t = TITLES[p] || TITLES[p.split("/")[0]] || TITLES.overview; return `<h1 class="title">${t[0]}</h1><p class="subtitle">${t[1]}</p>`; };
 
 // ---------------------------------------------------------------- overview
 async function overview() {
@@ -421,6 +486,7 @@ async function suppliers() {
   el("sup-toggle").onclick = () => open(supForm ? null : {mode: "add"});
   if (el("sup-first")) el("sup-first").onclick = () => open({mode: "add"});
   if (supForm) wireSupForm();
+  V.querySelectorAll("[data-map]").forEach(b => b.onclick = () => go("map/" + b.dataset.map));
   V.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { open({mode: "edit", code: b.dataset.ed}); window.scrollTo({top: 0, behavior: "smooth"}); });
   V.querySelectorAll("[data-en]").forEach(b => b.onclick = async () => {
     try { await post("/api/suppliers/" + encodeURIComponent(b.dataset.en), {enabled: b.dataset.v === "1"}, "PATCH"); show("suppliers"); }
@@ -452,7 +518,8 @@ function supCard(s) {
     </div>
     <div class="sc-sync"><span>${s.position == null ? "Not read by TBO yet" : `TBO has read up to <b class="mono">${num(s.position)}</b>`}${s.mode ? ` via ${esc(s.mode)}` : ""}${L.ok && L.position != null ? ` · supplier is at <b class="mono">${num(L.position)}</b>` : ""}</span>
       ${s.last_error ? `<span class="chip" style="background:#FFE9E9;color:#b3261e">${esc(s.last_error)}</span>` : ""}</div>
-    <div class="row-btns"><button class="btn ghost" data-ed="${esc(s.code)}">Edit</button><button class="btn ghost" data-en="${esc(s.code)}" data-v="${s.enabled ? 0 : 1}">${s.enabled ? "Disable" : "Enable"}</button>
+    <div class="row-btns"><button class="btn ${s.mapped ? "ghost" : "lime"}" data-map="${esc(s.code)}">${ico("layers")} ${s.mapped ? `Mapping · ${s.mapped} fields` : "Map schema"}</button>
+      <button class="btn ghost" data-ed="${esc(s.code)}">Edit</button><button class="btn ghost" data-en="${esc(s.code)}" data-v="${s.enabled ? 0 : 1}">${s.enabled ? "Disable" : "Enable"}</button>
       <span class="spacer"></span><button class="btn ghost danger" data-rm="${esc(s.code)}">Remove</button></div></div>`;
 }
 function supFormHtml() {
@@ -571,13 +638,177 @@ function wireSupForm() {
     const body = {name: SF.name.trim(), feeds: SF.feeds.map(f => ({kind: f.kind, url: f.url.trim()})), force: el("f-force").checked};
     el("f-add").disabled = true; m.className = "msg"; 
     try {
-      if (edit) await post("/api/suppliers/" + encodeURIComponent(supForm.code), body, "PATCH");
-      else await post("/api/suppliers", {...body, code: SF.code.trim()});
-      supForm = null; SF = null; show("suppliers");
+      const code = edit ? supForm.code : SF.code.trim();
+      if (edit) await post("/api/suppliers/" + encodeURIComponent(code), body, "PATCH");
+      else await post("/api/suppliers", {...body, code});
+      supForm = null; SF = null;
+      if (edit) show("suppliers"); else go("map/" + code);           // a new supplier goes straight to mapping its schema
     } catch (e) { fail(e.message); el("f-add").disabled = false; }
   };
   render();
 }
+
+// ---------------------------------------------------------------- schema mapping (hidden page: #map/<code>)
+// Left: TBO's tables and columns. Right: every field found in real records from the supplier's feeds.
+// Link them by clicking a TBO field then a supplier field, or by dragging a supplier field onto a TBO field.
+let MP = null;
+const KIND_ABOUT = {upsert: "a hotel, with its rooms, photos and amenities", rate: "a price or availability change for one room",
+  delete: "a hotel taken off sale"};
+const splitId = id => { const i = id.indexOf(":"); return [id.slice(0, i), id.slice(i + 1)]; };
+const fLabel = p => p === "$" ? "whole record" : p.slice(p.lastIndexOf(".") + 1);
+const srcPill = id => { const [g, p] = splitId(id); return `<span class="pill" title="${esc(g + " › " + p)}"><span class="g">${esc(g)}</span>${esc(p === "$" ? "whole record" : p)}</span>`; };
+const SHORT_T = {"timestamp with time zone": "timestamptz", "double precision": "float8", "character varying": "varchar"};
+const NUMT = ["integer", "bigint", "smallint", "real", "double precision", "numeric"];
+function typeNote(coltype, ftypes) {
+  const ft = ftypes.filter(t => t !== "null");
+  if (!ft.length) return "No values in the sample to check the type against";
+  const ok = coltype === "jsonb" ? ft.some(t => t === "object" || t === "array") : NUMT.includes(coltype) ? ft.every(t => t === "number")
+    : coltype === "boolean" ? ft.every(t => t === "bool") : ft.every(t => t === "string");
+  return ok ? null : `Convert ${ft.join("/")} to ${coltype}`;
+}
+
+async function mapPage(code) {
+  V.innerHTML = `<button class="back" onclick="go('suppliers')"><span class="ar">${ico("left")}</span>Back to suppliers</button>${head("map")}
+    <div class="blank"><div class="big"><span class="spin" style="width:26px;height:26px;border-width:3px"></span></div>
+    <h2>Reading sample records</h2><p>Fetching real records from ${esc(code)}'s feeds and TBO's tables…</p></div>`;
+  const d = await api(`/api/suppliers/${encodeURIComponent(code)}/schema`);
+  const saved = d.saved && Array.isArray(d.saved.links) ? d.saved : null;
+  MP = {code, d, F: Object.fromEntries(d.fields.map(f => [f.id, f])),
+    cols: Object.fromEntries(d.tbo.flatMap(t => t.columns.map(c => [t.table + "." + c.name, c]))),
+    links: new Map((saved ? saved.links : d.suggested).map(l => [l.tbo, l])),
+    saved_at: saved && saved.saved_at, dirty: !saved, fresh: !saved, active: null, q: "", group: "all",
+    sg: Object.keys(d.groups)[0], sf: null};
+  renderMap();
+}
+
+function setLink(key, src, how = "manual") {
+  const c = (MP.d.candidates[key] || []).find(x => x.src === src), f = MP.F[src];
+  const t = MP.d.tbo.find(t => t.table === key.split(".")[0]), kinds = (t && t.kinds) || [];
+  const note = kinds.length && !kinds.includes(f.group)                    // e.g. a price field into the hotel table
+    ? `Comes from ${f.group} records, but ${t.table} is filled from ${kinds.join(" / ")} records`
+    : c ? c.note : typeNote(MP.cols[key].type, f.types);
+  MP.links.set(key, {tbo: key, src, how, score: c ? c.score : null, note});
+  MP.dirty = true; MP.active = null; renderMap();
+}
+
+function renderMap() {
+  const {d, links} = MP, sup = d.supplier;
+  const open = d.tbo.flatMap(t => t.columns.filter(c => !c.locked).map(c => t.table + "." + c.name));
+  const nMap = open.filter(k => links.has(k)).length, nConv = [...links.values()].filter(l => l.note).length;
+  const used = {}; links.forEach(l => used[l.src] = (used[l.src] || 0) + 1);
+  const keep = (V.querySelector(".slist") || {}).scrollTop || 0;
+  const pct = open.length ? Math.round(100 * nMap / open.length) : 0;
+
+  const row = (t, c) => {
+    const key = t.table + "." + c.name, l = links.get(key);
+    const slot = c.locked ? `<span class="note">set by TBO</span>`
+      : l ? `${srcPill(l.src)}${l.how === "auto" ? `<span class="conf ${l.score >= 0.9 ? "hi" : "mid"}" title="Suggested by the matcher">auto · ${Math.round(100 * l.score)}%</span>`
+              : `<span class="conf man">manual</span>`}${l.note ? `<span class="conv" title="${esc(l.note)}">${ico("alert")}convert</span>` : ""}
+            <span class="spacer"></span><button class="iconbtn sm" data-unl="${esc(key)}" title="Unlink">${ico("x")}</button>`
+      : `<span class="drop">${MP.active === key ? "Now pick a supplier field on the right" : "Drop a supplier field here, or click to pick"}</span>`;
+    return `<div class="mrow ${c.locked ? "locked" : ""} ${l ? "linked" : ""} ${MP.active === key ? "active" : ""}" data-t="${esc(key)}" ${l ? `data-src="${esc(l.src)}"` : ""}>
+      <div class="mcol"><span class="cn">${esc(c.name)}</span><span class="ty" title="${esc(c.type)}">${esc(SHORT_T[c.type] || c.type)}</span>${!c.nullable && !c.locked ? `<span class="req" title="TBO requires a value">required</span>` : ""}</div>
+      <div class="mslot">${slot}</div></div>`;
+  };
+  const tables = d.tbo.map(t => { const o = t.columns.filter(c => !c.locked), m = o.filter(c => links.has(t.table + "." + c.name)).length;
+    return `<div class="mtable"><div class="mth"><span class="tn">${esc(t.table)}</span><span class="note">${esc(t.about)}</span><span class="spacer"></span>
+      <span class="chip ${m === o.length ? "lime" : ""}">${m} / ${o.length}</span></div>${t.columns.map(c => row(t, c)).join("")}</div>`; }).join("");
+
+  const q = MP.q.toLowerCase();
+  const fields = d.fields.filter(f => (MP.group === "all" || f.group === MP.group) && (!q || f.path.toLowerCase().includes(q)));
+  const groups = [...new Set(fields.map(f => f.group))];
+  const sfield = f => `<div class="sfield ${f.types[0] === "object" ? "obj" : ""} ${MP.active ? "pickable" : ""}" draggable="true" data-f="${esc(f.id)}"
+      style="padding-left:${8 + Math.max(0, f.depth - 1) * 16}px" title="${esc(f.group + " › " + f.path)}">
+      <span class="fname">${esc(fLabel(f.path))}<span class="ty">${esc(f.types.join(" | "))}</span>${used[f.id] ? `<span class="usedc" title="Linked to ${used[f.id]} TBO field(s)">→ ${used[f.id]}</span>` : ""}</span>
+      <span class="fd">${f.feeds.map(k => `<i title="${esc(KINDS[k].label)}">${k}</i>`).join("")}</span>
+      ${f.examples.length ? `<span class="ex">${f.examples.map(e => esc(JSON.stringify(e))).join("  ·  ")}</span>` : ""}</div>`;
+  const list = groups.map(g => `<div class="sgh"><b>${esc(g)}</b><span>${esc(KIND_ABOUT[g] || "record")} · ${num(d.groups[g].records)} in sample</span></div>
+      ${fields.filter(f => f.group === g).map(sfield).join("")}`).join("") || `<div class="note" style="padding:20px;color:#9aa09e">No field matches “${esc(MP.q)}”.</div>`;
+
+  const ak = MP.active, cands = ak ? (d.candidates[ak] || []) : [];
+  const pick = ak ? `<div class="pick"><div class="row-btns" style="margin-bottom:6px"><span>Pick a field for <b class="mono" style="color:var(--lime)">${esc(ak)}</b></span>
+      <span class="spacer"></span><button class="btn sm ghostd" id="m-cancel">Esc</button></div>
+      ${cands.length ? `<div class="note" style="color:#9aa09e;margin:2px 0 4px">Best matches</div>` + cands.map(c => `<div class="cand" data-c="${esc(c.src)}">${srcPill(c.src)}<span class="spacer"></span>
+        ${c.note ? `<span class="conv" title="${esc(c.note)}">${ico("alert")}</span>` : ""}<span class="bar"><i style="width:${Math.round(100 * c.score)}%"></i></span><span class="mono">${Math.round(100 * c.score)}%</span></div>`).join("")
+        : `<div class="note" style="color:#9aa09e">No likely match. Pick any field below.</div>`}</div>` : "";
+
+  const sel = MP.d.examples[MP.sg] || {}, feedsHere = Object.keys(sel), sf = feedsHere.includes(MP.sf) ? MP.sf : feedsHere[0];
+  V.innerHTML = `<button class="back" onclick="go('suppliers')"><span class="ar">${ico("left")}</span>Back to suppliers</button>
+    <h1 class="title">Schema mapping</h1>
+    <p class="subtitle">Match what <b>${esc(sup.name)}</b> (${esc(sup.code)}) sends to TBO's tables: TBO's fields on the left, the supplier's on the right.</p>
+    <div class="card mapbar">
+      <div class="srcs">${d.feeds.map(f => `<span class="src ${f.ok ? "" : "bad"}" title="${esc(f.ok ? f.url : f.error)}">${ico(KINDS[f.kind].icon)}${KINDS[f.kind].label}
+        <b>${f.ok ? num(f.records) + " records" : "no answer"}</b></span>`).join("")}</div>
+      <span class="spacer"></span>
+      <div class="mprog"><span><b>${nMap}</b> of ${open.length} TBO fields mapped</span><span class="t"><span class="f" style="width:${pct}%"></span></span>
+        ${nConv ? `<span class="conv">${ico("alert")}${nConv} need conversion</span>` : ""}</div>
+      <div class="row-btns"><button class="btn ghost" id="m-auto" title="Fill empty TBO fields with the matcher's suggestions">Auto-map</button>
+        <button class="btn ghost" id="m-clear">Clear</button>
+        <button class="btn ${MP.dirty ? "dark" : "ghost"}" id="m-save">${MP.dirty ? "Save mapping" : ico("check") + " Saved"}</button></div>
+    </div>
+    ${MP.fresh ? `<div class="mtip lime">${ico("bolt")}<span><b>Auto-mapped ${nMap} of ${open.length} fields</b> from ${num(d.fields.length)} fields seen in real records. Check the ones marked <i>convert</i>, link what is missing, then save.</span></div>`
+      : `<div class="mtip">${ico("link")}<span>Click a TBO field, then a supplier field. Or drag a supplier field onto a TBO field.${MP.saved_at ? ` Last saved ${esc(new Date(MP.saved_at).toLocaleString())}.` : ""}</span></div>`}
+    <div class="mapgrid">
+      <div><div class="mside"><span class="dotl"></span>TBO</div>${tables}</div>
+      <div class="spanel"><div class="mside light"><span class="dotl"></span>${esc(sup.name)}<span class="spacer"></span><span class="note" style="color:#9aa09e">${num(d.fields.length)} fields</span></div>
+        <div class="ssearch">${ico("eye")}<input id="m-q" placeholder="Search fields, e.g. price" value="${esc(MP.q)}" spellcheck="false"></div>
+        <div class="seg">${["all", ...Object.keys(d.groups)].map(g => `<button data-g="${g}" class="${MP.group === g ? "on" : ""}">${g}</button>`).join("")}</div>
+        ${pick}<div class="slist">${list}</div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3 class="wire">Sample records <span class="sm">as the supplier sent them</span></h3>
+      <div class="row-btns" style="margin-bottom:10px"><div class="seg light">${Object.keys(d.examples).map(g => `<button data-sg="${g}" class="${MP.sg === g ? "on" : ""}">${g}</button>`).join("")}</div>
+        <span class="spacer"></span><div class="seg light">${feedsHere.map(k => `<button data-sf="${k}" class="${sf === k ? "on" : ""}">${KINDS[k].label}</button>`).join("")}</div></div>
+      <pre class="json" style="max-height:380px">${esc(JSON.stringify(sel[sf] || {}, null, 2))}</pre></div>`;
+
+  const S = V.querySelector(".slist"); S.scrollTop = keep;
+  const rows = () => V.querySelectorAll(".mrow"), sfs = () => V.querySelectorAll(".sfield");
+  rows().forEach(r => {
+    const key = r.dataset.t;
+    if (!r.classList.contains("locked")) {
+      r.onclick = e => { if (e.target.closest("[data-unl]")) return; MP.active = MP.active === key ? null : key; renderMap(); };
+      r.ondragover = e => { e.preventDefault(); r.classList.add("over"); };
+      r.ondragleave = () => r.classList.remove("over");
+      r.ondrop = e => { e.preventDefault(); const src = e.dataTransfer.getData("text/plain"); if (MP.F[src]) setLink(key, src); };
+    }
+    if (r.dataset.src) {
+      r.onmouseenter = () => sfs().forEach(s => s.classList.toggle("hl", s.dataset.f === r.dataset.src));
+      r.onmouseleave = () => sfs().forEach(s => s.classList.remove("hl"));
+    }
+  });
+  V.querySelectorAll("[data-unl]").forEach(b => b.onclick = () => { MP.links.delete(b.dataset.unl); MP.dirty = true; renderMap(); });
+  sfs().forEach(s => {
+    const id = s.dataset.f;
+    s.ondragstart = e => { e.dataTransfer.setData("text/plain", id); e.dataTransfer.effectAllowed = "link"; };
+    s.onmouseenter = () => rows().forEach(r => r.classList.toggle("hl", r.dataset.src === id));
+    s.onmouseleave = () => rows().forEach(r => r.classList.remove("hl"));
+    s.onclick = () => {
+      if (MP.active) return setLink(MP.active, id);
+      const r = [...rows()].find(r => r.dataset.src === id);
+      if (r) { r.scrollIntoView({behavior: "smooth", block: "center"}); r.classList.add("flash"); setTimeout(() => r.classList.remove("flash"), 1200); }
+    };
+  });
+  V.querySelectorAll("[data-c]").forEach(c => c.onclick = () => setLink(MP.active, c.dataset.c));
+  const qi = el("m-q");
+  qi.oninput = () => { MP.q = qi.value; const pos = qi.selectionStart; renderMap(); const n = el("m-q"); n.focus(); n.setSelectionRange(pos, pos); };
+  V.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { MP.group = b.dataset.g; renderMap(); });
+  V.querySelectorAll("[data-sg]").forEach(b => b.onclick = () => { MP.sg = b.dataset.sg; renderMap(); });
+  V.querySelectorAll("[data-sf]").forEach(b => b.onclick = () => { MP.sf = b.dataset.sf; renderMap(); });
+  if (el("m-cancel")) el("m-cancel").onclick = () => { MP.active = null; renderMap(); };
+  el("m-auto").onclick = () => { let n = 0; d.suggested.forEach(l => { if (!MP.links.has(l.tbo)) { MP.links.set(l.tbo, l); n++; } });
+    if (n) { MP.dirty = true; renderMap(); } else notice("Nothing to add", "Every field the matcher is sure about is already linked. Link the rest by hand."); };
+  el("m-clear").onclick = async () => {
+    if (!MP.links.size) return;
+    if (await dialog({title: "Clear every link?", icon: "trash", ok: "Clear links",
+        body: `All ${MP.links.size} links on this page are removed. Nothing is saved until you press <b>Save mapping</b>.`})) {
+      MP.links.clear(); MP.dirty = true; MP.fresh = false; renderMap(); } };
+  el("m-save").onclick = async () => {
+    if (!MP.dirty) return;
+    try { const r = await post(`/api/suppliers/${encodeURIComponent(MP.code)}/mapping`, {links: [...MP.links.values()]}, "PUT");
+      MP.dirty = false; MP.fresh = false; MP.saved_at = r.saved_at; renderMap(); }
+    catch (e) { notice("Could not save the mapping", e.message); }
+  };
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && MP && MP.active && page.startsWith("map/") && !document.getElementById("modal").classList.contains("on")) { MP.active = null; renderMap(); } });
 
 // ---------------------------------------------------------------- tables
 let curTable = null, tOff = 0;
@@ -627,7 +858,7 @@ const ICO = {
   eye: "<path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>",
   db: "<ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5'/><path d='M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/>",
   check: "<path d='M5 12l5 5 9-10'/>", x: "<path d='M6 6l12 12M18 6L6 18'/>",
-  bolt: "<path d='M13 2L4 14h7l-1 8 9-12h-7z'/>",
+  bolt: "<path d='M13 2L4 14h7l-1 8 9-12h-7z'/>", left: "<path d='M19 12H5'/><path d='M11 6l-6 6 6 6'/>",
   trash: "<path d='M3 6h18'/><path d='M8 6V4h8v2'/><path d='M6 6l1 14h10l1-14'/><path d='M10 11v5M14 11v5'/>",
   alert: "<path d='M12 3l10 18H2z'/><path d='M12 10v4M12 17.5v.5'/>",
   unplug: "<path d='M9 2v4M15 2v4'/><path d='M6 6h12v4a6 6 0 0 1-12 0z'/><path d='M12 16v6'/><path d='M3 3l18 18'/>"};
@@ -693,7 +924,7 @@ function settings(result) {
     if (done) { await refreshConn(); settings(); } };
 }
 
-go(TITLES[location.hash.slice(1)] ? location.hash.slice(1) : "overview");
+{ const h = decodeURIComponent(location.hash.slice(1)); go(TITLES[h] || h.startsWith("map/") ? h : "overview"); }
 </script>
 </body>
 </html>

@@ -12,6 +12,7 @@ Merging hotel data from several suppliers into one master database (TBO VoyageHa
 | [plan2](docs/architecture/plan2.png) | Kafka event log + Spark matcher (10 s micro-batches) |
 | [plan3](docs/architecture/plan3.png) | Kafka event log + Rust matcher (continuous, 100 ms batches) |
 | [matching](docs/architecture/matching.png) | The matching algorithm all three plans share: normalise → block → 12 features → random forest → two thresholds → resolve → rooms → offers → enrichment |
+| [schema_mapping](docs/architecture/schema_mapping.png) | How the dashboard's Auto-map links supplier fields to TBO columns: sample real records → score name, context, type and values → link only when safe → flag conversions → a person reviews → `supplier.mapping` |
 
 Scenarios: **A** bulk merge of a supplier's full dump · **B** batch of changes · **C** event stream · **D** queries from the UI.
 

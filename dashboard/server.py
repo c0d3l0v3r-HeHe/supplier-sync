@@ -23,6 +23,8 @@ the password is never sent back to the browser.
   POST   /api/suppliers            register a supplier with its feeds (each must answer, unless force is set)
   PATCH  /api/suppliers/<code>     enable or disable, rename, or replace its feeds
   DELETE /api/suppliers/<code>     remove (refused while TBO holds listings from it)
+  GET    /api/suppliers/<code>/schema   sample its feeds; its fields, TBO's columns, suggested mapping, saved mapping
+  PUT    /api/suppliers/<code>/mapping  save the mapping: {links: [{tbo: "table.column", src: "kind:path", ...}]}
   GET    /img/<file>               photo files, when Settings names a local photo folder
 """
 import argparse
@@ -484,6 +486,7 @@ async def list_suppliers(req):
         with connect(c) as conn:
             cols, rows = rows_out(conn.execute(
                 "SELECT s.code, s.name, s.base_url, s.enabled, COALESCE(to_jsonb(s) -> 'feeds', '[]') AS feeds, "
+                "jsonb_array_length(COALESCE(to_jsonb(s) -> 'mapping' -> 'links', '[]')) AS mapped, "
                 "st.mode, st.position, st.updated_at, st.last_error, "
                 "(SELECT count(*) FROM supplier_listing l WHERE l.supplier = s.code) AS listings, "
                 "(SELECT count(*) FROM supplier_listing l WHERE l.supplier = s.code AND l.tbo_hotel_id IS NOT NULL) AS matched "
@@ -610,6 +613,300 @@ async def delete_supplier(req):
     return web.json_response({"ok": True})
 
 
+# ------------------------------------------------------------------ API: schema mapping (prototype)
+# The supplier side is learned from real records: a sample of each feed is read and every JSON path in it is listed,
+# with its types, example values and the feeds it came from. The TBO side is read from information_schema.
+# suggest() is a first, explainable matcher: name similarity + known synonyms + where the field sits + type.
+MAP_TABLES = {"hotel": "TBO's hotels, the master record", "room_type": "Room types of a TBO hotel",
+              "photo": "Photos of a TBO hotel", "amenity": "Amenities of a TBO hotel",
+              "offer": "Prices and availability, per supplier room",
+              "supplier_listing": "Each supplier hotel as received", "supplier_room": "Each supplier room as received"}
+SET_BY_TBO = {"tbo_hotel_id", "tbo_room_id", "source", "created_at", "updated_at", "matched_at", "match_prob", "received_at"}
+# where a table's fields usually live in a supplier record: (record kind, parent path)
+CONTEXT = {"hotel": [("upsert", "hotel")], "room_type": [("upsert", "rooms[]")], "supplier_room": [("upsert", "rooms[]"), ("upsert", "")],
+           "photo": [("upsert", "photos[]")], "amenity": [("upsert", "amenities[]")],
+           "supplier_listing": [("upsert", ""), ("delete", "")], "offer": [("rate", ""), ("rate", "offer")]}
+SYNONYMS = [{"lat", "latitude"}, {"lon", "lng", "long", "longitude"}, {"phone", "tel", "telephone", "contact"},
+            {"stars", "star", "rating", "category", "starrating"}, {"name", "title", "hotelname"},
+            {"file", "url", "path", "image", "src"}, {"amenity", "amenities", "facility", "facilities"},
+            {"roomname", "name", "roomtype"}, {"totalinr", "price", "amount", "total"}, {"board", "meal", "mealplan"},
+            {"freecancelh", "cancellation", "cancel"}, {"payathotel", "payment", "pay"},
+            {"available", "availability"}, {"roomsleft", "availability", "inventory"},
+            {"maxoccupancy", "occupancy", "pax", "guests"}, {"sizem2", "size", "area"}, {"raw", "offer"},
+            {"data", "$"}, {"supplier", "suppliercode"}, {"deleted", "kind"}]
+NOTES = {("offer.total_inr", "price"): "Convert to INR and to the whole stay; add taxes when excluded (uses offer.currency, price_basis, taxes)",
+         ("offer.free_cancel_h", "cancellation"): "Read the hours out of the text, e.g. '72 hours before check-in' -> 72",
+         ("offer.pay_at_hotel", "payment"): "Text to yes / no, e.g. 'Pay at property' -> true",
+         ("offer.available", "availability"): "Text to yes / no, e.g. 'Available, 2 left' -> true",
+         ("offer.rooms_left", "availability"): "Read the number out of the text, e.g. 'Available, 2 left' -> 2",
+         ("offer.board", "board"): "Normalise to RO / BB / HB / FB / AI",
+         ("amenity.amenity", "amenities"): "Normalise names to TBO's list, e.g. 'AC' -> 'Air conditioning'",
+         ("supplier_listing.deleted", "kind"): "true when a delete record arrives for the listing",
+         ("room_type.room_name", "room_name"): "Rewrite to TBO's standard style, e.g. 'DLX KNG SV' -> 'Deluxe Room, 1 King Bed, Sea View'"}
+NUM_TYPES = {"integer", "bigint", "smallint", "real", "double precision", "numeric"}
+
+
+def _with_query(url, **kw):
+    p = urlsplit(url)
+    q = dict(parse_qsl(p.query))
+    for k, v in kw.items():
+        q.setdefault(k, str(v))
+    return urlunsplit(p._replace(query=urlencode(q)))
+
+
+async def sample_feed(kind, url, max_records=2500, seconds=6):
+    """Read real records from one feed: the start of the dump, the first batch, or the stream replayed from 0."""
+    recs = []
+    async with ClientSession(timeout=ClientTimeout(total=seconds + 4)) as s:
+        if kind == "db":
+            async with s.get(url) as r:
+                if r.status != 200:
+                    raise ValueError(f"answered HTTP {r.status}")
+                while len(recs) < max_records:
+                    line = await r.content.readline()
+                    if not line:
+                        break
+                    d = json.loads(line)
+                    if isinstance(d, dict) and d.get("type") not in ("header", "end"):
+                        recs.append(d)
+        elif kind == "batch":
+            async with s.get(_with_query(url, since=0, limit=1000)) as r:
+                if r.status != 200:
+                    raise ValueError(f"answered HTTP {r.status}")
+                recs = [e for e in (await r.json(content_type=None)).get("events", []) if isinstance(e, dict)]
+        else:
+            async with s.get(_with_query(url, since=0), headers={"Accept": "text/event-stream"}) as r:
+                if r.status != 200:
+                    raise ValueError(f"answered HTTP {r.status}")
+                end = time.monotonic() + seconds
+                while len(recs) < 1000 and time.monotonic() < end:
+                    try:
+                        line = await asyncio.wait_for(r.content.readline(), max(0.1, end - time.monotonic()))
+                    except asyncio.TimeoutError:
+                        break
+                    if not line:
+                        break
+                    if line.startswith(b"data:"):
+                        try:
+                            d = json.loads(line[5:])
+                        except json.JSONDecodeError:
+                            continue
+                        if isinstance(d, dict):
+                            recs.append(d)
+    return recs
+
+
+def _jtype(v):
+    return "null" if v is None else "bool" if isinstance(v, bool) else "number" if isinstance(v, (int, float)) \
+        else "string" if isinstance(v, str) else "object" if isinstance(v, dict) else "array"
+
+
+def learn_fields(samples):
+    """samples: {feed kind: [records]} -> fields {group:path -> stats}, groups, one example record per group and feed."""
+    fields, groups, examples = {}, {}, {}
+
+    def add(group, path, v, feed, depth):
+        f = fields.setdefault(f"{group}:{path}", dict(id=f"{group}:{path}", group=group, path=path, depth=depth,
+                                                      types=set(), examples=[], seen=0, nulls=0, feeds=set()))
+        t = _jtype(v)
+        f["seen"] += 1
+        f["feeds"].add(feed)
+        if t == "null":
+            f["nulls"] += 1
+        else:
+            f["types"].add(t)
+        if t in ("string", "number", "bool") and len(f["examples"]) < 4:
+            ex = v if not isinstance(v, str) else v[:70]
+            if ex not in f["examples"]:
+                f["examples"].append(ex)
+
+    def walk(group, v, path, feed, depth):
+        if isinstance(v, dict):
+            if path:
+                add(group, path, v, feed, depth)
+            for k, x in v.items():
+                walk(group, x, f"{path}.{k}" if path else k, feed, depth + 1)
+        elif isinstance(v, list):
+            items = v[:8]
+            if not items or not isinstance(items[0], dict):         # a list of plain values: one field, path[]
+                for x in items or [None]:
+                    add(group, path + "[]", x, feed, depth)
+            else:
+                add(group, path + "[]", {}, feed, depth)
+                for x in items:
+                    for k, y in x.items():
+                        walk(group, y, f"{path}[].{k}", feed, depth + 1)
+        else:
+            add(group, path, v, feed, depth)
+
+    for feed, recs in samples.items():
+        for r in recs:
+            g = str(r.get("kind") or r.get("type") or "record")
+            gi = groups.setdefault(g, dict(records=0, feeds={}))
+            gi["records"] += 1
+            gi["feeds"][feed] = gi["feeds"].get(feed, 0) + 1
+            examples.setdefault(g, {}).setdefault(feed, r)
+            add(g, "$", r, feed, 0)
+            walk(g, r, "", feed, 1)
+    pref = ["upsert", "rate", "delete"]
+    order = {g: i for i, g in enumerate(sorted(groups, key=lambda g: (pref.index(g) if g in pref else 9, -groups[g]["records"])))}
+    groups = {g: groups[g] for g in sorted(groups, key=order.get)}
+    out = sorted(fields.values(), key=lambda f: (order[f["group"]], f["path"] != "$", f["path"]))
+    for f in out:
+        f["types"], f["feeds"] = sorted(f["types"]) or ["null"], sorted(f["feeds"], key=list(FEED_KINDS).index)
+    return out, groups, examples
+
+
+def _norm(s):
+    return re.sub(r"[^a-z0-9$]", "", s.lower())
+
+
+def _leaf_parent(path):
+    if path == "$":
+        return "$", ""
+    if path.endswith("[]") and "." not in path.rsplit("[]", 1)[0].split("[]")[-1]:
+        base = path[:-2]
+        return base.split(".")[-1].split("[]")[-1] or base, path
+    head, _, leaf = path.rpartition(".")
+    return leaf, head
+
+
+def _name_score(col, leaf):
+    a, b = _norm(col), _norm(leaf)
+    if a == b:
+        return 1.0
+    if any(a in g and b in g for g in SYNONYMS):
+        return 0.9
+    from difflib import SequenceMatcher
+    return 0.8 * SequenceMatcher(None, a, b).ratio()
+
+
+def _type_ok(coltype, ftypes):
+    """True / False, or None when the sample held only nulls (nothing to judge by)."""
+    ft = set(ftypes) - {"null"}
+    if not ft:
+        return None
+    if coltype == "jsonb":
+        return bool(ft & {"object", "array"})
+    if coltype in NUM_TYPES:
+        return ft <= {"number"}
+    if coltype == "boolean":
+        return ft == {"bool"}
+    return ft <= {"string"}
+
+
+def suggest(tbo, fields):
+    """Score every TBO column against every supplier field; keep the five best per column.
+    Auto-link only fields that sit where the table's data lives (or are near-certain), and use a field once per table
+    unless the match is near-certain."""
+    cands, pool = {}, []
+    for t in tbo:
+        ctx = CONTEXT.get(t["table"], [])
+        for c in t["columns"]:
+            if c["locked"]:
+                continue
+            key, scored = f"{t['table']}.{c['name']}", []
+            for f in fields:
+                leaf, parent = _leaf_parent(f["path"])
+                ctx_s = 1.0 if (f["group"], parent) in ctx else 0.4 if any(f["group"] == g for g, _ in ctx) else 0.0
+                if ctx_s == 0:
+                    continue
+                name_s = _name_score(c["name"], leaf)
+                ok = _type_ok(c["type"], f["types"])
+                # values that look like the column (e.g. kind = "delete" for deleted) break ties between equal names
+                looks = any(isinstance(e, str) and len(_norm(e)) >= 4 and _norm(e)[:5] == _norm(c["name"])[:5] for e in f["examples"])
+                score = round(min(1.0, 0.5 * name_s + 0.35 * ctx_s + 0.15 * (1.0 if ok else 0.7 if ok is None else 0.3)
+                                  + (0.04 if looks else 0)), 3)
+                note = NOTES.get((key, leaf)) or ("No values in the sample to check the type against" if ok is None
+                                                 else None if ok else f"Convert {'/'.join(f['types'])} to {c['type']}")
+                scored.append(dict(src=f["id"], score=score, note=note, _ctx=ctx_s))
+            scored.sort(key=lambda x: -x["score"])
+            for x in scored[:5]:
+                pool.append((x["score"], key, t["table"], x))
+            cands[key] = [{k: v for k, v in x.items() if k != "_ctx"} for x in scored[:5]]
+    links, done, used = [], set(), set()
+    for score, key, table, x in sorted(pool, key=lambda p: -p[0]):
+        reuse_ok = score >= 0.9 or (key, _leaf_parent(x["src"].split(":", 1)[1])[0]) in NOTES   # designed double use
+        if key in done or score < 0.7 or (x["_ctx"] < 1 and score < 0.9) or ((table, x["src"]) in used and not reuse_ok):
+            continue
+        done.add(key)
+        used.add((table, x["src"]))
+        links.append(dict(tbo=key, how="auto", src=x["src"], score=score, note=x["note"]))
+    order = list(cands)
+    return cands, sorted(links, key=lambda l: order.index(l["tbo"]))
+
+
+def tbo_columns(c):
+    with connect(c) as conn:
+        rows = conn.execute(
+            "SELECT table_name, column_name, data_type, is_nullable FROM information_schema.columns "
+            "WHERE table_schema = %s AND table_name = ANY(%s) ORDER BY table_name, ordinal_position",
+            (c["schema"], list(MAP_TABLES))).fetchall()
+        mapping = conn.execute("SELECT COALESCE(to_jsonb(s) -> 'mapping', 'null') FROM supplier s WHERE code = %s",
+                               (c["_code"],)).fetchone()
+    by = {}
+    for t, col, typ, null in rows:
+        by.setdefault(t, []).append(dict(name=col, type=typ, nullable=null == "YES", locked=col in SET_BY_TBO))
+    return [dict(table=t, about=MAP_TABLES[t], columns=by[t], kinds=sorted({k for k, _ in CONTEXT.get(t, [])}))
+            for t in MAP_TABLES if t in by], (mapping[0] if mapping else None)
+
+
+async def supplier_schema(req):
+    c = need_conn(req)
+    code = req.match_info["code"]
+    sups = [s for s in json.loads((await list_suppliers_rows(c)).decode()) if s["code"] == code]
+    if not sups:
+        return jerr(404, "unknown supplier")
+    s = sups[0]
+    feeds = s["feeds"] or ([dict(kind=k, url=s["base_url"].rstrip("/") + "/" + k) for k in FEED_KINDS] if s["base_url"] else [])
+    res = await asyncio.gather(*(sample_feed(f["kind"], f["url"]) for f in feeds), return_exceptions=True)
+    samples, status = {}, []
+    for f, r in zip(feeds, res):
+        if isinstance(r, Exception):
+            msg = str(r) if isinstance(r, ValueError) else f"no answer ({why(r)})"
+            status.append(dict(kind=f["kind"], url=f["url"], ok=False, error=msg))
+        else:
+            samples[f["kind"]] = r
+            status.append(dict(kind=f["kind"], url=f["url"], ok=True, records=len(r)))
+    fields, groups, examples = learn_fields(samples)
+    tbo, saved = await run(tbo_columns, dict(c, _code=code))
+    cands, auto = suggest(tbo, fields)
+    return web.json_response(dict(supplier=dict(code=s["code"], name=s["name"], feeds=feeds), feeds=status, groups=groups,
+                                  fields=fields, examples=examples, tbo=tbo, candidates=cands, suggested=auto, saved=saved))
+
+
+async def list_suppliers_rows(c):
+    def q():
+        with connect(c) as conn:
+            cols, rows = rows_out(conn.execute(
+                "SELECT code, name, base_url, COALESCE(to_jsonb(s) -> 'feeds', '[]') AS feeds FROM supplier s"))
+            return json.dumps([dict(zip(cols, r)) for r in rows]).encode()
+    return await run(q)
+
+
+async def save_mapping(req):
+    c = need_conn(req)
+    code = req.match_info["code"]
+    b = await req.json()
+    links = b.get("links")
+    if not isinstance(links, list):
+        return jerr(400, "links must be a list")
+    clean = []
+    for l in links:
+        if not isinstance(l, dict) or not isinstance(l.get("tbo"), str) or not isinstance(l.get("src"), str):
+            return jerr(400, "each link needs tbo and src")
+        clean.append({k: l.get(k) for k in ("tbo", "src", "how", "score", "note")})
+    doc = dict(links=clean, saved_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))
+
+    def q():
+        with connect(c) as conn:
+            conn.execute("ALTER TABLE supplier ADD COLUMN IF NOT EXISTS mapping jsonb")
+            return conn.execute("UPDATE supplier SET mapping = %s WHERE code = %s", (Jsonb(doc), code)).rowcount
+    if not await run(q):
+        return jerr(404, "unknown supplier")
+    return web.json_response(dict(ok=True, **doc))
+
+
 async def img(req):
     c = load_conn()
     if not c:
@@ -651,6 +948,8 @@ def main():
     app.router.add_post("/api/suppliers", add_supplier)
     app.router.add_patch("/api/suppliers/{code}", patch_supplier)
     app.router.add_delete("/api/suppliers/{code}", delete_supplier)
+    app.router.add_get("/api/suppliers/{code}/schema", supplier_schema)
+    app.router.add_put("/api/suppliers/{code}/mapping", save_mapping)
     app.router.add_get("/img/{file}", img)
     print(f"SupplierSync console on http://{a.host}:{a.port}", flush=True)
     web.run_app(app, host=a.host, port=a.port, print=None)

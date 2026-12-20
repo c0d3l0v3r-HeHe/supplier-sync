@@ -66,9 +66,11 @@ CREATE TABLE IF NOT EXISTS supplier (
     name     text NOT NULL,
     base_url text,                                    -- the service root (its / answers who it is)
     enabled  boolean NOT NULL DEFAULT true,
-    feeds    jsonb NOT NULL DEFAULT '[]'              -- what it provides: [{"kind": "db"|"batch"|"stream", "url": "..."}]
+    feeds    jsonb NOT NULL DEFAULT '[]',             -- what it provides: [{"kind": "db"|"batch"|"stream", "url": "..."}]
+    mapping  jsonb                                    -- its fields -> TBO columns: {"links": [{"tbo": "hotel.name", "src": "upsert:hotel.name", ...}]}
 );
 ALTER TABLE supplier ADD COLUMN IF NOT EXISTS feeds jsonb NOT NULL DEFAULT '[]';
+ALTER TABLE supplier ADD COLUMN IF NOT EXISTS mapping jsonb;
 -- starts empty: suppliers are added from the dashboard (Suppliers -> Add supplier)
 
 CREATE TABLE IF NOT EXISTS supplier_listing (

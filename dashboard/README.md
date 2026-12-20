@@ -37,6 +37,7 @@ container as `host.docker.internal`.
 | Overview | row counts, hotels per city, the schema's `meta` |
 | Hotels | TBO hotels (filter by city, search by name or id); a hotel shows its row, photos, room types, amenities and the supplier listings linked to it |
 | Suppliers | `supplier` with `sync_state`: mode, position, last read, listings and matched counts |
+| Schema mapping (`#map/<code>`, from a supplier's **Map schema** button) | TBO's columns on the left, every field found in a sample of the supplier's `/db`, `/batch` and `/stream` records on the right; auto-mapped by name, synonyms, position in the record and type, with conversions flagged. Link by click or drag; saved in `supplier.mapping` |
 | Tables | every table in the schema, its columns and rows (paged) |
 | SQL console | one query at a time in a read-only transaction: 5 s limit, first 500 rows |
 | Settings | test, save or forget the connection |

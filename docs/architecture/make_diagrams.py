@@ -1,7 +1,7 @@
 """
 Draws the supplier-sync architecture diagrams as SVG (editable source) and PNG (for slides).
 
-  python make_diagrams.py            writes plan1.svg, plan2.svg, plan3.svg, matching.svg (+ .png if Chrome is found)
+  python make_diagrams.py            writes plan1.svg, plan2.svg, plan3.svg, matching.svg, schema_mapping.svg (+ .png if Chrome is found)
 
 Every box describes what the prototype in "2nd submission/system" actually does; nothing here is planned-only.
 Colours: InsightOS palette (lime #BAF91A, light lime #E2FF99, violet #876DFF, ink #101312, white).
@@ -274,6 +274,69 @@ def matching():
     return s.save("matching")
 
 
+# ------------------------------------------------------------------ schema auto-mapping (dashboard, suggest() in server.py)
+def schema_mapping():
+    s = Svg(1600, 1120, "Schema auto-mapping: supplier fields → TBO columns",
+            "What the dashboard's Auto-map does (suggest() in dashboard/server.py). Every number here is the one the code uses.")
+    y1, h1 = 130, 200
+    s.box(40, y1, 560, h1, "1  Learn the supplier's fields from real records", [
+        "/db: first 2,500 records · /batch: since 0, 1,000 events", "/stream: replayed from 0 (up to 1,000 or 6 s)",
+        "flatten every record into paths, per record kind:", "`upsert:hotel.name   upsert:rooms[].room_name",
+        "`rate:offer.price     delete:kind", "keep types, example values, feeds it came from"], "supplier")
+    s.box(40, y1 + h1 + 30, 560, 170, "2  Read TBO's columns", [
+        "information_schema.columns for 7 tables:", "`hotel  room_type  photo  amenity",
+        "`offer  supplier_listing  supplier_room", "columns TBO fills itself are locked (ids,", "  timestamps, source): never mapped"], "store")
+    s.box(660, y1 + 110, 300, 190, "3  Pair them up", [
+        "every open TBO column", "× every supplier field", "", "skip a field from the wrong", "kind of record (a price field", "is never a hotel column)"], "compute")
+    s.arrow([(600, y1 + 100), (630, y1 + 100), (630, y1 + 170), (658, y1 + 170)])
+    s.arrow([(600, y1 + h1 + 115), (630, y1 + h1 + 115), (630, y1 + 240), (658, y1 + 240)])
+
+    # four signals
+    sx, sy, sw, sh = 1010, 130, 550, 96
+    sig = [("Name", "× 0.50", ["same after normalising → 1.0 · known synonym → 0.9", "  (lon~lng, url~file, payment~pay_at_hotel)", "else 0.8 × string similarity"]),
+           ("Context", "× 0.35", ["field sits where the table's data lives → 1.0", "  (rooms[].* → room_type, offer.* → offer)", "same record kind, elsewhere → 0.4"]),
+           ("Type", "× 0.15", ["fits the column → 1.0", "only nulls in the sample → 0.7", "mismatch → 0.3, and a 'convert' note"]),
+           ("Values", "+ 0.04", ["example values look like the column", "  kind = \"delete\" → deleted", "  (breaks ties between equal names)"])]
+    for i, (t, wgt, lines) in enumerate(sig):
+        y = sy + i * (sh + 12)
+        s.box(sx, y, sw, sh, t, [], "compute", tag=wgt)
+        for j, ln in enumerate(lines):
+            s.text(sx + 130, y + 30 + j * 20, ln, 13, MUTED)
+        s.arrow([(960, y1 + 205), (985, y1 + 205), (985, y + sh / 2), (sx - 2, y + sh / 2)])
+
+    y2 = 600
+    s.box(1010, y2, 550, 150, "4  Score", ["`score = 0.50·name + 0.35·context + 0.15·type (+0.04)",
+                                            "the 5 best fields per TBO column are kept:", "they are the 'Best matches' when you click a column"], "accent")
+    s.arrow([(1285, sy + 4 * (sh + 12) - 12), (1285, y2 - 2)])
+
+    s.box(40, y2, 920, 250, "5  Decide: best scores first, one pass", ["a link is made automatically only when it is safe; everything else waits for a person"], "compute")
+    bands = [(LIME, INK, "score ≥ 0.70 and context 1.0", "auto-link"),
+             (LIME, INK, "score ≥ 0.90", "auto-link, even if off-context or the field is already used in that table"),
+             (LIGHT, INK, "field already used in that table", "only for a designed double use: availability → available + rooms_left"),
+             (GREY, MUTED, "anything else", "left empty: shown with its best matches, a person links it")]
+    for i, (f, c, a, b) in enumerate(bands):
+        yy = y2 + 72 + i * 42
+        s.parts.append(f'<rect x="60" y="{yy}" width="880" height="34" rx="10" fill="{f}" stroke="{INK}" stroke-width="1"/>')
+        s.text(76, yy + 22, a, 12.5, c, weight=650, mono=True)
+        s.text(370, yy + 22, b, 13, c)
+    s.arrow([(1008, y2 + 75), (962, y2 + 75)])
+
+    y3 = 900
+    s.box(40, y3, 560, 170, "6  Flag what needs converting", ["known pairs carry a rule, e.g.", "`rate:offer.price → offer.total_inr",
+                                                               "  to INR, whole stay, taxes in", "`amenities[] → amenity: 'AC' → 'Air conditioning'",
+                                                               "type mismatches and wrong-kind links too"], "compute")
+    s.box(640, y3, 440, 170, "7  A person reviews", ["auto links show their score (auto · 95%)", "click a column, pick a field, or drag",
+                                                    "a field onto a column (manual)", "× unlinks; Auto-map refills empty ones"], "ui")
+    s.box(1120, y3, 440, 170, "Saved: supplier.mapping", ["`{links: [{tbo: 'hotel.name',", "`  src: 'upsert:hotel.name',",
+                                                          "`  how: 'auto', score: 1.0, note}]}", "read later by the sync worker"], "store")
+    s.arrow([(300, y2 + 250), (300, y3 - 2)])
+    s.arrow([(600, y3 + 85), (638, y3 + 85)])
+    s.arrow([(1080, y3 + 85), (1118, y3 + 85)])
+
+    s.text(40, 1100, "Measured on supplier 2 (46 fields): 34 of 37 open TBO columns auto-linked; the 3 left empty (hotel.chain, hotel.locality, photo.kind) are not sent by the supplier.", 13, MUTED)
+    return s.save("schema_mapping")
+
+
 def to_png(svg):
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
     if not chrome:
@@ -292,6 +355,6 @@ def to_png(svg):
 
 
 if __name__ == "__main__":
-    for f in (plan1, plan2, plan3, matching):
+    for f in (plan1, plan2, plan3, matching, schema_mapping):
         svg = f()
         print(svg.name, "->", to_png(svg) or "no Chrome: SVG only")

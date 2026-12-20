@@ -1,0 +1,1101 @@
+tbo_hotel_id,name,chain,address,locality,city,lat,lon,phone,stars
+TBO-00001,Blue International,,"108, Park Street, Kuta, Bali 803032",Kuta,Bali,-8.640203,115.26219,+62 361 2582 9139,3
+TBO-00002,Citadines Bali Legian,Citadines,"199, Lake Road, Legian, Bali 803046",Legian,Bali,-8.666509,115.257908,+62 361 3601 7224,4
+TBO-00003,Citadines Bali Nusa Dua,Citadines,"30, Main Avenue, Nusa Dua, Bali 803008",Nusa Dua,Bali,-8.584642,115.257217,+62 361 4448 9847,4
+TBO-00004,Citadines Kuta,Citadines,"62, Market Lane, Kuta, Bali 803096",Kuta,Bali,-8.649279,115.244528,+62 361 7097 1587,4
+TBO-00005,City Comforts,,"157, Canal Road, Ubud, Bali 803066",Ubud,Bali,-8.65915,115.209181,+62 361 6453 6532,4
+TBO-00006,City International,,"5, Park Road, Kuta, Bali 803038",Kuta,Bali,-8.638926,115.255207,+62 361 3847 1011,2
+TBO-00007,Courtyard by Marriott Ubud,Courtyard by Marriott,"104, Palace Lane, Ubud, Bali 803024",Ubud,Bali,-8.652604,115.189776,+62 361 2033 7282,4
+TBO-00008,Crowne Plaza Kuta,Crowne Plaza,"231, Beach Road, Kuta, Bali 803004",Kuta,Bali,-8.636287,115.254157,+62 361 9122 4293,4
+TBO-00009,Four Points by Sheraton Bali Jimbaran,Four Points by Sheraton,"122, Link Marg, Jimbaran, Bali 803097",Jimbaran,Bali,-8.650345,115.237498,+62 361 6987 6094,4
+TBO-00010,Hilton Bali,Hilton,"94, Market Avenue, Legian, Bali 803078",Legian,Bali,-8.668578,115.249435,+62 361 8219 3412,5
+TBO-00011,Hilton Garden Inn Legian,Hilton Garden Inn,"16, Gandhi Marg, Legian, Bali 803005",Legian,Bali,-8.675651,115.240473,+62 361 8273 9175,4
+TBO-00012,Hilton Kuta,Hilton,"54, Cross Lane, Kuta, Bali 803034",Kuta,Bali,-8.638538,115.254314,+62 361 8957 1136,5
+TBO-00013,Hilton Legian,Hilton,"16, Gandhi Marg, Legian, Bali 803005",Legian,Bali,-8.676126,115.240418,+62 361 5050 1021,5
+TBO-00014,Holiday Inn Sanur,Holiday Inn,"39, Hill Lane, Sanur, Bali 803013",Sanur,Bali,-8.692922,115.266634,+62 361 2108 8309,4
+TBO-00015,Hotel Imperial International,,"53, Palace Road, Seminyak, Bali 803068",Seminyak,Bali,-8.634291,115.248102,+62 361 2020 2588,4
+TBO-00016,Hotel Jasmine Lodge,,"87, Hill Road, Nusa Dua, Bali 803034",Nusa Dua,Bali,-8.586083,115.243488,+62 361 8362 5555,3
+TBO-00017,Hotel Landmark International,,"164, Garden Marg, Legian, Bali 803017",Legian,Bali,-8.660611,115.250662,+62 361 5985 1993,3
+TBO-00018,Hotel Maple Villa,,"157, Canal Marg, Legian, Bali 803050",Legian,Bali,-8.674396,115.257119,+62 361 3747 4143,3
+TBO-00019,Hotel Metro Plaza,,"127, Beach Marg, Seminyak, Bali 803077",Seminyak,Bali,-8.641385,115.246742,+62 361 2685 8571,4
+TBO-00020,Hotel Pearl Residency,,"83, Hill Street, Kuta, Bali 803005",Kuta,Bali,-8.653511,115.256855,+62 361 9400 9547,3
+TBO-00021,Hotel Shree Inn,,"102, Canal Lane, Sanur, Bali 803096",Sanur,Bali,-8.692128,115.266759,+62 361 8814 2359,3
+TBO-00022,Hotel Shree Palace,,"38, Market Road, Kuta, Bali 803070",Kuta,Bali,-8.642832,115.249492,+62 361 6472 7584,3
+TBO-00023,Hotel Silver Grand,,"163, Lake Lane, Kuta, Bali 803012",Kuta,Bali,-8.634819,115.24952,+62 361 5517 7573,3
+TBO-00024,Hotel Sunrise Suites,,"220, Temple Street, Ubud, Bali 803039",Ubud,Bali,-8.653703,115.207526,+62 361 3474 9187,4
+TBO-00025,Hotel Sunset Guest House,,"49, Beach Marg, Legian, Bali 803054",Legian,Bali,-8.671755,115.262564,+62 361 5428 4270,4
+TBO-00026,Hyatt Regency Bali,Hyatt Regency,"192, College Avenue, Ubud, Bali 803052",Ubud,Bali,-8.661277,115.193567,+62 361 2315 3570,5
+TBO-00027,JW Marriott Bali,JW Marriott,"134, Nehru Marg, Seminyak, Bali 803011",Seminyak,Bali,-8.643755,115.243776,+62 361 9806 4894,5
+TBO-00028,JW Marriott Bali Kuta,JW Marriott,"166, Main Marg, Kuta, Bali 803011",Kuta,Bali,-8.640476,115.252789,+62 361 3285 4510,5
+TBO-00029,Lake View Villa,,"158, Link Marg, Kuta, Bali 803019",Kuta,Bali,-8.638247,115.255901,+62 361 6832 5503,3
+TBO-00030,Le Meridien Jimbaran,Le Meridien,"51, Ring Road, Jimbaran, Bali 803067",Jimbaran,Bali,-8.650226,115.241396,+62 361 4721 4164,5
+TBO-00031,Lemon Tree Premier Kuta,Lemon Tree Premier,"83, Lake Avenue, Kuta, Bali 803060",Kuta,Bali,-8.641751,115.25662,+62 361 4027 4648,4
+TBO-00032,Marriott Executive Apartments Bali,Marriott Executive Apartments,"119, Nehru Avenue, Ubud, Bali 803029",Ubud,Bali,-8.653134,115.196863,+62 361 4977 9383,4
+TBO-00033,Marriott Legian,Marriott,"180, Lake Street, Legian, Bali 803059",Legian,Bali,-8.665683,115.263199,+62 361 8671 2412,5
+TBO-00034,Rose Inn,,"196, Gandhi Road, Kuta, Bali 803099",Kuta,Bali,-8.646608,115.256929,+62 361 6201 2988,4
+TBO-00035,Sai Grand,,"20, Hill Marg, Legian, Bali 803060",Legian,Bali,-8.663132,115.252182,+62 361 3643 9729,2
+TBO-00036,Sai Lodge,,"88, Station Street, Jimbaran, Bali 803090",Jimbaran,Bali,-8.656109,115.239483,+62 361 8801 4035,4
+TBO-00037,Sarovar Portico Nusa Dua,Sarovar Portico,"135, College Avenue, Nusa Dua, Bali 803046",Nusa Dua,Bali,-8.595051,115.258708,+62 361 5293 8977,4
+TBO-00038,Sheraton Bali Jimbaran,Sheraton,"122, Link Marg, Jimbaran, Bali 803097",Jimbaran,Bali,-8.650535,115.236903,+62 361 9925 5173,5
+TBO-00039,Star Resort,,"176, Park Lane, Jimbaran, Bali 803060",Jimbaran,Bali,-8.637052,115.236814,+62 361 2744 6929,3
+TBO-00040,Taj Bali Legian,Taj,"14, Market Marg, Legian, Bali 803005",Legian,Bali,-8.663625,115.251827,+62 361 4823 4640,5
+TBO-00041,The City International,,"106, Main Road, Legian, Bali 803006",Legian,Bali,-8.656958,115.25725,+62 361 9720 4687,3
+TBO-00042,The Emerald Villa,,"58, Hill Lane, Kuta, Bali 803076",Kuta,Bali,-8.63683,115.249083,+62 361 6608 6726,3
+TBO-00043,The Heritage Lodge,,"75, Temple Marg, Ubud, Bali 803056",Ubud,Bali,-8.652085,115.193271,+62 361 4884 2279,3
+TBO-00044,The Maple Guest House,,"75, Palace Marg, Ubud, Bali 803022",Ubud,Bali,-8.635917,115.201105,+62 361 7914 9652,2
+TBO-00045,The Mayur Boutique Hotel,,"223, Park Avenue, Ubud, Bali 803067",Ubud,Bali,-8.642698,115.198832,+62 361 5819 3042,3
+TBO-00046,The Metro Regency,,"207, Temple Road, Legian, Bali 803089",Legian,Bali,-8.661123,115.253694,+62 361 4319 3209,2
+TBO-00047,The Regal Regency,,"179, Gandhi Lane, Ubud, Bali 803072",Ubud,Bali,-8.647833,115.198917,+62 361 3407 8809,4
+TBO-00048,The Rose Villa,,"200, Fort Lane, Nusa Dua, Bali 803042",Nusa Dua,Bali,-8.577564,115.251962,+62 361 4314 8466,3
+TBO-00049,The Rose Villa,,"184, College Avenue, Ubud, Bali 803049",Ubud,Bali,-8.654016,115.210085,+62 361 8646 7323,3
+TBO-00050,The Royal Guest House,,"250, College Marg, Kuta, Bali 803093",Kuta,Bali,-8.643198,115.251531,+62 361 4539 2943,3
+TBO-00051,The Sea Breeze Resort,,"204, Church Road, Kuta, Bali 803005",Kuta,Bali,-8.632572,115.2483,+62 361 9653 3020,4
+TBO-00052,The Sunrise Regency,,"211, Market Street, Ubud, Bali 803010",Ubud,Bali,-8.666387,115.198298,+62 361 6860 9219,3
+TBO-00053,Treebo Trend Jimbaran,Treebo Trend,"51, Main Road, Jimbaran, Bali 803097",Jimbaran,Bali,-8.650275,115.239925,+62 361 5293 5721,3
+TBO-00054,Treebo Trend Kuta,Treebo Trend,"36, Park Road, Kuta, Bali 803027",Kuta,Bali,-8.636971,115.255461,+62 361 7197 8268,3
+TBO-00055,Ashoka Plaza,,"143, Fort Street, Khao San, Bangkok 10637",Khao San,Bangkok,13.673387,100.445677,+66 2 4820 3816,3
+TBO-00056,Blue Comforts,,"116, Garden Lane, Khao San, Bangkok 10178",Khao San,Bangkok,13.678753,100.457189,+66 2 7051 9531,3
+TBO-00057,Blue Comforts,,"58, Nehru Street, Pratunam, Bangkok 10598",Pratunam,Bangkok,13.710172,100.500742,+66 2 6334 3542,3
+TBO-00058,Coconut Grove Retreat,,"249, Market Road, Silom, Bangkok 10452",Silom,Bangkok,13.767231,100.475731,+66 2 7784 4296,3
+TBO-00059,FabHotel Silom,FabHotel,"164, College Street, Silom, Bangkok 10778",Silom,Bangkok,13.760335,100.480162,+66 2 9808 4675,3
+TBO-00060,Ginger Sukhumvit,Ginger,"167, Park Marg, Sukhumvit, Bangkok 10798",Sukhumvit,Bangkok,13.747236,100.516482,+66 2 5290 8672,3
+TBO-00061,Golden Boutique Hotel,,"143, Fort Street, Riverside, Bangkok 10652",Riverside,Bangkok,13.821259,100.491072,+66 2 9943 4625,2
+TBO-00062,Holiday Inn Bangkok,Holiday Inn,"91, Gandhi Road, Khao San, Bangkok 10635",Khao San,Bangkok,13.691337,100.451094,+66 2 2082 5995,4
+TBO-00063,Holiday Inn Bangkok Riverside,Holiday Inn,"93, Ring Lane, Riverside, Bangkok 10589",Riverside,Bangkok,13.820079,100.477317,+66 2 7386 4184,4
+TBO-00064,Holiday Inn Express Bangkok,Holiday Inn Express,"91, Gandhi Road, Khao San, Bangkok 10635",Khao San,Bangkok,13.691133,100.451451,+66 2 9038 8319,3
+TBO-00065,Hotel Jasmine Grand,,"34, Cross Marg, Siam, Bangkok 10601",Siam,Bangkok,13.791814,100.473036,+66 2 2075 8430,4
+TBO-00066,Hotel Metro Villa,,"150, College Avenue, Khao San, Bangkok 10174",Khao San,Bangkok,13.683749,100.451778,+66 2 5525 8273,3
+TBO-00067,Hotel Royal Comforts,,"122, Nehru Avenue, Sathorn, Bangkok 10917",Sathorn,Bangkok,13.756892,100.520019,+66 2 7227 8531,3
+TBO-00068,Hotel Star Villa,,"239, Gandhi Marg, Siam, Bangkok 10984",Siam,Bangkok,13.809433,100.475489,+66 2 7583 6787,3
+TBO-00069,Hyatt Regency Bangkok,Hyatt Regency,"34, Ring Avenue, Silom, Bangkok 10483",Silom,Bangkok,13.76899,100.484859,+66 2 7761 7451,5
+TBO-00070,Hyatt Regency Bangkok Sukhumvit,Hyatt Regency,"129, Gandhi Marg, Sukhumvit, Bangkok 10618",Sukhumvit,Bangkok,13.743396,100.51607,+66 2 2116 1420,5
+TBO-00071,JW Marriott Riverside,JW Marriott,"187, College Avenue, Riverside, Bangkok 10290",Riverside,Bangkok,13.818273,100.491361,+66 2 2102 7281,5
+TBO-00072,Lemon Tree Premier Bangkok,Lemon Tree Premier,"1, Airport Marg, Silom, Bangkok 10996",Silom,Bangkok,13.768077,100.485534,+66 2 2590 8525,4
+TBO-00073,Lemon Tree Premier Bangkok Pratunam,Lemon Tree Premier,"234, Hill Marg, Pratunam, Bangkok 10623",Pratunam,Bangkok,13.720457,100.513323,+66 2 6390 6448,4
+TBO-00074,Maple International,,"30, Nehru Road, Khao San, Bangkok 10472",Khao San,Bangkok,13.67675,100.455608,+66 2 5767 6880,4
+TBO-00075,Marriott Bangkok,Marriott,"178, Hill Road, Silom, Bangkok 10218",Silom,Bangkok,13.77679,100.479442,+66 2 3930 8768,5
+TBO-00076,Novotel Khao San,Novotel,"250, Church Marg, Khao San, Bangkok 10300",Khao San,Bangkok,13.668886,100.450294,+66 2 2891 9353,4
+TBO-00077,Regal International,,"127, Fort Marg, Siam, Bangkok 10527",Siam,Bangkok,13.802379,100.47874,+66 2 2337 8050,3
+TBO-00078,Rose Continental,,"13, Lake Avenue, Riverside, Bangkok 10869",Riverside,Bangkok,13.809247,100.476206,+66 2 4633 4518,2
+TBO-00079,Sarovar Portico Bangkok,Sarovar Portico,"81, Lake Lane, Siam, Bangkok 10155",Siam,Bangkok,13.796668,100.479302,+66 2 7168 5283,4
+TBO-00080,Sarovar Portico Bangkok Khao San,Sarovar Portico,"84, Gandhi Lane, Khao San, Bangkok 10860",Khao San,Bangkok,13.685829,100.440513,+66 2 2462 3776,4
+TBO-00081,Sarovar Portico Bangkok Siam,Sarovar Portico,"127, Link Road, Siam, Bangkok 10437",Siam,Bangkok,13.790287,100.470097,+66 2 8302 7981,4
+TBO-00082,Sea Breeze Boutique Hotel,,"158, Church Street, Sukhumvit, Bangkok 10783",Sukhumvit,Bangkok,13.750462,100.53522,+66 2 5796 1763,2
+TBO-00083,Shanti Inn,,"155, Link Street, Sathorn, Bangkok 10827",Sathorn,Bangkok,13.753097,100.515595,+66 2 5572 9438,3
+TBO-00084,Sheraton Bangkok,Sheraton,"230, Canal Lane, Sukhumvit, Bangkok 10429",Sukhumvit,Bangkok,13.743661,100.523095,+66 2 9737 5900,5
+TBO-00085,Sheraton Bangkok,Sheraton,"204, Station Road, Siam, Bangkok 10304",Siam,Bangkok,13.802192,100.47966,+66 2 5165 5368,5
+TBO-00086,Silver Grand,,"226, Link Marg, Sathorn, Bangkok 10908",Sathorn,Bangkok,13.757391,100.511142,+66 2 9308 7714,4
+TBO-00087,The Coral Boutique Hotel,,"94, Nehru Lane, Sukhumvit, Bangkok 10743",Sukhumvit,Bangkok,13.744001,100.524552,+66 2 8264 2431,2
+TBO-00088,The Empire Palace,,"204, Cross Lane, Riverside, Bangkok 10904",Riverside,Bangkok,13.819521,100.493711,+66 2 8280 7063,4
+TBO-00089,The Empire Palace,,"201, Station Street, Siam, Bangkok 10431",Siam,Bangkok,13.79835,100.472603,+66 2 4002 8909,3
+TBO-00090,The Grand Retreat,,"223, Palace Street, Riverside, Bangkok 10607",Riverside,Bangkok,13.82342,100.470427,+66 2 2387 1248,4
+TBO-00091,The Kamal Villa,,"58, Cross Marg, Sathorn, Bangkok 10112",Sathorn,Bangkok,13.748403,100.511238,+66 2 7953 7847,4
+TBO-00092,The Regal Villa,,"172, Station Lane, Khao San, Bangkok 10677",Khao San,Bangkok,13.685155,100.445987,+66 2 3261 5246,3
+TBO-00093,The Riverside Resort,,"207, Temple Avenue, Riverside, Bangkok 10821",Riverside,Bangkok,13.816807,100.476391,+66 2 4667 3024,4
+TBO-00094,The Silver International,,"154, Park Street, Silom, Bangkok 10859",Silom,Bangkok,13.777045,100.478411,+66 2 9697 6773,3
+TBO-00095,The Silver International,,"66, Gandhi Marg, Khao San, Bangkok 10827",Khao San,Bangkok,13.674672,100.456731,+66 2 6441 1104,3
+TBO-00096,The Silver Palace,,"189, Airport Road, Pratunam, Bangkok 10551",Pratunam,Bangkok,13.715913,100.512254,+66 2 2015 7733,3
+TBO-00097,The Sunset Resort,,"68, Nehru Road, Silom, Bangkok 10125",Silom,Bangkok,13.77427,100.47826,+66 2 4450 1743,3
+TBO-00098,Treebo Trend Riverside,Treebo Trend,"57, Canal Street, Riverside, Bangkok 10608",Riverside,Bangkok,13.829972,100.472331,+66 2 5944 1198,3
+TBO-00099,Treebo Trend Sathorn,Treebo Trend,"148, Park Street, Sathorn, Bangkok 10317",Sathorn,Bangkok,13.758812,100.51452,+66 2 6203 7862,3
+TBO-00100,Trident Khao San,Trident,"37, Market Street, Khao San, Bangkok 10635",Khao San,Bangkok,13.679878,100.452059,+66 2 7513 6151,5
+TBO-00101,Westin Pratunam,Westin,"83, Airport Avenue, Pratunam, Bangkok 10732",Pratunam,Bangkok,13.718,100.505184,+66 2 3069 9646,4
+TBO-00102,ibis Bangkok Riverside,ibis,"128, Link Marg, Riverside, Bangkok 10141",Riverside,Bangkok,13.812725,100.482034,+66 2 3041 4604,3
+TBO-00103,Citadines Bengaluru,Citadines,"154, College Lane, MG Road, Bengaluru 560021",MG Road,Bengaluru,12.977392,77.586318,+91 80 7676 8349,4
+TBO-00104,Citadines Bengaluru Whitefield,Citadines,"247, Beach Lane, Whitefield, Bengaluru 560045",Whitefield,Bengaluru,13.016323,77.574224,+91 80 6537 5013,4
+TBO-00105,City Continental,,"44, Hill Marg, Marathahalli, Bengaluru 560047",Marathahalli,Bengaluru,12.975652,77.617219,+91 80 2615 6089,2
+TBO-00106,City Continental,,"131, Temple Street, Indiranagar, Bengaluru 560055",Indiranagar,Bengaluru,12.943205,77.561467,+91 80 7514 9386,3
+TBO-00107,Coconut Grove Grand,,"232, Church Street, MG Road, Bengaluru 560068",MG Road,Bengaluru,12.972749,77.586794,+91 80 2237 6747,3
+TBO-00108,Courtyard by Marriott Bengaluru Indiranagar,Courtyard by Marriott,"19, Garden Marg, Indiranagar, Bengaluru 560093",Indiranagar,Bengaluru,12.942776,77.560661,+91 80 7241 6290,4
+TBO-00109,Courtyard by Marriott Marathahalli,Courtyard by Marriott,"171, Station Marg, Marathahalli, Bengaluru 560020",Marathahalli,Bengaluru,12.984154,77.622612,+91 80 3046 8263,4
+TBO-00110,Fortune Park Bengaluru Jayanagar,Fortune Park,"185, College Lane, Jayanagar, Bengaluru 560081",Jayanagar,Bengaluru,12.928834,77.590795,+91 80 9031 8416,4
+TBO-00111,Fortune Park Bengaluru Marathahalli,Fortune Park,"142, Hill Marg, Marathahalli, Bengaluru 560031",Marathahalli,Bengaluru,12.987527,77.626537,+91 80 7780 7606,4
+TBO-00112,Fortune Park Indiranagar,Fortune Park,"118, Gandhi Marg, Indiranagar, Bengaluru 560004",Indiranagar,Bengaluru,12.931735,77.562871,+91 80 9078 6745,4
+TBO-00113,Four Points by Sheraton Bengaluru,Four Points by Sheraton,"156, Beach Lane, Marathahalli, Bengaluru 560058",Marathahalli,Bengaluru,12.990109,77.615096,+91 80 6309 7299,4
+TBO-00114,Galaxy Boutique Hotel,,"207, Beach Street, Hebbal, Bengaluru 560002",Hebbal,Bengaluru,12.970957,77.606437,+91 80 3092 5959,2
+TBO-00115,Ginger Indiranagar,Ginger,"176, Garden Marg, Indiranagar, Bengaluru 560001",Indiranagar,Bengaluru,12.934681,77.554326,+91 80 2916 5691,3
+TBO-00116,Heritage Grand,,"167, Palace Avenue, Jayanagar, Bengaluru 560020",Jayanagar,Bengaluru,12.932282,77.597633,+91 80 9207 4083,3
+TBO-00117,Heritage Inn,,"23, Nehru Marg, Whitefield, Bengaluru 560017",Whitefield,Bengaluru,13.035533,77.568885,+91 80 8691 7536,3
+TBO-00118,Hill Top Continental,,"179, Temple Avenue, Koramangala, Bengaluru 560099",Koramangala,Bengaluru,12.964361,77.665413,+91 80 2780 4264,3
+TBO-00119,Hilton Bengaluru,Hilton,"139, Lake Avenue, Jayanagar, Bengaluru 560065",Jayanagar,Bengaluru,12.930879,77.599307,+91 80 2920 9682,5
+TBO-00120,Holiday Inn Bengaluru,Holiday Inn,"48, Market Marg, Indiranagar, Bengaluru 560056",Indiranagar,Bengaluru,12.950127,77.551773,+91 80 3644 9270,4
+TBO-00121,Hotel City Inn,,"237, Market Avenue, Electronic City, Bengaluru 560023",Electronic City,Bengaluru,12.971947,77.625129,+91 80 4492 6791,4
+TBO-00122,Hotel Emerald Grand,,"103, Market Road, Electronic City, Bengaluru 560080",Electronic City,Bengaluru,12.973427,77.630616,+91 80 3098 3002,3
+TBO-00123,Hotel Heritage Regency,,"96, Canal Road, Whitefield, Bengaluru 560052",Whitefield,Bengaluru,13.013531,77.56539,+91 80 3940 1773,3
+TBO-00124,Hotel Kamal Homestay,,"236, Market Marg, Electronic City, Bengaluru 560081",Electronic City,Bengaluru,12.978517,77.634709,+91 80 7024 5119,3
+TBO-00125,Hotel Maple Villa,,"6, Park Lane, MG Road, Bengaluru 560031",MG Road,Bengaluru,12.977703,77.594197,+91 80 3895 6804,3
+TBO-00126,Hotel Ocean Regency,,"174, College Avenue, Hebbal, Bengaluru 560029",Hebbal,Bengaluru,12.973194,77.603747,+91 80 5387 6065,3
+TBO-00127,Hotel Regal Homestay,,"222, Fort Road, MG Road, Bengaluru 560012",MG Road,Bengaluru,12.978182,77.593566,+91 80 7130 6480,2
+TBO-00128,Hotel Silver Homestay,,"229, Station Road, Whitefield, Bengaluru 560007",Whitefield,Bengaluru,13.025283,77.557722,+91 80 4101 9148,3
+TBO-00129,Hyatt Regency Bengaluru Indiranagar,Hyatt Regency,"16, Park Marg, Indiranagar, Bengaluru 560026",Indiranagar,Bengaluru,12.947659,77.562235,+91 80 2905 6061,5
+TBO-00130,ITC Bengaluru Jayanagar,ITC,"185, College Lane, Jayanagar, Bengaluru 560081",Jayanagar,Bengaluru,12.929195,77.590739,+91 80 9851 4408,5
+TBO-00131,ITC Bengaluru Marathahalli,ITC,"142, Hill Marg, Marathahalli, Bengaluru 560031",Marathahalli,Bengaluru,12.98713,77.627719,+91 80 2472 1675,5
+TBO-00132,ITC Indiranagar,ITC,"118, Gandhi Marg, Indiranagar, Bengaluru 560004",Indiranagar,Bengaluru,12.93207,77.563316,+91 80 2883 1252,5
+TBO-00133,JW Marriott Koramangala,JW Marriott,"209, Hill Lane, Koramangala, Bengaluru 560045",Koramangala,Bengaluru,12.968136,77.662384,+91 80 6412 3513,5
+TBO-00134,Kamal Homestay,,"110, Palace Street, Jayanagar, Bengaluru 560052",Jayanagar,Bengaluru,12.926468,77.591611,+91 80 9879 2334,3
+TBO-00135,Le Meridien Bengaluru Whitefield,Le Meridien,"221, Nehru Street, Whitefield, Bengaluru 560086",Whitefield,Bengaluru,13.02746,77.56752,+91 80 6692 8570,5
+TBO-00136,Lemon Tree Premier Bengaluru Marathahalli,Lemon Tree Premier,"224, Lake Road, Marathahalli, Bengaluru 560039",Marathahalli,Bengaluru,12.976423,77.609822,+91 80 9888 6595,4
+TBO-00137,Marriott Marathahalli,Marriott,"171, Station Marg, Marathahalli, Bengaluru 560020",Marathahalli,Bengaluru,12.984281,77.621567,+91 80 3980 3127,5
+TBO-00138,Mayur Comforts,,"135, Airport Avenue, Koramangala, Bengaluru 560027",Koramangala,Bengaluru,12.975355,77.669077,+91 80 6136 4081,3
+TBO-00139,Pearl Homestay,,"153, Main Street, Electronic City, Bengaluru 560075",Electronic City,Bengaluru,12.971702,77.63566,+91 80 2427 4437,4
+TBO-00140,Radisson Blu Bengaluru,Radisson Blu,"195, Cross Road, Koramangala, Bengaluru 560004",Koramangala,Bengaluru,12.959284,77.657291,+91 80 2820 2247,4
+TBO-00141,Royal Boutique Hotel,,"181, Main Avenue, Hebbal, Bengaluru 560036",Hebbal,Bengaluru,12.961634,77.612159,+91 80 4960 9574,4
+TBO-00142,Sarovar Portico Bengaluru,Sarovar Portico,"60, Garden Lane, Indiranagar, Bengaluru 560090",Indiranagar,Bengaluru,12.94626,77.549159,+91 80 2859 1326,4
+TBO-00143,Sheraton Marathahalli,Sheraton,"4, Station Marg, Marathahalli, Bengaluru 560020",Marathahalli,Bengaluru,12.986752,77.60925,+91 80 5990 9221,5
+TBO-00144,Sunrise Comforts,,"135, Temple Lane, Koramangala, Bengaluru 560007",Koramangala,Bengaluru,12.966232,77.659894,+91 80 8364 6951,4
+TBO-00145,Taj Bengaluru Electronic City,Taj,"142, Market Avenue, Electronic City, Bengaluru 560045",Electronic City,Bengaluru,12.9688,77.648677,+91 80 5604 2016,5
+TBO-00146,The Ashoka Retreat,,"151, Canal Road, Marathahalli, Bengaluru 560028",Marathahalli,Bengaluru,12.984488,77.63279,+91 80 3390 6914,3
+TBO-00147,The Blue Regency,,"71, Park Avenue, Jayanagar, Bengaluru 560003",Jayanagar,Bengaluru,12.916534,77.609496,+91 80 8213 3696,3
+TBO-00148,The Classic Grand,,"77, Ring Avenue, MG Road, Bengaluru 560082",MG Road,Bengaluru,12.9759,77.582247,+91 80 2228 4094,3
+TBO-00149,The Golden Inn,,"4, Park Marg, Jayanagar, Bengaluru 560009",Jayanagar,Bengaluru,12.92575,77.600069,+91 80 9916 1707,3
+TBO-00150,The Heritage Grand,,"78, Canal Lane, Electronic City, Bengaluru 560061",Electronic City,Bengaluru,12.977477,77.622468,+91 80 8707 6087,4
+TBO-00151,The Maple Resort,,"100, Market Street, Whitefield, Bengaluru 560030",Whitefield,Bengaluru,13.017998,77.56158,+91 80 4629 4085,2
+TBO-00152,The Mayur Resort,,"148, Airport Marg, Electronic City, Bengaluru 560032",Electronic City,Bengaluru,12.980117,77.634349,+91 80 8028 2439,3
+TBO-00153,The Oberoi Bengaluru,The Oberoi,"196, Temple Lane, Indiranagar, Bengaluru 560007",Indiranagar,Bengaluru,12.939022,77.561041,+91 80 9001 3843,4
+TBO-00154,The Oberoi Bengaluru Indiranagar,The Oberoi,"76, Hill Street, Indiranagar, Bengaluru 560082",Indiranagar,Bengaluru,12.952874,77.563304,+91 80 7052 6352,4
+TBO-00155,The Regal Inn,,"165, College Marg, Koramangala, Bengaluru 560005",Koramangala,Bengaluru,12.959206,77.660195,+91 80 6794 4843,3
+TBO-00156,The Regal Plaza,,"198, Airport Street, Hebbal, Bengaluru 560076",Hebbal,Bengaluru,12.963032,77.606806,+91 80 2543 3356,4
+TBO-00157,The Riverside Inn,,"222, Cross Avenue, Whitefield, Bengaluru 560065",Whitefield,Bengaluru,13.021578,77.548817,+91 80 7854 2877,3
+TBO-00158,The Riverside Resort,,"172, Hill Street, Jayanagar, Bengaluru 560087",Jayanagar,Bengaluru,12.9168,77.609469,+91 80 3658 5534,3
+TBO-00159,The Star Villa,,"131, Gandhi Street, Koramangala, Bengaluru 560097",Koramangala,Bengaluru,12.985788,77.6522,+91 80 3005 9405,4
+TBO-00160,The Tulip Resort,,"2, Fort Avenue, Whitefield, Bengaluru 560075",Whitefield,Bengaluru,13.022094,77.552291,+91 80 2962 9157,2
+TBO-00161,Treebo Trend Electronic City,Treebo Trend,"229, Canal Marg, Electronic City, Bengaluru 560065",Electronic City,Bengaluru,12.972957,77.631272,+91 80 7309 2631,3
+TBO-00162,Treebo Trend MG Road,Treebo Trend,"171, Church Street, MG Road, Bengaluru 560049",MG Road,Bengaluru,12.970296,77.58735,+91 80 4422 1068,3
+TBO-00163,Tulip Residency,,"3, Station Marg, Marathahalli, Bengaluru 560091",Marathahalli,Bengaluru,12.986085,77.624954,+91 80 7658 1064,3
+TBO-00164,Tulip Suites,,"195, Church Street, Electronic City, Bengaluru 560077",Electronic City,Bengaluru,12.979468,77.637519,+91 80 5777 7653,3
+TBO-00165,ibis Styles Bengaluru,ibis Styles,"96, Palace Avenue, Indiranagar, Bengaluru 560054",Indiranagar,Bengaluru,12.94037,77.552515,+91 80 3861 3957,3
+TBO-00166,Classic Retreat,,"144, Gandhi Lane, Mylapore, Chennai 600074",Mylapore,Chennai,13.054648,80.272657,+91 44 9392 5015,2
+TBO-00167,Crowne Plaza Chennai Mylapore,Crowne Plaza,"14, Nehru Avenue, Mylapore, Chennai 600093",Mylapore,Chennai,13.051954,80.266483,+91 44 4197 6701,4
+TBO-00168,Crowne Plaza T Nagar,Crowne Plaza,"181, Park Marg, T Nagar, Chennai 600056",T Nagar,Chennai,13.112119,80.207893,+91 44 8372 9582,4
+TBO-00169,FabHotel Mylapore,FabHotel,"58, Gandhi Marg, Mylapore, Chennai 600005",Mylapore,Chennai,13.060035,80.278138,+91 44 4567 7360,3
+TBO-00170,Galaxy Continental,,"52, Nehru Marg, Nungambakkam, Chennai 600002",Nungambakkam,Chennai,13.07785,80.247019,+91 44 2219 2536,3
+TBO-00171,Ginger Egmore,Ginger,"72, Lake Road, Egmore, Chennai 600024",Egmore,Chennai,13.074193,80.280047,+91 44 7913 4112,3
+TBO-00172,Ginger OMR,Ginger,"40, Market Road, OMR, Chennai 600008",OMR,Chennai,13.084888,80.293684,+91 44 6448 4144,3
+TBO-00173,Hill Top Lodge,,"96, Beach Lane, Mylapore, Chennai 600009",Mylapore,Chennai,13.055453,80.272405,+91 44 7270 3582,3
+TBO-00174,Hilton Chennai Nungambakkam,Hilton,"200, Temple Avenue, Nungambakkam, Chennai 600053",Nungambakkam,Chennai,13.079403,80.238234,+91 44 3948 6560,5
+TBO-00175,Hotel Emerald Boutique Hotel,,"83, Beach Marg, Egmore, Chennai 600099",Egmore,Chennai,13.078243,80.290265,+91 44 7557 8646,3
+TBO-00176,Hotel Empire Palace,,"161, Link Street, Velachery, Chennai 600025",Velachery,Chennai,13.0554,80.284898,+91 44 5850 3145,3
+TBO-00177,Hotel Ganga Guest House,,"172, Link Avenue, Guindy, Chennai 600058",Guindy,Chennai,13.124297,80.281838,+91 44 4391 2039,2
+TBO-00178,Hotel Grand Residency,,"53, Market Marg, OMR, Chennai 600033",OMR,Chennai,13.085341,80.302345,+91 44 8828 2413,3
+TBO-00179,Hotel Kamal Inn,,"45, Gandhi Road, Egmore, Chennai 600049",Egmore,Chennai,13.078708,80.291498,+91 44 3251 9644,2
+TBO-00180,Hotel Lotus Comforts,,"249, Gandhi Marg, T Nagar, Chennai 600062",T Nagar,Chennai,13.111859,80.215501,+91 44 7294 7204,3
+TBO-00181,Hotel Mayur Retreat,,"91, Garden Road, Egmore, Chennai 600034",Egmore,Chennai,13.074166,80.279691,+91 44 4260 6711,3
+TBO-00182,Hotel Ocean Continental,,"198, Church Avenue, Mylapore, Chennai 600041",Mylapore,Chennai,13.055664,80.281612,+91 44 4379 9752,4
+TBO-00183,Hotel Paradise Lodge,,"21, Canal Avenue, OMR, Chennai 600005",OMR,Chennai,13.090964,80.290385,+91 44 6849 9391,2
+TBO-00184,Hotel Rose International,,"25, Gandhi Lane, Guindy, Chennai 600048",Guindy,Chennai,13.119731,80.299183,+91 44 5780 9353,3
+TBO-00185,Hotel Sai Suites,,"65, Nehru Road, Egmore, Chennai 600076",Egmore,Chennai,13.077038,80.280976,+91 44 2815 8569,3
+TBO-00186,Hotel Sapphire Plaza,,"119, Gandhi Road, Velachery, Chennai 600009",Velachery,Chennai,13.062143,80.284036,+91 44 2765 2490,3
+TBO-00187,Hotel Silk Route Inn,,"17, Garden Lane, Guindy, Chennai 600055",Guindy,Chennai,13.126681,80.295488,+91 44 4100 9101,3
+TBO-00188,Hotel Tulip Lodge,,"115, Market Road, Egmore, Chennai 600058",Egmore,Chennai,13.098026,80.273427,+91 44 2252 1292,3
+TBO-00189,Hyatt Regency Chennai,Hyatt Regency,"205, Market Road, Nungambakkam, Chennai 600082",Nungambakkam,Chennai,13.079831,80.238618,+91 44 3812 6081,5
+TBO-00190,ITC Mylapore,ITC,"226, Church Street, Mylapore, Chennai 600027",Mylapore,Chennai,13.05589,80.274337,+91 44 2601 1109,5
+TBO-00191,JW Marriott Chennai,JW Marriott,"186, Fort Street, Egmore, Chennai 600082",Egmore,Chennai,13.084476,80.279318,+91 44 9432 3545,5
+TBO-00192,JW Marriott Chennai T Nagar,JW Marriott,"247, Main Avenue, T Nagar, Chennai 600036",T Nagar,Chennai,13.109479,80.215168,+91 44 6530 1090,5
+TBO-00193,JW Marriott Chennai T Nagar,JW Marriott,"142, Gandhi Avenue, T Nagar, Chennai 600067",T Nagar,Chennai,13.110251,80.210992,+91 44 2577 3243,5
+TBO-00194,Jasmine International,,"176, Fort Road, Egmore, Chennai 600025",Egmore,Chennai,13.077128,80.277436,+91 44 9848 7423,4
+TBO-00195,Keys Select Egmore,Keys Select,"112, Main Marg, Egmore, Chennai 600079",Egmore,Chennai,13.066424,80.287433,+91 44 8566 4342,3
+TBO-00196,Marriott Executive Apartments Chennai T Nagar,Marriott Executive Apartments,"142, Gandhi Avenue, T Nagar, Chennai 600067",T Nagar,Chennai,13.110823,80.210876,+91 44 6800 4948,4
+TBO-00197,Mercure Chennai Guindy,Mercure,"1, Lake Road, Guindy, Chennai 600046",Guindy,Chennai,13.121117,80.280136,+91 44 2689 6014,4
+TBO-00198,Paradise Lodge,,"240, Hill Road, Egmore, Chennai 600068",Egmore,Chennai,13.065563,80.28529,+91 44 4217 9078,3
+TBO-00199,Rose Comforts,,"74, Ring Lane, Velachery, Chennai 600060",Velachery,Chennai,13.051788,80.27703,+91 44 4357 8831,3
+TBO-00200,Sea Guest House,,"93, Park Avenue, Egmore, Chennai 600025",Egmore,Chennai,13.086878,80.280122,+91 44 5270 8578,3
+TBO-00201,Shanti Resort,,"238, Garden Lane, Nungambakkam, Chennai 600073",Nungambakkam,Chennai,13.086784,80.251413,+91 44 8545 1477,3
+TBO-00202,Shanti Villa,,"139, College Avenue, Guindy, Chennai 600038",Guindy,Chennai,13.128273,80.289461,+91 44 4400 7586,4
+TBO-00203,Sheraton Chennai Mylapore,Sheraton,"230, Church Lane, Mylapore, Chennai 600082",Mylapore,Chennai,13.049619,80.290909,+91 44 6273 6370,5
+TBO-00204,Shree Comforts,,"71, Palace Lane, Velachery, Chennai 600048",Velachery,Chennai,13.061925,80.284288,+91 44 9178 4500,2
+TBO-00205,Silver Inn,,"241, Church Marg, Velachery, Chennai 600035",Velachery,Chennai,13.061946,80.265105,+91 44 9308 8523,4
+TBO-00206,Star Suites,,"149, Ring Road, Mylapore, Chennai 600050",Mylapore,Chennai,13.060621,80.280155,+91 44 7145 5286,3
+TBO-00207,Sunrise Regency,,"209, College Street, Mylapore, Chennai 600070",Mylapore,Chennai,13.055158,80.276748,+91 44 5791 5355,3
+TBO-00208,The Classic Plaza,,"40, Ring Street, Egmore, Chennai 600083",Egmore,Chennai,13.076863,80.287693,+91 44 3502 3585,3
+TBO-00209,The Empire Grand,,"58, Market Marg, Nungambakkam, Chennai 600067",Nungambakkam,Chennai,13.073293,80.252782,+91 44 2940 8327,2
+TBO-00210,The Empire Villa,,"62, College Road, T Nagar, Chennai 600067",T Nagar,Chennai,13.109219,80.208773,+91 44 8524 5976,4
+TBO-00211,The Galaxy Homestay,,"233, Market Road, Mylapore, Chennai 600080",Mylapore,Chennai,13.05666,80.28296,+91 44 7894 2979,2
+TBO-00212,The Hill Top Lodge,,"15, Beach Road, Guindy, Chennai 600055",Guindy,Chennai,13.122806,80.281573,+91 44 2524 4520,4
+TBO-00213,The Hill Top Lodge,,"190, Beach Street, Velachery, Chennai 600056",Velachery,Chennai,13.050597,80.294692,+91 44 4665 8280,3
+TBO-00214,The Jasmine Boutique Hotel,,"103, Cross Lane, Nungambakkam, Chennai 600025",Nungambakkam,Chennai,13.07807,80.241973,+91 44 5199 3307,4
+TBO-00215,The Kamal Plaza,,"67, Nehru Street, Guindy, Chennai 600091",Guindy,Chennai,13.121857,80.283817,+91 44 5745 3696,3
+TBO-00216,The Palm Plaza,,"117, Hill Road, Mylapore, Chennai 600097",Mylapore,Chennai,13.051415,80.266278,+91 44 4952 4397,3
+TBO-00217,The Riverside Plaza,,"155, Palace Street, Egmore, Chennai 600018",Egmore,Chennai,13.08258,80.277593,+91 44 7035 7094,3
+TBO-00218,The Sea Breeze Villa,,"52, Nehru Street, Guindy, Chennai 600061",Guindy,Chennai,13.122941,80.284507,+91 44 6800 6275,2
+TBO-00219,The Sea Breeze Villa,,"59, Canal Avenue, Guindy, Chennai 600023",Guindy,Chennai,13.111968,80.285229,+91 44 8372 8692,3
+TBO-00220,The Shanti Resort,,"119, College Lane, OMR, Chennai 600026",OMR,Chennai,13.085804,80.30313,+91 44 9695 4611,4
+TBO-00221,The Shree International,,"98, Station Marg, Guindy, Chennai 600015",Guindy,Chennai,13.115867,80.285688,+91 44 8236 6260,3
+TBO-00222,The Silk Route Regency,,"12, Airport Road, Nungambakkam, Chennai 600019",Nungambakkam,Chennai,13.071976,80.247938,+91 44 4624 1977,4
+TBO-00223,The Sunset Grand,,"41, Hill Lane, Guindy, Chennai 600094",Guindy,Chennai,13.120299,80.283258,+91 44 9473 7652,3
+TBO-00224,Treebo Trend Velachery,Treebo Trend,"193, Lake Lane, Velachery, Chennai 600016",Velachery,Chennai,13.056031,80.276947,+91 44 3775 3520,3
+TBO-00225,Trident Chennai Mylapore,Trident,"228, Ring Lane, Mylapore, Chennai 600087",Mylapore,Chennai,13.064447,80.271902,+91 44 2345 9143,5
+TBO-00226,Citadines Bur Dubai,Citadines,"40, Beach Street, Bur Dubai, Dubai",Bur Dubai,Dubai,25.135491,55.279696,+971 4 8854 8591,4
+TBO-00227,City Guest House,,"86, Canal Road, Bur Dubai, Dubai",Bur Dubai,Dubai,25.125268,55.285279,+971 4 2228 4497,3
+TBO-00228,Classic International,,"150, Gandhi Lane, Al Barsha, Dubai",Al Barsha,Dubai,25.169617,55.297236,+971 4 3724 5696,3
+TBO-00229,Coral Residency,,"98, Gandhi Road, Jumeirah, Dubai",Jumeirah,Dubai,25.226565,55.176485,+971 4 9295 1080,3
+TBO-00230,Coral Residency,,"66, Station Street, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.22772,55.314606,+971 4 4321 7915,3
+TBO-00231,Crowne Plaza Dubai,Crowne Plaza,"182, Church Lane, Jumeirah, Dubai",Jumeirah,Dubai,25.229524,55.173374,+971 4 2452 3501,4
+TBO-00232,Crowne Plaza Dubai Dubai Marina,Crowne Plaza,"72, College Avenue, Dubai Marina, Dubai",Dubai Marina,Dubai,25.203682,55.357018,+971 4 5568 8531,4
+TBO-00233,Crowne Plaza Dubai Dubai Marina,Crowne Plaza,"192, Garden Marg, Dubai Marina, Dubai",Dubai Marina,Dubai,25.208711,55.351304,+971 4 3918 8043,4
+TBO-00234,Empire Suites,,"233, Airport Avenue, Business Bay, Dubai",Business Bay,Dubai,25.180378,55.295243,+971 4 9752 1569,2
+TBO-00235,FabHotel Al Barsha,FabHotel,"37, Gandhi Marg, Al Barsha, Dubai",Al Barsha,Dubai,25.170094,55.297829,+971 4 7489 9317,3
+TBO-00236,FabHotel Dubai Marina,FabHotel,"228, Canal Marg, Dubai Marina, Dubai",Dubai Marina,Dubai,25.21774,55.356206,+971 4 8531 7588,3
+TBO-00237,Four Points by Sheraton Dubai Dubai Marina,Four Points by Sheraton,"198, Canal Marg, Dubai Marina, Dubai",Dubai Marina,Dubai,25.210907,55.350456,+971 4 2759 1006,4
+TBO-00238,Ginger Deira,Ginger,"190, Hill Marg, Deira, Dubai",Deira,Dubai,25.184884,55.234661,+971 4 5480 4036,3
+TBO-00239,Ginger Jumeirah,Ginger,"228, Park Lane, Jumeirah, Dubai",Jumeirah,Dubai,25.237872,55.183985,+971 4 5718 2169,3
+TBO-00240,Hill Top Continental,,"65, Market Street, Al Barsha, Dubai",Al Barsha,Dubai,25.16222,55.302032,+971 4 4096 1646,3
+TBO-00241,Hilton Downtown Dubai,Hilton,"13, Church Street, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.236652,55.327639,+971 4 8124 5382,5
+TBO-00242,Hilton Dubai Business Bay,Hilton,"52, Main Avenue, Business Bay, Dubai",Business Bay,Dubai,25.190477,55.309011,+971 4 8037 2613,5
+TBO-00243,Holiday Inn Express Dubai Dubai Marina,Holiday Inn Express,"72, College Avenue, Dubai Marina, Dubai",Dubai Marina,Dubai,25.202944,55.356825,+971 4 4311 6250,3
+TBO-00244,Holiday Inn Express Dubai Dubai Marina,Holiday Inn Express,"192, Garden Marg, Dubai Marina, Dubai",Dubai Marina,Dubai,25.208526,55.35089,+971 4 9842 6389,3
+TBO-00245,Hotel Ashoka Grand,,"10, Fort Marg, Dubai Marina, Dubai",Dubai Marina,Dubai,25.207807,55.345571,+971 4 5562 9468,2
+TBO-00246,Hotel Kamal Villa,,"127, Cross Marg, Business Bay, Dubai",Business Bay,Dubai,25.195246,55.302178,+971 4 8234 7572,4
+TBO-00247,Hotel Lotus Regency,,"142, Canal Avenue, Bur Dubai, Dubai",Bur Dubai,Dubai,25.128718,55.289079,+971 4 4822 5252,3
+TBO-00248,Hotel Maple Comforts,,"3, Garden Avenue, Deira, Dubai",Deira,Dubai,25.175184,55.239236,+971 4 5133 6911,3
+TBO-00249,Hotel Metro Inn,,"10, Gandhi Marg, Bur Dubai, Dubai",Bur Dubai,Dubai,25.131742,55.275813,+971 4 8220 6656,2
+TBO-00250,Hotel Ocean Villa,,"84, Nehru Avenue, Deira, Dubai",Deira,Dubai,25.184566,55.245036,+971 4 3001 7645,3
+TBO-00251,Hotel Paradise Guest House,,"92, Gandhi Avenue, Business Bay, Dubai",Business Bay,Dubai,25.185191,55.306255,+971 4 5402 8062,3
+TBO-00252,Hotel Paradise Palace,,"1, Park Road, Dubai Marina, Dubai",Dubai Marina,Dubai,25.204847,55.357649,+971 4 3917 8622,4
+TBO-00253,Hotel Pearl Homestay,,"22, Palace Road, Al Barsha, Dubai",Al Barsha,Dubai,25.173323,55.301342,+971 4 6598 7418,4
+TBO-00254,Hotel Sea Resort,,"136, Fort Street, Business Bay, Dubai",Business Bay,Dubai,25.178467,55.310738,+971 4 4903 5566,3
+TBO-00255,Hotel Silk Route Villa,,"45, Hill Marg, Al Barsha, Dubai",Al Barsha,Dubai,25.172443,55.299779,+971 4 3755 5219,3
+TBO-00256,Hotel Silk Route Villa,,"202, Lake Avenue, Deira, Dubai",Deira,Dubai,25.175829,55.251931,+971 4 7657 9442,3
+TBO-00257,Hotel Silk Route Villa,,"148, Park Lane, Bur Dubai, Dubai",Bur Dubai,Dubai,25.120934,55.289949,+971 4 2100 4634,3
+TBO-00258,Hotel Sunset Resort,,"60, Cross Road, Jumeirah, Dubai",Jumeirah,Dubai,25.233738,55.191172,+971 4 2460 2409,3
+TBO-00259,Hotel Tulip Guest House,,"3, Gandhi Lane, Jumeirah, Dubai",Jumeirah,Dubai,25.225174,55.186611,+971 4 2530 5517,4
+TBO-00260,JW Marriott Dubai Bur Dubai,JW Marriott,"249, Link Avenue, Bur Dubai, Dubai",Bur Dubai,Dubai,25.130684,55.29859,+971 4 9319 1181,5
+TBO-00261,JW Marriott Dubai Downtown Dubai,JW Marriott,"1, Fort Avenue, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.24177,55.316411,+971 4 5233 5214,5
+TBO-00262,JW Marriott Dubai Dubai Marina,JW Marriott,"206, Palace Street, Dubai Marina, Dubai",Dubai Marina,Dubai,25.212338,55.35279,+971 4 5221 5871,5
+TBO-00263,Keys Select Deira,Keys Select,"53, Ring Lane, Deira, Dubai",Deira,Dubai,25.195405,55.229817,+971 4 6975 7980,3
+TBO-00264,Krishna International,,"140, Temple Road, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.22857,55.311505,+971 4 4875 6620,3
+TBO-00265,Lake View Residency,,"41, Cross Avenue, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.230751,55.318589,+971 4 8875 8273,4
+TBO-00266,Lake View Residency,,"56, Market Road, Al Barsha, Dubai",Al Barsha,Dubai,25.162438,55.300825,+971 4 6108 7157,4
+TBO-00267,Le Meridien Downtown Dubai,Le Meridien,"184, Nehru Lane, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.236415,55.320669,+971 4 3078 3972,5
+TBO-00268,Le Meridien Dubai,Le Meridien,"204, Fort Marg, Al Barsha, Dubai",Al Barsha,Dubai,25.17225,55.299401,+971 4 2426 3435,5
+TBO-00269,Marriott Dubai,Marriott,"98, Beach Lane, Business Bay, Dubai",Business Bay,Dubai,25.181919,55.304017,+971 4 9096 1011,5
+TBO-00270,Marriott Executive Apartments Dubai Dubai Marina,Marriott Executive Apartments,"206, Palace Street, Dubai Marina, Dubai",Dubai Marina,Dubai,25.213265,55.353418,+971 4 6222 4452,4
+TBO-00271,Marriott Executive Apartments Dubai Dubai Marina,Marriott Executive Apartments,"150, Lake Avenue, Dubai Marina, Dubai",Dubai Marina,Dubai,25.209263,55.35472,+971 4 3308 4141,4
+TBO-00272,Mercure Dubai Al Barsha,Mercure,"207, Main Street, Al Barsha, Dubai",Al Barsha,Dubai,25.177944,55.311989,+971 4 6772 2074,4
+TBO-00273,Mercure Dubai Deira,Mercure,"159, Canal Avenue, Deira, Dubai",Deira,Dubai,25.18732,55.23924,+971 4 4241 8651,4
+TBO-00274,Novotel Bur Dubai,Novotel,"7, Lake Street, Bur Dubai, Dubai",Bur Dubai,Dubai,25.12982,55.297603,+971 4 4793 5994,4
+TBO-00275,Novotel Dubai,Novotel,"225, Garden Avenue, Business Bay, Dubai",Business Bay,Dubai,25.189638,55.298453,+971 4 9920 9441,4
+TBO-00276,Novotel Dubai Deira,Novotel,"136, Link Road, Deira, Dubai",Deira,Dubai,25.189746,55.237678,+971 4 4271 2551,4
+TBO-00277,Palm Villa,,"163, Gandhi Street, Bur Dubai, Dubai",Bur Dubai,Dubai,25.129198,55.289387,+971 4 3847 7840,3
+TBO-00278,Radisson Blu Business Bay,Radisson Blu,"78, Fort Lane, Business Bay, Dubai",Business Bay,Dubai,25.189458,55.301854,+971 4 6518 7275,4
+TBO-00279,Radisson Blu Dubai Jumeirah,Radisson Blu,"148, Canal Avenue, Jumeirah, Dubai",Jumeirah,Dubai,25.22531,55.16506,+971 4 7874 2508,4
+TBO-00280,Radisson Blu Dubai Jumeirah,Radisson Blu,"37, Cross Street, Jumeirah, Dubai",Jumeirah,Dubai,25.222324,55.180662,+971 4 5384 6421,4
+TBO-00281,Sai Lodge,,"194, Main Street, Business Bay, Dubai",Business Bay,Dubai,25.181857,55.302889,+971 4 8947 5689,3
+TBO-00282,Sheraton Deira,Sheraton,"108, Gandhi Street, Deira, Dubai",Deira,Dubai,25.185599,55.251141,+971 4 4851 1838,5
+TBO-00283,Sheraton Dubai Dubai Marina,Sheraton,"198, Canal Marg, Dubai Marina, Dubai",Dubai Marina,Dubai,25.210589,55.350555,+971 4 3855 5962,5
+TBO-00284,Sheraton Jumeirah,Sheraton,"124, Church Road, Jumeirah, Dubai",Jumeirah,Dubai,25.212054,55.17513,+971 4 2980 1683,5
+TBO-00285,The City Guest House,,"94, Airport Road, Business Bay, Dubai",Business Bay,Dubai,25.196036,55.296816,+971 4 3961 3981,2
+TBO-00286,The Comfort Continental,,"36, Temple Avenue, Al Barsha, Dubai",Al Barsha,Dubai,25.170477,55.295426,+971 4 8990 4047,3
+TBO-00287,The Ganga Boutique Hotel,,"52, Main Avenue, Bur Dubai, Dubai",Bur Dubai,Dubai,25.126079,55.293493,+971 4 8936 2966,3
+TBO-00288,The Imperial Residency,,"63, Gandhi Street, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.232203,55.314779,+971 4 7870 5433,3
+TBO-00289,The Kamal Villa,,"17, Fort Lane, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.231017,55.306404,+971 4 3947 7470,2
+TBO-00290,The Landmark Continental,,"152, Garden Marg, Business Bay, Dubai",Business Bay,Dubai,25.188202,55.294388,+971 4 3121 6017,3
+TBO-00291,The Ocean International,,"163, Main Lane, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.231702,55.313857,+971 4 3831 1825,2
+TBO-00292,The Paradise Guest House,,"156, Palace Street, Deira, Dubai",Deira,Dubai,25.182381,55.234868,+971 4 6699 1918,3
+TBO-00293,The Park Dubai,The Park,"173, Palace Marg, Jumeirah, Dubai",Jumeirah,Dubai,25.241124,55.175651,+971 4 7482 7002,4
+TBO-00294,The Pearl Villa,,"201, Market Street, Bur Dubai, Dubai",Bur Dubai,Dubai,25.131455,55.284381,+971 4 8381 9504,4
+TBO-00295,The Riverside Guest House,,"55, Park Road, Jumeirah, Dubai",Jumeirah,Dubai,25.228701,55.180595,+971 4 3310 6934,3
+TBO-00296,The Sea Regency,,"115, Station Road, Al Barsha, Dubai",Al Barsha,Dubai,25.165732,55.304172,+971 4 2705 4870,3
+TBO-00297,The Sunset Homestay,,"8, Fort Lane, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.218295,55.308446,+971 4 8632 8060,3
+TBO-00298,Treebo Trend Al Barsha,Treebo Trend,"4, Link Lane, Al Barsha, Dubai",Al Barsha,Dubai,25.159797,55.304116,+971 4 4412 3740,3
+TBO-00299,Treebo Trend Al Barsha,Treebo Trend,"142, Canal Lane, Al Barsha, Dubai",Al Barsha,Dubai,25.167628,55.295677,+971 4 8272 3512,3
+TBO-00300,Treebo Trend Deira,Treebo Trend,"174, Main Lane, Deira, Dubai",Deira,Dubai,25.187307,55.235411,+971 4 6046 1346,3
+TBO-00301,Westin Dubai Downtown Dubai,Westin,"117, Palace Lane, Downtown Dubai, Dubai",Downtown Dubai,Dubai,25.233917,55.311687,+971 4 2455 9461,4
+TBO-00302,Ashoka Inn,,"56, Airport Road, Calangute, Goa 403092",Calangute,Goa,15.447863,73.724548,+91 832 4131 8067,3
+TBO-00303,Ashoka Villa,,"134, Ring Lane, Candolim, Goa 403033",Candolim,Goa,15.464763,73.845636,+91 832 2145 4290,3
+TBO-00304,Blue Inn,,"78, Market Road, Panaji, Goa 403094",Panaji,Goa,15.45624,73.84757,+91 832 2548 9776,3
+TBO-00305,Crowne Plaza Candolim,Crowne Plaza,"25, Church Lane, Candolim, Goa 403021",Candolim,Goa,15.464476,73.854891,+91 832 9755 8754,4
+TBO-00306,FabHotel Arpora,FabHotel,"98, Market Street, Arpora, Goa 403030",Arpora,Goa,15.423344,73.769563,+91 832 2040 7427,3
+TBO-00307,Four Points by Sheraton Goa Calangute,Four Points by Sheraton,"49, Garden Avenue, Calangute, Goa 403066",Calangute,Goa,15.458036,73.727879,+91 832 7138 4960,4
+TBO-00308,Ginger Vagator,Ginger,"166, Canal Marg, Vagator, Goa 403046",Vagator,Goa,15.487011,73.837617,+91 832 3954 7313,3
+TBO-00309,Green Inn,,"212, Cross Marg, Panaji, Goa 403078",Panaji,Goa,15.469703,73.861537,+91 832 3745 4667,4
+TBO-00310,Hilton Goa Arpora,Hilton,"40, Link Marg, Arpora, Goa 403069",Arpora,Goa,15.424267,73.781277,+91 832 6432 2926,5
+TBO-00311,Holiday Inn Goa Anjuna,Holiday Inn,"206, Station Road, Anjuna, Goa 403060",Anjuna,Goa,15.398489,73.87085,+91 832 2398 7586,4
+TBO-00312,Holiday Inn Goa Colva,Holiday Inn,"95, Park Marg, Colva, Goa 403040",Colva,Goa,15.471908,73.838616,+91 832 8245 5845,4
+TBO-00313,Hotel Blue Guest House,,"51, Garden Lane, Panaji, Goa 403072",Panaji,Goa,15.462918,73.845258,+91 832 3938 9071,3
+TBO-00314,Hotel Blue Inn,,"217, Hill Lane, Calangute, Goa 403012",Calangute,Goa,15.454337,73.723902,+91 832 7332 6721,2
+TBO-00315,Hotel Coconut Grove Residency,,"212, Main Road, Candolim, Goa 403062",Candolim,Goa,15.457515,73.851895,+91 832 3838 5819,4
+TBO-00316,Hotel Coral Grand,,"202, Airport Road, Panaji, Goa 403093",Panaji,Goa,15.468422,73.85586,+91 832 6580 8454,2
+TBO-00317,Hotel Galaxy Resort,,"129, Beach Marg, Vagator, Goa 403005",Vagator,Goa,15.495986,73.840261,+91 832 8086 7241,3
+TBO-00318,Hotel Maple Retreat,,"153, Cross Road, Vagator, Goa 403032",Vagator,Goa,15.491539,73.827741,+91 832 2598 6526,3
+TBO-00319,Hotel Ocean Boutique Hotel,,"214, Garden Street, Candolim, Goa 403056",Candolim,Goa,15.46698,73.842162,+91 832 5160 9404,3
+TBO-00320,Hotel Sea Breeze Boutique Hotel,,"154, Beach Road, Candolim, Goa 403045",Candolim,Goa,15.453973,73.851423,+91 832 3592 3493,4
+TBO-00321,Hotel Shanti Regency,,"204, Ring Lane, Arpora, Goa 403017",Arpora,Goa,15.426704,73.770534,+91 832 8962 2783,3
+TBO-00322,Hotel Shree Palace,,"53, Fort Road, Panaji, Goa 403083",Panaji,Goa,15.46622,73.864508,+91 832 7914 9810,3
+TBO-00323,Hyatt Regency Goa,Hyatt Regency,"157, Main Lane, Calangute, Goa 403094",Calangute,Goa,15.450816,73.742668,+91 832 5644 4340,5
+TBO-00324,Hyatt Regency Goa,Hyatt Regency,"26, Main Road, Panaji, Goa 403026",Panaji,Goa,15.465523,73.846373,+91 832 8424 2499,5
+TBO-00325,ITC Goa,ITC,"85, Park Road, Anjuna, Goa 403083",Anjuna,Goa,15.398891,73.867164,+91 832 5914 3191,5
+TBO-00326,ITC Goa Vagator,ITC,"169, Gandhi Avenue, Vagator, Goa 403068",Vagator,Goa,15.490509,73.835705,+91 832 2597 5763,5
+TBO-00327,JW Marriott Goa,JW Marriott,"210, Station Road, Vagator, Goa 403064",Vagator,Goa,15.494091,73.826705,+91 832 2722 4532,5
+TBO-00328,Landmark Residency,,"3, Palace Road, Arpora, Goa 403053",Arpora,Goa,15.425014,73.772972,+91 832 9794 6301,3
+TBO-00329,Lemon Tree Premier Goa Vagator,Lemon Tree Premier,"222, College Lane, Vagator, Goa 403070",Vagator,Goa,15.487129,73.829489,+91 832 4106 5996,4
+TBO-00330,Maple Retreat,,"150, Beach Lane, Candolim, Goa 403050",Candolim,Goa,15.471921,73.850734,+91 832 6195 7701,2
+TBO-00331,Maple Villa,,"103, Palace Road, Baga, Goa 403088",Baga,Goa,15.52348,73.790506,+91 832 4408 6409,3
+TBO-00332,Mercure Goa Calangute,Mercure,"218, Fort Road, Calangute, Goa 403024",Calangute,Goa,15.457691,73.722257,+91 832 7068 5806,4
+TBO-00333,Novotel Baga,Novotel,"246, Airport Avenue, Baga, Goa 403048",Baga,Goa,15.523031,73.786495,+91 832 9540 1719,4
+TBO-00334,Novotel Goa Calangute,Novotel,"209, Canal Lane, Calangute, Goa 403024",Calangute,Goa,15.457772,73.742832,+91 832 2116 3689,4
+TBO-00335,Novotel Vagator,Novotel,"43, Nehru Marg, Vagator, Goa 403079",Vagator,Goa,15.495477,73.826216,+91 832 9225 7461,4
+TBO-00336,Pearl International,,"1, Church Road, Colva, Goa 403032",Colva,Goa,15.480305,73.839003,+91 832 5723 5109,2
+TBO-00337,Radisson Arpora,Radisson,"195, Gandhi Road, Arpora, Goa 403095",Arpora,Goa,15.429219,73.78392,+91 832 8087 4223,3
+TBO-00338,Radisson Blu Arpora,Radisson Blu,"195, Gandhi Road, Arpora, Goa 403095",Arpora,Goa,15.429055,73.784896,+91 832 9351 9457,4
+TBO-00339,Radisson Blu Panaji,Radisson Blu,"80, Link Street, Panaji, Goa 403080",Panaji,Goa,15.473775,73.852017,+91 832 4628 8181,4
+TBO-00340,Sarovar Portico Goa,Sarovar Portico,"43, Lake Marg, Vagator, Goa 403099",Vagator,Goa,15.504588,73.832281,+91 832 3149 4338,4
+TBO-00341,Sarovar Portico Goa Calangute,Sarovar Portico,"42, Airport Avenue, Calangute, Goa 403022",Calangute,Goa,15.454053,73.72531,+91 832 7582 6111,4
+TBO-00342,Sarovar Premiere Goa,Sarovar Premiere,"43, Lake Marg, Vagator, Goa 403099",Vagator,Goa,15.50468,73.832775,+91 832 9995 2095,3
+TBO-00343,Sea Residency,,"104, Palace Marg, Vagator, Goa 403088",Vagator,Goa,15.505464,73.82927,+91 832 7293 8248,2
+TBO-00344,Sheraton Goa Calangute,Sheraton,"49, Garden Avenue, Calangute, Goa 403066",Calangute,Goa,15.459334,73.728728,+91 832 2382 7426,5
+TBO-00345,Shree Suites,,"119, Main Lane, Vagator, Goa 403054",Vagator,Goa,15.486406,73.828722,+91 832 5879 3887,4
+TBO-00346,Star Palace,,"19, Beach Marg, Panaji, Goa 403028",Panaji,Goa,15.470893,73.8595,+91 832 2028 8499,4
+TBO-00347,Sunshine Inn,,"135, Gandhi Avenue, Arpora, Goa 403022",Arpora,Goa,15.429534,73.771754,+91 832 8662 6993,3
+TBO-00348,Taj Goa Panaji,Taj,"182, Park Avenue, Panaji, Goa 403056",Panaji,Goa,15.458707,73.853814,+91 832 8344 7293,5
+TBO-00349,The Imperial Continental,,"32, Gandhi Lane, Panaji, Goa 403015",Panaji,Goa,15.453963,73.856636,+91 832 7019 2414,3
+TBO-00350,The Jasmine Residency,,"93, Fort Road, Anjuna, Goa 403053",Anjuna,Goa,15.40373,73.875535,+91 832 3260 5120,3
+TBO-00351,The Park Calangute,The Park,"235, Ring Marg, Calangute, Goa 403031",Calangute,Goa,15.45051,73.73016,+91 832 4174 8177,4
+TBO-00352,The Park Goa,The Park,"24, Gandhi Lane, Colva, Goa 403020",Colva,Goa,15.466518,73.847547,+91 832 7965 4013,4
+TBO-00353,The Park Goa Colva,The Park,"73, Garden Avenue, Colva, Goa 403092",Colva,Goa,15.480662,73.839367,+91 832 2249 4653,4
+TBO-00354,The Sapphire Inn,,"93, College Avenue, Panaji, Goa 403037",Panaji,Goa,15.463339,73.846669,+91 832 8974 2984,3
+TBO-00355,The Sea International,,"177, Park Marg, Panaji, Goa 403021",Panaji,Goa,15.46323,73.852557,+91 832 8828 9122,3
+TBO-00356,The Shanti Comforts,,"77, Main Street, Calangute, Goa 403043",Calangute,Goa,15.449799,73.739587,+91 832 6467 4500,4
+TBO-00357,The Shanti Continental,,"140, College Street, Colva, Goa 403081",Colva,Goa,15.465136,73.843508,+91 832 8482 7206,4
+TBO-00358,The Star Inn,,"154, Garden Avenue, Calangute, Goa 403097",Calangute,Goa,15.452492,73.723462,+91 832 2724 4298,3
+TBO-00359,The Sunrise Boutique Hotel,,"88, Park Road, Baga, Goa 403012",Baga,Goa,15.534213,73.787434,+91 832 7661 4427,3
+TBO-00360,The Tulip Homestay,,"138, Beach Lane, Baga, Goa 403021",Baga,Goa,15.527386,73.787082,+91 832 3732 9698,2
+TBO-00361,Trident Baga,Trident,"10, Temple Road, Baga, Goa 403066",Baga,Goa,15.530235,73.784494,+91 832 6745 2592,5
+TBO-00362,Ashoka Inn,,"51, Garden Marg, Begumpet, Hyderabad 500010",Begumpet,Hyderabad,17.392931,78.398009,+91 40 9261 2892,2
+TBO-00363,Blue Plaza,,"57, Cross Road, Jubilee Hills, Hyderabad 500001",Jubilee Hills,Hyderabad,17.39233,78.469332,+91 40 5057 4533,3
+TBO-00364,Citadines Hyderabad,Citadines,"154, Gandhi Lane, Secunderabad, Hyderabad 500005",Secunderabad,Hyderabad,17.440081,78.447155,+91 40 5846 4573,4
+TBO-00365,Citadines Hyderabad,Citadines,"173, Garden Marg, Secunderabad, Hyderabad 500017",Secunderabad,Hyderabad,17.442453,78.449107,+91 40 5987 7771,4
+TBO-00366,City Palace,,"73, Station Avenue, Hitech City, Hyderabad 500035",Hitech City,Hyderabad,17.419682,78.498512,+91 40 3125 4475,3
+TBO-00367,City Palace,,"93, Cross Lane, Begumpet, Hyderabad 500019",Begumpet,Hyderabad,17.402209,78.401061,+91 40 5496 5280,4
+TBO-00368,City Suites,,"113, Beach Road, Abids, Hyderabad 500093",Abids,Hyderabad,17.426143,78.535026,+91 40 8125 6476,3
+TBO-00369,Crown Boutique Hotel,,"177, Church Lane, Banjara Hills, Hyderabad 500059",Banjara Hills,Hyderabad,17.420085,78.461291,+91 40 5800 5685,4
+TBO-00370,Crown Inn,,"212, Canal Avenue, Banjara Hills, Hyderabad 500030",Banjara Hills,Hyderabad,17.41532,78.4585,+91 40 7085 7894,3
+TBO-00371,Crowne Plaza Abids,Crowne Plaza,"5, Market Road, Abids, Hyderabad 500057",Abids,Hyderabad,17.434798,78.530778,+91 40 8674 1069,4
+TBO-00372,Crowne Plaza Hyderabad,Crowne Plaza,"100, Garden Street, Secunderabad, Hyderabad 500053",Secunderabad,Hyderabad,17.443621,78.450988,+91 40 9635 7306,4
+TBO-00373,Crowne Plaza Hyderabad Gachibowli,Crowne Plaza,"107, Park Marg, Gachibowli, Hyderabad 500042",Gachibowli,Hyderabad,17.374098,78.494559,+91 40 4654 3407,4
+TBO-00374,Empire Comforts,,"186, Airport Lane, Gachibowli, Hyderabad 500095",Gachibowli,Hyderabad,17.37008,78.489899,+91 40 4161 9118,3
+TBO-00375,FabHotel Secunderabad,FabHotel,"2, Palace Marg, Secunderabad, Hyderabad 500047",Secunderabad,Hyderabad,17.437573,78.449926,+91 40 5130 4362,3
+TBO-00376,Ginger Banjara Hills,Ginger,"239, Park Street, Banjara Hills, Hyderabad 500081",Banjara Hills,Hyderabad,17.409095,78.456654,+91 40 3348 9456,3
+TBO-00377,Ginger Jubilee Hills,Ginger,"217, Garden Marg, Jubilee Hills, Hyderabad 500055",Jubilee Hills,Hyderabad,17.38848,78.442181,+91 40 3577 1047,3
+TBO-00378,Harbour Inn,,"136, Temple Avenue, Banjara Hills, Hyderabad 500017",Banjara Hills,Hyderabad,17.415191,78.466457,+91 40 2129 9630,2
+TBO-00379,Hilton Garden Inn Hyderabad,Hilton Garden Inn,"28, Main Street, Hitech City, Hyderabad 500010",Hitech City,Hyderabad,17.41742,78.489825,+91 40 2926 6313,4
+TBO-00380,Hilton Hyderabad,Hilton,"28, Main Street, Hitech City, Hyderabad 500010",Hitech City,Hyderabad,17.417322,78.489224,+91 40 7238 4760,5
+TBO-00381,Holiday Inn Express Hyderabad,Holiday Inn Express,"100, Garden Street, Secunderabad, Hyderabad 500053",Secunderabad,Hyderabad,17.444004,78.451269,+91 40 3010 8967,3
+TBO-00382,Holiday Inn Express Hyderabad Gachibowli,Holiday Inn Express,"107, Park Marg, Gachibowli, Hyderabad 500042",Gachibowli,Hyderabad,17.374559,78.493768,+91 40 6037 1046,3
+TBO-00383,Hotel Crown Guest House,,"104, Garden Road, Jubilee Hills, Hyderabad 500087",Jubilee Hills,Hyderabad,17.382028,78.455125,+91 40 5411 4828,3
+TBO-00384,Hotel Crown Inn,,"225, Station Avenue, Begumpet, Hyderabad 500070",Begumpet,Hyderabad,17.397434,78.390505,+91 40 7673 7361,4
+TBO-00385,Hotel Empire Retreat,,"140, Ring Lane, Begumpet, Hyderabad 500006",Begumpet,Hyderabad,17.396493,78.407198,+91 40 8951 6001,3
+TBO-00386,Hotel Galaxy Guest House,,"135, Gandhi Lane, Hitech City, Hyderabad 500069",Hitech City,Hyderabad,17.416135,78.489171,+91 40 9804 3775,3
+TBO-00387,Hotel Ganga Regency,,"140, Cross Road, Gachibowli, Hyderabad 500089",Gachibowli,Hyderabad,17.36587,78.500146,+91 40 8953 8543,3
+TBO-00388,Hotel Ganga Resort,,"123, College Marg, Hitech City, Hyderabad 500073",Hitech City,Hyderabad,17.419004,78.486919,+91 40 2225 9084,3
+TBO-00389,Hotel Krishna Guest House,,"24, Palace Avenue, Abids, Hyderabad 500031",Abids,Hyderabad,17.435719,78.541523,+91 40 5241 4630,3
+TBO-00390,Hotel Landmark Homestay,,"215, Nehru Lane, Begumpet, Hyderabad 500033",Begumpet,Hyderabad,17.409657,78.400402,+91 40 8762 8694,3
+TBO-00391,Hotel Ocean Homestay,,"192, Park Road, Banjara Hills, Hyderabad 500048",Banjara Hills,Hyderabad,17.410723,78.45991,+91 40 4846 6624,3
+TBO-00392,Hotel Riverside Residency,,"116, Lake Avenue, Hitech City, Hyderabad 500077",Hitech City,Hyderabad,17.407984,78.482929,+91 40 8593 9669,4
+TBO-00393,Hotel Royal Boutique Hotel,,"43, Garden Lane, Abids, Hyderabad 500057",Abids,Hyderabad,17.422201,78.521487,+91 40 9442 4788,3
+TBO-00394,Hotel Royal Plaza,,"144, Gandhi Street, Hitech City, Hyderabad 500040",Hitech City,Hyderabad,17.410816,78.492043,+91 40 6389 3438,3
+TBO-00395,Hotel Shanti Resort,,"117, Palace Road, Secunderabad, Hyderabad 500001",Secunderabad,Hyderabad,17.440819,78.466986,+91 40 4616 4018,4
+TBO-00396,Hotel Shree Inn,,"155, Temple Street, Begumpet, Hyderabad 500017",Begumpet,Hyderabad,17.395076,78.39949,+91 40 4493 5822,2
+TBO-00397,Hotel Sunrise Palace,,"58, Station Street, Banjara Hills, Hyderabad 500097",Banjara Hills,Hyderabad,17.406891,78.445812,+91 40 8380 3501,2
+TBO-00398,Hotel Sunshine Suites,,"186, Ring Marg, Abids, Hyderabad 500088",Abids,Hyderabad,17.43236,78.533671,+91 40 2640 7727,4
+TBO-00399,Hyatt Place Jubilee Hills,Hyatt Place,"167, Canal Street, Jubilee Hills, Hyderabad 500070",Jubilee Hills,Hyderabad,17.386232,78.44716,+91 40 9829 6254,4
+TBO-00400,Hyatt Regency Jubilee Hills,Hyatt Regency,"167, Canal Street, Jubilee Hills, Hyderabad 500070",Jubilee Hills,Hyderabad,17.385178,78.447934,+91 40 9634 5309,5
+TBO-00401,ITC Hyderabad,ITC,"227, Ring Road, Jubilee Hills, Hyderabad 500029",Jubilee Hills,Hyderabad,17.385155,78.457721,+91 40 2522 9679,5
+TBO-00402,Keys Select Begumpet,Keys Select,"144, Church Lane, Begumpet, Hyderabad 500064",Begumpet,Hyderabad,17.398414,78.388624,+91 40 4699 3197,3
+TBO-00403,Keys Select Hitech City,Keys Select,"243, Ring Marg, Hitech City, Hyderabad 500092",Hitech City,Hyderabad,17.424152,78.487358,+91 40 4697 6002,3
+TBO-00404,Lemon Tree Premier Abids,Lemon Tree Premier,"5, Hill Road, Abids, Hyderabad 500075",Abids,Hyderabad,17.428238,78.528576,+91 40 2481 4876,4
+TBO-00405,Lemon Tree Premier Hyderabad Secunderabad,Lemon Tree Premier,"157, Beach Road, Secunderabad, Hyderabad 500050",Secunderabad,Hyderabad,17.444884,78.447606,+91 40 9978 9587,4
+TBO-00406,Lemon Tree Premier Jubilee Hills,Lemon Tree Premier,"35, Palace Marg, Jubilee Hills, Hyderabad 500071",Jubilee Hills,Hyderabad,17.378472,78.456256,+91 40 3967 7615,4
+TBO-00407,Lotus Suites,,"157, Beach Street, Abids, Hyderabad 500043",Abids,Hyderabad,17.432772,78.537764,+91 40 4638 7676,3
+TBO-00408,Marriott Hyderabad,Marriott,"27, Link Avenue, Hitech City, Hyderabad 500094",Hitech City,Hyderabad,17.418751,78.486939,+91 40 9150 1692,5
+TBO-00409,Mayur Guest House,,"100, Canal Street, Banjara Hills, Hyderabad 500059",Banjara Hills,Hyderabad,17.417045,78.462375,+91 40 2150 2409,3
+TBO-00410,Mercure Hyderabad,Mercure,"196, Lake Lane, Hitech City, Hyderabad 500094",Hitech City,Hyderabad,17.418063,78.487154,+91 40 7113 4375,4
+TBO-00411,Mercure Hyderabad Abids,Mercure,"204, Fort Street, Abids, Hyderabad 500070",Abids,Hyderabad,17.433687,78.52653,+91 40 7398 5837,4
+TBO-00412,Mercure Hyderabad Hitech City,Mercure,"129, Link Street, Hitech City, Hyderabad 500090",Hitech City,Hyderabad,17.40856,78.495382,+91 40 4490 9521,4
+TBO-00413,Paradise Lodge,,"85, Market Marg, Begumpet, Hyderabad 500078",Begumpet,Hyderabad,17.397648,78.405108,+91 40 2155 2815,4
+TBO-00414,Radisson Blu Hitech City,Radisson Blu,"65, Market Avenue, Hitech City, Hyderabad 500058",Hitech City,Hyderabad,17.422751,78.491348,+91 40 6086 5997,4
+TBO-00415,Regal Inn,,"134, Fort Street, Secunderabad, Hyderabad 500004",Secunderabad,Hyderabad,17.423343,78.456924,+91 40 6308 3070,2
+TBO-00416,Riverside Guest House,,"164, Beach Avenue, Abids, Hyderabad 500043",Abids,Hyderabad,17.424171,78.533036,+91 40 5144 4779,3
+TBO-00417,Riverside Residency,,"151, Station Lane, Secunderabad, Hyderabad 500074",Secunderabad,Hyderabad,17.424384,78.450864,+91 40 8200 7898,3
+TBO-00418,Sarovar Portico Begumpet,Sarovar Portico,"70, Main Marg, Begumpet, Hyderabad 500098",Begumpet,Hyderabad,17.398587,78.40149,+91 40 8143 6629,4
+TBO-00419,Sarovar Portico Hyderabad,Sarovar Portico,"148, College Lane, Gachibowli, Hyderabad 500036",Gachibowli,Hyderabad,17.358595,78.492268,+91 40 2038 4802,4
+TBO-00420,Sarovar Portico Hyderabad Banjara Hills,Sarovar Portico,"245, Beach Avenue, Banjara Hills, Hyderabad 500080",Banjara Hills,Hyderabad,17.413071,78.463905,+91 40 3217 7160,4
+TBO-00421,Sarovar Portico Jubilee Hills,Sarovar Portico,"210, Link Marg, Jubilee Hills, Hyderabad 500053",Jubilee Hills,Hyderabad,17.391932,78.450364,+91 40 7073 4262,4
+TBO-00422,Sarovar Premiere Begumpet,Sarovar Premiere,"70, Main Marg, Begumpet, Hyderabad 500098",Begumpet,Hyderabad,17.399874,78.401048,+91 40 2107 4641,3
+TBO-00423,Sarovar Premiere Gachibowli,Sarovar Premiere,"175, Gandhi Lane, Gachibowli, Hyderabad 500035",Gachibowli,Hyderabad,17.375063,78.484989,+91 40 8708 8548,3
+TBO-00424,Sarovar Premiere Hyderabad Banjara Hills,Sarovar Premiere,"245, Beach Avenue, Banjara Hills, Hyderabad 500080",Banjara Hills,Hyderabad,17.413258,78.464849,+91 40 5852 2294,3
+TBO-00425,Sarovar Premiere Jubilee Hills,Sarovar Premiere,"210, Link Marg, Jubilee Hills, Hyderabad 500053",Jubilee Hills,Hyderabad,17.392602,78.450273,+91 40 9021 1940,3
+TBO-00426,Sheraton Secunderabad,Sheraton,"207, Garden Street, Secunderabad, Hyderabad 500092",Secunderabad,Hyderabad,17.447733,78.45859,+91 40 2042 1447,5
+TBO-00427,Shree Comforts,,"136, Temple Marg, Gachibowli, Hyderabad 500018",Gachibowli,Hyderabad,17.36135,78.497826,+91 40 5779 4395,3
+TBO-00428,Sunrise Lodge,,"22, Church Street, Banjara Hills, Hyderabad 500029",Banjara Hills,Hyderabad,17.410186,78.452309,+91 40 3427 6318,2
+TBO-00429,Taj Hyderabad,Taj,"121, Church Avenue, Secunderabad, Hyderabad 500040",Secunderabad,Hyderabad,17.445788,78.45023,+91 40 4447 2724,5
+TBO-00430,The City Boutique Hotel,,"26, Ring Road, Secunderabad, Hyderabad 500046",Secunderabad,Hyderabad,17.446175,78.463126,+91 40 7826 9693,4
+TBO-00431,The Harbour Retreat,,"193, Gandhi Street, Banjara Hills, Hyderabad 500072",Banjara Hills,Hyderabad,17.419553,78.464773,+91 40 7581 8598,3
+TBO-00432,The Krishna International,,"45, Garden Road, Hitech City, Hyderabad 500047",Hitech City,Hyderabad,17.415727,78.495775,+91 40 2302 4918,3
+TBO-00433,The Landmark Lodge,,"247, Cross Lane, Gachibowli, Hyderabad 500008",Gachibowli,Hyderabad,17.369602,78.500548,+91 40 9013 5952,3
+TBO-00434,The Landmark Regency,,"78, Palace Road, Banjara Hills, Hyderabad 500025",Banjara Hills,Hyderabad,17.413557,78.458667,+91 40 6008 3909,3
+TBO-00435,The Oberoi Gachibowli,The Oberoi,"180, Church Marg, Gachibowli, Hyderabad 500049",Gachibowli,Hyderabad,17.366935,78.501823,+91 40 5710 9094,4
+TBO-00436,The Palm Villa,,"17, Market Marg, Begumpet, Hyderabad 500016",Begumpet,Hyderabad,17.403148,78.396452,+91 40 5903 3953,3
+TBO-00437,The Park Hyderabad Banjara Hills,The Park,"106, Palace Avenue, Banjara Hills, Hyderabad 500012",Banjara Hills,Hyderabad,17.427521,78.464418,+91 40 3092 5082,4
+TBO-00438,The Pearl Homestay,,"153, Nehru Street, Gachibowli, Hyderabad 500058",Gachibowli,Hyderabad,17.36854,78.497353,+91 40 7655 7414,3
+TBO-00439,The Shree Villa,,"132, Link Street, Begumpet, Hyderabad 500071",Begumpet,Hyderabad,17.394564,78.407432,+91 40 9789 7871,4
+TBO-00440,The Star Suites,,"210, Main Street, Gachibowli, Hyderabad 500008",Gachibowli,Hyderabad,17.365708,78.49761,+91 40 5478 4534,4
+TBO-00441,The Tulip Villa,,"122, Gandhi Road, Gachibowli, Hyderabad 500092",Gachibowli,Hyderabad,17.36483,78.500743,+91 40 4815 1674,4
+TBO-00442,Trident Banjara Hills,Trident,"60, Park Lane, Banjara Hills, Hyderabad 500083",Banjara Hills,Hyderabad,17.419671,78.456876,+91 40 2640 8286,5
+TBO-00443,Trident Gachibowli,Trident,"104, Link Lane, Gachibowli, Hyderabad 500020",Gachibowli,Hyderabad,17.372164,78.497853,+91 40 8342 6981,5
+TBO-00444,Trident Gachibowli,Trident,"180, Church Marg, Gachibowli, Hyderabad 500049",Gachibowli,Hyderabad,17.366325,78.501349,+91 40 8523 8339,5
+TBO-00445,Tulip Grand,,"188, Palace Street, Jubilee Hills, Hyderabad 500010",Jubilee Hills,Hyderabad,17.377969,78.452112,+91 40 2916 4641,2
+TBO-00446,Vivanta Hyderabad Gachibowli,Vivanta,"243, Palace Marg, Gachibowli, Hyderabad 500090",Gachibowli,Hyderabad,17.352967,78.490571,+91 40 5133 5206,4
+TBO-00447,ibis Styles Hyderabad,ibis Styles,"196, Lake Lane, Hitech City, Hyderabad 500094",Hitech City,Hyderabad,17.417719,78.487173,+91 40 9437 4239,3
+TBO-00448,ibis Styles Hyderabad Hitech City,ibis Styles,"129, Link Street, Hitech City, Hyderabad 500090",Hitech City,Hyderabad,17.409006,78.496905,+91 40 3687 8380,3
+TBO-00449,Citadines Jaipur Bani Park,Citadines,"109, Airport Road, Bani Park, Jaipur 302066",Bani Park,Jaipur,26.819772,75.797362,+91 141 8381 8322,4
+TBO-00450,Coconut Grove Homestay,,"131, Lake Road, Amer Road, Jaipur 302072",Amer Road,Jaipur,26.914847,75.755938,+91 141 6231 3334,3
+TBO-00451,Crowne Plaza Jaipur Vaishali Nagar,Crowne Plaza,"232, Station Street, Vaishali Nagar, Jaipur 302048",Vaishali Nagar,Jaipur,26.932199,75.81472,+91 141 2578 2108,4
+TBO-00452,Emerald Inn,,"137, Canal Lane, MI Road, Jaipur 302028",MI Road,Jaipur,26.946467,75.808638,+91 141 2805 7821,3
+TBO-00453,Emerald Inn,,"29, Park Avenue, Bani Park, Jaipur 302019",Bani Park,Jaipur,26.812024,75.788035,+91 141 5504 6967,3
+TBO-00454,FabHotel Amer Road,FabHotel,"238, Canal Street, Amer Road, Jaipur 302041",Amer Road,Jaipur,26.905949,75.772006,+91 141 9332 7170,3
+TBO-00455,FabHotel MI Road,FabHotel,"80, Garden Lane, MI Road, Jaipur 302041",MI Road,Jaipur,26.946228,75.80096,+91 141 9370 6651,3
+TBO-00456,FabHotel Malviya Nagar,FabHotel,"131, College Lane, Malviya Nagar, Jaipur 302080",Malviya Nagar,Jaipur,26.904395,75.753213,+91 141 4443 3563,3
+TBO-00457,FabHotel Sindhi Camp,FabHotel,"99, Fort Road, Sindhi Camp, Jaipur 302081",Sindhi Camp,Jaipur,26.869658,75.820044,+91 141 9151 3940,3
+TBO-00458,Fortune Park Amer Road,Fortune Park,"18, Hill Avenue, Amer Road, Jaipur 302002",Amer Road,Jaipur,26.902899,75.757074,+91 141 5090 1356,4
+TBO-00459,Four Points by Sheraton Jaipur,Four Points by Sheraton,"71, Nehru Lane, Vaishali Nagar, Jaipur 302028",Vaishali Nagar,Jaipur,26.933463,75.80979,+91 141 9399 3710,4
+TBO-00460,Ginger Bani Park,Ginger,"88, Fort Road, Bani Park, Jaipur 302073",Bani Park,Jaipur,26.817236,75.812045,+91 141 5063 3655,3
+TBO-00461,Ginger Vaishali Nagar,Ginger,"101, Fort Marg, Vaishali Nagar, Jaipur 302058",Vaishali Nagar,Jaipur,26.938676,75.808508,+91 141 3905 8914,3
+TBO-00462,Heritage Boutique Hotel,,"150, Gandhi Road, Malviya Nagar, Jaipur 302052",Malviya Nagar,Jaipur,26.899335,75.762025,+91 141 2205 3706,3
+TBO-00463,Hilton Jaipur,Hilton,"183, Ring Road, Vaishali Nagar, Jaipur 302045",Vaishali Nagar,Jaipur,26.931666,75.816941,+91 141 9339 3828,5
+TBO-00464,Holiday Inn Express Jaipur,Holiday Inn Express,"151, Cross Road, Vaishali Nagar, Jaipur 302062",Vaishali Nagar,Jaipur,26.94062,75.800252,+91 141 3707 6936,3
+TBO-00465,Holiday Inn Jaipur,Holiday Inn,"204, Beach Street, Bani Park, Jaipur 302040",Bani Park,Jaipur,26.811232,75.793094,+91 141 6118 2573,4
+TBO-00466,Holiday Inn Jaipur C Scheme,Holiday Inn,"230, Station Avenue, C Scheme, Jaipur 302042",C Scheme,Jaipur,26.914955,75.803222,+91 141 8607 8858,4
+TBO-00467,Hotel Blue Regency,,"151, Lake Street, Sindhi Camp, Jaipur 302091",Sindhi Camp,Jaipur,26.861467,75.816939,+91 141 5704 8674,2
+TBO-00468,Hotel City Grand,,"118, Palace Road, Malviya Nagar, Jaipur 302012",Malviya Nagar,Jaipur,26.900879,75.76397,+91 141 4126 7335,3
+TBO-00469,Hotel Classic Palace,,"19, Gandhi Avenue, Bani Park, Jaipur 302065",Bani Park,Jaipur,26.812197,75.804941,+91 141 7427 2935,4
+TBO-00470,Hotel Comfort Residency,,"23, Park Street, Sindhi Camp, Jaipur 302005",Sindhi Camp,Jaipur,26.861492,75.815061,+91 141 9030 3112,3
+TBO-00471,Hotel Comfort Retreat,,"213, Nehru Road, Vaishali Nagar, Jaipur 302027",Vaishali Nagar,Jaipur,26.943802,75.800456,+91 141 8577 6746,3
+TBO-00472,Hotel Empire Resort,,"239, Garden Street, Sindhi Camp, Jaipur 302014",Sindhi Camp,Jaipur,26.867139,75.814401,+91 141 8880 8492,3
+TBO-00473,Hotel Galaxy Villa,,"230, Hill Street, Malviya Nagar, Jaipur 302012",Malviya Nagar,Jaipur,26.88876,75.762843,+91 141 8838 8822,3
+TBO-00474,Hotel Golden Villa,,"68, Beach Road, MI Road, Jaipur 302019",MI Road,Jaipur,26.944765,75.795813,+91 141 6512 2467,3
+TBO-00475,Hotel Grand Palace,,"57, Cross Marg, C Scheme, Jaipur 302028",C Scheme,Jaipur,26.921089,75.797071,+91 141 7241 8442,2
+TBO-00476,Hotel Landmark Regency,,"205, Station Lane, Amer Road, Jaipur 302061",Amer Road,Jaipur,26.9122,75.778021,+91 141 4785 3953,3
+TBO-00477,Hotel Ocean Homestay,,"233, Nehru Lane, C Scheme, Jaipur 302029",C Scheme,Jaipur,26.914552,75.795993,+91 141 4049 5252,3
+TBO-00478,Hotel Ocean Resort,,"58, Main Marg, Amer Road, Jaipur 302091",Amer Road,Jaipur,26.914173,75.769111,+91 141 7867 6073,2
+TBO-00479,Hotel Sapphire Residency,,"195, Market Avenue, Malviya Nagar, Jaipur 302054",Malviya Nagar,Jaipur,26.910892,75.756005,+91 141 9431 5818,3
+TBO-00480,Hotel Silk Route International,,"186, Hill Avenue, Sindhi Camp, Jaipur 302018",Sindhi Camp,Jaipur,26.855441,75.80857,+91 141 4940 7063,3
+TBO-00481,Hotel Sunset Comforts,,"112, Beach Road, Amer Road, Jaipur 302038",Amer Road,Jaipur,26.906158,75.752968,+91 141 2577 5734,2
+TBO-00482,Hyatt Regency Bani Park,Hyatt Regency,"22, Lake Street, Bani Park, Jaipur 302076",Bani Park,Jaipur,26.810901,75.790169,+91 141 4586 3039,5
+TBO-00483,ITC Jaipur,ITC,"219, Link Street, MI Road, Jaipur 302080",MI Road,Jaipur,26.93937,75.799766,+91 141 9422 4545,5
+TBO-00484,Imperial Palace,,"226, Beach Avenue, Amer Road, Jaipur 302047",Amer Road,Jaipur,26.940087,75.756333,+91 141 2437 1908,4
+TBO-00485,Imperial Palace,,"241, Station Marg, Malviya Nagar, Jaipur 302054",Malviya Nagar,Jaipur,26.901797,75.76635,+91 141 7780 4097,4
+TBO-00486,JW Marriott C Scheme,JW Marriott,"26, Hill Lane, C Scheme, Jaipur 302043",C Scheme,Jaipur,26.921679,75.811962,+91 141 4883 7421,5
+TBO-00487,JW Marriott Jaipur,JW Marriott,"150, Nehru Road, MI Road, Jaipur 302009",MI Road,Jaipur,26.945117,75.791416,+91 141 4423 1242,5
+TBO-00488,Jasmine Regency,,"138, Nehru Lane, C Scheme, Jaipur 302086",C Scheme,Jaipur,26.912203,75.804819,+91 141 6955 3282,2
+TBO-00489,Jasmine Residency,,"243, Ring Lane, Sindhi Camp, Jaipur 302060",Sindhi Camp,Jaipur,26.873213,75.836258,+91 141 8408 4508,3
+TBO-00490,Keys Select Malviya Nagar,Keys Select,"23, Airport Road, Malviya Nagar, Jaipur 302042",Malviya Nagar,Jaipur,26.894954,75.770513,+91 141 6208 4872,3
+TBO-00491,Krishna Plaza,,"24, College Road, Sindhi Camp, Jaipur 302063",Sindhi Camp,Jaipur,26.860164,75.827674,+91 141 5928 3847,3
+TBO-00492,Landmark Regency,,"183, College Street, C Scheme, Jaipur 302034",C Scheme,Jaipur,26.921103,75.805303,+91 141 3969 2974,4
+TBO-00493,Landmark Regency,,"237, Park Street, Malviya Nagar, Jaipur 302067",Malviya Nagar,Jaipur,26.902251,75.750096,+91 141 7602 2961,3
+TBO-00494,Le Meridien Jaipur Amer Road,Le Meridien,"27, College Marg, Amer Road, Jaipur 302015",Amer Road,Jaipur,26.902905,75.764367,+91 141 6965 8133,5
+TBO-00495,Le Meridien Jaipur Sindhi Camp,Le Meridien,"95, Airport Marg, Sindhi Camp, Jaipur 302021",Sindhi Camp,Jaipur,26.859611,75.821982,+91 141 8730 2060,5
+TBO-00496,Lotus Villa,,"206, Temple Street, MI Road, Jaipur 302047",MI Road,Jaipur,26.946106,75.798858,+91 141 9234 8101,4
+TBO-00497,Marriott Executive Apartments Jaipur,Marriott Executive Apartments,"150, Nehru Road, MI Road, Jaipur 302009",MI Road,Jaipur,26.946266,75.790816,+91 141 4911 6957,4
+TBO-00498,Mercure Jaipur MI Road,Mercure,"136, Beach Road, MI Road, Jaipur 302041",MI Road,Jaipur,26.941803,75.782211,+91 141 3343 9713,4
+TBO-00499,Palm Plaza,,"225, Market Marg, Malviya Nagar, Jaipur 302044",Malviya Nagar,Jaipur,26.901555,75.760621,+91 141 8880 4036,3
+TBO-00500,Radisson Blu Jaipur Amer Road,Radisson Blu,"10, Station Marg, Amer Road, Jaipur 302091",Amer Road,Jaipur,26.916495,75.769167,+91 141 7688 3760,4
+TBO-00501,Radisson Blu Jaipur MI Road,Radisson Blu,"204, Hill Road, MI Road, Jaipur 302058",MI Road,Jaipur,26.953853,75.793137,+91 141 6343 1549,4
+TBO-00502,Radisson Blu Jaipur Vaishali Nagar,Radisson Blu,"155, Church Street, Vaishali Nagar, Jaipur 302075",Vaishali Nagar,Jaipur,26.936373,75.801593,+91 141 7910 2799,4
+TBO-00503,Regal Retreat,,"192, Gandhi Lane, Malviya Nagar, Jaipur 302014",Malviya Nagar,Jaipur,26.899578,75.764627,+91 141 9105 9405,3
+TBO-00504,Rose Continental,,"115, Nehru Lane, Sindhi Camp, Jaipur 302085",Sindhi Camp,Jaipur,26.876136,75.820513,+91 141 6345 7054,2
+TBO-00505,Royal Grand,,"180, Nehru Road, Vaishali Nagar, Jaipur 302077",Vaishali Nagar,Jaipur,26.930656,75.815472,+91 141 5755 2342,3
+TBO-00506,Royal Regency,,"55, Market Marg, Vaishali Nagar, Jaipur 302036",Vaishali Nagar,Jaipur,26.935718,75.807492,+91 141 8406 7070,3
+TBO-00507,Sapphire Villa,,"228, Church Street, MI Road, Jaipur 302040",MI Road,Jaipur,26.949457,75.789576,+91 141 4074 9266,2
+TBO-00508,Sarovar Portico Jaipur MI Road,Sarovar Portico,"131, Ring Street, MI Road, Jaipur 302013",MI Road,Jaipur,26.950229,75.796257,+91 141 2680 8820,4
+TBO-00509,Shanti Palace,,"101, Hill Road, Amer Road, Jaipur 302081",Amer Road,Jaipur,26.907155,75.76316,+91 141 8281 5787,3
+TBO-00510,Sheraton C Scheme,Sheraton,"114, Link Street, C Scheme, Jaipur 302044",C Scheme,Jaipur,26.919056,75.806539,+91 141 6544 1938,5
+TBO-00511,Sheraton Jaipur,Sheraton,"203, Hill Road, MI Road, Jaipur 302016",MI Road,Jaipur,26.9471,75.78413,+91 141 7762 8781,5
+TBO-00512,Sunrise Resort,,"81, Church Marg, Bani Park, Jaipur 302088",Bani Park,Jaipur,26.81533,75.792646,+91 141 3536 7855,3
+TBO-00513,Sunset Retreat,,"239, Lake Avenue, C Scheme, Jaipur 302028",C Scheme,Jaipur,26.907483,75.804945,+91 141 3177 3510,3
+TBO-00514,Taj Jaipur,Taj,"137, Fort Avenue, Sindhi Camp, Jaipur 302035",Sindhi Camp,Jaipur,26.858235,75.813048,+91 141 2238 2147,5
+TBO-00515,The Classic Regency,,"15, Market Marg, C Scheme, Jaipur 302021",C Scheme,Jaipur,26.92444,75.810553,+91 141 4175 2497,3
+TBO-00516,The Hill Top Guest House,,"103, Link Road, C Scheme, Jaipur 302006",C Scheme,Jaipur,26.934278,75.797251,+91 141 8136 3373,3
+TBO-00517,The Hill Top Residency,,"146, Fort Road, Amer Road, Jaipur 302092",Amer Road,Jaipur,26.90235,75.778412,+91 141 3073 8033,4
+TBO-00518,The Lotus Continental,,"151, Temple Lane, C Scheme, Jaipur 302016",C Scheme,Jaipur,26.919536,75.801413,+91 141 8942 3565,3
+TBO-00519,The Maple Residency,,"62, Temple Avenue, Amer Road, Jaipur 302024",Amer Road,Jaipur,26.908411,75.769046,+91 141 3623 2138,4
+TBO-00520,The Mayur Residency,,"114, Market Road, Vaishali Nagar, Jaipur 302072",Vaishali Nagar,Jaipur,26.931119,75.807453,+91 141 7551 7800,2
+TBO-00521,The Park Bani Park,The Park,"164, Link Road, Bani Park, Jaipur 302043",Bani Park,Jaipur,26.80609,75.805584,+91 141 4085 7342,4
+TBO-00522,The Park C Scheme,The Park,"105, Nehru Street, C Scheme, Jaipur 302030",C Scheme,Jaipur,26.919404,75.809342,+91 141 3320 7719,4
+TBO-00523,The Sai Homestay,,"68, Canal Marg, C Scheme, Jaipur 302021",C Scheme,Jaipur,26.919429,75.82061,+91 141 6699 9946,4
+TBO-00524,The Shanti Guest House,,"51, Link Avenue, C Scheme, Jaipur 302066",C Scheme,Jaipur,26.910559,75.812112,+91 141 3184 9194,4
+TBO-00525,The Shanti Regency,,"95, Beach Avenue, Amer Road, Jaipur 302064",Amer Road,Jaipur,26.907244,75.778392,+91 141 8241 6382,4
+TBO-00526,The Sunrise Grand,,"140, Church Marg, Bani Park, Jaipur 302025",Bani Park,Jaipur,26.80903,75.796114,+91 141 6954 4119,3
+TBO-00527,Citadines Kochi Marine Drive,Citadines,"24, Canal Avenue, Marine Drive, Kochi 682044",Marine Drive,Kochi,9.908772,76.237993,+91 484 8005 1880,4
+TBO-00528,Citadines Marine Drive,Citadines,"187, Hill Lane, Marine Drive, Kochi 682087",Marine Drive,Kochi,9.929741,76.231583,+91 484 3563 7303,4
+TBO-00529,Coconut Grove Residency,,"186, Beach Avenue, Kakkanad, Kochi 682005",Kakkanad,Kochi,9.915322,76.226154,+91 484 8127 6438,3
+TBO-00530,Crown Regency,,"11, Main Avenue, Kakkanad, Kochi 682055",Kakkanad,Kochi,9.908761,76.223982,+91 484 9921 6186,4
+TBO-00531,Crown Suites,,"154, Park Marg, Kakkanad, Kochi 682069",Kakkanad,Kochi,9.919536,76.223209,+91 484 6974 7186,3
+TBO-00532,Crowne Plaza Kakkanad,Crowne Plaza,"198, Link Avenue, Kakkanad, Kochi 682024",Kakkanad,Kochi,9.917936,76.226774,+91 484 9412 2367,4
+TBO-00533,Crowne Plaza Kochi,Crowne Plaza,"4, Palace Lane, Fort Kochi, Kochi 682028",Fort Kochi,Kochi,9.907999,76.332131,+91 484 6026 8491,4
+TBO-00534,Ginger Mattancherry,Ginger,"174, Fort Avenue, Mattancherry, Kochi 682065",Mattancherry,Kochi,9.937275,76.327649,+91 484 4446 1748,3
+TBO-00535,Heritage Comforts,,"227, Ring Road, Fort Kochi, Kochi 682041",Fort Kochi,Kochi,9.904851,76.330695,+91 484 3637 2213,3
+TBO-00536,Hilton Kochi,Hilton,"154, Nehru Marg, Edappally, Kochi 682040",Edappally,Kochi,9.956401,76.314562,+91 484 8744 4004,5
+TBO-00537,Holiday Inn Express Kochi Edappally,Holiday Inn Express,"4, Main Lane, Edappally, Kochi 682060",Edappally,Kochi,9.955638,76.311913,+91 484 5928 1776,3
+TBO-00538,Holiday Inn Express Kochi Fort Kochi,Holiday Inn Express,"142, Temple Street, Fort Kochi, Kochi 682043",Fort Kochi,Kochi,9.903676,76.320627,+91 484 9984 9176,3
+TBO-00539,Holiday Inn Kochi,Holiday Inn,"59, Fort Lane, Marine Drive, Kochi 682015",Marine Drive,Kochi,9.926745,76.226824,+91 484 5825 2758,4
+TBO-00540,Holiday Inn Kochi Edappally,Holiday Inn,"4, Main Lane, Edappally, Kochi 682060",Edappally,Kochi,9.954866,76.312295,+91 484 7151 8232,4
+TBO-00541,Holiday Inn Kochi Fort Kochi,Holiday Inn,"142, Temple Street, Fort Kochi, Kochi 682043",Fort Kochi,Kochi,9.904065,76.320216,+91 484 4311 5549,4
+TBO-00542,Hotel Coral Regency,,"171, Garden Road, Edappally, Kochi 682060",Edappally,Kochi,9.966683,76.332842,+91 484 7179 9467,2
+TBO-00543,Hotel Crown Retreat,,"94, Main Marg, Mattancherry, Kochi 682091",Mattancherry,Kochi,9.922391,76.322327,+91 484 2117 8517,3
+TBO-00544,Hotel Golden Continental,,"185, Canal Street, Edappally, Kochi 682088",Edappally,Kochi,9.962444,76.313101,+91 484 8977 4002,3
+TBO-00545,Hotel Green Comforts,,"168, Cross Street, Marine Drive, Kochi 682038",Marine Drive,Kochi,9.922313,76.236224,+91 484 6628 2004,3
+TBO-00546,Hotel Hill Top Inn,,"241, Airport Street, MG Road, Kochi 682019",MG Road,Kochi,9.919356,76.186447,+91 484 8669 2050,3
+TBO-00547,Hotel Jasmine Grand,,"69, Cross Lane, Fort Kochi, Kochi 682092",Fort Kochi,Kochi,9.910011,76.316766,+91 484 5929 8004,3
+TBO-00548,Hotel Landmark Continental,,"132, Hill Avenue, Marine Drive, Kochi 682064",Marine Drive,Kochi,9.916879,76.236218,+91 484 9759 4788,3
+TBO-00549,Hotel Palm Homestay,,"118, Palace Avenue, Kakkanad, Kochi 682010",Kakkanad,Kochi,9.910951,76.222073,+91 484 6796 8853,3
+TBO-00550,Hotel Paradise Homestay,,"129, Hill Avenue, Kakkanad, Kochi 682094",Kakkanad,Kochi,9.912781,76.228578,+91 484 5008 3897,3
+TBO-00551,Hotel Royal Resort,,"145, Hill Avenue, Fort Kochi, Kochi 682058",Fort Kochi,Kochi,9.902358,76.320164,+91 484 7719 5254,4
+TBO-00552,Hotel Shanti Inn,,"196, Nehru Road, Mattancherry, Kochi 682005",Mattancherry,Kochi,9.926167,76.329329,+91 484 3395 8726,3
+TBO-00553,JW Marriott Kochi,JW Marriott,"111, Airport Marg, Edappally, Kochi 682001",Edappally,Kochi,9.963428,76.333711,+91 484 6413 2931,5
+TBO-00554,Jasmine Boutique Hotel,,"111, Market Marg, Kakkanad, Kochi 682096",Kakkanad,Kochi,9.912775,76.231641,+91 484 2841 8134,3
+TBO-00555,Kamal Continental,,"79, College Avenue, Fort Kochi, Kochi 682069",Fort Kochi,Kochi,9.905224,76.318938,+91 484 5597 1882,2
+TBO-00556,Keys Select Kakkanad,Keys Select,"249, Main Avenue, Kakkanad, Kochi 682048",Kakkanad,Kochi,9.927409,76.232628,+91 484 4878 5093,3
+TBO-00557,Le Meridien Edappally,Le Meridien,"81, Gandhi Marg, Edappally, Kochi 682070",Edappally,Kochi,9.967409,76.325378,+91 484 2025 1154,5
+TBO-00558,Le Meridien Kochi Mattancherry,Le Meridien,"103, Hill Lane, Mattancherry, Kochi 682098",Mattancherry,Kochi,9.918624,76.327255,+91 484 5100 5554,5
+TBO-00559,Lemon Tree Premier Mattancherry,Lemon Tree Premier,"112, Gandhi Street, Mattancherry, Kochi 682037",Mattancherry,Kochi,9.924597,76.326265,+91 484 5441 4833,4
+TBO-00560,Lotus Inn,,"102, Park Lane, Edappally, Kochi 682032",Edappally,Kochi,9.962471,76.322438,+91 484 7309 7809,4
+TBO-00561,Mercure Kochi,Mercure,"113, Link Lane, Kakkanad, Kochi 682057",Kakkanad,Kochi,9.913447,76.219797,+91 484 9032 1503,4
+TBO-00562,Ocean Suites,,"62, Gandhi Lane, Marine Drive, Kochi 682015",Marine Drive,Kochi,9.921049,76.226982,+91 484 3640 2110,3
+TBO-00563,Pearl Guest House,,"73, Park Road, Mattancherry, Kochi 682082",Mattancherry,Kochi,9.925466,76.323873,+91 484 9541 3303,3
+TBO-00564,Sapphire Guest House,,"14, Fort Marg, Edappally, Kochi 682056",Edappally,Kochi,9.970306,76.317307,+91 484 4600 5088,3
+TBO-00565,Sarovar Portico Kochi Kakkanad,Sarovar Portico,"132, Palace Avenue, Kakkanad, Kochi 682014",Kakkanad,Kochi,9.920475,76.234853,+91 484 3734 7825,4
+TBO-00566,Sea Breeze Inn,,"67, Main Marg, Mattancherry, Kochi 682076",Mattancherry,Kochi,9.936396,76.322749,+91 484 4144 7821,3
+TBO-00567,Taj Kochi,Taj,"141, Church Avenue, Mattancherry, Kochi 682086",Mattancherry,Kochi,9.928534,76.336339,+91 484 5946 4515,5
+TBO-00568,Taj Kochi,Taj,"69, Canal Avenue, Kakkanad, Kochi 682019",Kakkanad,Kochi,9.914778,76.22756,+91 484 9325 3605,5
+TBO-00569,The Classic Residency,,"64, Canal Lane, MG Road, Kochi 682078",MG Road,Kochi,9.925089,76.185733,+91 484 3470 4298,3
+TBO-00570,The Crown Plaza,,"44, Main Road, Fort Kochi, Kochi 682002",Fort Kochi,Kochi,9.907782,76.3234,+91 484 9971 7934,3
+TBO-00571,The Jasmine Grand,,"183, Nehru Lane, Edappally, Kochi 682034",Edappally,Kochi,9.961589,76.321614,+91 484 8125 9267,4
+TBO-00572,The Krishna Retreat,,"68, Temple Avenue, Mattancherry, Kochi 682045",Mattancherry,Kochi,9.930743,76.324517,+91 484 4832 7715,3
+TBO-00573,The Landmark Grand,,"36, Airport Avenue, Kakkanad, Kochi 682056",Kakkanad,Kochi,9.913199,76.21604,+91 484 6226 3546,2
+TBO-00574,The Oberoi Kochi,The Oberoi,"102, Hill Marg, Mattancherry, Kochi 682075",Mattancherry,Kochi,9.939767,76.327972,+91 484 4462 1499,4
+TBO-00575,The Palm International,,"88, Fort Marg, MG Road, Kochi 682058",MG Road,Kochi,9.931811,76.177866,+91 484 4213 3742,4
+TBO-00576,The Park Kochi,The Park,"59, Market Lane, Kakkanad, Kochi 682037",Kakkanad,Kochi,9.917163,76.227365,+91 484 8683 7467,4
+TBO-00577,The Park Kochi Fort Kochi,The Park,"106, Market Street, Fort Kochi, Kochi 682088",Fort Kochi,Kochi,9.920623,76.31896,+91 484 3855 6215,4
+TBO-00578,The Pearl International,,"142, Market Street, Kakkanad, Kochi 682029",Kakkanad,Kochi,9.911063,76.223783,+91 484 6640 7477,3
+TBO-00579,The Pearl Lodge,,"13, Garden Avenue, Marine Drive, Kochi 682063",Marine Drive,Kochi,9.925276,76.230355,+91 484 5241 9942,2
+TBO-00580,The Royal Boutique Hotel,,"135, Ring Marg, MG Road, Kochi 682065",MG Road,Kochi,9.929497,76.182861,+91 484 8327 2996,3
+TBO-00581,The Sea Homestay,,"182, Fort Road, Edappally, Kochi 682052",Edappally,Kochi,9.971535,76.327614,+91 484 3960 5302,3
+TBO-00582,The Sunrise Grand,,"113, Station Lane, Edappally, Kochi 682068",Edappally,Kochi,9.959459,76.320515,+91 484 8064 9963,3
+TBO-00583,The Tulip Boutique Hotel,,"204, Fort Road, Fort Kochi, Kochi 682016",Fort Kochi,Kochi,9.896376,76.334578,+91 484 9151 7455,4
+TBO-00584,Treebo Trend Fort Kochi,Treebo Trend,"11, Airport Avenue, Fort Kochi, Kochi 682013",Fort Kochi,Kochi,9.900314,76.332861,+91 484 6439 1711,3
+TBO-00585,Treebo Trend Kakkanad,Treebo Trend,"95, Airport Marg, Kakkanad, Kochi 682037",Kakkanad,Kochi,9.9315,76.2209,+91 484 7798 2754,3
+TBO-00586,Trident Kakkanad,Trident,"48, Temple Street, Kakkanad, Kochi 682074",Kakkanad,Kochi,9.914854,76.226695,+91 484 7325 9784,5
+TBO-00587,Trident Kochi,Trident,"102, Hill Marg, Mattancherry, Kochi 682075",Mattancherry,Kochi,9.939414,76.328194,+91 484 7669 6889,5
+TBO-00588,Trident Kochi MG Road,Trident,"17, College Lane, MG Road, Kochi 682097",MG Road,Kochi,9.937185,76.180028,+91 484 4843 6181,5
+TBO-00589,Vivanta Kochi,Vivanta,"141, Church Avenue, Mattancherry, Kochi 682086",Mattancherry,Kochi,9.928798,76.337399,+91 484 2851 4574,4
+TBO-00590,Vivanta Kochi,Vivanta,"69, Canal Avenue, Kakkanad, Kochi 682019",Kakkanad,Kochi,9.91465,76.228704,+91 484 6809 7772,4
+TBO-00591,Ashoka Continental,,"244, Park Lane, Howrah, Kolkata 700021",Howrah,Kolkata,22.59028,88.386884,+91 33 8931 6566,3
+TBO-00592,Blue Comforts,,"204, Market Road, Esplanade, Kolkata 700099",Esplanade,Kolkata,22.570686,88.347579,+91 33 9289 2646,3
+TBO-00593,Blue Comforts,,"128, Hill Road, Salt Lake, Kolkata 700066",Salt Lake,Kolkata,22.552621,88.382777,+91 33 5874 6243,4
+TBO-00594,Coconut Grove Regency,,"137, Park Marg, Park Street, Kolkata 700028",Park Street,Kolkata,22.594264,88.362231,+91 33 6229 4500,4
+TBO-00595,Courtyard by Marriott Kolkata,Courtyard by Marriott,"196, Temple Street, Howrah, Kolkata 700025",Howrah,Kolkata,22.60211,88.383987,+91 33 2691 9279,4
+TBO-00596,Crowne Plaza Kolkata,Crowne Plaza,"148, Temple Avenue, Ballygunge, Kolkata 700069",Ballygunge,Kolkata,22.554087,88.399584,+91 33 5171 9383,4
+TBO-00597,Crowne Plaza Kolkata Salt Lake,Crowne Plaza,"168, Market Lane, Salt Lake, Kolkata 700067",Salt Lake,Kolkata,22.550957,88.38427,+91 33 4906 2603,4
+TBO-00598,FabHotel New Town,FabHotel,"66, Lake Lane, New Town, Kolkata 700017",New Town,Kolkata,22.563527,88.314789,+91 33 2408 3687,3
+TBO-00599,Hilton Kolkata Salt Lake,Hilton,"181, Hill Road, Salt Lake, Kolkata 700069",Salt Lake,Kolkata,22.546,88.381043,+91 33 4620 5717,5
+TBO-00600,Hotel Blue Guest House,,"206, Palace Street, Salt Lake, Kolkata 700060",Salt Lake,Kolkata,22.547807,88.397616,+91 33 5231 6306,2
+TBO-00601,Hotel City Grand,,"245, Nehru Avenue, New Town, Kolkata 700063",New Town,Kolkata,22.572684,88.316277,+91 33 2969 4512,3
+TBO-00602,Hotel City Grand,,"174, Fort Lane, New Town, Kolkata 700074",New Town,Kolkata,22.566415,88.31481,+91 33 5120 7928,3
+TBO-00603,Hotel City Grand,,"75, Beach Avenue, Esplanade, Kolkata 700066",Esplanade,Kolkata,22.572407,88.351746,+91 33 8839 8621,3
+TBO-00604,Hotel Galaxy Inn,,"58, Market Street, Park Street, Kolkata 700048",Park Street,Kolkata,22.603409,88.353368,+91 33 8174 7723,4
+TBO-00605,Hotel Jasmine Suites,,"130, Beach Marg, New Town, Kolkata 700077",New Town,Kolkata,22.561683,88.339487,+91 33 5023 6838,4
+TBO-00606,Hotel Lotus Inn,,"39, Ring Road, New Town, Kolkata 700091",New Town,Kolkata,22.565831,88.314873,+91 33 9783 8019,3
+TBO-00607,Hotel Royal Grand,,"140, Church Street, Park Street, Kolkata 700091",Park Street,Kolkata,22.605515,88.355754,+91 33 8879 2434,2
+TBO-00608,Hotel Sapphire Homestay,,"182, Temple Street, Howrah, Kolkata 700019",Howrah,Kolkata,22.572515,88.385563,+91 33 8292 2726,3
+TBO-00609,Hotel Shanti Resort,,"85, Market Street, Park Street, Kolkata 700016",Park Street,Kolkata,22.60123,88.350115,+91 33 7725 2690,4
+TBO-00610,Hotel Tulip Retreat,,"144, Cross Avenue, Ballygunge, Kolkata 700021",Ballygunge,Kolkata,22.540594,88.394745,+91 33 3069 7058,3
+TBO-00611,Hyatt Place New Town,Hyatt Place,"88, Church Lane, New Town, Kolkata 700064",New Town,Kolkata,22.570712,88.320472,+91 33 4265 1391,4
+TBO-00612,Hyatt Regency New Town,Hyatt Regency,"88, Church Lane, New Town, Kolkata 700064",New Town,Kolkata,22.570739,88.320407,+91 33 3079 7734,5
+TBO-00613,ITC Park Street,ITC,"21, Ring Street, Park Street, Kolkata 700070",Park Street,Kolkata,22.600653,88.345297,+91 33 7983 3344,5
+TBO-00614,Keys Select Howrah,Keys Select,"206, Palace Lane, Howrah, Kolkata 700040",Howrah,Kolkata,22.593585,88.386064,+91 33 6505 3969,3
+TBO-00615,Keys Select Park Street,Keys Select,"47, Canal Street, Park Street, Kolkata 700079",Park Street,Kolkata,22.603521,88.357523,+91 33 5451 9307,3
+TBO-00616,Le Meridien Kolkata,Le Meridien,"5, College Road, Howrah, Kolkata 700022",Howrah,Kolkata,22.59652,88.38194,+91 33 3823 2845,5
+TBO-00617,Lemon Tree Hotel Kolkata Howrah,Lemon Tree Hotel,"39, Palace Marg, Howrah, Kolkata 700092",Howrah,Kolkata,22.584284,88.370661,+91 33 8338 2195,3
+TBO-00618,Lemon Tree Premier Esplanade,Lemon Tree Premier,"138, Cross Marg, Esplanade, Kolkata 700021",Esplanade,Kolkata,22.577873,88.354292,+91 33 8309 5791,4
+TBO-00619,Lemon Tree Premier Kolkata,Lemon Tree Premier,"219, Temple Marg, Howrah, Kolkata 700082",Howrah,Kolkata,22.589446,88.375077,+91 33 3349 4934,4
+TBO-00620,Lemon Tree Premier Kolkata,Lemon Tree Premier,"69, Canal Marg, Park Street, Kolkata 700056",Park Street,Kolkata,22.601324,88.350582,+91 33 3129 7960,4
+TBO-00621,Lemon Tree Premier Kolkata Howrah,Lemon Tree Premier,"39, Palace Marg, Howrah, Kolkata 700092",Howrah,Kolkata,22.584972,88.370729,+91 33 2674 6389,4
+TBO-00622,Maple Boutique Hotel,,"160, Main Road, Ballygunge, Kolkata 700022",Ballygunge,Kolkata,22.543178,88.386469,+91 33 8707 9154,4
+TBO-00623,Maple Boutique Hotel,,"60, College Lane, Ballygunge, Kolkata 700028",Ballygunge,Kolkata,22.547962,88.389797,+91 33 5166 3823,3
+TBO-00624,Marriott Kolkata,Marriott,"196, Temple Street, Howrah, Kolkata 700025",Howrah,Kolkata,22.601748,88.383601,+91 33 8161 5322,5
+TBO-00625,Marriott Kolkata,Marriott,"110, Beach Marg, Ballygunge, Kolkata 700053",Ballygunge,Kolkata,22.544557,88.389128,+91 33 4568 5690,5
+TBO-00626,Marriott Kolkata Howrah,Marriott,"190, Beach Marg, Howrah, Kolkata 700033",Howrah,Kolkata,22.589291,88.380354,+91 33 7997 7204,5
+TBO-00627,Mercure Esplanade,Mercure,"106, Ring Marg, Esplanade, Kolkata 700029",Esplanade,Kolkata,22.572766,88.364436,+91 33 5740 6800,4
+TBO-00628,Mercure Kolkata,Mercure,"166, Gandhi Lane, Park Street, Kolkata 700055",Park Street,Kolkata,22.597178,88.344987,+91 33 4542 7057,4
+TBO-00629,Novotel Esplanade,Novotel,"245, College Road, Esplanade, Kolkata 700099",Esplanade,Kolkata,22.568296,88.362132,+91 33 7005 8915,4
+TBO-00630,Novotel Kolkata Howrah,Novotel,"136, Fort Road, Howrah, Kolkata 700037",Howrah,Kolkata,22.580065,88.378385,+91 33 5828 9371,4
+TBO-00631,Novotel Kolkata New Town,Novotel,"222, Garden Marg, New Town, Kolkata 700001",New Town,Kolkata,22.55682,88.317384,+91 33 2971 2042,4
+TBO-00632,Palm Continental,,"182, Garden Road, Esplanade, Kolkata 700059",Esplanade,Kolkata,22.578695,88.356428,+91 33 9413 9346,4
+TBO-00633,Radisson Blu Salt Lake,Radisson Blu,"37, Garden Marg, Salt Lake, Kolkata 700011",Salt Lake,Kolkata,22.554994,88.384751,+91 33 8638 2199,4
+TBO-00634,Royal Guest House,,"45, Airport Street, Park Street, Kolkata 700057",Park Street,Kolkata,22.59978,88.357866,+91 33 6576 4821,3
+TBO-00635,Sarovar Portico Kolkata,Sarovar Portico,"196, Palace Avenue, Howrah, Kolkata 700031",Howrah,Kolkata,22.583773,88.389568,+91 33 4142 9085,4
+TBO-00636,Sarovar Portico Kolkata Esplanade,Sarovar Portico,"44, Link Road, Esplanade, Kolkata 700031",Esplanade,Kolkata,22.575728,88.361559,+91 33 6628 9632,4
+TBO-00637,Sarovar Portico Kolkata Salt Lake,Sarovar Portico,"245, Main Street, Salt Lake, Kolkata 700047",Salt Lake,Kolkata,22.555854,88.3914,+91 33 9817 5525,4
+TBO-00638,Sarovar Premiere Kolkata,Sarovar Premiere,"123, Lake Street, Howrah, Kolkata 700019",Howrah,Kolkata,22.570991,88.383975,+91 33 5341 3253,3
+TBO-00639,Sarovar Premiere Kolkata Esplanade,Sarovar Premiere,"44, Link Road, Esplanade, Kolkata 700031",Esplanade,Kolkata,22.575786,88.361853,+91 33 7905 4212,3
+TBO-00640,Shanti Guest House,,"220, Temple Marg, Salt Lake, Kolkata 700082",Salt Lake,Kolkata,22.553322,88.37743,+91 33 7295 9011,3
+TBO-00641,Sheraton Kolkata,Sheraton,"108, Beach Lane, Ballygunge, Kolkata 700056",Ballygunge,Kolkata,22.554043,88.391685,+91 33 7837 7853,5
+TBO-00642,Taj Kolkata,Taj,"222, Nehru Lane, Ballygunge, Kolkata 700098",Ballygunge,Kolkata,22.547871,88.390766,+91 33 8662 9184,5
+TBO-00643,Taj Kolkata Salt Lake,Taj,"20, Church Marg, Salt Lake, Kolkata 700074",Salt Lake,Kolkata,22.550919,88.38685,+91 33 4164 4431,5
+TBO-00644,The Classic Boutique Hotel,,"4, Fort Lane, Salt Lake, Kolkata 700029",Salt Lake,Kolkata,22.553456,88.39651,+91 33 9184 8913,3
+TBO-00645,The Crown Residency,,"106, Church Road, Howrah, Kolkata 700089",Howrah,Kolkata,22.592341,88.380672,+91 33 5627 2534,3
+TBO-00646,The Imperial Grand,,"219, Market Avenue, Park Street, Kolkata 700027",Park Street,Kolkata,22.605427,88.356554,+91 33 7164 8207,3
+TBO-00647,The Oberoi Ballygunge,The Oberoi,"122, Market Avenue, Ballygunge, Kolkata 700091",Ballygunge,Kolkata,22.553104,88.389726,+91 33 4564 7008,4
+TBO-00648,The Park Kolkata,The Park,"187, Garden Road, New Town, Kolkata 700064",New Town,Kolkata,22.572453,88.310835,+91 33 2621 4087,4
+TBO-00649,The Pearl Villa,,"94, Station Marg, Howrah, Kolkata 700035",Howrah,Kolkata,22.594218,88.392068,+91 33 6538 1142,4
+TBO-00650,The Regal Homestay,,"138, Garden Lane, Ballygunge, Kolkata 700037",Ballygunge,Kolkata,22.545648,88.385708,+91 33 4315 5502,3
+TBO-00651,The Royal Villa,,"185, Lake Avenue, Salt Lake, Kolkata 700075",Salt Lake,Kolkata,22.557763,88.385902,+91 33 6625 2091,2
+TBO-00652,The Sai Retreat,,"202, Palace Marg, Esplanade, Kolkata 700022",Esplanade,Kolkata,22.569426,88.349944,+91 33 3693 2047,3
+TBO-00653,The Sea Resort,,"195, Gandhi Lane, Park Street, Kolkata 700024",Park Street,Kolkata,22.601096,88.363625,+91 33 6198 6005,4
+TBO-00654,The Shanti Comforts,,"93, Main Lane, Esplanade, Kolkata 700051",Esplanade,Kolkata,22.568037,88.35571,+91 33 9508 9236,3
+TBO-00655,The Silk Route Plaza,,"204, Fort Avenue, Park Street, Kolkata 700080",Park Street,Kolkata,22.604224,88.352163,+91 33 9157 4546,3
+TBO-00656,The Star Inn,,"130, Hill Street, New Town, Kolkata 700090",New Town,Kolkata,22.563807,88.310577,+91 33 9706 7652,3
+TBO-00657,The Star Regency,,"164, Market Road, Esplanade, Kolkata 700052",Esplanade,Kolkata,22.578233,88.347525,+91 33 8340 2024,2
+TBO-00658,The Sunshine Retreat,,"114, Park Marg, Salt Lake, Kolkata 700021",Salt Lake,Kolkata,22.548083,88.395925,+91 33 5096 6980,4
+TBO-00659,The Tulip Lodge,,"84, Link Street, Salt Lake, Kolkata 700038",Salt Lake,Kolkata,22.56061,88.38395,+91 33 5943 9818,2
+TBO-00660,Trident Ballygunge,Trident,"122, Market Avenue, Ballygunge, Kolkata 700091",Ballygunge,Kolkata,22.552935,88.390021,+91 33 7464 3488,5
+TBO-00661,Vivanta Kolkata,Vivanta,"222, Nehru Lane, Ballygunge, Kolkata 700098",Ballygunge,Kolkata,22.54773,88.391045,+91 33 4466 7082,4
+TBO-00662,Westin New Town,Westin,"236, Fort Marg, New Town, Kolkata 700092",New Town,Kolkata,22.567683,88.320839,+91 33 5104 2092,4
+TBO-00663,ibis Esplanade,ibis,"245, College Road, Esplanade, Kolkata 700099",Esplanade,Kolkata,22.568298,88.361518,+91 33 9581 3625,3
+TBO-00664,Citadines London,Citadines,"45, Nehru Lane, Canary Wharf, London",Canary Wharf,London,51.547177,-0.130666,+44 20 8261 7772,4
+TBO-00665,City Boutique Hotel,,"249, Cross Lane, Canary Wharf, London",Canary Wharf,London,51.532304,-0.133584,+44 20 8020 9964,3
+TBO-00666,Crowne Plaza London,Crowne Plaza,"32, Beach Avenue, Earls Court, London",Earls Court,London,51.485131,-0.056494,+44 20 8788 3535,4
+TBO-00667,Crowne Plaza London Covent Garden,Crowne Plaza,"135, Hill Street, Covent Garden, London",Covent Garden,London,51.463991,-0.110378,+44 20 5438 8246,4
+TBO-00668,FabHotel Covent Garden,FabHotel,"225, Temple Marg, Covent Garden, London",Covent Garden,London,51.453461,-0.126344,+44 20 6994 4267,3
+TBO-00669,FabHotel Covent Garden,FabHotel,"118, Church Road, Covent Garden, London",Covent Garden,London,51.45589,-0.145452,+44 20 3557 7803,3
+TBO-00670,Fortune Park London,Fortune Park,"93, Main Road, Covent Garden, London",Covent Garden,London,51.446709,-0.130234,+44 20 6965 3863,4
+TBO-00671,Galaxy Inn,,"45, Station Avenue, Earls Court, London",Earls Court,London,51.490059,-0.082568,+44 20 8421 4669,3
+TBO-00672,Ganga Plaza,,"3, College Marg, Earls Court, London",Earls Court,London,51.483534,-0.058263,+44 20 3753 8437,4
+TBO-00673,Ginger Earls Court,Ginger,"246, Temple Street, Earls Court, London",Earls Court,London,51.494125,-0.047315,+44 20 5992 1518,3
+TBO-00674,Ginger Kensington,Ginger,"131, Hill Avenue, Kensington, London",Kensington,London,51.535709,-0.118722,+44 20 8119 4364,3
+TBO-00675,Ginger Kings Cross,Ginger,"133, Lake Road, Kings Cross, London",Kings Cross,London,51.522522,-0.174118,+44 20 8079 9795,3
+TBO-00676,Heritage Lodge,,"20, Temple Avenue, Covent Garden, London",Covent Garden,London,51.465471,-0.137045,+44 20 2008 9236,3
+TBO-00677,Hilton Kings Cross,Hilton,"234, Lake Lane, Kings Cross, London",Kings Cross,London,51.51773,-0.191803,+44 20 7796 8531,5
+TBO-00678,Hilton London,Hilton,"1, Ring Avenue, Covent Garden, London",Covent Garden,London,51.452638,-0.120648,+44 20 8743 6938,5
+TBO-00679,Hilton London Earls Court,Hilton,"5, Nehru Lane, Earls Court, London",Earls Court,London,51.495024,-0.058691,+44 20 6158 4690,5
+TBO-00680,Hotel Comfort Continental,,"131, Cross Avenue, Paddington, London",Paddington,London,51.567235,-0.101258,+44 20 3802 7823,3
+TBO-00681,Hotel Coral Resort,,"110, Lake Road, Paddington, London",Paddington,London,51.553432,-0.101257,+44 20 3058 2557,2
+TBO-00682,Hotel Galaxy Inn,,"158, Garden Avenue, Kensington, London",Kensington,London,51.525513,-0.130102,+44 20 2221 4640,2
+TBO-00683,Hotel Hill Top Homestay,,"240, Lake Street, Canary Wharf, London",Canary Wharf,London,51.533779,-0.119472,+44 20 2528 6875,4
+TBO-00684,Hotel Hill Top Homestay,,"106, Church Marg, Earls Court, London",Earls Court,London,51.486688,-0.05246,+44 20 3448 7694,3
+TBO-00685,Hotel Lotus International,,"161, Garden Lane, Earls Court, London",Earls Court,London,51.496205,-0.085292,+44 20 8441 3404,2
+TBO-00686,Hotel Ocean Homestay,,"23, Nehru Lane, Victoria, London",Victoria,London,51.52477,-0.114328,+44 20 2854 1160,3
+TBO-00687,Hotel Ocean Homestay,,"28, Main Marg, Canary Wharf, London",Canary Wharf,London,51.534032,-0.121041,+44 20 7105 5280,2
+TBO-00688,Hotel Ocean Resort,,"33, Gandhi Marg, Kings Cross, London",Kings Cross,London,51.525566,-0.188715,+44 20 6147 5375,2
+TBO-00689,Hotel Royal Plaza,,"184, Palace Street, Canary Wharf, London",Canary Wharf,London,51.540474,-0.129521,+44 20 9119 9952,3
+TBO-00690,Hotel Sea Breeze Comforts,,"164, Church Road, Kings Cross, London",Kings Cross,London,51.515952,-0.185112,+44 20 4576 3278,3
+TBO-00691,Hotel Shree Palace,,"156, Park Street, Kings Cross, London",Kings Cross,London,51.519295,-0.172088,+44 20 8073 2658,4
+TBO-00692,Hotel Star Comforts,,"168, Lake Lane, Victoria, London",Victoria,London,51.527855,-0.123396,+44 20 5079 6747,2
+TBO-00693,Hotel Star Homestay,,"142, Hill Lane, Victoria, London",Victoria,London,51.512544,-0.097618,+44 20 7308 2241,4
+TBO-00694,Hyatt Place London Earls Court,Hyatt Place,"127, Station Marg, Earls Court, London",Earls Court,London,51.490442,-0.070703,+44 20 8357 8218,4
+TBO-00695,Hyatt Place London Kings Cross,Hyatt Place,"14, Main Marg, Kings Cross, London",Kings Cross,London,51.517204,-0.174835,+44 20 9583 7242,4
+TBO-00696,Hyatt Regency London,Hyatt Regency,"65, Nehru Lane, Victoria, London",Victoria,London,51.521791,-0.128707,+44 20 9257 8452,5
+TBO-00697,Hyatt Regency London Earls Court,Hyatt Regency,"127, Station Marg, Earls Court, London",Earls Court,London,51.490651,-0.070382,+44 20 2193 9185,5
+TBO-00698,Hyatt Regency London Kings Cross,Hyatt Regency,"14, Main Marg, Kings Cross, London",Kings Cross,London,51.517511,-0.17514,+44 20 9012 5500,5
+TBO-00699,ITC London,ITC,"93, Main Road, Covent Garden, London",Covent Garden,London,51.446964,-0.129534,+44 20 6560 5228,5
+TBO-00700,Imperial Retreat,,"135, College Marg, Kings Cross, London",Kings Cross,London,51.519502,-0.169709,+44 20 6862 7781,4
+TBO-00701,JW Marriott Kensington,JW Marriott,"30, Hill Road, Kensington, London",Kensington,London,51.532733,-0.143647,+44 20 8606 8341,5
+TBO-00702,JW Marriott London,JW Marriott,"77, Main Street, Kensington, London",Kensington,London,51.529848,-0.129692,+44 20 4623 9215,5
+TBO-00703,JW Marriott Victoria,JW Marriott,"147, Lake Street, Victoria, London",Victoria,London,51.516935,-0.126833,+44 20 5520 1065,5
+TBO-00704,Le Meridien London,Le Meridien,"224, Lake Marg, Kensington, London",Kensington,London,51.533746,-0.101196,+44 20 7025 5435,5
+TBO-00705,Lotus International,,"36, Main Lane, Canary Wharf, London",Canary Wharf,London,51.536172,-0.133982,+44 20 2679 2125,4
+TBO-00706,Marriott London Covent Garden,Marriott,"179, Ring Street, Covent Garden, London",Covent Garden,London,51.464037,-0.147212,+44 20 4254 7437,5
+TBO-00707,Mercure London Kensington,Mercure,"229, Park Marg, Kensington, London",Kensington,London,51.527516,-0.105896,+44 20 3344 4791,4
+TBO-00708,Metro Homestay,,"78, Cross Lane, Covent Garden, London",Covent Garden,London,51.468137,-0.123889,+44 20 9530 9932,3
+TBO-00709,Novotel Earls Court,Novotel,"14, College Lane, Earls Court, London",Earls Court,London,51.478677,-0.058869,+44 20 8055 6996,4
+TBO-00710,Novotel Kensington,Novotel,"12, Cross Road, Kensington, London",Kensington,London,51.539118,-0.126581,+44 20 3618 7307,4
+TBO-00711,Novotel Paddington,Novotel,"150, Cross Marg, Paddington, London",Paddington,London,51.560502,-0.087337,+44 20 8956 1340,4
+TBO-00712,Palm Continental,,"92, Link Avenue, Paddington, London",Paddington,London,51.564647,-0.086149,+44 20 2025 8164,3
+TBO-00713,Radisson Blu London,Radisson Blu,"22, Beach Lane, Earls Court, London",Earls Court,London,51.488478,-0.056303,+44 20 3251 8439,4
+TBO-00714,Regal Inn,,"31, Park Road, Kings Cross, London",Kings Cross,London,51.518404,-0.190794,+44 20 2699 9210,2
+TBO-00715,Regal Lodge,,"47, Main Road, Covent Garden, London",Covent Garden,London,51.450358,-0.135265,+44 20 2404 6012,3
+TBO-00716,Sarovar Portico Kensington,Sarovar Portico,"192, College Avenue, Kensington, London",Kensington,London,51.523151,-0.130345,+44 20 6959 7262,4
+TBO-00717,Sarovar Premiere Canary Wharf,Sarovar Premiere,"148, Church Avenue, Canary Wharf, London",Canary Wharf,London,51.543781,-0.139691,+44 20 7481 4861,3
+TBO-00718,Silver Homestay,,"177, Church Avenue, Earls Court, London",Earls Court,London,51.492797,-0.055762,+44 20 9260 9240,3
+TBO-00719,Taj London,Taj,"57, Temple Marg, Covent Garden, London",Covent Garden,London,51.454586,-0.151269,+44 20 7545 7133,5
+TBO-00720,The City Lodge,,"214, Main Road, Victoria, London",Victoria,London,51.524995,-0.115582,+44 20 6506 2927,3
+TBO-00721,The Green Continental,,"92, Main Marg, Earls Court, London",Earls Court,London,51.490588,-0.050947,+44 20 7752 5722,2
+TBO-00722,The Krishna Lodge,,"5, Nehru Lane, Kings Cross, London",Kings Cross,London,51.518408,-0.180191,+44 20 8741 3099,3
+TBO-00723,The Krishna Resort,,"99, Nehru Marg, Earls Court, London",Earls Court,London,51.482494,-0.072991,+44 20 2257 3940,3
+TBO-00724,The Metro International,,"243, Palace Marg, Earls Court, London",Earls Court,London,51.491164,-0.060569,+44 20 5908 9467,2
+TBO-00725,The Ocean Palace,,"28, Link Street, Victoria, London",Victoria,London,51.542885,-0.121839,+44 20 7777 7592,3
+TBO-00726,The Park London,The Park,"108, Fort Avenue, Kings Cross, London",Kings Cross,London,51.52836,-0.165183,+44 20 2370 5044,4
+TBO-00727,The Park London Kensington,The Park,"6, College Road, Kensington, London",Kensington,London,51.530442,-0.140597,+44 20 3664 6845,4
+TBO-00728,The Riverside Grand,,"47, Main Street, Kensington, London",Kensington,London,51.525285,-0.137881,+44 20 6838 6620,2
+TBO-00729,The Royal Villa,,"79, Gandhi Lane, Kensington, London",Kensington,London,51.521437,-0.126176,+44 20 5985 8837,3
+TBO-00730,The Sea Breeze Homestay,,"13, Temple Road, Canary Wharf, London",Canary Wharf,London,51.546911,-0.126228,+44 20 3878 7918,3
+TBO-00731,Trident London,Trident,"59, Ring Marg, Kings Cross, London",Kings Cross,London,51.531906,-0.19332,+44 20 6943 2389,5
+TBO-00732,Vivanta London,Vivanta,"57, Temple Marg, Covent Garden, London",Covent Garden,London,51.455255,-0.151108,+44 20 9990 4633,4
+TBO-00733,Westin London,Westin,"224, Lake Marg, Kensington, London",Kensington,London,51.53442,-0.100497,+44 20 5218 5022,4
+TBO-00734,ibis London,ibis,"133, College Lane, Kings Cross, London",Kings Cross,London,51.524732,-0.182917,+44 20 9320 5485,3
+TBO-00735,ibis Paddington,ibis,"150, Cross Marg, Paddington, London",Paddington,London,51.560947,-0.087466,+44 20 2302 5583,3
+TBO-00736,Blue Grand,,"115, Canal Marg, Juhu, Mumbai 400086",Juhu,Mumbai,19.113063,72.889119,+91 22 9747 1103,3
+TBO-00737,Citadines Powai,Citadines,"234, Palace Avenue, Powai, Mumbai 400027",Powai,Mumbai,19.085685,72.870187,+91 22 7894 2320,4
+TBO-00738,Coconut Grove Villa,,"12, Main Street, Andheri West, Mumbai 400021",Andheri West,Mumbai,19.058716,72.852358,+91 22 4203 8304,3
+TBO-00739,FabHotel Colaba,FabHotel,"96, Palace Lane, Colaba, Mumbai 400025",Colaba,Mumbai,19.110299,72.873102,+91 22 4648 6967,3
+TBO-00740,FabHotel Lower Parel,FabHotel,"166, Fort Road, Lower Parel, Mumbai 400033",Lower Parel,Mumbai,19.008442,72.897123,+91 22 3866 7952,3
+TBO-00741,Fortune Park Mumbai,Fortune Park,"21, Cross Street, Bandra West, Mumbai 400051",Bandra West,Mumbai,19.032224,72.858216,+91 22 6526 9922,4
+TBO-00742,Ginger Bandra West,Ginger,"175, College Street, Bandra West, Mumbai 400020",Bandra West,Mumbai,19.041798,72.849784,+91 22 2679 3887,3
+TBO-00743,Ginger Powai,Ginger,"175, College Street, Powai, Mumbai 400001",Powai,Mumbai,19.084467,72.878805,+91 22 8529 5785,3
+TBO-00744,Grand Plaza,,"101, College Lane, Bandra West, Mumbai 400051",Bandra West,Mumbai,19.033713,72.854391,+91 22 2848 8889,4
+TBO-00745,Green Homestay,,"122, Cross Street, Juhu, Mumbai 400071",Juhu,Mumbai,19.110145,72.885862,+91 22 4023 1479,3
+TBO-00746,Green Plaza,,"207, Link Avenue, Santacruz East, Mumbai 400032",Santacruz East,Mumbai,19.080481,72.904998,+91 22 7727 9572,4
+TBO-00747,Holiday Inn Mumbai Juhu,Holiday Inn,"241, Hill Street, Juhu, Mumbai 400033",Juhu,Mumbai,19.106143,72.888181,+91 22 9232 3248,4
+TBO-00748,Hotel Emerald Lodge,,"14, Palace Street, Lower Parel, Mumbai 400083",Lower Parel,Mumbai,19.012039,72.904511,+91 22 8606 7499,2
+TBO-00749,Hotel Ganga International,,"234, Airport Road, Juhu, Mumbai 400079",Juhu,Mumbai,19.109516,72.881687,+91 22 7183 4248,3
+TBO-00750,Hotel Green Residency,,"116, Palace Road, Santacruz East, Mumbai 400098",Santacruz East,Mumbai,19.088886,72.885931,+91 22 9323 2038,4
+TBO-00751,Hotel Harbour Plaza,,"199, Temple Road, Juhu, Mumbai 400017",Juhu,Mumbai,19.114403,72.892865,+91 22 3905 1615,4
+TBO-00752,Hotel Maple Villa,,"132, College Marg, Juhu, Mumbai 400054",Juhu,Mumbai,19.110011,72.883205,+91 22 3603 6842,3
+TBO-00753,Hotel Metro Boutique Hotel,,"44, Market Road, Andheri West, Mumbai 400050",Andheri West,Mumbai,19.048902,72.851236,+91 22 6018 4233,4
+TBO-00754,Hotel Ocean Boutique Hotel,,"108, Palace Marg, Bandra West, Mumbai 400079",Bandra West,Mumbai,19.037006,72.866699,+91 22 6639 6220,3
+TBO-00755,Hotel Regal Grand,,"4, Market Marg, Juhu, Mumbai 400056",Juhu,Mumbai,19.103514,72.896704,+91 22 3337 1907,3
+TBO-00756,Hotel Royal International,,"17, Temple Marg, Santacruz East, Mumbai 400025",Santacruz East,Mumbai,19.094618,72.890317,+91 22 8121 2029,3
+TBO-00757,Hotel Sapphire Suites,,"77, Cross Avenue, Colaba, Mumbai 400025",Colaba,Mumbai,19.11597,72.8773,+91 22 5179 5274,2
+TBO-00758,Hotel Sunrise Continental,,"193, Cross Avenue, Andheri East, Mumbai 400003",Andheri East,Mumbai,19.065307,72.880076,+91 22 8769 4767,4
+TBO-00759,Hyatt Place Mumbai Vile Parle,Hyatt Place,"20, Garden Road, Vile Parle, Mumbai 400019",Vile Parle,Mumbai,19.015335,72.802658,+91 22 7174 9335,4
+TBO-00760,Hyatt Place Mumbai Vile Parle,Hyatt Place,"120, Nehru Marg, Vile Parle, Mumbai 400098",Vile Parle,Mumbai,19.015247,72.806167,+91 22 9343 4658,4
+TBO-00761,Hyatt Regency Mumbai Vile Parle,Hyatt Regency,"210, College Street, Vile Parle, Mumbai 400026",Vile Parle,Mumbai,19.010074,72.797642,+91 22 6240 9073,5
+TBO-00762,Hyatt Regency Mumbai Vile Parle,Hyatt Regency,"120, Nehru Marg, Vile Parle, Mumbai 400098",Vile Parle,Mumbai,19.015777,72.806717,+91 22 9285 5832,5
+TBO-00763,ITC Colaba,ITC,"170, Garden Avenue, Colaba, Mumbai 400054",Colaba,Mumbai,19.095871,72.87601,+91 22 8775 9219,5
+TBO-00764,ITC Mumbai,ITC,"21, Cross Street, Bandra West, Mumbai 400051",Bandra West,Mumbai,19.032094,72.858157,+91 22 8167 3620,5
+TBO-00765,ITC Mumbai Juhu,ITC,"65, Temple Road, Juhu, Mumbai 400003",Juhu,Mumbai,19.108224,72.893785,+91 22 8005 9284,5
+TBO-00766,ITC Mumbai Juhu,ITC,"159, Airport Road, Juhu, Mumbai 400027",Juhu,Mumbai,19.114681,72.874842,+91 22 2257 9120,5
+TBO-00767,JW Marriott Mumbai,JW Marriott,"16, Canal Street, Fort, Mumbai 400064",Fort,Mumbai,19.034274,72.850287,+91 22 7573 9711,5
+TBO-00768,JW Marriott Powai,JW Marriott,"21, Hill Lane, Powai, Mumbai 400016",Powai,Mumbai,19.091012,72.876387,+91 22 6596 4398,5
+TBO-00769,JW Marriott Powai,JW Marriott,"160, Market Street, Powai, Mumbai 400013",Powai,Mumbai,19.087765,72.883024,+91 22 5449 9167,5
+TBO-00770,Le Meridien Mumbai Vile Parle,Le Meridien,"228, Station Lane, Vile Parle, Mumbai 400050",Vile Parle,Mumbai,19.012969,72.806179,+91 22 5390 9587,5
+TBO-00771,Lemon Tree Premier Andheri West,Lemon Tree Premier,"96, Market Lane, Andheri West, Mumbai 400050",Andheri West,Mumbai,19.065721,72.856363,+91 22 9126 2251,4
+TBO-00772,Lemon Tree Premier Mumbai,Lemon Tree Premier,"49, Ring Road, Juhu, Mumbai 400051",Juhu,Mumbai,19.106316,72.887762,+91 22 4061 5029,4
+TBO-00773,Marriott Andheri West,Marriott,"88, Lake Road, Andheri West, Mumbai 400027",Andheri West,Mumbai,19.055409,72.850009,+91 22 4088 1626,5
+TBO-00774,Marriott Mumbai,Marriott,"74, Lake Street, Lower Parel, Mumbai 400035",Lower Parel,Mumbai,19.010401,72.889527,+91 22 5573 9371,5
+TBO-00775,Novotel Bandra West,Novotel,"159, Beach Avenue, Bandra West, Mumbai 400008",Bandra West,Mumbai,19.028017,72.854592,+91 22 4670 9492,4
+TBO-00776,Radisson Blu Andheri East,Radisson Blu,"13, Church Street, Andheri East, Mumbai 400040",Andheri East,Mumbai,19.056191,72.888671,+91 22 7150 5997,4
+TBO-00777,Radisson Blu Mumbai Lower Parel,Radisson Blu,"88, Canal Road, Lower Parel, Mumbai 400014",Lower Parel,Mumbai,19.012139,72.903559,+91 22 2001 3478,4
+TBO-00778,Sai Regency,,"205, Market Road, Santacruz East, Mumbai 400050",Santacruz East,Mumbai,19.08965,72.893281,+91 22 8408 4265,3
+TBO-00779,Sarovar Portico Mumbai Santacruz East,Sarovar Portico,"99, Hill Road, Santacruz East, Mumbai 400020",Santacruz East,Mumbai,19.090057,72.893292,+91 22 4023 4155,4
+TBO-00780,Sarovar Premiere Mumbai Santacruz East,Sarovar Premiere,"99, Hill Road, Santacruz East, Mumbai 400020",Santacruz East,Mumbai,19.089216,72.892924,+91 22 2312 6311,3
+TBO-00781,Shanti Lodge,,"53, Cross Marg, Santacruz East, Mumbai 400019",Santacruz East,Mumbai,19.086915,72.892465,+91 22 7653 9899,2
+TBO-00782,Taj Mumbai Santacruz East,Taj,"68, Market Street, Santacruz East, Mumbai 400052",Santacruz East,Mumbai,19.086583,72.898608,+91 22 6807 1682,5
+TBO-00783,The City Plaza,,"141, Gandhi Street, Andheri West, Mumbai 400012",Andheri West,Mumbai,19.06544,72.87199,+91 22 3431 6602,3
+TBO-00784,The Classic Palace,,"101, College Street, Lower Parel, Mumbai 400001",Lower Parel,Mumbai,19.015185,72.900936,+91 22 5556 3565,3
+TBO-00785,The Comfort Inn,,"205, Church Lane, Colaba, Mumbai 400010",Colaba,Mumbai,19.10087,72.884102,+91 22 4203 1275,2
+TBO-00786,The Hill Top Plaza,,"228, Hill Road, Santacruz East, Mumbai 400060",Santacruz East,Mumbai,19.087493,72.886707,+91 22 4911 3753,3
+TBO-00787,The Krishna Continental,,"194, Ring Street, Powai, Mumbai 400063",Powai,Mumbai,19.083557,72.871613,+91 22 5454 1642,3
+TBO-00788,The Krishna Continental,,"216, Main Marg, Juhu, Mumbai 400006",Juhu,Mumbai,19.108357,72.88369,+91 22 9183 5811,3
+TBO-00789,The Krishna Retreat,,"240, Link Road, Santacruz East, Mumbai 400038",Santacruz East,Mumbai,19.086318,72.896801,+91 22 5759 2252,2
+TBO-00790,The Lotus Inn,,"11, Church Marg, Vile Parle, Mumbai 400097",Vile Parle,Mumbai,19.012043,72.802712,+91 22 3061 7918,3
+TBO-00791,The Oberoi Mumbai Powai,The Oberoi,"163, Park Marg, Powai, Mumbai 400078",Powai,Mumbai,19.0834,72.873929,+91 22 5817 8870,4
+TBO-00792,The Ocean Comforts,,"238, Link Street, Andheri West, Mumbai 400002",Andheri West,Mumbai,19.046237,72.860584,+91 22 8574 5969,3
+TBO-00793,The Ocean Homestay,,"1, Canal Road, Fort, Mumbai 400004",Fort,Mumbai,19.035272,72.856656,+91 22 8766 4831,3
+TBO-00794,The Palm Inn,,"99, College Lane, Fort, Mumbai 400056",Fort,Mumbai,19.041146,72.851451,+91 22 9814 6112,3
+TBO-00795,The Park Mumbai Andheri East,The Park,"147, Airport Avenue, Andheri East, Mumbai 400088",Andheri East,Mumbai,19.057619,72.888257,+91 22 3480 2688,4
+TBO-00796,The Sea Lodge,,"48, Cross Lane, Bandra West, Mumbai 400005",Bandra West,Mumbai,19.025923,72.870725,+91 22 4554 7203,3
+TBO-00797,The Shanti Lodge,,"94, Church Marg, Andheri East, Mumbai 400099",Andheri East,Mumbai,19.06105,72.883894,+91 22 3825 9725,4
+TBO-00798,The Shanti Lodge,,"191, Market Street, Santacruz East, Mumbai 400022",Santacruz East,Mumbai,19.093405,72.884447,+91 22 3040 1451,3
+TBO-00799,The Silver International,,"21, Church Lane, Fort, Mumbai 400052",Fort,Mumbai,19.039572,72.853709,+91 22 6501 5552,3
+TBO-00800,The Silver International,,"87, Palace Lane, Andheri West, Mumbai 400035",Andheri West,Mumbai,19.062693,72.855342,+91 22 7092 3117,2
+TBO-00801,The Silver Residency,,"92, Church Road, Andheri East, Mumbai 400043",Andheri East,Mumbai,19.05944,72.90649,+91 22 5126 2374,3
+TBO-00802,The Silver Suites,,"72, Garden Marg, Santacruz East, Mumbai 400048",Santacruz East,Mumbai,19.089811,72.892176,+91 22 4081 5265,3
+TBO-00803,Treebo Trend Colaba,Treebo Trend,"107, Beach Lane, Colaba, Mumbai 400057",Colaba,Mumbai,19.119153,72.872913,+91 22 4588 2188,3
+TBO-00804,Trident Mumbai Powai,Trident,"163, Park Marg, Powai, Mumbai 400078",Powai,Mumbai,19.082407,72.875396,+91 22 4983 8768,5
+TBO-00805,Westin Mumbai Vile Parle,Westin,"228, Station Lane, Vile Parle, Mumbai 400050",Vile Parle,Mumbai,19.012855,72.807126,+91 22 6080 5546,4
+TBO-00806,Citadines New Delhi,Citadines,"210, Canal Road, Connaught Place, New Delhi 110050",Connaught Place,New Delhi,28.645815,77.246368,+91 11 4548 6119,4
+TBO-00807,Courtyard by Marriott New Delhi,Courtyard by Marriott,"145, Gandhi Road, Connaught Place, New Delhi 110074",Connaught Place,New Delhi,28.636367,77.252247,+91 11 8243 1884,4
+TBO-00808,Courtyard by Marriott New Delhi,Courtyard by Marriott,"208, Hill Marg, Connaught Place, New Delhi 110037",Connaught Place,New Delhi,28.654621,77.252678,+91 11 3091 5362,4
+TBO-00809,Crown International,,"155, Nehru Lane, Paharganj, New Delhi 110037",Paharganj,New Delhi,28.592628,77.246542,+91 11 7640 1027,3
+TBO-00810,Crowne Plaza Dwarka,Crowne Plaza,"190, Main Street, Dwarka, New Delhi 110088",Dwarka,New Delhi,28.628599,77.16664,+91 11 3505 7430,4
+TBO-00811,Crowne Plaza New Delhi,Crowne Plaza,"223, College Avenue, Dwarka, New Delhi 110097",Dwarka,New Delhi,28.622809,77.168277,+91 11 9356 2002,4
+TBO-00812,Four Points by Sheraton Lajpat Nagar,Four Points by Sheraton,"32, Hill Lane, Lajpat Nagar, New Delhi 110049",Lajpat Nagar,New Delhi,28.616317,77.276751,+91 11 2103 8666,4
+TBO-00813,Ganga Grand,,"148, Church Marg, Connaught Place, New Delhi 110028",Connaught Place,New Delhi,28.644379,77.250066,+91 11 9686 4793,3
+TBO-00814,Ginger Connaught Place,Ginger,"133, Canal Avenue, Connaught Place, New Delhi 110083",Connaught Place,New Delhi,28.639002,77.240601,+91 11 7255 7803,3
+TBO-00815,Grand Regency,,"11, Beach Lane, Paharganj, New Delhi 110074",Paharganj,New Delhi,28.592119,77.253173,+91 11 7699 7629,4
+TBO-00816,Hilton Aerocity,Hilton,"245, Gandhi Marg, Aerocity, New Delhi 110094",Aerocity,New Delhi,28.575607,77.178929,+91 11 2833 3696,5
+TBO-00817,Hilton New Delhi,Hilton,"57, Church Road, Dwarka, New Delhi 110033",Dwarka,New Delhi,28.612086,77.170228,+91 11 9710 6767,5
+TBO-00818,Holiday Inn Express New Delhi,Holiday Inn Express,"223, College Avenue, Dwarka, New Delhi 110097",Dwarka,New Delhi,28.623492,77.168902,+91 11 5657 9410,3
+TBO-00819,Holiday Inn Express New Delhi Saket,Holiday Inn Express,"114, Nehru Street, Saket, New Delhi 110079",Saket,New Delhi,28.583987,77.177259,+91 11 9913 6122,3
+TBO-00820,Holiday Inn Karol Bagh,Holiday Inn,"60, Temple Road, Karol Bagh, New Delhi 110043",Karol Bagh,New Delhi,28.561512,77.184297,+91 11 9301 5313,4
+TBO-00821,Holiday Inn New Delhi,Holiday Inn,"4, Hill Street, Paharganj, New Delhi 110040",Paharganj,New Delhi,28.600195,77.252906,+91 11 6604 5227,4
+TBO-00822,Hotel Crown International,,"20, Fort Lane, Karol Bagh, New Delhi 110081",Karol Bagh,New Delhi,28.560731,77.182345,+91 11 7720 6769,2
+TBO-00823,Hotel Galaxy Palace,,"116, Beach Road, Saket, New Delhi 110082",Saket,New Delhi,28.585137,77.169885,+91 11 3185 5419,3
+TBO-00824,Hotel Grand Suites,,"194, Station Street, Saket, New Delhi 110087",Saket,New Delhi,28.590996,77.161462,+91 11 8129 5895,3
+TBO-00825,Hotel Hill Top Boutique Hotel,,"160, Garden Road, Dwarka, New Delhi 110073",Dwarka,New Delhi,28.613447,77.151932,+91 11 9461 3810,3
+TBO-00826,Hotel Royal Boutique Hotel,,"38, Park Avenue, Nehru Place, New Delhi 110088",Nehru Place,New Delhi,28.602202,77.220874,+91 11 8365 9191,4
+TBO-00827,Hotel Royal Homestay,,"97, Market Road, Lajpat Nagar, New Delhi 110007",Lajpat Nagar,New Delhi,28.616924,77.266211,+91 11 2285 7056,3
+TBO-00828,Hotel Sapphire International,,"53, Gandhi Road, Nehru Place, New Delhi 110005",Nehru Place,New Delhi,28.607653,77.230335,+91 11 2282 2433,3
+TBO-00829,Hotel Star Resort,,"114, Cross Marg, Aerocity, New Delhi 110066",Aerocity,New Delhi,28.58131,77.191965,+91 11 3148 8258,2
+TBO-00830,Hotel Sunshine Palace,,"36, Temple Road, Paharganj, New Delhi 110095",Paharganj,New Delhi,28.599995,77.250923,+91 11 2382 2077,2
+TBO-00831,Hotel Sunshine Regency,,"43, Palace Avenue, Aerocity, New Delhi 110095",Aerocity,New Delhi,28.580369,77.181353,+91 11 2054 3627,3
+TBO-00832,Hotel Tulip Grand,,"57, Temple Street, Karol Bagh, New Delhi 110092",Karol Bagh,New Delhi,28.556379,77.194097,+91 11 5697 3370,3
+TBO-00833,Hotel Tulip International,,"66, Ring Avenue, Lajpat Nagar, New Delhi 110030",Lajpat Nagar,New Delhi,28.603515,77.280559,+91 11 7248 2471,2
+TBO-00834,Hyatt Regency New Delhi,Hyatt Regency,"125, Garden Avenue, Nehru Place, New Delhi 110028",Nehru Place,New Delhi,28.601098,77.223011,+91 11 4143 5584,5
+TBO-00835,Hyatt Regency New Delhi Dwarka,Hyatt Regency,"24, Church Marg, Dwarka, New Delhi 110047",Dwarka,New Delhi,28.614239,77.173051,+91 11 6733 6880,5
+TBO-00836,ITC New Delhi Aerocity,ITC,"51, Church Lane, Aerocity, New Delhi 110021",Aerocity,New Delhi,28.569736,77.183128,+91 11 7214 5557,5
+TBO-00837,ITC New Delhi Lajpat Nagar,ITC,"206, Main Avenue, Lajpat Nagar, New Delhi 110066",Lajpat Nagar,New Delhi,28.613758,77.280981,+91 11 7382 1667,5
+TBO-00838,JW Marriott New Delhi Connaught Place,JW Marriott,"159, Church Street, Connaught Place, New Delhi 110014",Connaught Place,New Delhi,28.638324,77.245733,+91 11 4555 5103,5
+TBO-00839,Keys Select Connaught Place,Keys Select,"122, Airport Avenue, Connaught Place, New Delhi 110096",Connaught Place,New Delhi,28.64472,77.240707,+91 11 2253 7765,3
+TBO-00840,Landmark Villa,,"69, Airport Avenue, Lajpat Nagar, New Delhi 110020",Lajpat Nagar,New Delhi,28.60559,77.284056,+91 11 7925 3555,3
+TBO-00841,Le Meridien Aerocity,Le Meridien,"78, Beach Avenue, Aerocity, New Delhi 110046",Aerocity,New Delhi,28.575581,77.187125,+91 11 6375 4674,5
+TBO-00842,Le Meridien New Delhi Connaught Place,Le Meridien,"103, Airport Road, Connaught Place, New Delhi 110001",Connaught Place,New Delhi,28.639557,77.252855,+91 11 2380 4111,5
+TBO-00843,Marriott New Delhi,Marriott,"145, Gandhi Road, Connaught Place, New Delhi 110074",Connaught Place,New Delhi,28.636004,77.252244,+91 11 8715 5704,5
+TBO-00844,Metro Homestay,,"223, Main Avenue, Paharganj, New Delhi 110095",Paharganj,New Delhi,28.586626,77.247834,+91 11 4648 3777,3
+TBO-00845,Novotel New Delhi Karol Bagh,Novotel,"220, Market Avenue, Karol Bagh, New Delhi 110094",Karol Bagh,New Delhi,28.568907,77.19501,+91 11 7673 2795,4
+TBO-00846,Novotel New Delhi Lajpat Nagar,Novotel,"70, Garden Marg, Lajpat Nagar, New Delhi 110043",Lajpat Nagar,New Delhi,28.619078,77.275308,+91 11 8587 3749,4
+TBO-00847,Ocean Boutique Hotel,,"22, Cross Road, Saket, New Delhi 110022",Saket,New Delhi,28.582499,77.1643,+91 11 4132 4868,3
+TBO-00848,Pearl Homestay,,"232, Main Street, Aerocity, New Delhi 110033",Aerocity,New Delhi,28.582419,77.191221,+91 11 6114 8866,3
+TBO-00849,Regal Lodge,,"201, Market Avenue, Aerocity, New Delhi 110082",Aerocity,New Delhi,28.579766,77.195791,+91 11 8871 5866,4
+TBO-00850,Sarovar Portico New Delhi Chanakyapuri,Sarovar Portico,"163, Hill Lane, Chanakyapuri, New Delhi 110072",Chanakyapuri,New Delhi,28.584741,77.188641,+91 11 6271 2713,4
+TBO-00851,Sarovar Portico New Delhi Saket,Sarovar Portico,"206, College Lane, Saket, New Delhi 110028",Saket,New Delhi,28.592898,77.176334,+91 11 3347 3118,4
+TBO-00852,Sarovar Premiere New Delhi Chanakyapuri,Sarovar Premiere,"163, Hill Lane, Chanakyapuri, New Delhi 110072",Chanakyapuri,New Delhi,28.583703,77.188371,+91 11 8045 7086,3
+TBO-00853,Sea Breeze Villa,,"165, Beach Lane, Aerocity, New Delhi 110056",Aerocity,New Delhi,28.572523,77.179468,+91 11 4564 5256,3
+TBO-00854,Sheraton Chanakyapuri,Sheraton,"231, Palace Avenue, Chanakyapuri, New Delhi 110022",Chanakyapuri,New Delhi,28.580428,77.176612,+91 11 5107 4826,5
+TBO-00855,Sheraton Lajpat Nagar,Sheraton,"32, Hill Lane, Lajpat Nagar, New Delhi 110049",Lajpat Nagar,New Delhi,28.615811,77.276025,+91 11 3380 8231,5
+TBO-00856,Silk Route International,,"161, Canal Road, Lajpat Nagar, New Delhi 110028",Lajpat Nagar,New Delhi,28.608497,77.272771,+91 11 2323 8501,3
+TBO-00857,Sunrise Suites,,"92, Beach Lane, Lajpat Nagar, New Delhi 110051",Lajpat Nagar,New Delhi,28.623185,77.294067,+91 11 9305 2411,3
+TBO-00858,Sunshine Guest House,,"2, Nehru Lane, Chanakyapuri, New Delhi 110090",Chanakyapuri,New Delhi,28.576754,77.169725,+91 11 6702 7900,3
+TBO-00859,Taj New Delhi Dwarka,Taj,"244, Market Marg, Dwarka, New Delhi 110033",Dwarka,New Delhi,28.621838,77.156478,+91 11 6982 2663,5
+TBO-00860,The Empire Homestay,,"142, Temple Marg, Nehru Place, New Delhi 110038",Nehru Place,New Delhi,28.59514,77.21477,+91 11 4909 9089,3
+TBO-00861,The Empire Lodge,,"207, Park Marg, Nehru Place, New Delhi 110032",Nehru Place,New Delhi,28.603699,77.208289,+91 11 7360 5945,2
+TBO-00862,The Golden Resort,,"120, Airport Avenue, Karol Bagh, New Delhi 110084",Karol Bagh,New Delhi,28.565141,77.182688,+91 11 3025 8690,3
+TBO-00863,The Heritage Continental,,"217, Garden Lane, Connaught Place, New Delhi 110070",Connaught Place,New Delhi,28.645976,77.252471,+91 11 3679 8794,2
+TBO-00864,The Maple Resort,,"141, Beach Road, Lajpat Nagar, New Delhi 110083",Lajpat Nagar,New Delhi,28.624346,77.283857,+91 11 5868 4477,3
+TBO-00865,The Orchid Homestay,,"67, Station Marg, Saket, New Delhi 110033",Saket,New Delhi,28.585419,77.173012,+91 11 9619 5630,3
+TBO-00866,The Park New Delhi Lajpat Nagar,The Park,"104, Church Street, Lajpat Nagar, New Delhi 110021",Lajpat Nagar,New Delhi,28.615792,77.294946,+91 11 2478 2718,4
+TBO-00867,The Sapphire Inn,,"182, Link Lane, Connaught Place, New Delhi 110086",Connaught Place,New Delhi,28.63905,77.256329,+91 11 9637 5162,4
+TBO-00868,The Sapphire Villa,,"15, College Lane, Nehru Place, New Delhi 110091",Nehru Place,New Delhi,28.595069,77.211444,+91 11 3692 5173,4
+TBO-00869,The Star Comforts,,"47, Hill Road, Nehru Place, New Delhi 110003",Nehru Place,New Delhi,28.594797,77.215219,+91 11 6994 1751,2
+TBO-00870,The Star Resort,,"15, Market Avenue, Nehru Place, New Delhi 110042",Nehru Place,New Delhi,28.596127,77.214346,+91 11 8422 3300,3
+TBO-00871,Treebo Trend Aerocity,Treebo Trend,"226, Beach Avenue, Aerocity, New Delhi 110016",Aerocity,New Delhi,28.572682,77.188723,+91 11 4166 7865,3
+TBO-00872,ibis New Delhi Lajpat Nagar,ibis,"70, Garden Marg, Lajpat Nagar, New Delhi 110043",Lajpat Nagar,New Delhi,28.619539,77.275738,+91 11 5952 2870,3
+TBO-00873,ibis Styles New Delhi Paharganj,ibis Styles,"248, Market Street, Paharganj, New Delhi 110016",Paharganj,New Delhi,28.592261,77.244331,+91 11 8009 4070,3
+TBO-00874,Blue Boutique Hotel,,"177, Hill Lane, Kata, Phuket 83201",Kata,Phuket,7.896761,98.423843,+66 76 8352 7270,2
+TBO-00875,Citadines Phuket Kamala,Citadines,"111, Palace Lane, Kamala, Phuket 83918",Kamala,Phuket,7.898862,98.414455,+66 76 6962 3653,4
+TBO-00876,City Resort,,"249, Main Avenue, Patong, Phuket 83845",Patong,Phuket,7.963857,98.343245,+66 76 8693 4610,4
+TBO-00877,Coconut Grove Comforts,,"7, Market Street, Kamala, Phuket 83208",Kamala,Phuket,7.908427,98.411821,+66 76 5451 7780,4
+TBO-00878,Crowne Plaza Phuket Karon,Crowne Plaza,"33, Market Road, Karon, Phuket 83612",Karon,Phuket,7.836526,98.384663,+66 76 7910 9232,4
+TBO-00879,Emerald Suites,,"90, Link Avenue, Kata, Phuket 83584",Kata,Phuket,7.902524,98.427516,+66 76 3940 7733,3
+TBO-00880,FabHotel Phuket Town,FabHotel,"204, Park Marg, Phuket Town, Phuket 83989",Phuket Town,Phuket,7.899083,98.297178,+66 76 9479 8898,3
+TBO-00881,Four Points by Sheraton Phuket,Four Points by Sheraton,"99, Cross Avenue, Kamala, Phuket 83790",Kamala,Phuket,7.89166,98.412265,+66 76 6753 6494,4
+TBO-00882,Galaxy Resort,,"42, Ring Street, Patong, Phuket 83134",Patong,Phuket,7.96509,98.355755,+66 76 7025 6602,3
+TBO-00883,Ginger Kamala,Ginger,"170, Market Street, Kamala, Phuket 83497",Kamala,Phuket,7.900587,98.414256,+66 76 8332 6137,3
+TBO-00884,Ginger Phuket Town,Ginger,"89, Hill Road, Phuket Town, Phuket 83259",Phuket Town,Phuket,7.897755,98.292891,+66 76 4058 1233,3
+TBO-00885,Golden Homestay,,"165, Park Street, Bang Tao, Phuket 83160",Bang Tao,Phuket,7.794794,98.397751,+66 76 2316 4660,3
+TBO-00886,Green Suites,,"231, Station Lane, Bang Tao, Phuket 83414",Bang Tao,Phuket,7.80588,98.401343,+66 76 6950 5673,4
+TBO-00887,Hilton Garden Inn Phuket Kata,Hilton Garden Inn,"44, Market Marg, Kata, Phuket 83791",Kata,Phuket,7.899332,98.425724,+66 76 9621 4109,4
+TBO-00888,Hilton Phuket Kata,Hilton,"44, Market Marg, Kata, Phuket 83791",Kata,Phuket,7.8993,98.425741,+66 76 6183 8272,5
+TBO-00889,Hilton Phuket Patong,Hilton,"126, Fort Street, Patong, Phuket 83153",Patong,Phuket,7.953375,98.354909,+66 76 9872 1565,5
+TBO-00890,Holiday Inn Express Patong,Holiday Inn Express,"162, Beach Marg, Patong, Phuket 83515",Patong,Phuket,7.948477,98.354027,+66 76 4531 2213,3
+TBO-00891,Holiday Inn Patong,Holiday Inn,"162, Beach Marg, Patong, Phuket 83515",Patong,Phuket,7.948756,98.354063,+66 76 4084 5620,4
+TBO-00892,Hotel Ashoka Homestay,,"71, Hill Lane, Kata, Phuket 83525",Kata,Phuket,7.89027,98.416697,+66 76 3114 1208,2
+TBO-00893,Hotel City Guest House,,"225, Market Marg, Bang Tao, Phuket 83641",Bang Tao,Phuket,7.800342,98.405769,+66 76 8818 1882,2
+TBO-00894,Hotel Empire Boutique Hotel,,"123, Gandhi Road, Kata, Phuket 83176",Kata,Phuket,7.903075,98.422229,+66 76 7092 1085,3
+TBO-00895,Hotel Metro Guest House,,"55, Main Marg, Kamala, Phuket 83768",Kamala,Phuket,7.893238,98.423572,+66 76 4517 7251,3
+TBO-00896,Hotel Palm Homestay,,"125, Church Street, Kamala, Phuket 83609",Kamala,Phuket,7.89984,98.423108,+66 76 6610 9276,3
+TBO-00897,Hotel Palm Palace,,"32, Main Marg, Kata, Phuket 83624",Kata,Phuket,7.894236,98.429972,+66 76 2379 6201,4
+TBO-00898,Hotel Royal Lodge,,"162, Airport Lane, Bang Tao, Phuket 83221",Bang Tao,Phuket,7.783539,98.40881,+66 76 6332 8485,3
+TBO-00899,Hotel Sapphire Regency,,"219, Fort Avenue, Bang Tao, Phuket 83110",Bang Tao,Phuket,7.788641,98.406193,+66 76 7633 8601,2
+TBO-00900,Hotel Sea Breeze Plaza,,"191, Lake Marg, Kamala, Phuket 83933",Kamala,Phuket,7.889098,98.423034,+66 76 4495 3695,3
+TBO-00901,Hotel Shanti Lodge,,"139, Hill Road, Phuket Town, Phuket 83570",Phuket Town,Phuket,7.886147,98.304602,+66 76 8381 4220,3
+TBO-00902,Hotel Shree Boutique Hotel,,"236, Market Lane, Karon, Phuket 83109",Karon,Phuket,7.840833,98.377295,+66 76 5851 8069,3
+TBO-00903,Hotel Sunrise Guest House,,"141, Church Street, Patong, Phuket 83330",Patong,Phuket,7.954553,98.345795,+66 76 4114 7222,2
+TBO-00904,Hyatt Place Karon,Hyatt Place,"203, Nehru Marg, Karon, Phuket 83222",Karon,Phuket,7.820089,98.374153,+66 76 6585 6728,4
+TBO-00905,Hyatt Regency Phuket Kamala,Hyatt Regency,"186, Fort Lane, Kamala, Phuket 83336",Kamala,Phuket,7.904467,98.412917,+66 76 5087 5119,5
+TBO-00906,Imperial Comforts,,"67, Station Road, Karon, Phuket 83485",Karon,Phuket,7.828047,98.382882,+66 76 4983 6688,3
+TBO-00907,JW Marriott Phuket Bang Tao,JW Marriott,"91, Park Lane, Bang Tao, Phuket 83686",Bang Tao,Phuket,7.791896,98.405104,+66 76 3763 7019,5
+TBO-00908,Krishna Homestay,,"60, Park Road, Karon, Phuket 83790",Karon,Phuket,7.833147,98.376049,+66 76 3953 3481,3
+TBO-00909,Lemon Tree Hotel Phuket Town,Lemon Tree Hotel,"170, Fort Street, Phuket Town, Phuket 83604",Phuket Town,Phuket,7.897357,98.286801,+66 76 3897 2025,3
+TBO-00910,Lemon Tree Premier Phuket,Lemon Tree Premier,"107, Cross Street, Patong, Phuket 83584",Patong,Phuket,7.950988,98.35691,+66 76 5261 4804,4
+TBO-00911,Lemon Tree Premier Phuket Town,Lemon Tree Premier,"22, Hill Street, Phuket Town, Phuket 83856",Phuket Town,Phuket,7.898824,98.304178,+66 76 8928 7880,4
+TBO-00912,Lemon Tree Premier Phuket Town,Lemon Tree Premier,"170, Fort Street, Phuket Town, Phuket 83604",Phuket Town,Phuket,7.89677,98.286451,+66 76 7206 8466,4
+TBO-00913,Maple Boutique Hotel,,"131, Fort Avenue, Kamala, Phuket 83359",Kamala,Phuket,7.893534,98.421505,+66 76 2908 6173,3
+TBO-00914,Maple Inn,,"225, Nehru Street, Karon, Phuket 83620",Karon,Phuket,7.838194,98.376243,+66 76 9097 9086,2
+TBO-00915,Marriott Phuket Kamala,Marriott,"244, Gandhi Avenue, Kamala, Phuket 83594",Kamala,Phuket,7.89312,98.411381,+66 76 6023 5524,5
+TBO-00916,Ocean Residency,,"91, Station Street, Bang Tao, Phuket 83670",Bang Tao,Phuket,7.810442,98.406436,+66 76 4157 2529,3
+TBO-00917,Palm Suites,,"119, Fort Lane, Kata, Phuket 83812",Kata,Phuket,7.882904,98.418701,+66 76 3704 3337,4
+TBO-00918,Pearl Resort,,"96, Station Avenue, Karon, Phuket 83224",Karon,Phuket,7.828164,98.382057,+66 76 4958 9909,3
+TBO-00919,Radisson Bang Tao,Radisson,"80, Temple Lane, Bang Tao, Phuket 83388",Bang Tao,Phuket,7.790253,98.403564,+66 76 8128 6279,3
+TBO-00920,Radisson Blu Bang Tao,Radisson Blu,"80, Temple Lane, Bang Tao, Phuket 83388",Bang Tao,Phuket,7.790834,98.402605,+66 76 3035 2038,4
+TBO-00921,Radisson Blu Patong,Radisson Blu,"32, Hill Road, Patong, Phuket 83441",Patong,Phuket,7.946847,98.356353,+66 76 5590 6303,4
+TBO-00922,Radisson Blu Patong,Radisson Blu,"118, Church Marg, Patong, Phuket 83657",Patong,Phuket,7.95716,98.344703,+66 76 6210 2294,4
+TBO-00923,Radisson Blu Phuket Patong,Radisson Blu,"35, Canal Marg, Patong, Phuket 83626",Patong,Phuket,7.95298,98.351972,+66 76 5856 5113,4
+TBO-00924,Radisson Blu Phuket Patong,Radisson Blu,"71, Park Lane, Patong, Phuket 83236",Patong,Phuket,7.96101,98.360882,+66 76 4416 2703,4
+TBO-00925,Radisson Patong,Radisson,"32, Hill Road, Patong, Phuket 83441",Patong,Phuket,7.947005,98.356661,+66 76 2876 1680,3
+TBO-00926,Radisson Patong,Radisson,"118, Church Marg, Patong, Phuket 83657",Patong,Phuket,7.957772,98.344864,+66 76 7872 6970,3
+TBO-00927,Radisson Phuket Phuket Town,Radisson,"115, Market Road, Phuket Town, Phuket 83408",Phuket Town,Phuket,7.881834,98.293406,+66 76 6599 3288,3
+TBO-00928,Sheraton Patong,Sheraton,"195, Palace Road, Patong, Phuket 83105",Patong,Phuket,7.953219,98.344557,+66 76 6845 3370,5
+TBO-00929,Sheraton Phuket Town,Sheraton,"235, Station Avenue, Phuket Town, Phuket 83359",Phuket Town,Phuket,7.895242,98.294621,+66 76 6139 8163,5
+TBO-00930,Shree Comforts,,"83, College Lane, Karon, Phuket 83552",Karon,Phuket,7.832803,98.368785,+66 76 4994 2171,3
+TBO-00931,Silver Plaza,,"25, Beach Avenue, Karon, Phuket 83145",Karon,Phuket,7.835854,98.378312,+66 76 4061 5673,4
+TBO-00932,Silver Plaza,,"135, College Street, Karon, Phuket 83474",Karon,Phuket,7.814072,98.374481,+66 76 2786 1736,3
+TBO-00933,Sunset Comforts,,"139, Nehru Street, Bang Tao, Phuket 83143",Bang Tao,Phuket,7.80549,98.399837,+66 76 3667 6516,4
+TBO-00934,Sunset Villa,,"119, Hill Avenue, Kamala, Phuket 83322",Kamala,Phuket,7.888917,98.414173,+66 76 5188 7712,3
+TBO-00935,Taj Bang Tao,Taj,"99, Park Avenue, Bang Tao, Phuket 83368",Bang Tao,Phuket,7.812094,98.408145,+66 76 3563 8027,5
+TBO-00936,Taj Phuket Phuket Town,Taj,"22, Main Avenue, Phuket Town, Phuket 83729",Phuket Town,Phuket,7.891169,98.281674,+66 76 7126 9549,5
+TBO-00937,The Empire Palace,,"199, College Street, Bang Tao, Phuket 83283",Bang Tao,Phuket,7.795678,98.396085,+66 76 7179 1901,3
+TBO-00938,The Grand Villa,,"72, Garden Road, Karon, Phuket 83789",Karon,Phuket,7.829053,98.378433,+66 76 6063 2363,3
+TBO-00939,The Heritage International,,"16, Market Avenue, Karon, Phuket 83547",Karon,Phuket,7.833277,98.374291,+66 76 5015 3469,3
+TBO-00940,The Imperial Homestay,,"164, Palace Road, Bang Tao, Phuket 83809",Bang Tao,Phuket,7.784525,98.410449,+66 76 8517 7165,4
+TBO-00941,The Krishna Homestay,,"103, Nehru Lane, Patong, Phuket 83144",Patong,Phuket,7.96545,98.351433,+66 76 6541 5978,3
+TBO-00942,The Landmark Plaza,,"126, Palace Marg, Phuket Town, Phuket 83477",Phuket Town,Phuket,7.898654,98.308066,+66 76 9985 3593,2
+TBO-00943,The Metro Guest House,,"233, Hill Avenue, Kata, Phuket 83444",Kata,Phuket,7.889161,98.424717,+66 76 2449 9458,4
+TBO-00944,The Palm Inn,,"167, Link Lane, Bang Tao, Phuket 83601",Bang Tao,Phuket,7.800788,98.401904,+66 76 9541 9991,3
+TBO-00945,The Palm Residency,,"79, Ring Street, Kata, Phuket 83981",Kata,Phuket,7.892631,98.417266,+66 76 7419 5551,3
+TBO-00946,The Sai Plaza,,"176, Station Street, Phuket Town, Phuket 83939",Phuket Town,Phuket,7.89767,98.302746,+66 76 3358 8938,2
+TBO-00947,The Sunset Suites,,"211, Station Avenue, Phuket Town, Phuket 83543",Phuket Town,Phuket,7.903556,98.290844,+66 76 5381 4184,3
+TBO-00948,Treebo Trend Bang Tao,Treebo Trend,"230, Church Marg, Bang Tao, Phuket 83686",Bang Tao,Phuket,7.799044,98.395741,+66 76 4141 5669,3
+TBO-00949,ibis Bang Tao,ibis,"89, Station Road, Bang Tao, Phuket 83578",Bang Tao,Phuket,7.801625,98.406039,+66 76 4176 7287,3
+TBO-00950,Citadines Clarke Quay,Citadines,"161, Church Lane, Clarke Quay, Singapore",Clarke Quay,Singapore,1.371261,103.857493,+65 5390 9876,4
+TBO-00951,Citadines Singapore,Citadines,"120, Gandhi Marg, Chinatown, Singapore",Chinatown,Singapore,1.277842,103.771575,+65 2250 6206,4
+TBO-00952,Coconut Grove Plaza,,"150, Canal Road, Sentosa, Singapore",Sentosa,Singapore,1.2699,103.881822,+65 8548 4683,2
+TBO-00953,Empire Palace,,"78, Church Marg, Bugis, Singapore",Bugis,Singapore,1.293038,103.811418,+65 3021 8430,4
+TBO-00954,FabHotel Bugis,FabHotel,"218, Church Road, Bugis, Singapore",Bugis,Singapore,1.297282,103.808025,+65 8369 4167,3
+TBO-00955,Grand Guest House,,"229, Market Lane, Sentosa, Singapore",Sentosa,Singapore,1.276196,103.896756,+65 8814 7221,3
+TBO-00956,Grand Regency,,"69, Garden Road, Chinatown, Singapore",Chinatown,Singapore,1.264459,103.791326,+65 7022 9370,3
+TBO-00957,Hilton Marina Bay,Hilton,"14, Fort Street, Marina Bay, Singapore",Marina Bay,Singapore,1.376538,103.875376,+65 6725 7491,5
+TBO-00958,Hotel Crown Guest House,,"208, College Road, Marina Bay, Singapore",Marina Bay,Singapore,1.361514,103.869233,+65 4636 6249,4
+TBO-00959,Hotel Crown International,,"140, Palace Marg, Sentosa, Singapore",Sentosa,Singapore,1.277057,103.889074,+65 9520 4923,3
+TBO-00960,Hotel Emerald Boutique Hotel,,"207, Gandhi Avenue, Sentosa, Singapore",Sentosa,Singapore,1.27301,103.880977,+65 3872 4060,2
+TBO-00961,Hotel Grand Inn,,"75, Lake Avenue, Marina Bay, Singapore",Marina Bay,Singapore,1.374643,103.88367,+65 4101 5435,4
+TBO-00962,Hotel Grand Regency,,"218, Church Lane, Sentosa, Singapore",Sentosa,Singapore,1.271869,103.880385,+65 9523 8593,3
+TBO-00963,Hotel Harbour Villa,,"28, Fort Road, Chinatown, Singapore",Chinatown,Singapore,1.26498,103.778643,+65 2851 7630,4
+TBO-00964,Hotel Heritage Plaza,,"42, Nehru Lane, Sentosa, Singapore",Sentosa,Singapore,1.259832,103.874647,+65 7889 2473,4
+TBO-00965,Hotel Heritage Plaza,,"86, Lake Marg, Clarke Quay, Singapore",Clarke Quay,Singapore,1.376707,103.857274,+65 5578 8616,4
+TBO-00966,Hotel Jasmine Grand,,"123, Canal Lane, Bugis, Singapore",Bugis,Singapore,1.283767,103.799348,+65 7555 9568,2
+TBO-00967,Hotel Kamal Retreat,,"83, Palace Avenue, Sentosa, Singapore",Sentosa,Singapore,1.27725,103.876162,+65 7678 4531,3
+TBO-00968,Hotel Landmark Villa,,"136, Airport Avenue, Little India, Singapore",Little India,Singapore,1.311058,103.829101,+65 6022 2675,3
+TBO-00969,Hotel Lotus Regency,,"15, Station Lane, Sentosa, Singapore",Sentosa,Singapore,1.266972,103.882597,+65 4693 9426,4
+TBO-00970,Hotel Regal Continental,,"206, Beach Lane, Bugis, Singapore",Bugis,Singapore,1.289158,103.791784,+65 3629 3010,3
+TBO-00971,Hotel Shanti Lodge,,"78, Temple Marg, Bugis, Singapore",Bugis,Singapore,1.290408,103.79843,+65 9776 8040,3
+TBO-00972,Hotel Shanti Retreat,,"173, Airport Lane, Sentosa, Singapore",Sentosa,Singapore,1.269335,103.881537,+65 5431 7682,3
+TBO-00973,Hotel Shree International,,"33, Hill Avenue, Marina Bay, Singapore",Marina Bay,Singapore,1.358728,103.888475,+65 4606 3574,3
+TBO-00974,Hotel Sunrise International,,"216, Hill Road, Bugis, Singapore",Bugis,Singapore,1.303589,103.806232,+65 2085 3838,2
+TBO-00975,Hotel Sunset Boutique Hotel,,"60, College Avenue, Sentosa, Singapore",Sentosa,Singapore,1.278996,103.881301,+65 7634 2932,3
+TBO-00976,Hotel Sunshine Continental,,"240, Station Road, Bugis, Singapore",Bugis,Singapore,1.302446,103.804533,+65 2526 3978,4
+TBO-00977,Hyatt Regency Singapore,Hyatt Regency,"29, Market Marg, Little India, Singapore",Little India,Singapore,1.304849,103.831624,+65 2451 4437,5
+TBO-00978,Hyatt Regency Singapore,Hyatt Regency,"99, Main Street, Marina Bay, Singapore",Marina Bay,Singapore,1.36525,103.87976,+65 9583 4045,5
+TBO-00979,ITC Singapore,ITC,"95, Station Avenue, Chinatown, Singapore",Chinatown,Singapore,1.271076,103.774827,+65 4067 5945,5
+TBO-00980,Imperial Regency,,"154, Hill Road, Orchard, Singapore",Orchard,Singapore,1.361584,103.952934,+65 8509 1773,3
+TBO-00981,Keys Select Chinatown,Keys Select,"241, Link Avenue, Chinatown, Singapore",Chinatown,Singapore,1.266467,103.776751,+65 6381 4437,3
+TBO-00982,Keys Select Orchard,Keys Select,"64, Market Street, Orchard, Singapore",Orchard,Singapore,1.359505,103.945927,+65 7392 2836,3
+TBO-00983,Le Meridien Marina Bay,Le Meridien,"81, Fort Avenue, Marina Bay, Singapore",Marina Bay,Singapore,1.372618,103.870664,+65 8663 9700,5
+TBO-00984,Lotus Regency,,"165, Fort Road, Little India, Singapore",Little India,Singapore,1.327994,103.826192,+65 5684 3283,3
+TBO-00985,Mercure Clarke Quay,Mercure,"52, Airport Road, Clarke Quay, Singapore",Clarke Quay,Singapore,1.380201,103.853671,+65 3126 8027,4
+TBO-00986,Mercure Singapore,Mercure,"110, Fort Street, Marina Bay, Singapore",Marina Bay,Singapore,1.360891,103.875175,+65 4783 5760,4
+TBO-00987,Mercure Singapore Chinatown,Mercure,"17, Main Marg, Chinatown, Singapore",Chinatown,Singapore,1.259718,103.789052,+65 4517 6698,4
+TBO-00988,Novotel Singapore Bugis,Novotel,"13, Fort Road, Bugis, Singapore",Bugis,Singapore,1.291929,103.794331,+65 4638 4146,4
+TBO-00989,Novotel Singapore Clarke Quay,Novotel,"30, Main Street, Clarke Quay, Singapore",Clarke Quay,Singapore,1.38155,103.845626,+65 3403 6227,4
+TBO-00990,Palm Suites,,"23, Beach Marg, Little India, Singapore",Little India,Singapore,1.31939,103.824802,+65 3793 6599,2
+TBO-00991,Radisson Singapore Bugis,Radisson,"161, Canal Lane, Bugis, Singapore",Bugis,Singapore,1.295849,103.819863,+65 4720 7255,3
+TBO-00992,Sapphire Residency,,"4, Park Road, Sentosa, Singapore",Sentosa,Singapore,1.269615,103.892639,+65 6764 4119,3
+TBO-00993,Sarovar Portico Little India,Sarovar Portico,"84, Station Road, Little India, Singapore",Little India,Singapore,1.310214,103.834434,+65 6395 1974,4
+TBO-00994,Sarovar Portico Singapore Clarke Quay,Sarovar Portico,"218, Station Avenue, Clarke Quay, Singapore",Clarke Quay,Singapore,1.372689,103.871156,+65 7956 9897,4
+TBO-00995,Sarovar Portico Singapore Sentosa,Sarovar Portico,"182, Gandhi Lane, Sentosa, Singapore",Sentosa,Singapore,1.272768,103.88823,+65 2382 3069,4
+TBO-00996,Sarovar Premiere Singapore Sentosa,Sarovar Premiere,"182, Gandhi Lane, Sentosa, Singapore",Sentosa,Singapore,1.271814,103.88859,+65 8185 6201,3
+TBO-00997,Shanti Comforts,,"218, Church Street, Bugis, Singapore",Bugis,Singapore,1.287125,103.810901,+65 8640 3723,3
+TBO-00998,Sheraton Bugis,Sheraton,"158, Palace Avenue, Bugis, Singapore",Bugis,Singapore,1.295307,103.804114,+65 9917 1126,5
+TBO-00999,Sheraton Singapore,Sheraton,"33, Palace Street, Sentosa, Singapore",Sentosa,Singapore,1.267675,103.889525,+65 8940 8931,5
+TBO-01000,Sheraton Singapore,Sheraton,"202, Nehru Street, Sentosa, Singapore",Sentosa,Singapore,1.269449,103.884643,+65 7528 2233,5
+TBO-01001,Sheraton Singapore Chinatown,Sheraton,"226, College Lane, Chinatown, Singapore",Chinatown,Singapore,1.261124,103.778891,+65 8576 5951,5
+TBO-01002,Silk Route Comforts,,"38, Main Street, Little India, Singapore",Little India,Singapore,1.311729,103.815347,+65 9519 6210,3
+TBO-01003,Sunset Comforts,,"61, Ring Lane, Orchard, Singapore",Orchard,Singapore,1.352639,103.946079,+65 3976 1321,3
+TBO-01004,The Comfort Lodge,,"143, Nehru Lane, Sentosa, Singapore",Sentosa,Singapore,1.271049,103.889016,+65 4072 2180,4
+TBO-01005,The Galaxy Grand,,"223, Main Road, Orchard, Singapore",Orchard,Singapore,1.356076,103.941108,+65 4338 3396,3
+TBO-01006,The Grand Regency,,"64, Garden Lane, Orchard, Singapore",Orchard,Singapore,1.354283,103.958373,+65 9143 2367,3
+TBO-01007,The Grand Regency,,"69, Palace Street, Sentosa, Singapore",Sentosa,Singapore,1.271312,103.883228,+65 6889 4690,3
+TBO-01008,The Grand Resort,,"12, Link Marg, Marina Bay, Singapore",Marina Bay,Singapore,1.365565,103.873499,+65 3369 9330,2
+TBO-01009,The Green International,,"171, Gandhi Avenue, Sentosa, Singapore",Sentosa,Singapore,1.280802,103.888733,+65 6042 3454,3
+TBO-01010,The Green Residency,,"103, Temple Lane, Chinatown, Singapore",Chinatown,Singapore,1.271348,103.784703,+65 6752 7198,3
+TBO-01011,The Harbour Guest House,,"243, Temple Lane, Bugis, Singapore",Bugis,Singapore,1.291654,103.815935,+65 7985 5296,3
+TBO-01012,The Harbour Villa,,"51, Hill Marg, Little India, Singapore",Little India,Singapore,1.313734,103.843667,+65 7598 6691,4
+TBO-01013,The Hill Top Lodge,,"7, Fort Marg, Orchard, Singapore",Orchard,Singapore,1.354609,103.958116,+65 5099 7915,2
+TBO-01014,The Jasmine Villa,,"38, Market Avenue, Little India, Singapore",Little India,Singapore,1.30972,103.837928,+65 8688 7445,3
+TBO-01015,The Kamal Retreat,,"126, Park Lane, Clarke Quay, Singapore",Clarke Quay,Singapore,1.373139,103.859992,+65 2140 4756,3
+TBO-01016,The Oberoi Clarke Quay,The Oberoi,"231, Temple Road, Clarke Quay, Singapore",Clarke Quay,Singapore,1.367459,103.861517,+65 3964 8935,4
+TBO-01017,The Ocean Regency,,"204, Gandhi Lane, Sentosa, Singapore",Sentosa,Singapore,1.276582,103.876285,+65 9500 2248,3
+TBO-01018,The Park Sentosa,The Park,"116, Lake Road, Sentosa, Singapore",Sentosa,Singapore,1.268193,103.880083,+65 8244 9997,4
+TBO-01019,The Park Singapore Bugis,The Park,"238, Canal Street, Bugis, Singapore",Bugis,Singapore,1.292438,103.802084,+65 8693 3726,4
+TBO-01020,The Regal Regency,,"34, College Street, Little India, Singapore",Little India,Singapore,1.309364,103.819114,+65 2276 8629,3
+TBO-01021,The Regal Retreat,,"185, Cross Marg, Orchard, Singapore",Orchard,Singapore,1.352162,103.96037,+65 3323 5712,3
+TBO-01022,The Sai Comforts,,"151, Palace Road, Clarke Quay, Singapore",Clarke Quay,Singapore,1.378839,103.860641,+65 2145 2823,3
+TBO-01023,The Star Boutique Hotel,,"233, Airport Avenue, Clarke Quay, Singapore",Clarke Quay,Singapore,1.372148,103.859493,+65 3457 5845,3
+TBO-01024,Treebo Trend Marina Bay,Treebo Trend,"37, Beach Lane, Marina Bay, Singapore",Marina Bay,Singapore,1.368565,103.883234,+65 3288 1566,3
+TBO-01025,Trident Clarke Quay,Trident,"231, Temple Road, Clarke Quay, Singapore",Clarke Quay,Singapore,1.367182,103.862735,+65 5648 6252,5
+TBO-01026,Westin Marina Bay,Westin,"81, Fort Avenue, Marina Bay, Singapore",Marina Bay,Singapore,1.373082,103.870539,+65 9098 2499,4
+TBO-01027,ibis Singapore Bugis,ibis,"13, Fort Road, Bugis, Singapore",Bugis,Singapore,1.291807,103.794234,+65 4973 3352,3
+TBO-01028,Ashoka Inn,,"5, Beach Lane, Fateh Sagar, Udaipur 313040",Fateh Sagar,Udaipur,24.682312,73.744568,+91 294 5961 3192,2
+TBO-01029,Blue Comforts,,"121, Canal Street, Fateh Sagar, Udaipur 313003",Fateh Sagar,Udaipur,24.682243,73.741628,+91 294 9250 5608,3
+TBO-01030,Citadines Udaipur,Citadines,"84, Ring Street, Hiran Magri, Udaipur 313002",Hiran Magri,Udaipur,24.629489,73.732572,+91 294 2682 1195,4
+TBO-01031,Citadines Udaipur,Citadines,"102, Link Marg, City Palace Road, Udaipur 313064",City Palace Road,Udaipur,24.589494,73.720552,+91 294 4055 5657,4
+TBO-01032,Coconut Grove Lodge,,"219, Fort Marg, Ambamata, Udaipur 313008",Ambamata,Udaipur,24.624964,73.747567,+91 294 8719 5216,3
+TBO-01033,Courtyard by Marriott Hiran Magri,Courtyard by Marriott,"163, Ring Marg, Hiran Magri, Udaipur 313054",Hiran Magri,Udaipur,24.62944,73.742382,+91 294 5436 9662,4
+TBO-01034,Crowne Plaza Udaipur,Crowne Plaza,"11, Temple Road, Lake Pichola, Udaipur 313071",Lake Pichola,Udaipur,24.596766,73.784961,+91 294 7924 3065,4
+TBO-01035,Crowne Plaza Udaipur,Crowne Plaza,"217, Church Street, City Palace Road, Udaipur 313042",City Palace Road,Udaipur,24.591599,73.726381,+91 294 6029 6925,4
+TBO-01036,FabHotel Fateh Sagar,FabHotel,"196, Fort Avenue, Fateh Sagar, Udaipur 313044",Fateh Sagar,Udaipur,24.679684,73.737427,+91 294 7693 1596,3
+TBO-01037,Hill Top Guest House,,"73, Hill Lane, Ambamata, Udaipur 313016",Ambamata,Udaipur,24.622736,73.740734,+91 294 4637 5624,2
+TBO-01038,Hilton Ambamata,Hilton,"37, Hill Avenue, Ambamata, Udaipur 313024",Ambamata,Udaipur,24.620614,73.742557,+91 294 9808 7251,5
+TBO-01039,Hilton Udaipur Fateh Sagar,Hilton,"167, Fort Road, Fateh Sagar, Udaipur 313020",Fateh Sagar,Udaipur,24.687668,73.73017,+91 294 7269 6685,5
+TBO-01040,Holiday Inn Express Fateh Sagar,Holiday Inn Express,"69, Ring Avenue, Fateh Sagar, Udaipur 313088",Fateh Sagar,Udaipur,24.685374,73.744398,+91 294 4898 9764,3
+TBO-01041,Holiday Inn Fateh Sagar,Holiday Inn,"69, Ring Avenue, Fateh Sagar, Udaipur 313088",Fateh Sagar,Udaipur,24.685913,73.743789,+91 294 3408 8411,4
+TBO-01042,Holiday Inn Udaipur Ambamata,Holiday Inn,"225, Market Road, Ambamata, Udaipur 313045",Ambamata,Udaipur,24.624366,73.742615,+91 294 9774 2102,4
+TBO-01043,Hotel Coconut Grove Lodge,,"151, Palace Avenue, Lake Pichola, Udaipur 313004",Lake Pichola,Udaipur,24.587793,73.780056,+91 294 8370 7435,2
+TBO-01044,Hotel Emerald Comforts,,"234, Fort Avenue, City Palace Road, Udaipur 313072",City Palace Road,Udaipur,24.594821,73.721037,+91 294 9056 6672,3
+TBO-01045,Hotel Grand Palace,,"244, Church Lane, Hiran Magri, Udaipur 313021",Hiran Magri,Udaipur,24.616167,73.733425,+91 294 2944 9431,3
+TBO-01046,Hotel Heritage Continental,,"240, Station Road, Fateh Sagar, Udaipur 313063",Fateh Sagar,Udaipur,24.68538,73.746236,+91 294 2869 3286,3
+TBO-01047,Hotel Hill Top Guest House,,"93, Palace Lane, Hiran Magri, Udaipur 313073",Hiran Magri,Udaipur,24.643219,73.728413,+91 294 7813 8347,3
+TBO-01048,Hotel Metro Suites,,"47, College Marg, Hiran Magri, Udaipur 313085",Hiran Magri,Udaipur,24.636573,73.749331,+91 294 3195 3194,4
+TBO-01049,Hotel Regal Plaza,,"34, Station Street, Lake Pichola, Udaipur 313071",Lake Pichola,Udaipur,24.604837,73.788903,+91 294 4220 9570,3
+TBO-01050,Hotel Star Homestay,,"94, Nehru Street, City Palace Road, Udaipur 313092",City Palace Road,Udaipur,24.607941,73.72214,+91 294 5502 8248,3
+TBO-01051,ITC Udaipur Hiran Magri,ITC,"233, Main Avenue, Hiran Magri, Udaipur 313041",Hiran Magri,Udaipur,24.626862,73.735236,+91 294 6185 9272,5
+TBO-01052,JW Marriott Fateh Sagar,JW Marriott,"181, Canal Marg, Fateh Sagar, Udaipur 313063",Fateh Sagar,Udaipur,24.680261,73.734337,+91 294 8292 5985,5
+TBO-01053,Jasmine Resort,,"33, Cross Road, Ambamata, Udaipur 313041",Ambamata,Udaipur,24.622364,73.739936,+91 294 3380 2496,3
+TBO-01054,Landmark Regency,,"76, Station Road, Fateh Sagar, Udaipur 313095",Fateh Sagar,Udaipur,24.690825,73.736892,+91 294 4459 6275,4
+TBO-01055,Landmark Retreat,,"161, Link Road, City Palace Road, Udaipur 313051",City Palace Road,Udaipur,24.609445,73.718308,+91 294 6323 4201,3
+TBO-01056,Landmark Villa,,"22, Cross Street, Lake Pichola, Udaipur 313096",Lake Pichola,Udaipur,24.597543,73.79119,+91 294 2806 7344,3
+TBO-01057,Le Meridien Ambamata,Le Meridien,"249, Gandhi Marg, Ambamata, Udaipur 313024",Ambamata,Udaipur,24.616867,73.743711,+91 294 8715 6467,5
+TBO-01058,Le Meridien Hiran Magri,Le Meridien,"176, Palace Lane, Hiran Magri, Udaipur 313002",Hiran Magri,Udaipur,24.631432,73.74266,+91 294 6318 7874,5
+TBO-01059,Lemon Tree Premier Ambamata,Lemon Tree Premier,"199, Station Street, Ambamata, Udaipur 313005",Ambamata,Udaipur,24.62683,73.737468,+91 294 4518 8489,4
+TBO-01060,Lemon Tree Premier Udaipur Hiran Magri,Lemon Tree Premier,"17, Link Road, Hiran Magri, Udaipur 313020",Hiran Magri,Udaipur,24.62789,73.724935,+91 294 5671 4386,4
+TBO-01061,Marriott Fateh Sagar,Marriott,"247, Canal Road, Fateh Sagar, Udaipur 313052",Fateh Sagar,Udaipur,24.688778,73.747278,+91 294 7372 9326,5
+TBO-01062,Marriott Hiran Magri,Marriott,"163, Ring Marg, Hiran Magri, Udaipur 313054",Hiran Magri,Udaipur,24.628981,73.742905,+91 294 8025 9886,5
+TBO-01063,Mercure Lake Pichola,Mercure,"125, Market Street, Lake Pichola, Udaipur 313073",Lake Pichola,Udaipur,24.593536,73.773482,+91 294 8235 8827,4
+TBO-01064,Metro Comforts,,"9, Palace Marg, Lake Pichola, Udaipur 313067",Lake Pichola,Udaipur,24.608625,73.775549,+91 294 2525 4508,4
+TBO-01065,Novotel Fateh Sagar,Novotel,"249, Canal Road, Fateh Sagar, Udaipur 313048",Fateh Sagar,Udaipur,24.697492,73.73285,+91 294 7661 8558,4
+TBO-01066,Orchid Inn,,"96, Garden Street, City Palace Road, Udaipur 313051",City Palace Road,Udaipur,24.602413,73.723785,+91 294 3057 6988,2
+TBO-01067,Radisson Blu Udaipur,Radisson Blu,"164, Link Lane, Hiran Magri, Udaipur 313099",Hiran Magri,Udaipur,24.625683,73.744051,+91 294 4211 5687,4
+TBO-01068,Radisson Blu Udaipur,Radisson Blu,"163, College Street, Ambamata, Udaipur 313097",Ambamata,Udaipur,24.621198,73.729506,+91 294 2231 2642,4
+TBO-01069,Radisson Blu Udaipur Ambamata,Radisson Blu,"219, Beach Avenue, Ambamata, Udaipur 313077",Ambamata,Udaipur,24.625703,73.734561,+91 294 8065 2889,4
+TBO-01070,Radisson Blu Udaipur Hiran Magri,Radisson Blu,"212, Canal Street, Hiran Magri, Udaipur 313053",Hiran Magri,Udaipur,24.62588,73.738053,+91 294 6701 3159,4
+TBO-01071,Radisson Blu Udaipur Lake Pichola,Radisson Blu,"77, Garden Avenue, Lake Pichola, Udaipur 313042",Lake Pichola,Udaipur,24.598527,73.786463,+91 294 6303 4927,4
+TBO-01072,Radisson Udaipur,Radisson,"163, College Street, Ambamata, Udaipur 313097",Ambamata,Udaipur,24.621506,73.730166,+91 294 5730 6576,3
+TBO-01073,Royal Regency,,"178, Main Road, Fateh Sagar, Udaipur 313021",Fateh Sagar,Udaipur,24.688617,73.727879,+91 294 8868 6919,3
+TBO-01074,Sarovar Portico Udaipur,Sarovar Portico,"193, Park Lane, Lake Pichola, Udaipur 313095",Lake Pichola,Udaipur,24.598098,73.782026,+91 294 2095 7246,4
+TBO-01075,Sarovar Portico Udaipur City Palace Road,Sarovar Portico,"191, Hill Marg, City Palace Road, Udaipur 313038",City Palace Road,Udaipur,24.595199,73.717747,+91 294 8208 3346,4
+TBO-01076,Sarovar Premiere Udaipur,Sarovar Premiere,"193, Park Lane, Lake Pichola, Udaipur 313095",Lake Pichola,Udaipur,24.598049,73.781585,+91 294 3892 1261,3
+TBO-01077,Sea Breeze Plaza,,"96, Beach Street, Fateh Sagar, Udaipur 313060",Fateh Sagar,Udaipur,24.679009,73.73941,+91 294 7670 4496,3
+TBO-01078,Sea Comforts,,"138, Airport Lane, City Palace Road, Udaipur 313046",City Palace Road,Udaipur,24.594806,73.714185,+91 294 7264 1343,3
+TBO-01079,Sea Residency,,"184, Hill Street, Hiran Magri, Udaipur 313097",Hiran Magri,Udaipur,24.625536,73.733851,+91 294 8172 8484,2
+TBO-01080,Sheraton Udaipur Lake Pichola,Sheraton,"9, Park Street, Lake Pichola, Udaipur 313066",Lake Pichola,Udaipur,24.584339,73.784297,+91 294 3151 3774,5
+TBO-01081,Silk Route Regency,,"62, Nehru Lane, Hiran Magri, Udaipur 313030",Hiran Magri,Udaipur,24.629219,73.737257,+91 294 6589 5965,3
+TBO-01082,Star Inn,,"31, Canal Road, Ambamata, Udaipur 313088",Ambamata,Udaipur,24.621544,73.720274,+91 294 9826 8699,2
+TBO-01083,Taj Ambamata,Taj,"181, Garden Marg, Ambamata, Udaipur 313024",Ambamata,Udaipur,24.614459,73.741822,+91 294 2393 9876,5
+TBO-01084,Taj Hiran Magri,Taj,"19, Hill Lane, Hiran Magri, Udaipur 313095",Hiran Magri,Udaipur,24.63154,73.741599,+91 294 4772 6444,5
+TBO-01085,Taj Udaipur,Taj,"184, Garden Road, Fateh Sagar, Udaipur 313063",Fateh Sagar,Udaipur,24.68382,73.736141,+91 294 8216 7903,5
+TBO-01086,The Blue Boutique Hotel,,"223, Market Avenue, Lake Pichola, Udaipur 313076",Lake Pichola,Udaipur,24.595923,73.787528,+91 294 8515 2914,2
+TBO-01087,The Coral Regency,,"199, Gandhi Lane, Fateh Sagar, Udaipur 313088",Fateh Sagar,Udaipur,24.690142,73.731241,+91 294 7518 7183,4
+TBO-01088,The Galaxy Comforts,,"169, Cross Street, City Palace Road, Udaipur 313068",City Palace Road,Udaipur,24.591717,73.713,+91 294 6259 5822,3
+TBO-01089,The Harbour Resort,,"69, College Avenue, Ambamata, Udaipur 313012",Ambamata,Udaipur,24.62088,73.735304,+91 294 4384 4364,2
+TBO-01090,The Imperial Regency,,"175, Nehru Marg, Fateh Sagar, Udaipur 313050",Fateh Sagar,Udaipur,24.690492,73.748138,+91 294 9202 1869,4
+TBO-01091,The Kamal Inn,,"210, Park Lane, Hiran Magri, Udaipur 313065",Hiran Magri,Udaipur,24.613451,73.744374,+91 294 2427 9904,2
+TBO-01092,The Lotus International,,"185, Hill Marg, Hiran Magri, Udaipur 313091",Hiran Magri,Udaipur,24.624885,73.744312,+91 294 8799 3318,3
+TBO-01093,The Park Udaipur,The Park,"146, Temple Marg, Lake Pichola, Udaipur 313074",Lake Pichola,Udaipur,24.585667,73.783489,+91 294 6965 6201,4
+TBO-01094,The Rose Resort,,"202, Nehru Marg, Fateh Sagar, Udaipur 313016",Fateh Sagar,Udaipur,24.698822,73.738062,+91 294 8980 9687,3
+TBO-01095,The Sea Boutique Hotel,,"32, Station Avenue, Ambamata, Udaipur 313015",Ambamata,Udaipur,24.614828,73.731423,+91 294 4170 8382,3
+TBO-01096,The Sea Breeze Suites,,"2, Airport Road, City Palace Road, Udaipur 313068",City Palace Road,Udaipur,24.594315,73.71928,+91 294 2622 4658,3
+TBO-01097,The Shanti Suites,,"55, Fort Road, Fateh Sagar, Udaipur 313019",Fateh Sagar,Udaipur,24.685163,73.742014,+91 294 7171 9640,2
+TBO-01098,The Silver Grand,,"94, Ring Street, Hiran Magri, Udaipur 313053",Hiran Magri,Udaipur,24.622409,73.73451,+91 294 3676 1993,3
+TBO-01099,Vivanta Ambamata,Vivanta,"181, Garden Marg, Ambamata, Udaipur 313024",Ambamata,Udaipur,24.614325,73.741029,+91 294 4955 4114,4
+TBO-01100,ibis Fateh Sagar,ibis,"249, Canal Road, Fateh Sagar, Udaipur 313048",Fateh Sagar,Udaipur,24.698865,73.732035,+91 294 9147 7980,3

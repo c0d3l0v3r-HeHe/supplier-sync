@@ -1,0 +1,38 @@
+# TBO's database: PostgreSQL 16 with TBO's catalogue loaded on first start (schema "tbo").
+#   docker compose up -d           start (first start creates the tables and loads the catalogue)
+#   docker compose down            stop (data kept)
+#   docker compose down -v         stop and delete the data (next start loads the catalogue again)
+# Settings: .env (password, port, cores, memory) and tbo.env (database, user, schema).
+name: tbo
+
+services:
+  tbo-db:
+    image: postgres:16
+    container_name: tbo-db
+    restart: unless-stopped
+    env_file: tbo.env
+    environment:
+      POSTGRES_PASSWORD: "${TBO_DB_PASSWORD:?set TBO_DB_PASSWORD in .env}"
+    ports: ["${TBO_DB_PORT:-5433}:5432"]
+    volumes:
+      - tbo-db-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - ./db:/tbo-db:ro
+      - ./catalogue:/catalogue:ro
+    cpuset: "${CPUSET:-8-11}"
+    mem_limit: "${MEM_LIMIT:-1g}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [supplier-net]
+
+# Same network as the suppliers, so a TBO service can reach both (supplier1:8000 ... and tbo-db:5432).
+networks:
+  supplier-net:
+    name: supplier-net
+    external: true
+
+volumes:
+  tbo-db-data:

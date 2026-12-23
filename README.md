@@ -84,6 +84,16 @@ The ordinary workers' mistakes can all be fixed by hand, with version checks, la
 | **Load on suppliers** | 100 travellers searching one city at once | 3 supplier calls instead of 300 |
 | **New suppliers** | A fourth supplier with different names for every field | Works after mapping its schema, without new code: all 1,040 hotels landed where they should |
 
+### How much it takes
+
+`tests/load.py` raised the suppliers' change rate step by step, then stopped the workers for 3 minutes and timed how fast they cleared the backlog.
+
+- The three mock suppliers make at most about 580 changes per second together. At every rate up to that, the workers saved each change as it came, never more than 28 behind.
+- Clearing a backlog of 80,000 to 140,000 changes: one worker about 10,500 per second, two about 17,300, four about 30,300, eight about 62,700. Doubling the workers roughly doubled the speed.
+- Afterwards TBO matched the suppliers exactly: 22,398 rows compared, 0 different.
+
+Many changes in that backlog are the same prices changing again, which is cheaper than as many different changes, so take these as upper limits. Search and booking under load are not measured yet (`tests/search_load.py` is written, not run).
+
 ### What follows from the design, but was not tested
 
 - **Replay:** Kafka keeps every message for 7 days, so a fault in the matching can be repaired by reading them again.
@@ -120,6 +130,7 @@ python3 tests/outages.py             # each part down for 20 s
 python3 tests/failures.py --reset    # crashes and bad data; empties TBO's database first
 python3 tests/simple_workers.py      # the comparison with ordinary workers
 python3 tests/tours.py               # tour matching alone; needs: pip install rapidfuzz
+python3 tests/load.py                # how many changes per second the workers keep up with
 sh tests/fresh.sh                    # empties everything, starts and merges all
 ```
 

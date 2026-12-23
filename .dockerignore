@@ -1,0 +1,5 @@
+# only the services built from this folder (ingestor, search); the others have their own context
+*
+!common
+!ingestor
+!search

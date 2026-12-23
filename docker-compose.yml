@@ -1,0 +1,173 @@
+# The whole system.
+#   docker compose up -d --build          start, then open  http://localhost:8830  (console)  and  http://localhost:8840  (traveller site)
+#   docker compose up -d --scale worker=8            more workers (at most one per partition is useful)
+#   docker compose down                              stop (data kept);  add -v to reset everything to its starting data
+# Settings: .env (copy .env.example)
+name: final-submission
+
+x-supplier: &supplier
+  restart: unless-stopped
+  mem_limit: 256m
+
+services:
+  supplier1:
+    <<: *supplier
+    build: { context: databases/suppliers, dockerfile: supplier1/Dockerfile }
+    env_file: databases/suppliers/supplier1/supplier.env
+    ports: ["127.0.0.1:${SUPPLIER1_PORT:-8201}:8000"]
+    volumes: [supplier1:/var/lib/supplier]
+  supplier2:
+    <<: *supplier
+    build: { context: databases/suppliers, dockerfile: supplier2/Dockerfile }
+    env_file: databases/suppliers/supplier2/supplier.env
+    ports: ["127.0.0.1:${SUPPLIER2_PORT:-8202}:8000"]
+    volumes: [supplier2:/var/lib/supplier]
+  supplier3:
+    <<: *supplier
+    build: { context: databases/suppliers, dockerfile: supplier3/Dockerfile }
+    env_file: databases/suppliers/supplier3/supplier.env
+    ports: ["127.0.0.1:${SUPPLIER3_PORT:-8203}:8000"]
+    volumes: [supplier3:/var/lib/supplier]
+
+  tbo-db:
+    image: postgres:16
+    restart: unless-stopped
+    env_file: databases/tbo/tbo.env
+    environment: { POSTGRES_PASSWORD: "${TBO_DB_PASSWORD:?copy .env.example to .env and set TBO_DB_PASSWORD}" }
+    ports: ["127.0.0.1:${TBO_DB_PORT:-5434}:5432"]
+    volumes:
+      - tbo-db:/var/lib/postgresql/data
+      - ./databases/tbo/db/init:/docker-entrypoint-initdb.d:ro
+      - ./databases/tbo/db:/tbo-db:ro
+      - ./databases/tbo/catalogue:/catalogue:ro
+    healthcheck:       # over TCP: during first start the server only listens on its socket
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U tbo -d tbo"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  kafka:
+    image: apache/kafka:3.9.0
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 1000
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms512m -Xmx512m
+    volumes: [kafka:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  # suppliers -> Kafka: topics supplier.db, supplier.batch, supplier.stream, all keyed by city
+  ingestor:
+    build: { context: ., dockerfile: ingestor/Dockerfile }
+    restart: unless-stopped
+    environment: &env
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo"
+      KAFKA: kafka:9092
+      PARTITIONS: "16"                     # one per TBO city today; fixed once the topics exist
+    ports: ["127.0.0.1:${INGESTOR_PORT:-8820}:8820"]
+    volumes: [stage:/data/stage]
+    depends_on: { kafka: { condition: service_healthy }, tbo-db: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8820/status', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Kafka -> TBO: block, match, merge, enrich. Each worker owns some partitions, so some cities.
+  worker:
+    build: worker
+    image: hackvoyage/sync-worker
+    restart: unless-stopped
+    environment:
+      <<: *env
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
+      THREADS: "4"
+    deploy: { replicas: "${WORKERS:-4}" }
+    depends_on: { ingestor: { condition: service_healthy } }
+
+  # live prices kept by the feeds and by searches; nothing is lost when it is emptied
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    restart: unless-stopped
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, timeout: 3s, retries: 20 }
+
+  # traveller site and its API: search, ranking, live check, booking, sightseeing, before / after
+  search:
+    build: { context: ., dockerfile: search/Dockerfile }
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo"
+      KAFKA: kafka:9092
+      REDIS_URL: redis://redis:6379
+    ports: ["127.0.0.1:${SEARCH_PORT:-8840}:8840"]
+    volumes: ["./databases/tbo/catalogue:/catalogue:ro"]
+    depends_on: { redis: { condition: service_healthy }, ingestor: { condition: service_healthy } }
+
+  # suppliers, merges, reviews, schema mapping, tables
+  console:
+    build: console
+    restart: unless-stopped
+    environment:
+      TBO_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo"
+      INGESTOR: http://ingestor:8820
+      TOURS: http://tours:8850
+      SEARCH_PORT: "${SEARCH_PORT:-8840}"
+      PHOTOS_DIR: /catalogue/images
+    ports: ["127.0.0.1:${CONSOLE_PORT:-8830}:8800"]
+    volumes: ["./databases/tbo/catalogue:/catalogue:ro", "console:/var/lib/dashboard"]
+    depends_on: { ingestor: { condition: service_healthy } }
+
+  # sightseeing: three tour suppliers, and the service that matches their tours
+  toursupplier1: &tours
+    build: databases/tour_suppliers
+    image: hackvoyage/tour-supplier
+    restart: unless-stopped
+    environment: { SUPPLIER_CODE: X, SUPPLIER_NAME: Tour supplier X - structured catalogue }
+  toursupplier2:
+    <<: *tours
+    environment: { SUPPLIER_CODE: Y, SUPPLIER_NAME: Tour supplier Y - marketplace }
+  toursupplier3:
+    <<: *tours
+    environment: { SUPPLIER_CODE: Z, SUPPLIER_NAME: Tour supplier Z - trade wholesaler }
+  tours:
+    build: tours
+    restart: unless-stopped
+    environment: { DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo" }
+    ports: ["127.0.0.1:${TOURS_PORT:-8850}:8850"]
+    depends_on: { tbo-db: { condition: service_healthy } }
+
+  # adds suppliers' photos to TBO's hotels, without the copies of the same picture
+  enricher:
+    image: hackvoyage/sync-worker
+    command: ["photos"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
+      THREADS: "4"
+    volumes: ["./databases/tbo/catalogue:/catalogue:ro"]
+    depends_on: { worker: { condition: service_started } }
+
+volumes:
+  supplier1:
+  supplier2:
+  supplier3:
+  tbo-db:
+  kafka:
+  stage:
+  console:

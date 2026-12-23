@@ -1,5 +1,12 @@
-# only the services built from this folder (ingestor, search); the others have their own context
+# only the services built from this folder (ingestor, search, trainer); the others have their own context
 *
 !common
 !ingestor
 !search
+!trainer
+!worker/Cargo.toml
+!worker/Cargo.lock
+!worker/src
+!worker/model
+!databases/real
+!databases/tbo/db/models.sql

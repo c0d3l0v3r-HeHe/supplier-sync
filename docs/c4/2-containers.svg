@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="1080" viewBox="0 0 1960 1080"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="64" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">C4 · 2 · Containers</text>
-<text x="40" y="100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">The services in docker-compose.yml.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="1480" viewBox="0 0 1960 1480"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="64" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">C4 · 2 · Containers</text>
+<text x="40" y="100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">The services in docker-compose.yml, and workers on other computers.</text>
 <rect x="380" y="110" width="300" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
 <text x="400" y="148" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">TBO operations</text>
 <text x="400" y="178" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[Person]</text>
@@ -8,9 +8,9 @@
 <text x="1600" y="148" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Traveller</text>
 <text x="1600" y="178" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[Person]</text>
 <circle cx="1866" cy="136" r="9" fill="none" stroke="#101312" stroke-width="1.8"/><path d="M1850,166 Q1866,142 1882,166" fill="none" stroke="#101312" stroke-width="1.8"/>
-<rect x="340" y="260" width="1590" height="710" rx="20" fill="none" stroke="#101312" stroke-width="1.4" stroke-dasharray="7 7"/>
-<rect x="358" y="247" width="177.5" height="26" fill="#FFFFFF"/>
-<text x="366" y="266" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="600" fill="#101312" text-anchor="start" xml:space="preserve">TBO Supplier Sync</text>
+<rect x="340" y="260" width="1590" height="850" rx="20" fill="none" stroke="#101312" stroke-width="1.4" stroke-dasharray="7 7"/>
+<rect x="358" y="247" width="329.5" height="26" fill="#FFFFFF"/>
+<text x="366" y="266" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="600" fill="#101312" text-anchor="start" xml:space="preserve">TBO Supplier Sync · main computer</text>
 <rect x="380" y="290" width="300" height="84" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
 <text x="400" y="328" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Console</text>
 <text x="400" y="358" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Python</text>
@@ -23,9 +23,10 @@
 <rect x="380" y="500" width="300" height="84" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
 <text x="400" y="538" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Ingestor</text>
 <text x="400" y="568" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Python · only producer</text>
-<rect x="780" y="500" width="300" height="84" rx="14" fill="#876DFF" stroke="#876DFF" stroke-width="1.8"/>
+<rect x="780" y="500" width="300" height="110" rx="14" fill="#876DFF" stroke="#876DFF" stroke-width="1.8"/>
 <text x="800" y="538" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#FFFFFF" text-anchor="start" xml:space="preserve">Kafka</text>
 <text x="800" y="568" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#FFFFFF" text-anchor="start" xml:space="preserve">3 topics × 16 partitions</text>
+<text x="800" y="594" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#FFFFFF" text-anchor="start" xml:space="preserve">:29092 for other computers</text>
 <rect x="1180" y="500" width="300" height="84" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
 <text x="1200" y="538" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Sync workers</text>
 <rect x="1433.0" y="516" width="33.0" height="28" rx="14" fill="#101312"/>
@@ -37,9 +38,16 @@
 <rect x="380" y="740" width="300" height="84" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
 <text x="400" y="778" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Tours</text>
 <text x="400" y="808" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Python</text>
-<rect x="1180" y="740" width="300" height="84" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
-<text x="1200" y="778" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Photo enricher</text>
-<text x="1200" y="808" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Rust · same image</text>
+<rect x="780" y="740" width="300" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="800" y="778" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Trainer</text>
+<text x="800" y="808" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Python · scikit-learn</text>
+<text x="800" y="834" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">serves models, installs</text>
+<rect x="1180" y="740" width="300" height="84" rx="14" fill="#101312" stroke="#101312" stroke-width="1.8"/>
+<text x="1200" y="778" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#BAF91A" text-anchor="start" xml:space="preserve">Models volume</text>
+<text x="1200" y="808" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">hotel_model_v&lt;N&gt;.json</text>
+<rect x="1180" y="960" width="300" height="84" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="1200" y="998" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Photo enricher</text>
+<text x="1200" y="1028" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Rust · same image</text>
 <rect x="40" y="500" width="250" height="84" rx="14" fill="#E2FF99" stroke="#101312" stroke-width="1.8"/>
 <text x="60" y="538" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Hotel suppliers</text>
 <text x="60" y="568" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">A · B · C</text>
@@ -71,6 +79,18 @@
 <rect x="504.6" y="423.0" width="50.8" height="26" rx="6" fill="#FFFFFF"/>
 <text x="530.0" y="441.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">HTTP</text>
 <path d="M380,340 L360,340 L360,760 L378,760" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<path d="M360,700 L730,700 L730,770 L778,770" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="574.6" y="687" width="50.8" height="26" rx="6" fill="#FFFFFF"/>
+<text x="600" y="705" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">HTTP</text>
+<path d="M1330,586 L1330,738" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1304.6" y="697" width="50.8" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1330" y="715" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">read</text>
+<path d="M1080,782 L1178,782" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1120.0" y="769" width="60.0" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1150" y="787" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">write</text>
+<path d="M1000,850 L1000,870 L1720,870 L1720,588" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1579.2" y="857" width="41.599999999999994" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1600" y="875" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL</text>
 <path d="M930,500 L930,445 L1660,445 L1660,376" fill="none" stroke="#876DFF" stroke-width="2" marker-end="url(#av)"/>
 <rect x="1247.0" y="432" width="106.0" height="26" rx="6" fill="#FFFFFF"/>
 <text x="1300" y="450" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">price feed</text>
@@ -81,27 +101,63 @@
 <rect x="1819.2" y="423.0" width="41.599999999999994" height="26" rx="6" fill="#FFFFFF"/>
 <text x="1840.0" y="441.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL</text>
 <path d="M530,584 L530,670 L1680,670 L1680,586" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
-<rect x="1079.2" y="657" width="41.599999999999994" height="26" rx="6" fill="#FFFFFF"/>
-<text x="1100" y="675" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL</text>
-<path d="M1480,782 L1760,782 L1760,586" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
-<rect x="1599.2" y="769" width="41.599999999999994" height="26" rx="6" fill="#FFFFFF"/>
-<text x="1620" y="787" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL</text>
-<path d="M530,824 L530,910 L1880,910 L1880,586" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
-<rect x="1179.2" y="897" width="41.599999999999994" height="26" rx="6" fill="#FFFFFF"/>
-<text x="1200" y="915" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL</text>
+<rect x="879.2" y="657" width="41.599999999999994" height="26" rx="6" fill="#FFFFFF"/>
+<text x="900" y="675" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL</text>
+<path d="M1480,1002 L1800,1002 L1800,588" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1619.2" y="989" width="41.599999999999994" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1640" y="1007" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL</text>
+<path d="M530,824 L530,915 L1760,915 L1760,588" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1179.2" y="902" width="41.599999999999994" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1200" y="920" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL</text>
 <path d="M378,800 L292,800" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
 <rect x="309.6" y="787.0" width="50.8" height="26" rx="6" fill="#FFFFFF"/>
 <text x="335.0" y="805.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">HTTP</text>
-<rect x="40" y="1010" width="22" height="22" rx="6" fill="#F3F4F1" stroke="#101312"/>
-<text x="72" y="1027" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">person</text>
-<rect x="161.6" y="1010" width="22" height="22" rx="6" fill="#BAF91A" stroke="#101312"/>
-<text x="193.6" y="1027" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">our system / core</text>
-<rect x="377.79999999999995" y="1010" width="22" height="22" rx="6" fill="#FFFFFF" stroke="#101312"/>
-<text x="409.79999999999995" y="1027" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">container / component</text>
-<rect x="628.4" y="1010" width="22" height="22" rx="6" fill="#876DFF" stroke="#876DFF"/>
-<text x="660.4" y="1027" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Kafka</text>
-<rect x="741.4" y="1010" width="22" height="22" rx="6" fill="#101312" stroke="#101312"/>
-<text x="773.4" y="1027" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">data store</text>
-<rect x="897.4" y="1010" width="22" height="22" rx="6" fill="#E2FF99" stroke="#101312"/>
-<text x="929.4" y="1027" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">outside (simulated)</text>
-<text x="1920" y="1058" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="400" fill="#5C615E" text-anchor="end" xml:space="preserve">C4 · level 2 of 4</text></svg>
+<rect x="340" y="1190" width="1590" height="190" rx="20" fill="none" stroke="#101312" stroke-width="1.4" stroke-dasharray="7 7"/>
+<rect x="358" y="1177" width="310.5" height="26" fill="#FFFFFF"/>
+<text x="366" y="1196" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="600" fill="#101312" text-anchor="start" xml:space="preserve">Another computer · same network</text>
+<rect x="40" y="1260" width="250" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="60" y="1298" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Its owner</text>
+<text x="60" y="1328" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[Person]</text>
+<circle cx="256" cy="1286" r="9" fill="none" stroke="#101312" stroke-width="1.8"/><path d="M240,1316 Q256,1292 272,1316" fill="none" stroke="#101312" stroke-width="1.8"/>
+<rect x="380" y="1250" width="300" height="84" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="400" y="1288" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Node agent</text>
+<text x="400" y="1318" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Python · calls out</text>
+<rect x="980" y="1250" width="300" height="84" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
+<text x="1000" y="1288" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Remote workers</text>
+<rect x="1233.0" y="1266" width="33.0" height="28" rx="14" fill="#101312"/>
+<text x="1249.5" y="1286" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="600" fill="#E2FF99" text-anchor="middle" xml:space="preserve">×N</text>
+<text x="1000" y="1318" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">Rust · same image</text>
+<path d="M290,1302 L378,1302" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="299.4" y="1327" width="69.19999999999999" height="26" rx="6" fill="#FFFFFF"/>
+<text x="334" y="1345" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">limits</text>
+<path d="M680,1292 L978,1292" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="795.4" y="1279" width="69.19999999999999" height="26" rx="6" fill="#FFFFFF"/>
+<text x="830" y="1297" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">starts</text>
+<path d="M378,1270 L320,1270 L320,316 L378,316" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="267.0" y="1137" width="106.0" height="26" rx="6" fill="#FFFFFF"/>
+<text x="320" y="1155" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">poll :8880</text>
+<path d="M600,1250 L600,1150 L850,1150 L850,852" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="648.6" y="1137" width="142.79999999999998" height="26" rx="6" fill="#FFFFFF"/>
+<text x="720" y="1155" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">install, image</text>
+<path d="M1020,1250 L1020,1080 L950,1080 L950,852" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="985.4" y="1147" width="69.19999999999999" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1020" y="1165" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">models</text>
+<path d="M1100,1250 L1100,640 L1050,640 L1050,612" fill="none" stroke="#876DFF" stroke-width="2" marker-end="url(#av)"/>
+<rect x="1065.4" y="1202" width="69.19999999999999" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1100" y="1220" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">:29092</text>
+<path d="M1280,1300 L1915,1300 L1915,560 L1902,560" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1551.6" y="1287" width="96.8" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1600" y="1305" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL :5434</text>
+<rect x="40" y="1420" width="22" height="22" rx="6" fill="#F3F4F1" stroke="#101312"/>
+<text x="72" y="1437" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">person</text>
+<rect x="161.6" y="1420" width="22" height="22" rx="6" fill="#BAF91A" stroke="#101312"/>
+<text x="193.6" y="1437" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">our system / core</text>
+<rect x="377.79999999999995" y="1420" width="22" height="22" rx="6" fill="#FFFFFF" stroke="#101312"/>
+<text x="409.79999999999995" y="1437" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">container / component</text>
+<rect x="628.4" y="1420" width="22" height="22" rx="6" fill="#876DFF" stroke="#876DFF"/>
+<text x="660.4" y="1437" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Kafka</text>
+<rect x="741.4" y="1420" width="22" height="22" rx="6" fill="#101312" stroke="#101312"/>
+<text x="773.4" y="1437" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">data store</text>
+<rect x="897.4" y="1420" width="22" height="22" rx="6" fill="#E2FF99" stroke="#101312"/>
+<text x="929.4" y="1437" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">outside (simulated)</text>
+<text x="1920" y="1458" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="400" fill="#5C615E" text-anchor="end" xml:space="preserve">C4 · level 2 of 4</text></svg>

@@ -119,6 +119,7 @@ tr.best td{background:rgba(186,249,26,.22)} .na{color:#aaa}
 .blank .big{width:64px;height:64px;border-radius:20px;background:var(--lime-l);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px}
 .blank h2{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.03em;margin:0 0 6px} .blank p{color:var(--muted);margin:0 0 18px}
 .mono{font-family:var(--mono);font-size:12px}
+.cin{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#FAFBFA;color:var(--ink);outline:0} .cin:focus{border-color:var(--ink);background:#fff}
 .tlist{display:flex;flex-direction:column;gap:4px}
 .titem{display:flex;justify-content:space-between;padding:9px 12px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:500}
 .titem:hover{background:#F3F5F4} .titem.on{background:var(--ink);color:#fff} .titem span{font-family:var(--mono);font-size:11px;opacity:.6}
@@ -581,17 +582,103 @@ async function reviews() {
   const by = {};
   (await api("/api/reviews")).forEach(r => (by[r.listing_id] = by[r.listing_id] || []).push(r));
   const line = (l, a, b) => `<tr><th>${l}</th><td>${a == null || a === "" ? '<span class="na">not given</span>' : esc(a)}</td><td>${b == null || b === "" ? '<span class="na">not given</span>' : esc(b)}</td></tr>`;
-  V.innerHTML = head("reviews") + (Object.keys(by).length ? Object.entries(by).map(([id, rs]) => rs.map(r => { const h = r.supplier_hotel, d = km(h, r);
+  V.innerHTML = head("reviews") + `<div id="retrain" style="margin-bottom:14px"></div>` + (Object.keys(by).length ? Object.entries(by).map(([id, rs]) => rs.map(r => { const h = r.supplier_hotel, d = km(h, r);
     return `<div class="card rv" style="margin-bottom:14px"><div class="row-btns" style="margin-bottom:10px"><span class="sc-code">${esc(r.supplier)}</span><b style="font-size:17px">${esc(h.name)}</b>
         <span class="note">${esc(id)} against ${esc(r.tbo_hotel_id)} · ${Math.round(r.prob * 100)}% sure${d == null ? "" : ` · ${d < 1 ? Math.round(d * 1000) + " m" : d.toFixed(1) + " km"} apart`}</span></div>
       <table class="cmp"><tr><th></th><td class="note">Supplier ${esc(r.supplier)}</td><td class="note">TBO</td></tr>${line("Name", h.name, r.name)}${line("Address", h.address, r.address)}${line("Phone", h.phone, r.phone)}${line("Stars", h.stars, r.stars)}</table>
       <div class="row-btns" style="margin-top:12px"><button class="btn dark" data-d="same" data-l="${esc(id)}" data-h="${esc(r.tbo_hotel_id)}">Same hotel</button>
         <button class="btn ghost" data-d="different" data-l="${esc(id)}" data-h="${esc(r.tbo_hotel_id)}">Different hotels</button></div></div>`; }).join("")).join("")
     : `<div class="blank"><h2>Nothing to decide</h2><p>Every supplier hotel is linked or has become a hotel of its own.</p></div>`);
+  retrainCard();
   V.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => {
     b.disabled = true;
     try { await post("/api/reviews", {listing_id: b.dataset.l, tbo_hotel_id: b.dataset.h, decision: b.dataset.d}); setTimeout(() => { if (page === "reviews") show("reviews"); countReviews(); }, 900); }
     catch (e) { notice("Not saved", e.message); b.disabled = false; } });
+}
+// ---------------------------------------------------------------- matcher model: versions, retrain, test on real hotels (the trainer)
+const pct = x => x == null ? "—" : (100 * x).toFixed(1) + "%";
+const SWITCH_NOTE = "New changes use the activated model at once. Hotels already linked are decided again at the next full merge.";
+let rtTimer = null;
+function realNums(r) {                                   // the real-data test: OpenStreetMap as the catalogue, Wikidata as the supplier
+  return `<div class="grid g3" style="margin-top:12px">${[[r.auto_right_pct + "%", `linked right without a person (${num(r.right)} of ${num(r.items)})`],
+      [num(r.wrong), "wrong links"], [pct(r.auto_precision), "of its own links are right"],
+      [r.to_person_pct + "%", `sent to a person · right hotel in the top 3 for ${num(r.to_person_true_in_top3)} of ${num(r.to_person)}`],
+      [r.missed_pct + "%", "missed: no link, no review"], [r.pair_f1.toFixed(3), "pairwise F1"]].map(([v, l]) =>
+    `<div class="card kpi" style="background:var(--white)"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")}</div>`;
+}
+async function modelsCard() {
+  const box = el("mdl"); if (!box) return;
+  let d;
+  try { d = await api("/api/models"); }
+  catch (e) { box.innerHTML = `<div class="card"><h3>Matcher model</h3><p class="note">The trainer does not answer: ${esc(e.message)}</p></div>`; return; }
+  const row = v => { const m = v.meta || {}, sim = m.sim, real = m.real;
+    return `<tr${v.active ? ' class="best"' : ""}><td><b>v${v.version}</b>${v.active ? ' <span class="tag" style="padding:3px 9px;background:var(--lime)">active</span>' : ""}</td>
+      <td>${esc(m.source || v.origin)}<br><span class="note">${esc((m.created_at || v.created_at || "").slice(0, 16).replace("T", " "))}${m.review_decisions ? ` · ${num(m.review_decisions)} review decisions` : ""}</span></td>
+      <td class="mono">${m.t_high != null ? m.t_high.toFixed(3) + " / " + m.t_low.toFixed(3) : "—"}</td>
+      <td class="mono">${sim ? sim.f1.toFixed(3) : '<span class="na">—</span>'}</td>
+      <td class="mono">${real ? `${real.auto_right_pct}% · ${real.wrong} wrong` : '<span class="na">not tested</span>'}</td>
+      <td><div class="row-btns" style="justify-content:flex-end;flex-wrap:nowrap"><button class="btn ghost" data-real="${v.version}">Test on real data</button>
+        ${v.active ? "" : `<button class="btn dark" data-act="${v.version}">Activate</button>`}</div></td></tr>`; };
+  const hist = d.history.length ? `v${d.history[0].version} since ${esc(d.history[0].at.slice(0, 16))} (${esc(d.history[0].by_whom || "")})` : "v1, shipped with the workers";
+  box.innerHTML = `<div class="card"><h3>Matcher model <span class="sm">active: ${hist}</span></h3>
+    <p class="note" style="margin:-4px 0 12px">${SWITCH_NOTE} Retrain from Unsure matches; a retrain makes a candidate and changes nothing until it is activated here.</p>
+    <div class="scroll"><table><thead><tr><th>Version</th><th>Made by</th><th>Thresholds (link / review)</th><th>Simulated F1</th><th>Real hotels</th><th></th></tr></thead>
+      <tbody>${d.versions.map(row).join("")}</tbody></table></div>
+    <div class="row-btns" style="margin-top:12px"><button class="btn ghost" id="m-back" ${d.history.length ? "" : "disabled"}>Roll back to the previous version</button>
+      <span class="note" id="m-msg"></span></div><div id="m-real"></div></div>`;
+  box.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => {
+    const v = b.dataset.act, done = await dialog({title: `Activate version ${v}?`, icon: "refresh", tone: "info", ok: "Activate",
+      body: esc(SWITCH_NOTE) + " The workers switch between two batches.", action: () => post(`/api/models/${v}/activate`, {by: "console"})});
+    if (done) modelsCard(); });
+  el("m-back").onclick = async () => {
+    const done = await dialog({title: "Roll back the matcher?", icon: "left", tone: "info", ok: "Roll back",
+      body: "The version that was active before this one becomes active again. " + esc(SWITCH_NOTE), action: () => post("/api/models/rollback", {})});
+    if (done) modelsCard(); };
+  box.querySelectorAll("[data-real]").forEach(b => b.onclick = async () => {
+    const v = b.dataset.real, t0 = Date.now(); box.querySelectorAll("[data-real]").forEach(x => x.disabled = true);
+    const tick = () => { const m = el("m-msg"); if (m) m.textContent = `Running, about 10 s: v${v} on 11,137 OpenStreetMap and 2,450 Wikidata hotels… ${Math.round((Date.now() - t0) / 1000)} s`; };
+    tick(); const timer = setInterval(tick, 1000);
+    try { const r = await post(`/api/models/${v}/test-real`, {});
+      clearInterval(timer); await modelsCard();
+      el("m-real").innerHTML = `<p style="margin:16px 0 0"><b>v${v} on real hotels</b> <span class="note">OpenStreetMap as TBO's catalogue, Wikidata as the supplier; the answer key is OpenStreetMap's wikidata= tags.
+        Kept with the version, also when TBO's database is emptied.</span></p>` + realNums(r); }
+    catch (e) { clearInterval(timer);
+      const busy = /busy/i.test(e.message), m = el("m-msg");
+      if (m) m.innerHTML = `<span class="na" style="color:var(--red,#c0392b)">${busy ? "Not started: the trainer is busy with a retrain or another test. Try again when it has finished."
+        : "The real-data test did not finish: " + esc(e.message)}</span>`;
+      box.querySelectorAll("[data-real]").forEach(x => x.disabled = false); } });
+}
+async function retrainCard() {
+  clearTimeout(rtTimer);
+  const box = el("retrain"); if (!box || page !== "reviews") return;
+  let d;
+  try { d = await api("/api/models"); }
+  catch (e) { box.innerHTML = `<div class="card"><h3>Retrain the matcher</h3><p class="note">The trainer does not answer: ${esc(e.message)}</p></div>`; return; }
+  const j = d.job || {}, running = j.state === "running", enough = d.decisions >= d.min_decisions;
+  const newest = d.versions[d.versions.length - 1], cand = newest && !newest.active && newest.version > 1 && newest.meta && newest.meta.held_out ? newest : null;
+  box.innerHTML = `<div class="card"><h3>Retrain the matcher <span class="sm">${enough ? `${num(d.decisions)} decisions` : `${num(d.decisions)} of ${d.min_decisions} decisions`}</span></h3>
+    <p class="note" style="margin:-4px 0 12px">Learns from the simulated training set and every decision made on this page. It makes a candidate: the matcher keeps its model until you activate the candidate.</p>
+    <div class="row-btns"><button class="btn dark" id="rt-go" ${enough && !running ? "" : "disabled"} title="${enough ? "" : `Needs ${d.min_decisions} decisions`}">${running ? "Training…" : "Retrain"}</button>
+      <span class="note">${running ? `${esc(j.step || "")} · ${Math.round(j.at || 0)} s` : j.state === "failed" ? `Failed: ${esc(j.error)}` : enough ? "" : `${d.min_decisions - d.decisions} more decisions needed`}</span></div>
+    ${cand ? compare(cand, d) : ""}</div>`;
+  const go = el("rt-go");
+  go.onclick = async () => { go.disabled = true; try { await post("/api/models/train", {}); } catch (e) { notice("Not started", e.message); } retrainCard(); };
+  const act = box.querySelector("[data-act]");
+  if (act) act.onclick = async () => {
+    const done = await dialog({title: `Activate version ${act.dataset.act}?`, icon: "refresh", tone: "info", ok: "Activate",
+      body: esc(SWITCH_NOTE) + " The workers switch between two batches.", action: () => post(`/api/models/${act.dataset.act}/activate`, {by: "console"})});
+    if (done) retrainCard(); };
+  if (running) rtTimer = setTimeout(retrainCard, 1500);
+}
+function compare(c, d) {                                 // the candidate next to the model that was active when it was trained
+  const m = c.meta, a = m.compared_with || {}, s1 = m.sim || {}, s0 = a.sim || {}, h = m.held_out || {}, ch = m.changes || {};
+  const r = (l, x, y) => `<tr><th>${l}</th><td class="mono">${x}</td><td class="mono">${y}</td></tr>`;
+  return `<p style="margin:16px 0 6px"><b>Candidate v${c.version}</b> <span class="note">trained on ${num(m.review_decisions_trained)} decisions; ${num(m.review_decisions_held_out)} kept aside to test it</span></p>
+    <table class="cmp"><tr><th style="width:240px"></th><td class="note">Candidate v${c.version}</td><td class="note">Active then: v${a.version}</td></tr>
+      ${r("Simulated precision / recall / F1", s1.f1 != null ? `${s1.precision.toFixed(3)} / ${s1.recall.toFixed(3)} / ${s1.f1.toFixed(3)}` : "—", s0.f1 != null ? `${s0.precision.toFixed(3)} / ${s0.recall.toFixed(3)} / ${s0.f1.toFixed(3)}` : "—")}
+      ${r("Agrees with the decisions kept aside", h.candidate ? `${h.candidate.agrees_with_person} of ${h.candidate.decisions} (${pct(h.candidate.share)})` : "—", h.active ? `${h.active.agrees_with_person} of ${h.active.decisions} (${pct(h.active.share)})` : "—")}
+      <tr><th>Current links it would change</th><td colspan="2">${num(ch.would_no_longer_link)} of ${num(ch.linked_to_catalogue)} links to the catalogue would not be made again; ${num(ch.would_link_without_a_person)} of ${num(ch.pending_reviews)} waiting reviews would link without a person</td></tr></table>
+    <div class="row-btns" style="margin-top:12px"><button class="btn dark" data-act="${c.version}">Activate v${c.version}</button><span class="note">${SWITCH_NOTE}</span></div>`;
 }
 // ---------------------------------------------------------------- sightseeing
 async function toursPage() {
@@ -1142,7 +1229,10 @@ function settings(result) {
         <div class="row-btns"><button class="btn ghost" id="s-test">Test</button><button class="btn dark" id="s-save">Save &amp; connect</button>
           ${c.connected ? '<span class="spacer"></span><button class="btn ghost danger" id="s-del">Disconnect</button>' : ""}</div>
       </div></div>
-    <div class="status ${c.connected ? "on" : ""}" id="s-status"></div></div>`;
+    <div class="status ${c.connected ? "on" : ""}" id="s-status"></div></div>
+    <div id="mdl" style="margin-top:16px"></div>
+    <div id="feedset" style="margin-top:16px"></div>
+    <div id="comps" style="margin-top:16px"></div>`;
   const v = id => document.getElementById(id).value.trim();
   const body = () => ({label: v("s-label"), url: v("s-url"), schema: v("s-schema") || "tbo", photos: v("s-photos")});
   const st = document.getElementById("s-status");
@@ -1181,6 +1271,123 @@ function settings(result) {
       body: `The console stops reading <b>${esc(conn.label || "this database")}</b>. Nothing in the database itself is changed; connect it again any time.`,
       action: () => api("/api/connection", {method: "DELETE"})});
     if (done) { await refreshConn(); settings(); } };
+  modelsCard();
+  feedCard();
+  computersCard();
+}
+// ---- other computers running workers: node agents on the local network (node-agent/)
+let compTimer = null, compScan = null;
+const GB = b => b == null ? "—" : (b / 2 ** 30).toFixed(1) + " GB";
+async function computersCard(quiet) {
+  clearTimeout(compTimer);
+  const box = el("comps"); if (!box || page !== "settings") return;
+  if (quiet && box.contains(document.activeElement) && document.activeElement.tagName === "INPUT") { compTimer = setTimeout(() => computersCard(true), 5000); return; }
+  let d;
+  try { d = await api("/api/computers"); }
+  catch (e) { box.innerHTML = `<div class="card"><h3>Computers</h3><p class="note">${esc(e.message)}</p></div>`; return; }
+  if (!d.on) {
+    box.innerHTML = `<div class="card"><h3>Computers <span class="sm">workers on other computers</span></h3>
+      <p class="note" style="margin:-4px 0 10px">Other computers on this network can run workers too: Kafka gives them some of the ${d.partitions} partitions (cities).
+        It is off: only this computer works now (${d.local.workers} workers, ${d.local.partitions} partitions).</p>
+      <p style="margin:0">On this computer run <span class="mono" style="background:var(--lime-l);padding:3px 8px;border-radius:8px">sh node-agent/remote.sh on</span></p>
+      <p class="note" style="margin:8px 0 0">It opens Kafka, TBO's database and the trainer to the local network and prints the firewall rule that admits only that network.
+        Then open this page again.</p></div>`;
+    return;
+  }
+  const over = d.total_workers > d.partitions;
+  const row = c => { const s = c.status || {}, info = s.info || c.info || {}, im = s.image || {};
+    const name = esc(s.name || c.name || c.address);
+    let state = !c.reachable ? `<span class="chip" style="background:#FDECEC;color:#A4262C">${c.mode === "outbound" ? "not calling" : "not answering"}</span>`
+      : c.pairing ? `<span class="chip">pairing: it picks this up within seconds</span>`
+      : !c.paired ? `<span class="chip">waiting for its code</span>` : s.paused ? `<span class="chip violet">paused by its owner</span>` : `<span class="chip lime">working</span>`;
+    const lim = s.limited_by_owner ? `<br><span class="note">limited to ${s.allowed} by this computer</span>` : "";
+    const parts = (s.workers || []).filter(w => w.state === "running").map(w => (w.partitions || []).join(",")).filter(Boolean);
+    const cpu = (s.workers || []).reduce((a, w) => a + (w.cpu || 0), 0);
+    return `<tr><td><b>${name}</b><br><span class="note mono">${c.mode === "outbound" ? "calls in · agent " + esc(c.agent_id) : esc(c.address)}</span></td>
+      <td><span class="note">${esc(info.os || info.os_type || "")}<br>${info.cores ?? "—"} cores · ${GB(info.memory)}</span></td>
+      <td>${state}${c.error ? `<br><span class="note">${esc(c.error)}</span>` : ""}</td>
+      <td>${c.paired ? `<div class="row-btns" style="flex-wrap:nowrap"><input type="number" min="0" max="16" value="${c.workers}" data-n="${c.id}" style="width:64px" class="mono cin">
+          <button class="btn ghost sm" data-set="${c.id}">Set</button></div><span class="note">${s.running ?? 0} running${lim}</span>`
+        : c.reachable && !c.pairing ? `<div class="row-btns" style="flex-wrap:nowrap"><input placeholder="6-digit code" data-code="${c.id}" style="width:110px" class="mono cin">
+          <button class="btn dark sm" data-pair="${c.id}">Pair</button></div>` : "—"}</td>
+      <td class="mono">${parts.length ? esc(parts.join(" · ")) : '<span class="na">—</span>'}${s.workers && s.workers.length ? `<br><span class="note">CPU ${Math.round(cpu)}%</span>` : ""}</td>
+      <td>${c.paired ? (im.state === "loading" ? `<span class="note">${c.mode === "outbound" ? "downloading" : "sending"}… ${Math.round((im.bytes || 0) / 2 ** 20)} MB</span>`
+          : im.state === "failed" ? `<span class="note" style="color:#A4262C">${esc(im.error)}</span><br><button class="btn ghost sm" data-img="${c.id}">Send again</button>`
+          : im.present ? `<span class="note mono">${esc(im.id)}</span><br><button class="btn ghost sm" data-img="${c.id}">Send again</button>`
+          : c.mode === "outbound" ? `<span class="note">downloads it after pairing</span>`
+          : `<button class="btn ghost sm" data-img="${c.id}">Send worker image</button>`) : '<span class="na">—</span>'}</td>
+      <td class="note">${c.last_seen ? esc(String(c.last_seen).slice(11, 19)) : "—"}</td>
+      <td><button class="btn ghost sm danger" data-rm="${c.id}">Remove</button></td></tr>`; };
+  const found = compScan ? `<div style="margin-top:12px">${compScan.found.length ? `<table><thead><tr><th>Found on ${esc(compScan.subnet)} in ${compScan.seconds} s</th><th>System</th><th></th></tr></thead><tbody>${
+      compScan.found.map(f => `<tr><td><b>${esc(f.name)}</b> <span class="note mono">${esc(f.address)}</span></td>
+        <td class="note">${esc(f.os || "")} · ${f.cores ?? "?"} cores · ${GB(f.memory)}${f.paired && !f.paired_here ? " · paired with another console" : ""}</td>
+        <td>${f.added ? '<span class="note">added</span>' : `<button class="btn dark sm" data-add="${esc(f.address)}">Add</button>`}</td></tr>`).join("")}</tbody></table>`
+      : `<p class="note">No node agent answered on ${esc(compScan.subnet)} (${compScan.seconds} s). Is it installed and running there, and does that computer's firewall allow port 8870?</p>`}</div>` : "";
+  const waiting = d.computers.filter(c => c.mode === "outbound" && c.waiting && c.reachable);
+  const listed = d.computers.filter(c => !(c.mode === "outbound" && c.waiting));
+  const wait = waiting.length ? `<table style="margin-top:8px"><thead><tr><th>Waiting to be added</th><th>System</th><th>Its 6-digit code</th></tr></thead><tbody>${
+      waiting.map(c => `<tr><td><b>${esc(c.name || c.agent_id)}</b> <span class="note mono">agent ${esc(c.agent_id)}</span></td>
+        <td class="note">${esc((c.info || {}).os || "")} · ${(c.info || {}).cores ?? "?"} cores · ${GB((c.info || {}).memory)}</td>
+        <td><div class="row-btns" style="flex-wrap:nowrap"><input placeholder="6-digit code" data-code="${c.id}" style="width:110px" class="mono cin">
+          <button class="btn dark sm" data-pair="${c.id}">Add</button></div>${c.error ? `<span class="note">${esc(c.error)}</span>` : ""}</td></tr>`).join("")}</tbody></table>`
+    : `<p class="note" style="margin:8px 0 0">None yet. After the install, that computer appears here within a few seconds: it calls this computer
+        at <span class="mono">${esc(d.call_url || "")}</span>, so nothing on it has to accept connections.</p>`;
+  box.innerHTML = `<div class="card"><h3>Computers <span class="sm">this computer ${esc(d.main_host)} · ${d.local.workers} workers here · ${d.remote_running} on other computers</span></h3>
+    <p class="note" style="margin:-4px 0 12px">Workers on other computers join this computer's Kafka like the ones here: Kafka shares the ${d.partitions} partitions (cities) among all of them
+      and moves them when one joins, stops or fails. ${d.local.partitions} partitions are held here now.</p>
+    ${over ? `<p class="note" style="color:#9a6200;margin:0 0 12px">${d.total_workers} workers in all, but only ${d.partitions} partitions: ${d.total_workers - d.partitions} of them sit idle.</p>` : ""}
+    <div class="two" style="gap:14px">
+      <div><span class="fl">1 · Install the agent there</span>
+        <p class="note" style="margin:6px 0">Windows (Docker Desktop), in PowerShell:</p><div class="mono" style="background:#F4F6F5;border-radius:12px;padding:10px 12px;word-break:break-all">${esc(d.install.windows)}</div>
+        <p class="note" style="margin:8px 0 6px">Linux or macOS:</p><div class="mono" style="background:#F4F6F5;border-radius:12px;padding:10px 12px;word-break:break-all">${esc(d.install.unix)}</div>
+        <p class="note" style="margin:8px 0 0">The agent shows a 6-digit code on that computer at http://localhost:8871. It only connects out to this computer:
+          nothing on it has to accept connections, so no firewall question there.</p></div>
+      <div><span class="fl">2 · Add it with its code</span>${wait}
+        <span class="note" id="c-msg"></span>
+        <details style="margin-top:10px"><summary class="note" style="cursor:pointer">Older way: this computer connects to the agent (port 8870 open there)</summary>
+          <div class="row-btns" style="margin-top:6px"><input id="c-sub" class="mono cin" value="${esc(compScan ? compScan.subnet : d.subnet)}" style="width:170px">
+            <button class="btn ghost" id="c-scan">Scan network</button></div>
+          <div class="row-btns" style="margin-top:8px"><input id="c-addr" class="mono cin" placeholder="its address: 192.168.1.20" style="width:230px"><button class="btn ghost" id="c-add">Add by address</button></div>
+          ${found}</details></div></div>
+    ${listed.length ? `<div class="scroll" style="margin-top:16px"><table><thead><tr><th>Computer</th><th>System</th><th>State</th><th>Workers asked</th><th>Partitions held</th><th>Worker image</th><th>Seen</th><th></th></tr></thead>
+      <tbody>${listed.map(row).join("")}</tbody></table></div>` : ""}</div>`;
+  const msg = t => { const m = el("c-msg"); if (m) m.textContent = t; };
+  const doit = async (fn, after) => { try { const r = await fn(); if (after) msg(after(r)); } catch (e) { msg(e.message); } computersCard(); };
+  el("c-scan").onclick = async () => { msg("Scanning…"); el("c-scan").disabled = true;
+    try { compScan = await post("/api/computers/scan", {subnet: el("c-sub").value.trim()}); } catch (e) { compScan = null; msg(e.message); el("c-scan").disabled = false; return; }
+    computersCard(); };
+  el("c-add").onclick = () => doit(() => post("/api/computers", {address: el("c-addr").value.trim()}), r => `Added ${r.name}: now type its 6-digit code.`);
+  box.querySelectorAll("[data-add]").forEach(b => b.onclick = () => doit(async () => { const r = await post("/api/computers", {address: b.dataset.add});
+    compScan.found.forEach(f => { if (f.address === b.dataset.add) f.added = true; }); return r; }, r => `Added ${r.name}: now type the 6-digit code shown on it.`));
+  box.querySelectorAll("[data-pair]").forEach(b => b.onclick = () => doit(() => post(`/api/computers/${b.dataset.pair}/pair`,
+    {code: box.querySelector(`[data-code="${b.dataset.pair}"]`).value}), r => `Paired with ${r.name}.${r.note ? " " + r.note + "." : r.image ? " Sending it the worker image." : ""} Then set how many workers it runs.`));
+  box.querySelectorAll("[data-set]").forEach(b => b.onclick = () => doit(() => post(`/api/computers/${b.dataset.set}/workers`,
+    {count: Number(box.querySelector(`[data-n="${b.dataset.set}"]`).value)}, "PUT"),
+    r => (r.limited_by_owner ? `Asked for ${r.wanted}; that computer allows ${r.allowed}.` : `${r.allowed} workers there; Kafka moves partitions to them within seconds.`) + (r.note ? ` (${r.note})` : "")));
+  box.querySelectorAll("[data-img]").forEach(b => b.onclick = () => doit(() => post(`/api/computers/${b.dataset.img}/image`, {}), r => (r.image && r.image.note) || "Sending the worker image (about a minute)…"));
+  box.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {
+    const done = await dialog({title: "Remove this computer?", icon: "trash", ok: "Remove",
+      body: "Its workers stop and its agent forgets this console. Kafka gives their partitions to the other workers within seconds.",
+      action: () => post(`/api/computers/${b.dataset.rm}/remove`, {})});
+    if (done) computersCard(); });
+  compTimer = setTimeout(() => computersCard(true), 5000);
+}
+async function feedCard() {                              // how the ingestor reads suppliers' batch and stream feeds
+  const box = el("feedset"); if (!box) return;
+  let d;
+  try { d = await api("/api/sync-settings"); }
+  catch (e) { box.innerHTML = `<div class="card"><h3>Reading suppliers' feeds</h3><p class="note">${esc(e.message)}</p></div>`; return; }
+  box.innerHTML = `<div class="card"><h3>Reading suppliers' feeds</h3>
+    <p class="note" style="margin:-4px 0 12px">How many groups of a supplier's changes the ingestor may send to the workers while earlier groups are still
+      being confirmed and saved. <b>1</b>: read, send, save, then read the next group. Default 4. Higher keeps up with faster feeds; changes still reach
+      TBO in order, and a feed's saved position only moves once everything before it is saved. Applies within a few seconds, no restart.</p>
+    <div class="row-btns"><label class="fld" style="max-width:260px"><span class="fl">Changes read ahead per feed</span>
+      <span class="inp">${ico("layers")}<input id="f-ahead" type="number" min="${d.min}" max="${d.max}" step="1" value="${d.read_ahead}"></span></label>
+      <button class="btn dark" id="f-save">Save</button><span class="note" id="f-msg">${d.saved ? "" : `Default (${d.read_ahead}): not set here yet`}</span></div></div>`;
+  el("f-save").onclick = async () => {
+    const v = Number(el("f-ahead").value);
+    try { const r = await post("/api/sync-settings", {read_ahead: v}, "PUT"); el("f-msg").textContent = `Saved: ${r.read_ahead}. The ingestor picks it up within a few seconds.`; }
+    catch (e) { el("f-msg").textContent = e.message; } };
 }
 
 api("/api/config").catch(() => site).then(c => { site = c; document.querySelectorAll("[data-site]").forEach(a => a.href = `${location.protocol}//${location.hostname}:${c.search_port}/${a.dataset.site}`);

@@ -9,6 +9,8 @@
   4a-worker-batch      code: one batch of messages through a worker, and the failure paths
   4b-worker-matching   code: one hotel listing, from event to saved hotel
   5-dependencies       which service depends on which: HTTP, Kafka, SQL, and start-up order
+  6-model-loop         review queue -> retrain -> candidate -> activate -> workers switch
+  7-remote-workers     workers on another computer: install, the agent calls in, pair, download the image, owner's limits
 
 Short labels, large text: for engineers who read the code next. Same colours as make_diagram.py.
 """
@@ -117,19 +119,21 @@ def context():
 
 # ---------------------------------------------------------------------------------------------------------- 2  containers
 def containers():
-    s = page(1960, 1080, "C4 · 2 · Containers", "The services in docker-compose.yml.")
+    s = page(1960, 1480, "C4 · 2 · Containers", "The services in docker-compose.yml, and workers on other computers.")
     person(s, 380, 110, 300, "TBO operations")
     person(s, 1580, 110, 320, "Traveller")
-    group(s, 340, 260, 1590, 710, "TBO Supplier Sync")
+    group(s, 340, 260, 1590, 850, "TBO Supplier Sync · main computer")
     box(s, 380, 290, 300, "Console", ["`Python"])
     box(s, 1180, 290, 300, "Redis", ["`live prices"], "store")
     box(s, 1580, 290, 320, "Search", ["`Python · traveller API"])
     box(s, 380, 500, 300, "Ingestor", ["`Python · only producer"])
-    box(s, 780, 500, 300, "Kafka", ["`3 topics × 16 partitions"], "kafka")
+    box(s, 780, 500, 300, "Kafka", ["`3 topics × 16 partitions", "`:29092 for other computers"], "kafka")
     box(s, 1180, 500, 300, "Sync workers", ["`Rust · rdkafka"], "accent", tag="×N")
     box(s, 1580, 500, 320, "PostgreSQL", ["`TBO database"], "store")
     box(s, 380, 740, 300, "Tours", ["`Python"])
-    box(s, 1180, 740, 300, "Photo enricher", ["`Rust · same image"])
+    box(s, 780, 740, 300, "Trainer", ["`Python · scikit-learn", "`serves models, installs"])
+    box(s, 1180, 740, 300, "Models volume", ["`hotel_model_v<N>.json"], "store")
+    box(s, 1180, 960, 300, "Photo enricher", ["`Rust · same image"])
     box(s, 40, 500, 250, "Hotel suppliers", ["`A · B · C"], "supplier")
     box(s, 40, 740, 250, "Tour suppliers", ["`X · Y · Z"], "supplier")
 
@@ -142,21 +146,38 @@ def containers():
     arrow(s, [(1480, 542), (1578, 542)], "SQL")
     arrow(s, [(530, 374), (530, 498)], "HTTP")
     arrow(s, [(380, 340), (360, 340), (360, 760), (378, 760)])
+    arrow(s, [(360, 700), (730, 700), (730, 770), (778, 770)], "HTTP", at=(600, 700))
+    arrow(s, [(1330, 586), (1330, 738)], "read", at=(1330, 710))
+    arrow(s, [(1080, 782), (1178, 782)], "write", at=(1150, 782))
+    arrow(s, [(1000, 850), (1000, 870), (1720, 870), (1720, 588)], "SQL", at=(1600, 870))
     arrow(s, [(930, 500), (930, 445), (1660, 445), (1660, 376)], "price feed", at=(1300, 445), color=VIOLET)
     arrow(s, [(1578, 332), (1482, 332)], "cache")
     arrow(s, [(1840, 374), (1840, 498)], "SQL")
-    arrow(s, [(530, 584), (530, 670), (1680, 670), (1680, 586)], "SQL", at=(1100, 670))
-    arrow(s, [(1480, 782), (1760, 782), (1760, 586)], "SQL", at=(1620, 782))
-    arrow(s, [(530, 824), (530, 910), (1880, 910), (1880, 586)], "SQL", at=(1200, 910))
+    arrow(s, [(530, 584), (530, 670), (1680, 670), (1680, 586)], "SQL", at=(900, 670))
+    arrow(s, [(1480, 1002), (1800, 1002), (1800, 588)], "SQL", at=(1640, 1002))
+    arrow(s, [(530, 824), (530, 915), (1760, 915), (1760, 588)], "SQL", at=(1200, 915))
     arrow(s, [(378, 800), (292, 800)], "HTTP")
-    legend(s, 40, 1010, ["ui", "accent", "compute", "kafka", "store", "supplier"])
+
+    # another computer on the same network
+    group(s, 340, 1190, 1590, 190, "Another computer · same network")
+    person(s, 40, 1260, 250, "Its owner")
+    box(s, 380, 1250, 300, "Node agent", ["`Python · calls out"])
+    box(s, 980, 1250, 300, "Remote workers", ["`Rust · same image"], "accent", tag="×N")
+    arrow(s, [(290, 1302), (378, 1302)], "limits", at=(334, 1340))
+    arrow(s, [(680, 1292), (978, 1292)], "starts", at=(830, 1292))
+    arrow(s, [(378, 1270), (320, 1270), (320, 316), (378, 316)], "poll :8880", at=(320, 1150))
+    arrow(s, [(600, 1250), (600, 1150), (850, 1150), (850, 852)], "install, image", at=(720, 1150))
+    arrow(s, [(1020, 1250), (1020, 1080), (950, 1080), (950, 852)], "models", at=(1020, 1160))
+    arrow(s, [(1100, 1250), (1100, 640), (1050, 640), (1050, 612)], ":29092", at=(1100, 1215), color=VIOLET)
+    arrow(s, [(1280, 1300), (1915, 1300), (1915, 560), (1902, 560)], "SQL :5434", at=(1600, 1300))
+    legend(s, 40, 1420, ["ui", "accent", "compute", "kafka", "store", "supplier"])
     footer(s, "level 2 of 4")
     return s.save("2-containers")
 
 
 # ---------------------------------------------------------------------------------------------------------- 2b  Kafka zoom
 def kafka_pipeline():
-    s = page(2200, 940, "C4 · 2b · Feeds → Kafka → workers", "Key = city. Same partition number in all 3 topics, so one worker owns a city.")
+    s = page(2200, 940, "C4 · 2b · Feeds → Kafka → workers", "Key = city. Same partition number in all 3 topics, so one worker owns a city. Workers on other computers join the same group.")
     for i, (sup, feeds) in enumerate([("A", "`db · batch"), ("B", "`db · stream"), ("C", "`db · batch · stream")]):
         y = 180 + i * 140
         box(s, 40, y, 260, f"Supplier {sup}", [feeds], "supplier")
@@ -167,11 +188,13 @@ def kafka_pipeline():
     group(s, 370, 140, 640, 520, "Ingestor")
     box(s, 400, 190, 280, "Feed readers", ["`batch · stream"])
     box(s, 400, 420, 280, "Dump jobs", ["`db · checked first"])
-    box(s, 730, 300, 250, "Router", ["`city → partition"], "accent")
+    box(s, 730, 250, 250, "Router", ["`city → partition", "named city first"], "accent")
+    box(s, 730, 440, 250, "Saver", ["`read-ahead 4", "send, then save, in order"])
+    arrow(s, [(855, 360), (855, 438)])
     arrow(s, [(330, 232), (398, 232)])
     arrow(s, [(330, 462), (398, 462)])
-    arrow(s, [(680, 232), (700, 232), (700, 330), (728, 330)])
-    arrow(s, [(680, 462), (712, 462), (712, 360), (728, 360)])
+    arrow(s, [(680, 232), (700, 232), (700, 290), (728, 290)])
+    arrow(s, [(680, 462), (712, 462), (712, 330), (728, 330)])
     arrow(s, [(300, 682), (540, 682), (540, 506)], "start dump", at=(420, 682))
 
     kx, cw = 1090, 42
@@ -179,7 +202,7 @@ def kafka_pipeline():
     for w in range(4):
         s.parts.append(f'<rect x="{kx - 5 + w * 4 * cw}" y="172" width="{4 * cw}" height="460" rx="10" fill="{(LIGHT, GREY)[w % 2]}"/>')
         s.text(kx - 5 + w * 4 * cw + 2 * cw, 618, f"worker {w + 1}", 16, INK, weight=600, anchor="middle", mono=True)
-    line(s, [(980, 342), (1040, 342)], VIOLET)
+    line(s, [(980, 305), (1040, 305)], VIOLET)
     line(s, [(1040, 236), (1040, 516)], VIOLET)
     for i, (t, d) in enumerate([("supplier.stream", "live"), ("supplier.batch", "pulled"), ("supplier.db", "dumps")]):
         y = 180 + i * 140
@@ -206,10 +229,10 @@ def kafka_pipeline():
 def worker_components():
     s = page(2100, 960, "C4 · 3 · Rust worker components", "worker/src. One process per container, \"worker match\".")
     box(s, 40, 250, 200, "Kafka", ["`3 topics", "`16 partitions"], "kafka")
-    box(s, 40, 550, 220, "Model", ["`hotel_model.json", "300 trees"], "ui")
-    box(s, 1860, 250, 200, "PostgreSQL", ["`TBO", "`partition_state"], "store")
+    box(s, 40, 550, 250, "Model", ["`/models or MODELS_URL", "v1 built in · 300 trees"], "ui")
+    box(s, 1850, 250, 230, "PostgreSQL", ["`TBO", "`partition_state", "`model_activation"], "store")
     group(s, 300, 190, 1520, 650, "Rust worker")
-    box(s, 330, 250, 320, "Consumer loop", ["`main.rs", "≤ 4,000 msgs / 50 ms"])
+    box(s, 330, 250, 320, "Consumer loop", ["`main.rs", "≤ 4,000 msgs / 50 ms", "model check · 2 s"])
     box(s, 700, 250, 300, "Thread pool", ["`main.rs", "4 threads, 1 partition each"])
     box(s, 1050, 250, 320, "Partition runner", ["`main.rs", "skip saved offsets, retry"])
     box(s, 1430, 250, 310, "Store", ["`store.rs", "1 transaction + offsets"])
@@ -223,13 +246,13 @@ def worker_components():
     arrow(s, [(650, 300), (698, 300)])
     arrow(s, [(1000, 300), (1048, 300)])
     arrow(s, [(1370, 300), (1428, 300)])
-    arrow(s, [(1740, 300), (1858, 300)], "SQL", at=(1800, 300))
+    arrow(s, [(1740, 300), (1848, 300)], "SQL", at=(1795, 300))
     arrow(s, [(1210, 360), (1210, 518)], "apply", at=(1210, 440))
     arrow(s, [(1580, 360), (1580, 470), (1330, 470), (1330, 518)], "enrich", at=(1455, 470), dashed=True)
     arrow(s, [(1050, 575), (992, 575)], "score")
     arrow(s, [(1370, 575), (1428, 575)], "parse")
-    arrow(s, [(260, 605), (688, 605)], "loaded at start", at=(470, 605))
-    arrow(s, [(650, 745), (1960, 745), (1960, 362)], "SQL", at=(1300, 745))
+    arrow(s, [(290, 605), (688, 605)], "swap between batches", at=(490, 605))
+    arrow(s, [(650, 745), (1965, 745), (1965, 388)], "SQL", at=(1300, 745))
     legend(s, 40, 890, [("ui", "file / other mode"), ("accent", "core"), ("compute", "component"), "kafka", "store"], [(True, "async / callback")])
     footer(s, "level 3 of 4")
     return s.save("3-worker-components")
@@ -268,18 +291,18 @@ def worker_batch():
 
 # ---------------------------------------------------------------------------------------------------------- 4b  one hotel
 def worker_matching():
-    s = page(1930, 820, "C4 · 4b · One hotel listing", "state.rs, matching.rs, convert.rs. In memory, one thread, saved at the end.")
+    s = page(1930, 820, "C4 · 4b · One hotel listing", "state.rs, matching.rs, convert.rs. In memory, one thread, saved at the end. A word or key shared by over 2% of the city, or 50 hotels, is no hint.")
     box(s, 40, 180, 320, "Part::apply", ["`upsert", "`delete", "`rate", "`dump_end", "`decision", "`move_out"])
     for i, (t, ln, k) in enumerate([("Version check", ["`state.rs", "skip if not newer"], "compute"),
                                     ("Prepare", ["`matching::prep", "normalise · trigrams"], "compute"),
-                                    ("Block", ["`CityIndex", "word · phone · 2 km"], "compute"),
+                                    ("Block", ["`CityIndex · 2 km grid", "words, keys ≤ 50 each"], "compute"),
                                     ("Score", ["`predict", "12 features · 300 trees"], "accent"),
-                                    ("Decide", ["`Part::decide", "0.24 / 0.55 / 0.05"], "accent")]):
+                                    ("Decide", ["`Part::decide", "t_low · t_high · 0.05"], "accent")]):
         x = 430 + i * 300
         box(s, x, 180, 260, t, ln, k)
         arrow(s, [(x - 70 if i == 0 else x - 40, 235), (x - 2, 235)], "upsert" if i == 0 else None, at=(395, 208))
     line(s, [(1760, 290), (1760, 370), (1160, 370)])
-    for i, (t, ln, k) in enumerate([("Link", ["p ≥ 0.55, clear best"], "accent"), ("Review", ["unsure → a person"], "ui"), ("New hotel", ["nothing close"], "compute")]):
+    for i, (t, ln, k) in enumerate([("Link", ["p ≥ t_high, clear best"], "accent"), ("Review", ["unsure → a person"], "ui"), ("New hotel", ["nothing close"], "compute")]):
         x = 1030 + i * 300
         box(s, x, 420, 260, t, ln, k)
         arrow(s, [(x + 130, 370), (x + 130, 418)])
@@ -299,7 +322,7 @@ def worker_matching():
 
 # ---------------------------------------------------------------------------------------------------------- 5  dependencies
 def dependencies():
-    s = page(2040, 1040, "Dependencies between the services",
+    s = page(2440, 1100, "Dependencies between the services",
              "Arrow = depends on. leaf = nothing depends on it. after = waits for it at start (docker-compose.yml).")
     sql = "#8A8F8B"
     s.parts.append(f'<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">'
@@ -308,7 +331,7 @@ def dependencies():
     def to_db(pts):
         s.parts.append('<path d="M' + " L".join(f"{x},{y}" for x, y in pts) + f'" fill="none" stroke="{sql}" stroke-width="2" marker-end="url(#ag)"/>')
 
-    box(s, 230, 170, 280, "Console", ["`after: ingestor"], tag="leaf")
+    box(s, 230, 160, 280, "Console", ["`after: ingestor"], tag="leaf")
     box(s, 60, 370, 280, "Tours", ["`after: postgres"])
     box(s, 400, 370, 280, "Ingestor", ["`after: kafka, postgres"])
     box(s, 740, 370, 280, "Sync workers", ["`after: ingestor"], "accent", tag="leaf")
@@ -318,11 +341,15 @@ def dependencies():
     box(s, 60, 620, 240, "Tour suppliers", ["`used by 1"], "supplier")
     box(s, 820, 620, 220, "Kafka", ["`used by 3"], "kafka")
     box(s, 1240, 620, 200, "Redis", ["`used by 1"], "store")
-    box(s, 60, 818, 1640, "PostgreSQL · TBO", ["`used by all 6 services: the main coupling"], "store")
+    box(s, 2100, 370, 260, "Trainer", ["`after: postgres"])
+    box(s, 760, 160, 260, "Models volume", ["`used by 2"], "store")
+    box(s, 60, 818, 1640, "PostgreSQL · TBO", ["`used by all 7 services and remote workers: the main coupling"], "store")
+    box(s, 1650, 620, 230, "Node agent", ["`other computer"])
+    box(s, 1930, 620, 300, "Remote workers", ["`other computer"], "accent", tag="leaf")
 
     # HTTP
-    arrow(s, [(290, 254), (290, 310), (200, 310), (200, 368)], "HTTP", at=(245, 310))
-    arrow(s, [(450, 254), (450, 310), (540, 310), (540, 368)], "HTTP", at=(495, 310))
+    arrow(s, [(290, 244), (290, 310), (200, 310), (200, 368)], "HTTP", at=(245, 310))
+    arrow(s, [(450, 244), (450, 310), (540, 310), (540, 368)], "HTTP", at=(495, 310))
     arrow(s, [(180, 454), (180, 618)], "HTTP", at=(180, 536))
     for x in (660, 1340, 1500):
         line(s, [(x, 370), (x, 330)])
@@ -330,20 +357,31 @@ def dependencies():
     arrow(s, [(1875, 330), (1875, 368)])
     s.parts.append(f'<rect x="{1100 - 30}" y="{330 - 13}" width="60" height="26" rx="6" fill="{WHITE}"/>')
     s.text(1100, 335, "HTTP", 15, INK, anchor="middle", mono=True)
+    arrow(s, [(370, 160), (370, 142), (2300, 142), (2300, 368)], "HTTP", at=(1600, 142))
+    arrow(s, [(880, 368), (880, 246)], "read", at=(880, 290))
+    arrow(s, [(2160, 368), (2160, 203), (1022, 203)], "write", at=(1600, 203))
     # Kafka and Redis
     arrow(s, [(590, 454), (590, 560), (860, 560), (860, 618)], "produce", at=(725, 560), color=VIOLET)
     arrow(s, [(900, 454), (900, 618)], "consume", at=(900, 520), color=VIOLET)
     arrow(s, [(1110, 454), (1110, 560), (1000, 560), (1000, 618)], "consume", at=(1055, 590), color=VIOLET)
     arrow(s, [(1300, 454), (1300, 618)], "cache", at=(1300, 536))
     # SQL: every service
-    to_db([(230, 212), (30, 212), (30, 860), (58, 860)])
+    to_db([(230, 202), (30, 202), (30, 860), (58, 860)])
     to_db([(320, 454), (320, 816)])
     to_db([(440, 454), (440, 816)])
     to_db([(770, 454), (770, 816)])
     to_db([(1170, 454), (1170, 816)])
     to_db([(1620, 454), (1620, 816)])
+    to_db([(2360, 430), (2400, 430), (2400, 950), (1680, 950), (1680, 904)])
+    # another computer
+    arrow(s, [(1730, 618), (1730, 120), (480, 120), (480, 158)], "HTTP: poll :8880", at=(1760, 560))
+    arrow(s, [(1850, 618), (1850, 500), (2130, 500), (2130, 456)], "image", at=(1990, 500))
+    arrow(s, [(1880, 662), (1928, 662)])
+    arrow(s, [(2160, 620), (2160, 560), (2240, 560), (2240, 456)], "models", at=(2240, 510))
+    arrow(s, [(1980, 704), (1980, 770), (980, 770), (980, 706)], "consume :29092", at=(1400, 770), color=VIOLET)
+    to_db([(2060, 704), (2060, 880), (1702, 880)])
 
-    cx, y = 40, 960
+    cx, y = 40, 1020
     for k, name in [("compute", "service"), ("accent", "core"), ("kafka", "Kafka"), ("store", "data store"), ("supplier", "outside (simulated)")]:
         fill, stroke = STYLES[k][:2]
         s.parts.append(f'<rect x="{cx}" y="{y}" width="22" height="22" rx="6" fill="{fill}" stroke="{stroke}"/>')
@@ -357,6 +395,65 @@ def dependencies():
     return s.save("5-dependencies")
 
 
+# ---------------------------------------------------------------------------------------------------------- 6  model loop
+def model_loop():
+    s = page(1800, 860, "Learning from the review queue", "A retrain makes a candidate. Only a person makes it active.")
+    W = 380
+    for i, (t, ln, k) in enumerate([("Unsure match", ["matcher not sure", "`review_queue"], "compute"),
+                                    ("Person decides", ["same / different", "`console · POST /reviews"], "ui"),
+                                    ("Retrain", ["≥ 50 decisions", "`trainer · worker features"], "accent"),
+                                    ("Candidate", ["`models/hotel_model_vN.json", "not active"], "store")]):
+        x = 40 + i * 440
+        box(s, x, 180, W, t, ln, k)
+        if i:
+            arrow(s, [(x - 60, 235), (x - 2, 235)])
+    for x, t, ln, k in [(1360, "Compare", ["simulated · held-out", "real hotels · links changed"], "compute"),
+                        (920, "Activate", ["a person, in Settings", "`model_activation"], "ui"),
+                        (480, "Workers switch", ["between two batches", "old links: next full merge"], "accent")]:
+        box(s, x, 440, W, t, ln, k)
+    arrow(s, [(1550, 290), (1550, 438)])
+    arrow(s, [(1360, 495), (1302, 495)])
+    arrow(s, [(920, 495), (862, 495)])
+    arrow(s, [(480, 495), (230, 495), (230, 292)], "new changes", at=(345, 495))
+    box(s, 920, 640, W, "Roll back", ["undo the last activation"], "ui")
+    arrow(s, [(920, 682), (670, 682), (670, 552)], dashed=True)
+    legend(s, 40, 790, [("ui", "person"), ("accent", "core"), ("compute", "step"), ("store", "file")], [(True, "roll back")])
+    footer(s, "model versions")
+    return s.save("6-model-loop")
+
+
+# ---------------------------------------------------------------------------------------------------------- 7  remote workers
+def remote_workers():
+    s = page(2000, 1030, "Workers on another computer", "Same network. Kafka stays on the main computer; the other computer only runs workers and only connects out.")
+    group(s, 40, 160, 860, 680, "Main computer")
+    group(s, 1100, 160, 860, 680, "Other computer · Docker")
+    box(s, 80, 210, 340, "PostgreSQL", ["`:5434 on the network", "`computer table"], "store")
+    box(s, 80, 450, 340, "Kafka", ["`:9092 inside Docker", "`:29092 on the network"], "kafka")
+    box(s, 480, 210, 380, "Console", ["`:8880 agent port", "waiting · code · workers"])
+    box(s, 480, 450, 380, "Trainer", ["`install scripts · images", "`active model file"])
+    box(s, 1140, 210, 360, "Node agent", ["`calls every 3 s · Docker", "code shown to owner"])
+    box(s, 1560, 210, 360, "Owner page", ["`localhost:8871", "cores · threads · memory"], "ui")
+    box(s, 1140, 500, 360, "Workers", ["`Rust · same image", "group sync-workers"], "accent", tag="×N")
+    person(s, 1560, 500, 360, "Its owner")
+
+    arrow(s, [(1138, 250), (862, 250)], "poll :8880", at=(1000, 250))
+    arrow(s, [(1160, 322), (1160, 470), (862, 470)], "install, image", at=(1010, 470))
+    arrow(s, [(1138, 540), (862, 540)], "model", at=(1000, 540))
+    arrow(s, [(1320, 322), (1320, 498)], "docker run", at=(1320, 410))
+    arrow(s, [(1558, 265), (1502, 265)])
+    arrow(s, [(1740, 500), (1740, 324)], "limits", at=(1740, 410))
+    arrow(s, [(1250, 612), (1250, 700), (250, 700), (250, 562)], "consume :29092", at=(700, 700), color=VIOLET)
+    arrow(s, [(1380, 612), (1380, 780), (60, 780), (60, 265), (78, 265)], "SQL :5434", at=(700, 780))
+    s.text(40, 885, "1 install the agent from the trainer · 2 it calls in and waits · 3 type its 6-digit code: it gets a token · 4 it downloads the image · 5 it runs the workers asked",
+           18, MUTED)
+    s.text(40, 920, "Every arrow starts on the other computer: no open port there. The owner's limits win (asked 3, allowed 2 → 2 run). Pause gives the cities back.",
+           18, MUTED)
+    legend(s, 40, 955, [("ui", "owner"), ("accent", "workers"), ("compute", "service"), "kafka", "store"], [(False, "call / data")])
+    footer(s, "remote workers")
+    return s.save("7-remote-workers")
+
+
 if __name__ == "__main__":
-    for f in (context(), containers(), kafka_pipeline(), worker_components(), worker_batch(), worker_matching(), dependencies()):
+    for f in (context(), containers(), kafka_pipeline(), worker_components(), worker_batch(), worker_matching(), dependencies(), model_loop(),
+              remote_workers()):
         print(f.name, "->", to_png(f) or "no Chrome: SVG only")

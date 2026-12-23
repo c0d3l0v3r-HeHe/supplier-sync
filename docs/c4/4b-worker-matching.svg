@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1930" height="820" viewBox="0 0 1930 820"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="64" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">C4 · 4b · One hotel listing</text>
-<text x="40" y="100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">state.rs, matching.rs, convert.rs. In memory, one thread, saved at the end.</text>
+<text x="40" y="100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">state.rs, matching.rs, convert.rs. In memory, one thread, saved at the end. A word or key shared by over 2% of the city, or 50 hotels, is no hint.</text>
 <rect x="40" y="180" width="320" height="214" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
 <text x="60" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Part::apply</text>
 <text x="60" y="248" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">upsert</text>
@@ -22,8 +22,8 @@
 <path d="M690,235 L728,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
 <rect x="1030" y="180" width="260" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
 <text x="1050" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Block</text>
-<text x="1050" y="248" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">CityIndex</text>
-<text x="1050" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">word · phone · 2 km</text>
+<text x="1050" y="248" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">CityIndex · 2 km grid</text>
+<text x="1050" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">words, keys ≤ 50 each</text>
 <path d="M990,235 L1028,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
 <rect x="1330" y="180" width="260" height="110" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
 <text x="1350" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Score</text>
@@ -33,12 +33,12 @@
 <rect x="1630" y="180" width="260" height="110" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
 <text x="1650" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Decide</text>
 <text x="1650" y="248" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">Part::decide</text>
-<text x="1650" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">0.24 / 0.55 / 0.05</text>
+<text x="1650" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">t_low · t_high · 0.05</text>
 <path d="M1590,235 L1628,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
 <path d="M1760,290 L1760,370 L1160,370" fill="none" stroke="#101312" stroke-width="2"/>
 <rect x="1030" y="420" width="260" height="84" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
 <text x="1050" y="458" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Link</text>
-<text x="1050" y="488" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">p ≥ 0.55, clear best</text>
+<text x="1050" y="488" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">p ≥ t_high, clear best</text>
 <path d="M1160,370 L1160,418" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
 <rect x="1330" y="420" width="260" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
 <text x="1350" y="458" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Review</text>

@@ -27,19 +27,64 @@ It only creates what is missing, and loads the catalogue only into an empty `hot
 
 ## Tables (schema `tbo`)
 
-| Table | Holds | At start |
-|---|---|---|
-| `hotel` | TBO's hotels, the master record; `source` = catalogue, or merge for hotels first seen at a supplier | 1,100 |
-| `room_type` | room types per hotel, in a standard style ("Deluxe Room, 1 King Bed, Sea View") | 4,306 |
-| `photo` | photo file paths per hotel; `source` = catalogue or a supplier code | 3,750 |
-| `amenity` | amenities per hotel; `source` as above | 9,365 |
-| `supplier` | the suppliers and where their `/db`, `/batch`, `/stream` live; added from the dashboard | empty |
-| `supplier_listing` | every hotel a supplier sent: raw data, version, deleted flag, and the TBO hotel it was matched to | empty |
-| `supplier_room` | suppliers' rooms ("DLX KNG SV") and the TBO room type each maps to | empty |
-| `offer` | suppliers' prices: raw, plus converted (total INR, board, free cancellation, pay at hotel, availability) | empty |
-| `review_queue` | unsure matches for a person to decide | empty |
-| `sync_state` | per supplier: the change-log position TBO has read up to, and which mode | empty |
-| `meta` | schema version, catalogue load time | |
+Every table is created by `db/setup.sh`, and running it again changes nothing. The services read and write only these tables.
+
+### TBO's catalogue
+
+| Table | Holds | Written by | Read by | At start |
+|---|---|---|---|---|
+| `hotel` | TBO's hotels, the master record. `source` = catalogue, or merge for hotels first seen at a supplier. `own` keeps TBO's own values, so a merge only fills gaps. `active` is false for a merge-made hotel no supplier lists any more | catalogue load, workers | search, console, workers | 1,100 |
+| `room_type` | room types per hotel, in a standard style ("Deluxe Room, 1 King Bed, Sea View") | catalogue load, workers | search, console | 4,306 |
+| `photo` | photo file paths per hotel; `source` = catalogue or a supplier code | catalogue load, workers, photo enricher | search, console | 3,750 |
+| `amenity` | amenities per hotel; `source` as above | catalogue load, workers | search, console | 9,365 |
+| `city` | one row per TBO city: name, other spellings (`aliases`), centre. The city decides the Kafka partition, and so which worker owns its hotels | `schema_sync.sql`, ingestor (a city it has not seen) | ingestor, workers | 16 |
+| `meta` | small settings: `schema_version`, `catalogue_loaded_at`, `feed_read_ahead` (changes read ahead per feed, set in the console) | setup, console | ingestor, console | |
+
+### Suppliers and what they sent
+
+| Table | Holds | Written by | Read by |
+|---|---|---|---|
+| `supplier` | the suppliers, where their `/db`, `/batch`, `/stream` live, and their schema mapping; added from the console | console | ingestor, search |
+| `supplier_listing` | every hotel a supplier sent: raw data, version, city, deleted flag, and the TBO hotel it was matched to | workers | workers, search, console |
+| `supplier_room` | suppliers' rooms ("DLX KNG SV") and the TBO room type each maps to | workers | search |
+| `offer` | suppliers' prices: raw, plus converted (total INR, board, free cancellation, pay at hotel, availability) | workers | search |
+| `review_queue` | unsure matches for a person to decide, and the decision | workers, console | workers, trainer (Retrain learns from the decisions) |
+| `sync_state` | per supplier: the change-log position TBO has read up to, and which mode | ingestor | console |
+
+### The sync itself
+
+| Table | Holds | Written by | Read by |
+|---|---|---|---|
+| `partition_state` | one row per Kafka partition: epoch, offsets, owner. Saved in the same transaction as the hotels, so each message is applied once | workers | workers, console |
+| `sync_job`, `sync_job_part` | "Merge database" jobs and the partitions that have applied each one | ingestor, workers | ingestor, console |
+| `merge_snapshot` | what TBO knew about each hotel when Merge was pressed (the before / after page) | ingestor | search |
+| `feed_position` | how far the ingestor has read each supplier's batch and stream | ingestor | ingestor, console |
+| `listing_route` | which city each supplier hotel went to; prices and removals carry no city | ingestor | ingestor |
+| `held_event` | changes for a hotel not seen yet; sent once it arrives | ingestor | ingestor |
+| `dead_event` | messages a worker could not read, kept for inspection | workers | console |
+| `photo_todo`, `photo_hash` | hotels waiting for photo work, and each photo's fingerprint for finding duplicates | workers, photo enricher | photo enricher |
+
+### The hotel model
+
+| Table | Holds | Written by | Read by |
+|---|---|---|---|
+| `model_version` | every model version: its file (`builtin` for version 1, the one in the worker image), shipped or candidate, and a description with its thresholds and test scores. The description is also kept next to the model file in the `models` volume, so a database reset does not lose it | trainer | console, trainer |
+| `model_activation` | every switch of the active version, newest last. With no row, version 1 is active | trainer | workers (checked every 2 s, between batches) |
+
+### Other computers
+
+| Table | Holds | Written by | Read by |
+|---|---|---|---|
+| `computer` | computers on the local network that run workers through their node agent: address, name, pairing token, workers asked, what the agent said about itself, last seen | console | console |
+
+### Bookings and sightseeing
+
+| Table | Holds | Written by | Read by |
+|---|---|---|---|
+| `booking_event` | past bookings and every booking made here; the supplier's booking history in the ranking | catalogue load, search | search |
+| `booking` | bookings made on the traveller site; the browser's key makes a second click harmless | search | search, console |
+| `attraction` | TBO's list of places (Wikidata and OpenStreetMap names) | catalogue load | tours |
+| `tour`, `tour_supplier`, `tour_listing`, `tour_offer` | one row per different tour product, the tour suppliers, each supplier's tour as sent, and its price | tours | search, console |
 
 ## Settings
 
@@ -54,7 +99,9 @@ It only creates what is missing, and loads the catalogue only into an empty `hot
 |---|---|
 | `db/schema.sql` | every table of the catalogue |
 | `db/schema_sync.sql` | the tables the merge, search, booking and sightseeing add |
+| `db/models.sql` | model versions and activations |
+| `db/computers.sql` | other computers that run workers |
 | `db/load_catalogue.sql` | loads `catalogue/*.csv` if the hotel table is empty |
-| `db/setup.sh` | runs both; used by the container on first start and by `db/load.sh` |
+| `db/setup.sh` | runs all of them; used by the container on first start and by `db/load.sh` |
 | `db/init/10-tbo.sh` | the first-start hook |
 | `catalogue/` | TBO's catalogue (see its README) |

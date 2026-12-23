@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1030" viewBox="0 0 2000 1030"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="64" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">Workers on another computer</text>
+<text x="40" y="100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Same network. Kafka stays on the main computer; the other computer only runs workers and only connects out.</text>
+<rect x="40" y="160" width="860" height="680" rx="20" fill="none" stroke="#101312" stroke-width="1.4" stroke-dasharray="7 7"/>
+<rect x="58" y="147" width="139.5" height="26" fill="#FFFFFF"/>
+<text x="66" y="166" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="600" fill="#101312" text-anchor="start" xml:space="preserve">Main computer</text>
+<rect x="1100" y="160" width="860" height="680" rx="20" fill="none" stroke="#101312" stroke-width="1.4" stroke-dasharray="7 7"/>
+<rect x="1118" y="147" width="234.5" height="26" fill="#FFFFFF"/>
+<text x="1126" y="166" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="600" fill="#101312" text-anchor="start" xml:space="preserve">Other computer · Docker</text>
+<rect x="80" y="210" width="340" height="110" rx="14" fill="#101312" stroke="#101312" stroke-width="1.8"/>
+<text x="100" y="248" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#BAF91A" text-anchor="start" xml:space="preserve">PostgreSQL</text>
+<text x="100" y="278" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">:5434 on the network</text>
+<text x="100" y="304" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">computer table</text>
+<rect x="80" y="450" width="340" height="110" rx="14" fill="#876DFF" stroke="#876DFF" stroke-width="1.8"/>
+<text x="100" y="488" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#FFFFFF" text-anchor="start" xml:space="preserve">Kafka</text>
+<text x="100" y="518" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#FFFFFF" text-anchor="start" xml:space="preserve">:9092 inside Docker</text>
+<text x="100" y="544" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#FFFFFF" text-anchor="start" xml:space="preserve">:29092 on the network</text>
+<rect x="480" y="210" width="380" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="500" y="248" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Console</text>
+<text x="500" y="278" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">:8880 agent port</text>
+<text x="500" y="304" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">waiting · code · workers</text>
+<rect x="480" y="450" width="380" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="500" y="488" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Trainer</text>
+<text x="500" y="518" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">install scripts · images</text>
+<text x="500" y="544" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">active model file</text>
+<rect x="1140" y="210" width="360" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="1160" y="248" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Node agent</text>
+<text x="1160" y="278" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">calls every 3 s · Docker</text>
+<text x="1160" y="304" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">code shown to owner</text>
+<rect x="1560" y="210" width="360" height="110" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="1580" y="248" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Owner page</text>
+<text x="1580" y="278" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">localhost:8871</text>
+<text x="1580" y="304" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">cores · threads · memory</text>
+<rect x="1140" y="500" width="360" height="110" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
+<text x="1160" y="538" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Workers</text>
+<rect x="1453.0" y="516" width="33.0" height="28" rx="14" fill="#101312"/>
+<text x="1469.5" y="536" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="600" fill="#E2FF99" text-anchor="middle" xml:space="preserve">×N</text>
+<text x="1160" y="568" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">Rust · same image</text>
+<text x="1160" y="594" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">group sync-workers</text>
+<rect x="1560" y="500" width="360" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="1580" y="538" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Its owner</text>
+<text x="1580" y="568" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[Person]</text>
+<circle cx="1886" cy="526" r="9" fill="none" stroke="#101312" stroke-width="1.8"/><path d="M1870,556 Q1886,532 1902,556" fill="none" stroke="#101312" stroke-width="1.8"/>
+<path d="M1138,250 L862,250" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="947.0" y="237" width="106.0" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1000" y="255" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">poll :8880</text>
+<path d="M1160,322 L1160,470 L862,470" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="938.6" y="457" width="142.79999999999998" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1010" y="475" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">install, image</text>
+<path d="M1138,540 L862,540" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="970.0" y="527" width="60.0" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1000" y="545" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">model</text>
+<path d="M1320,322 L1320,498" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1267.0" y="397" width="106.0" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1320" y="415" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">docker run</text>
+<path d="M1558,265 L1502,265" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1740,500 L1740,324" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1705.4" y="397" width="69.19999999999999" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1740" y="415" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">limits</text>
+<path d="M1250,612 L1250,700 L250,700 L250,562" fill="none" stroke="#876DFF" stroke-width="2" marker-end="url(#av)"/>
+<rect x="628.6" y="687" width="142.79999999999998" height="26" rx="6" fill="#FFFFFF"/>
+<text x="700" y="705" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">consume :29092</text>
+<path d="M1380,612 L1380,780 L60,780 L60,265 L78,265" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="651.6" y="767" width="96.8" height="26" rx="6" fill="#FFFFFF"/>
+<text x="700" y="785" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL :5434</text>
+<text x="40" y="885" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">1 install the agent from the trainer · 2 it calls in and waits · 3 type its 6-digit code: it gets a token · 4 it downloads the image · 5 it runs the workers asked</text>
+<text x="40" y="920" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Every arrow starts on the other computer: no open port there. The owner&#x27;s limits win (asked 3, allowed 2 → 2 run). Pause gives the cities back.</text>
+<rect x="40" y="955" width="22" height="22" rx="6" fill="#F3F4F1" stroke="#101312"/>
+<text x="72" y="972" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">owner</text>
+<rect x="153.0" y="955" width="22" height="22" rx="6" fill="#BAF91A" stroke="#101312"/>
+<text x="185.0" y="972" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">workers</text>
+<rect x="283.2" y="955" width="22" height="22" rx="6" fill="#FFFFFF" stroke="#101312"/>
+<text x="315.2" y="972" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">service</text>
+<rect x="413.4" y="955" width="22" height="22" rx="6" fill="#876DFF" stroke="#876DFF"/>
+<text x="445.4" y="972" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Kafka</text>
+<rect x="526.4" y="955" width="22" height="22" rx="6" fill="#101312" stroke="#101312"/>
+<text x="558.4" y="972" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">data store</text>
+<path d="M682.4,966 L722.4,966" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<text x="734.4" y="972" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">call / data</text>
+<text x="1960" y="1008" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="400" fill="#5C615E" text-anchor="end" xml:space="preserve">C4 · remote workers</text></svg>

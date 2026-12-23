@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="860" viewBox="0 0 1800 860"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="64" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">Learning from the review queue</text>
+<text x="40" y="100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">A retrain makes a candidate. Only a person makes it active.</text>
+<rect x="40" y="180" width="380" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="60" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Unsure match</text>
+<text x="60" y="248" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">matcher not sure</text>
+<text x="60" y="274" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">review_queue</text>
+<rect x="480" y="180" width="380" height="110" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="500" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Person decides</text>
+<text x="500" y="248" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">same / different</text>
+<text x="500" y="274" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">console · POST /reviews</text>
+<path d="M420,235 L478,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="920" y="180" width="380" height="110" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
+<text x="940" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Retrain</text>
+<text x="940" y="248" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">≥ 50 decisions</text>
+<text x="940" y="274" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">trainer · worker features</text>
+<path d="M860,235 L918,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1360" y="180" width="380" height="110" rx="14" fill="#101312" stroke="#101312" stroke-width="1.8"/>
+<text x="1380" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#BAF91A" text-anchor="start" xml:space="preserve">Candidate</text>
+<text x="1380" y="248" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">models/hotel_model_vN.json</text>
+<text x="1380" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">not active</text>
+<path d="M1300,235 L1358,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1360" y="440" width="380" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="1380" y="478" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Compare</text>
+<text x="1380" y="508" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">simulated · held-out</text>
+<text x="1380" y="534" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">real hotels · links changed</text>
+<rect x="920" y="440" width="380" height="110" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="940" y="478" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Activate</text>
+<text x="940" y="508" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">a person, in Settings</text>
+<text x="940" y="534" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">model_activation</text>
+<rect x="480" y="440" width="380" height="110" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
+<text x="500" y="478" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Workers switch</text>
+<text x="500" y="508" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">between two batches</text>
+<text x="500" y="534" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">old links: next full merge</text>
+<path d="M1550,290 L1550,438" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1360,495 L1302,495" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<path d="M920,495 L862,495" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480,495 L230,495 L230,292" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="287.4" y="482" width="115.19999999999999" height="26" rx="6" fill="#FFFFFF"/>
+<text x="345" y="500" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">new changes</text>
+<rect x="920" y="640" width="380" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="940" y="678" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Roll back</text>
+<text x="940" y="708" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">undo the last activation</text>
+<path d="M920,682 L670,682 L670,552" fill="none" stroke="#101312" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#a)"/>
+<rect x="40" y="790" width="22" height="22" rx="6" fill="#F3F4F1" stroke="#101312"/>
+<text x="72" y="807" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">person</text>
+<rect x="161.6" y="790" width="22" height="22" rx="6" fill="#BAF91A" stroke="#101312"/>
+<text x="193.6" y="807" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">core</text>
+<rect x="266.0" y="790" width="22" height="22" rx="6" fill="#FFFFFF" stroke="#101312"/>
+<text x="298.0" y="807" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">step</text>
+<rect x="370.4" y="790" width="22" height="22" rx="6" fill="#101312" stroke="#101312"/>
+<text x="402.4" y="807" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">file</text>
+<path d="M474.79999999999995,801 L514.8,801" stroke="#101312" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#a)"/>
+<text x="526.8" y="807" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">roll back</text>
+<text x="1760" y="838" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="400" fill="#5C615E" text-anchor="end" xml:space="preserve">C4 · model versions</text></svg>

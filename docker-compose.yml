@@ -3,6 +3,7 @@
 #   docker compose up -d --scale worker=8            more workers (at most one per partition is useful)
 #   docker compose down                              stop (data kept);  add -v to reset everything to its starting data
 # Settings: none needed. To change ports or the password, copy .env.example to .env
+# Workers on other computers: sh node-agent/remote.sh on   (adds docker-compose.remote.yml; see node-agent/README.md)
 name: supplier-sync
 
 x-supplier: &supplier
@@ -52,10 +53,13 @@ services:
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      # PLAINTEXT: the containers here. EXTERNAL: workers on other computers, at MAIN_HOST (this computer's address on the local
+      # network); without MAIN_HOST it is only open to this computer. See node-agent/README.md
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://${MAIN_HOST:-localhost}:29092
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
@@ -64,6 +68,7 @@ services:
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
       KAFKA_LOG_DIRS: /var/lib/kafka/data
       KAFKA_HEAP_OPTS: -Xms512m -Xmx512m
+    ports: ["127.0.0.1:29092:29092"]
     volumes: [kafka:/var/lib/kafka/data]
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
@@ -97,6 +102,8 @@ services:
       <<: *env
       DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
       THREADS: "4"
+      MODELS_DIR: /models                  # model versions made by the trainer; version 1 is baked into the image
+    volumes: ["models:/models:ro"]
     deploy: { replicas: "${WORKERS:-4}" }
     depends_on: { ingestor: { condition: service_healthy } }
 
@@ -127,7 +134,11 @@ services:
       TBO_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
       INGESTOR: http://ingestor:8820
       TOURS: http://tours:8850
+      TRAINER: http://trainer:8860
       SEARCH_PORT: "${SEARCH_PORT:-8840}"
+      MAIN_HOST: "${MAIN_HOST:-}"                 # set: workers on other computers can join (Settings > Computers)
+      TBO_DB_PORT: "${TBO_DB_PORT:-5434}"
+      TRAINER_PORT: "${TRAINER_PORT:-8860}"
       PHOTOS_DIR: /catalogue/images
     ports: ["127.0.0.1:${CONSOLE_PORT:-8830}:8800"]
     volumes: ["./databases/tbo/catalogue:/catalogue:ro", "console:/var/lib/dashboard"]
@@ -152,6 +163,20 @@ services:
     ports: ["127.0.0.1:${TOURS_PORT:-8850}:8850"]
     depends_on: { tbo-db: { condition: service_healthy } }
 
+  # hotel model versions: retrain from the review queue, test on real hotels, activate, roll back
+  trainer:
+    build: { context: ., dockerfile: trainer/Dockerfile }
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
+      MODELS_DIR: /models
+      MAIN_HOST: "${MAIN_HOST:-}"                 # for the install commands of other computers' node agents
+      TRAINER_PORT: "${TRAINER_PORT:-8860}"
+      SHARE_DIR: /share
+    ports: ["127.0.0.1:${TRAINER_PORT:-8860}:8860"]
+    volumes: ["models:/models", "./node-agent/share:/share:ro"]   # images for other computers: sh node-agent/remote.sh export
+    depends_on: { tbo-db: { condition: service_healthy } }
+
   # adds suppliers' photos to TBO's hotels, without the copies of the same picture
   enricher:
     image: hackvoyage/sync-worker
@@ -171,3 +196,4 @@ volumes:
   kafka:
   stage:
   console:
+  models:

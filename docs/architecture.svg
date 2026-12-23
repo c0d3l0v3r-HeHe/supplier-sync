@@ -34,7 +34,8 @@
 <text x="356" y="382" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">    the hotel it belongs to</text>
 <text x="356" y="402" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">4  hotel not seen yet:</text>
 <text x="356" y="422" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">    the event waits</text>
-<text x="356" y="442" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">5  saves each feed&#x27;s position</text>
+<text x="356" y="442" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">5  saves each feed&#x27;s position,</text>
+<text x="356" y="462" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">    in order, once Kafka has it</text>
 <rect x="660" y="150" width="330" height="480" rx="20" fill="none" stroke="#101312" stroke-width="1.2" stroke-dasharray="6 6"/>
 <rect x="678" y="139" width="213.2" height="22" fill="#FFFFFF"/>
 <text x="682" y="155" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#5C615E" text-anchor="start" xml:space="preserve">Kafka · 7 days · key = city</text>
@@ -76,7 +77,7 @@
 <text x="1111" y="562" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">New Delhi, Phuket, Singapore, Udaipur</text>
 <path d="M990,390 L1042,390 L1042,554 L1093,554" fill="none" stroke="#876DFF" stroke-width="1.8" marker-end="url(#av)"/>
 <path d="M1405,554 L1470,554 L1470,345 L1528,345" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
-<text x="1250" y="652" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5C615E" text-anchor="middle" xml:space="preserve">a city has exactly one worker at any moment; more workers = fewer cities each</text>
+<text x="1250" y="652" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5C615E" text-anchor="middle" xml:space="preserve">one worker per city at a time; more workers, here or on other computers = fewer cities each</text>
 <rect x="1530" y="190" width="390" height="300" rx="14" fill="#101312" stroke="#101312" stroke-width="1.6"/>
 <text x="1546" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#BAF91A" text-anchor="start" xml:space="preserve">PostgreSQL · TBO</text>
 <text x="1546" y="242" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">hotel · room_type · amenity · photo</text>
@@ -106,19 +107,20 @@
 <text x="346" y="788" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">2  Block</text>
 <text x="346" y="812" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">same city, and within</text>
 <text x="346" y="832" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">2 km, or same phone,</text>
-<text x="346" y="852" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">name, house number</text>
-<text x="346" y="872" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">or a rare word</text>
+<text x="346" y="852" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">name, house number or</text>
+<text x="346" y="872" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">a word (≤ 50 hotels)</text>
 <path d="M303,835 L328,835" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
 <rect x="595" y="760" width="238" height="150" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.6"/>
 <text x="611" y="788" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">3  Match</text>
 <text x="611" y="812" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">12 similarity scores</text>
 <text x="611" y="832" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">random forest,</text>
 <text x="611" y="852" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">300 trees → 0 to 1</text>
+<text x="611" y="872" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">active model version</text>
 <path d="M568,835 L593,835" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
 <rect x="860" y="760" width="238" height="150" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
 <text x="876" y="788" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">4  Decide</text>
-<text x="876" y="812" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">≥ 0.55  link, best first</text>
-<text x="876" y="832" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">0.24–0.55, or two within</text>
+<text x="876" y="812" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">≥ t_high: link, best first</text>
+<text x="876" y="832" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">t_low–t_high, or two in</text>
 <text x="876" y="852" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">0.05: a person decides</text>
 <text x="876" y="872" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">nothing near: new hotel</text>
 <path d="M833,835 L858,835" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>

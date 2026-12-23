@@ -29,9 +29,20 @@ the password is never sent back to the browser.
   POST   /api/suppliers/<code>/merge    merge the supplier's whole database; POST /api/jobs/<id>/cancel and /confirm
   GET    /api/reviews              unsure matches; POST: {listing_id, tbo_hotel_id, decision: same | different}
   GET    /api/tours                sightseeing suppliers; POST /api/tours/<code>/merge
+  GET    /api/sync-settings        how the ingestor reads feeds: {"read_ahead": 1-8}; PUT the same to change it (kept in TBO's meta table)
+  GET    /api/models               hotel model versions (from the trainer); POST /api/models/train, /rollback,
+                                 /api/models/<v>/activate, /api/models/<v>/test-real
+  GET    /api/computers            other computers running workers (node agents), their workers and partitions, this computer's
+                                 workers, install commands; POST /api/computers/scan {subnet}: find node agents on the network
+  POST   /api/computers            add one by address {address}; POST /api/computers/<id>/pair {code}, /image, /remove;
+                                 PUT /api/computers/<id>/workers {count}
+Agent port (AGENT_PORT, 8880; published at MAIN_HOST only by docker-compose.remote.yml, never the pages above):
+  POST   /agent/poll               node agents call in every few seconds: who they are, how their workers are -> what is wanted
   GET    /img/<file>               photo files, when Settings names a local photo folder
 """
 import argparse
+import secrets
+import hashlib
 import asyncio
 import datetime
 import decimal
@@ -50,6 +61,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
 DATA = os.environ.get("DATA_DIR") or os.path.join(HERE, "data")
 INGESTOR, TOURS = os.environ.get("INGESTOR", "http://localhost:8820"), os.environ.get("TOURS", "http://localhost:8850")
+TRAINER = os.environ.get("TRAINER", "http://localhost:8860")    # hotel model versions
 CONN_FILE = os.path.join(DATA, "connection.json")
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 CODE = re.compile(r"^[A-Za-z0-9_-]{1,16}$")
@@ -913,7 +925,7 @@ async def save_mapping(req):
     return web.json_response(dict(ok=True, **doc))
 
 
-# ------------------------------------------------------------------ the running system: ingestor and tour service
+# ------------------------------------------------------------------ the running system: ingestor, tour service and trainer
 async def ask(base, path, method="GET", body=None):
     """Pass a request on. -> (status, answer)"""
     try:
@@ -959,6 +971,392 @@ async def config(req):
         except psycopg.Error:
             pass
     return web.json_response(dict(search_port=os.environ.get("SEARCH_PORT", "8840"), photo_hosts=hosts))
+
+
+READ_AHEAD_KEY = "feed_read_ahead"
+
+
+async def get_sync_settings(req):
+    """Changes read ahead per feed: how many groups of a feed's changes the ingestor may send before the earlier ones are saved."""
+    c = need_conn(req)
+
+    def q():
+        with connect(c) as conn:
+            r = conn.execute("SELECT v FROM meta WHERE k = %s", (READ_AHEAD_KEY,)).fetchone()
+        return int(r[0]) if r and str(r[0]).isdigit() else None
+    v, default = await run(q), None
+    if v is None:                                         # not set: the ingestor's own default
+        status, d = await ask(INGESTOR, "/status")
+        default = d.get("read_ahead") if status == 200 else None
+    return web.json_response(dict(read_ahead=v or default or 4, saved=v is not None, min=1, max=8))
+
+
+async def put_sync_settings(req):
+    c = need_conn(req)
+    try:
+        v = int((await req.json()).get("read_ahead"))
+    except (ValueError, TypeError, AttributeError):
+        v = None
+    if v is None or not 1 <= v <= 8:
+        return web.json_response({"error": "Changes read ahead per feed: a whole number from 1 to 8"}, status=400)
+
+    def q():
+        with connect(c) as conn:
+            conn.execute("INSERT INTO meta (k, v) VALUES (%s, %s) ON CONFLICT (k) DO UPDATE SET v = EXCLUDED.v", (READ_AHEAD_KEY, str(v)))
+    await run(q)
+    return web.json_response(dict(read_ahead=v, saved=True, min=1, max=8))
+
+
+# ------------------------------------------------------------------ other computers running workers (node agents, node-agent/)
+MAIN_HOST = os.environ.get("MAIN_HOST", "")                 # this computer on the local network; empty: only this computer
+AGENT_PORT = 8870                                           # the older inbound way: this console connects to the agent
+CALL_PORT = int(os.environ.get("AGENT_PORT", 8880))         # the default way: agents call this console here
+COMPUTERS_SQL = """CREATE TABLE IF NOT EXISTS computer (
+    id serial PRIMARY KEY, address text NOT NULL UNIQUE, agent_id text, name text, token text, workers int NOT NULL DEFAULT 0,
+    info jsonb NOT NULL DEFAULT '{}', added_at timestamptz NOT NULL DEFAULT now(), last_seen timestamptz);
+ALTER TABLE computer ADD COLUMN IF NOT EXISTS mode text NOT NULL DEFAULT 'inbound';
+ALTER TABLE computer ADD COLUMN IF NOT EXISTS key_hash text;
+ALTER TABLE computer ADD COLUMN IF NOT EXISTS code_hash text;
+ALTER TABLE computer ADD COLUMN IF NOT EXISTS tries int NOT NULL DEFAULT 0;
+ALTER TABLE computer ADD COLUMN IF NOT EXISTS new_code boolean NOT NULL DEFAULT false;
+ALTER TABLE computer ADD COLUMN IF NOT EXISTS delivered boolean NOT NULL DEFAULT false;
+ALTER TABLE computer ADD COLUMN IF NOT EXISTS image_nonce int NOT NULL DEFAULT 0;
+ALTER TABLE computer ADD COLUMN IF NOT EXISTS status jsonb"""     # = databases/tbo/db/computers.sql
+SEEN_FOR = 15                                               # an agent that called within this many seconds counts as reachable
+OFF = ("Workers on other computers are off. On this computer run  sh node-agent/remote.sh on  : it opens Kafka, TBO's database and the "
+       "trainer to the local network, then this card can find and add computers.")
+
+
+async def jbody(req):
+    try:
+        b = await req.json()
+        return b if isinstance(b, dict) else {}
+    except Exception:
+        return {}
+
+
+COMP_FILE = os.path.join(DATA, "computers.json")
+COMP_COLS = ("address", "agent_id", "name", "token", "workers", "info", "mode", "key_hash", "delivered")
+
+
+def computers_db(fn):
+    """Run fn(conn) on TBO's database, with the computer table in place. The table is also kept in the console's own volume
+    (computers.json): emptying TBO's database (tests do) must not make the console forget computers whose workers still run."""
+    c = load_conn()
+    if not c:
+        raise web.HTTPConflict(text=json.dumps({"error": "No database connected"}), content_type="application/json")
+
+    def q():
+        with connect(c) as conn:
+            conn.execute(COMPUTERS_SQL)
+            if not conn.execute("SELECT 1 FROM computer LIMIT 1").fetchone() and os.path.exists(COMP_FILE):
+                with open(COMP_FILE) as f:
+                    for r in json.load(f):
+                        r = {"mode": "inbound", "delivered": False, **r}
+                        conn.execute(f"INSERT INTO computer ({', '.join(COMP_COLS)}) VALUES ({', '.join(['%s'] * len(COMP_COLS))}) "
+                                     "ON CONFLICT (address) DO NOTHING", [r.get(k) if k != "info" else Jsonb(r.get(k) or {}) for k in COMP_COLS])
+            out = fn(conn)
+            rows = [dict(zip(COMP_COLS, r)) for r in conn.execute(f"SELECT {', '.join(COMP_COLS)} FROM computer ORDER BY id").fetchall()]
+        os.makedirs(DATA, exist_ok=True)
+        tmp = COMP_FILE + ".tmp"
+        with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+            json.dump(rows, f, default=str)
+        os.replace(tmp, COMP_FILE)
+        return out
+    return run(q)
+
+
+def remote_config():
+    """Where workers on another computer connect: this computer's Kafka, database and trainer, at MAIN_HOST."""
+    u = urlsplit(os.environ.get("TBO_URL", ""))
+    netloc = f"{u.username}:{u.password}@{MAIN_HOST}:{os.environ.get('TBO_DB_PORT', '5434')}"
+    trainer = f"http://{MAIN_HOST}:{os.environ.get('TRAINER_PORT', '8860')}"
+    return dict(kafka=f"{MAIN_HOST}:29092", database_url=urlunsplit((u.scheme, netloc, u.path, "options=-csearch_path%3Dtbo", "")),
+                models_url=trainer, image_url=f"{trainer}/share/sync-worker.tar.gz", partitions=int(os.environ.get("PARTITIONS", 16)))
+
+
+async def agent(address, path, method="GET", body=None, token=None, timeout=4):
+    """Ask a node agent. -> (status, answer)"""
+    try:
+        async with ClientSession(timeout=ClientTimeout(total=timeout)) as s:
+            async with s.request(method, f"http://{address}{path}", json=body,
+                                 headers={"Authorization": f"Bearer {token}"} if token else None) as r:
+                return r.status, await r.json(content_type=None)
+    except Exception as e:
+        return 0, {"error": f"{address} does not answer ({why(e)})"}
+
+
+def agent_address(a):
+    a = (a or "").strip().removeprefix("http://").rstrip("/")
+    if not re.fullmatch(r"[A-Za-z0-9.-]+(:\d{1,5})?", a):
+        raise web.HTTPBadRequest(text=json.dumps({"error": "an address like 192.168.1.20 or 192.168.1.20:8870"}), content_type="application/json")
+    return a if ":" in a else f"{a}:{AGENT_PORT}"
+
+
+async def list_computers(req):
+    cols = ("id", "address", "agent_id", "name", "token", "workers", "info", "added_at", "last_seen", "mode", "delivered", "status", "age")
+
+    def get(c):          # agents that called in but were never added are forgotten after 10 minutes
+        c.execute("DELETE FROM computer WHERE mode = 'outbound' AND token IS NULL AND last_seen < now() - interval '10 minutes'")
+        return [dict(zip(cols, r)) for r in c.execute(
+            "SELECT id, address, agent_id, name, token, workers, info, added_at, last_seen, mode, delivered, status, "
+            "extract(epoch FROM now() - last_seen) FROM computer ORDER BY id").fetchall()]
+    rows = await computers_db(get)
+
+    async def live(r):
+        if r["mode"] == "outbound":                       # it calls this console: what it said last time
+            r["reachable"] = r["age"] is not None and r["age"] < SEEN_FOR
+            r["error"] = None if r["reachable"] else ("has not called for " + (f"{int(r['age'])} s" if r["age"] is not None else "a while")
+                                                      + ": is its agent running and the remote switch on here?")
+            r["pairing"] = bool(r["token"]) and not r["delivered"]
+            r["paired"] = bool(r.pop("token")) and r["delivered"]
+            st = dict(r.pop("status") or {})
+            r["status"] = dict(st, name=st.get("name") or r["name"]) if r["paired"] else None
+            r["waiting"] = not r["paired"] and not r["pairing"]
+            return r
+        r.pop("status", None)
+        r["waiting"] = False
+        if r["token"]:
+            st, d = await agent(r["address"], "/status", token=r["token"])
+        else:
+            st, d = await agent(r["address"], "/hello")
+        r["reachable"], r["status"] = st == 200, d if st == 200 else None
+        r["error"] = None if st == 200 else d.get("error")
+        if st == 401:
+            r["error"] = "the agent no longer knows this console (unpaired on that computer): add it again"
+        r["paired"] = bool(r.pop("token")) and st != 401
+        return r
+    rows = await asyncio.gather(*(live(r) for r in rows))
+    seen = [r["id"] for r in rows if r["reachable"] and r["mode"] != "outbound"]
+    if seen:
+        await computers_db(lambda c: c.execute("UPDATE computer SET last_seen = now() WHERE id = ANY(%s)", (seen,)))
+    remote_hosts = {w.get("hostname") for r in rows if r["status"] for w in r["status"].get("workers", [])}
+    st, d = await ask(INGESTOR, "/status")
+    owners = d.get("workers", []) if st == 200 else []
+    local = [w for w in owners if w["worker"] not in remote_hosts]
+    remote_running = sum((r["status"] or {}).get("running", 0) for r in rows if r["paired"])
+    parts = int(os.environ.get("PARTITIONS", 16))
+    base = f"http://{MAIN_HOST}:{os.environ.get('TRAINER_PORT', '8860')}" if MAIN_HOST else None
+    return web.json_response(jsonable_deep(dict(
+        on=bool(MAIN_HOST), main_host=MAIN_HOST, off_note=OFF, partitions=parts,
+        subnet=".".join(MAIN_HOST.split(".")[:3]) + ".0/24" if MAIN_HOST.count(".") == 3 else "",
+        install=dict(windows=f"irm {base}/install.ps1 | iex", unix=f"curl -fsS {base}/install.sh | sh") if base else None,
+        call_url=f"http://{MAIN_HOST}:{CALL_PORT}" if MAIN_HOST else None,
+        local=dict(workers=len(local), partitions=sum(len(w["partitions"]) for w in local), names=[w["worker"] for w in local]),
+        remote_running=remote_running, total_workers=len(local) + remote_running, computers=rows)))
+
+
+def jsonable_deep(v):
+    if isinstance(v, dict):
+        return {k: jsonable_deep(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [jsonable_deep(x) for x in v]
+    return jsonable(v)
+
+
+async def scan_computers(req):
+    """Ask every address of a /24 network for a node agent: about 2 s. Docker Desktop on Windows cannot broadcast from a
+    container, so this computer asks instead of listening."""
+    if not MAIN_HOST:
+        return jerr(409, OFF)
+    sub = ((await jbody(req)).get("subnet") or ".".join(MAIN_HOST.split(".")[:3]) + ".0/24").strip()
+    m = re.fullmatch(r"(\d{1,3}\.\d{1,3}\.\d{1,3})\.0/24", sub)
+    if not m or any(int(x) > 255 for x in m.group(1).split(".")):
+        return jerr(400, "a network like 192.168.1.0/24")
+    known = await computers_db(lambda c: {r[0]: r[1] for r in c.execute("SELECT address, token IS NOT NULL FROM computer").fetchall()})
+    sem = asyncio.Semaphore(128)
+
+    async def one(i):
+        a = f"{m.group(1)}.{i}:{AGENT_PORT}"
+        async with sem:
+            st, d = await agent(a, "/hello", timeout=1.5)
+        if st == 200 and d.get("agent") == "supplier-sync-node-agent":
+            return dict(d, address=a, added=a in known, paired_here=known.get(a, False))
+    t = time.time()
+    found = [x for x in await asyncio.gather(*(one(i) for i in range(1, 255))) if x]
+    return web.json_response(dict(subnet=sub, seconds=round(time.time() - t, 1), found=found))
+
+
+async def add_computer(req):
+    a = agent_address((await jbody(req)).get("address"))
+    st, d = await agent(a, "/hello")
+    if st != 200 or d.get("agent") != "supplier-sync-node-agent":
+        return jerr(502, d.get("error") or f"{a} is not a SupplierSync node agent")
+    cid = await computers_db(lambda c: c.execute(
+        "INSERT INTO computer (address, agent_id, name, info, last_seen) VALUES (%s, %s, %s, %s, now()) ON CONFLICT (address) DO UPDATE "
+        "SET agent_id = EXCLUDED.agent_id, name = EXCLUDED.name, info = EXCLUDED.info, last_seen = now() RETURNING id",
+        (a, d.get("id"), d.get("name"), Jsonb(d))).fetchone()[0])
+    return web.json_response(dict(d, id=cid, address=a, agent_id=d.get("id")))
+
+
+async def computer_row(req):
+    cid = int(req.match_info["id"])
+    r = await computers_db(lambda c: c.execute("SELECT address, token, workers, name FROM computer WHERE id = %s", (cid,)).fetchone())
+    if not r:
+        raise web.HTTPNotFound(text=json.dumps({"error": "no such computer"}), content_type="application/json")
+    return cid, r
+
+
+async def pair_computer(req):
+    if not MAIN_HOST:
+        return jerr(409, OFF)
+    cid, (address, _, _, _) = await computer_row(req)
+    code = str((await jbody(req)).get("code", "")).replace(" ", "")
+    if address.startswith("agent:"):                       # it called in: check the code against what it sent, give it a token
+        def q(c):
+            r = c.execute("SELECT agent_id, name, code_hash, tries, token, new_code FROM computer WHERE id = %s FOR UPDATE", (cid,)).fetchone()
+            agent_id, name, code_hash, tries, token, new_code = r
+            if token:
+                return 409, f"{name} is already paired"
+            if new_code:
+                return 429, f"too many wrong codes: {name} shows a new code within a few seconds; type that one"
+            if not code_hash:
+                return 409, f"{name} shows no code now: open its page (http://localhost:8871 there)"
+            if not secrets.compare_digest(hashlib.sha256(f"{agent_id}:{code}".encode()).hexdigest(), code_hash):
+                tries += 1
+                if tries >= 5:
+                    c.execute("UPDATE computer SET tries = 0, new_code = true WHERE id = %s", (cid,))
+                    return 429, "too many wrong codes: that computer shows a new code in a few seconds"
+                c.execute("UPDATE computer SET tries = %s WHERE id = %s", (tries, cid))
+                return 403, "wrong code: type the 6 digits shown on that computer (http://localhost:8871 there)"
+            c.execute("UPDATE computer SET token = %s, delivered = false, tries = 0, code_hash = NULL WHERE id = %s",
+                      (secrets.token_urlsafe(24), cid))
+            return 200, name
+        st, out = await computers_db(q)
+        if st != 200:
+            return jerr(st, out)
+        return web.json_response(dict(paired=True, name=out, image=None, note="it picks this up at its next call, within a few seconds, "
+                                                                              "then downloads the worker image (about a minute)"))
+    st, d = await agent(address, "/pair", "POST", dict(code=code, main_host=MAIN_HOST, console=f"SupplierSync console on {MAIN_HOST}",
+                                                     main_url=f"http://{MAIN_HOST}:{os.environ.get('TRAINER_PORT', '8860')}"))
+    if st != 200:
+        return jerr(st or 502, d.get("error", "pairing failed"))
+    tok = d.pop("token")
+    await computers_db(lambda c: c.execute("UPDATE computer SET token = %s, name = %s, info = %s, last_seen = now() WHERE id = %s",
+                                           (tok, d.get("name"), Jsonb(d), cid)))
+    st, cfg = await agent(address, "/config", "POST", remote_config(), token=tok)
+    if st != 200:
+        return jerr(st or 502, "paired, but the agent refused the connection details: " + cfg.get("error", ""))
+    img = None
+    if not (cfg.get("image") or {}).get("present"):                         # a new computer: send it the worker image straight away
+        _, img = await agent(address, "/image", "POST", {}, token=tok)
+    return web.json_response(dict(paired=True, name=d.get("name"), image=img))
+
+
+async def computer_image(req):
+    cid, (address, tok, _, _) = await computer_row(req)
+    if address.startswith("agent:"):
+        await computers_db(lambda c: c.execute("UPDATE computer SET image_nonce = image_nonce + 1 WHERE id = %s", (cid,)))
+        return web.json_response(dict(image=dict(state="asked", note="it downloads the worker image again at its next call")))
+    st, d = await agent(address, "/image", "POST", {"url": remote_config()["image_url"]} if MAIN_HOST else {}, token=tok)
+    return web.json_response(d, status=st or 502)
+
+
+async def computer_workers(req):
+    cid, (address, tok, _, _) = await computer_row(req)
+    try:
+        n = int((await jbody(req)).get("count"))
+    except (TypeError, ValueError):
+        n = -1
+    if not 0 <= n <= 16:
+        return jerr(400, "workers on one computer: 0 to 16")
+    await computers_db(lambda c: c.execute("UPDATE computer SET workers = %s WHERE id = %s", (n, cid)))
+    if address.startswith("agent:"):                       # it reads this at its next call
+        st = await computers_db(lambda c: c.execute("SELECT status FROM computer WHERE id = %s", (cid,)).fetchone()[0]) or {}
+        mx = int((st.get("limits") or {}).get("max_workers", n))
+        return web.json_response(dict(wanted=n, allowed=min(n, mx), limited_by_owner=n > mx, note="applied at its next call, within a few seconds"))
+    if MAIN_HOST:                                                          # the address may have changed since pairing
+        await agent(address, "/config", "POST", remote_config(), token=tok)
+    st, d = await agent(address, "/workers", "PUT", {"count": n}, token=tok, timeout=60)
+    return web.json_response(d, status=st or 502)
+
+
+async def remove_computer(req):
+    cid, (address, tok, _, name) = await computer_row(req)
+    if address.startswith("agent:"):                       # at its next call it hears it was removed and stops its workers
+        await computers_db(lambda c: c.execute("DELETE FROM computer WHERE id = %s", (cid,)))
+        return web.json_response(dict(removed=True, workers_stopped="at its next call, within a few seconds"))
+    st, d = (await agent(address, "/unpair", "POST", {}, token=tok, timeout=60)) if tok else (200, {})
+    if st not in (200, 401) and not req.query.get("force"):
+        return jerr(st or 502, f"{name or address} did not stop its workers ({d.get('error', '')}); remove anyway with force, then stop them there")
+    await computers_db(lambda c: c.execute("DELETE FROM computer WHERE id = %s", (cid,)))
+    return web.json_response(dict(removed=True, workers_stopped=st == 200))
+
+
+_image_id = {"at": 0.0, "id": None}
+
+
+async def worker_image_id():
+    """The exported worker image's id (node-agent/share/sync-worker.id, served by the trainer): agents re-download when it changes."""
+    if time.time() - _image_id["at"] > 30:
+        st, _ = 0, None
+        try:
+            async with ClientSession(timeout=ClientTimeout(total=3)) as s:
+                async with s.get(f"{TRAINER}/share/sync-worker.id") as r:
+                    if r.status == 200:
+                        _image_id["id"] = (await r.text()).strip() or None
+        except Exception:
+            pass
+        _image_id["at"] = time.time()
+    return _image_id["id"]
+
+
+async def agent_poll(req):
+    """A node agent calls in (every ~3 s). Not paired: it is listed as waiting, and gets nothing but 'waiting'. Paired (the admin
+    typed its code here): it gets its token once, then with that token what is wanted: workers, addresses, the worker image."""
+    if not MAIN_HOST:
+        return jerr(409, "workers on other computers are off on the main computer")
+    b = await jbody(req)
+    agent_id, key = str(b.get("agent_id") or ""), str(b.get("key") or "")
+    code_hash, hello = b.get("code_hash"), b.get("hello") if isinstance(b.get("hello"), dict) else {}
+    if not re.fullmatch(r"[a-z0-9]{2,16}", agent_id) or not 20 <= len(key) <= 200:
+        return jerr(400, "agent_id and key are needed")
+    if code_hash is not None and not re.fullmatch(r"[0-9a-f]{64}", str(code_hash)):
+        return jerr(400, "code_hash: 64 hex digits")
+    token = req.headers.get("Authorization", "").removeprefix("Bearer ").strip() or None
+    kh, address = hashlib.sha256(key.encode()).hexdigest(), f"agent:{agent_id}"
+    name = str(hello.get("name") or agent_id)[:40]
+    info = {k: hello.get(k) for k in ("os", "os_type", "cores", "memory", "docker", "version", "name", "id")}
+    status = b.get("status") if isinstance(b.get("status"), dict) else None
+
+    def q(c):
+        r = c.execute("SELECT id, key_hash, token, delivered, workers, new_code, image_nonce FROM computer WHERE address = %s FOR UPDATE",
+                      (address,)).fetchone()
+        if token:                                            # paired: only with its own token and key
+            if not r or not r[2] or not r[3] or r[1] != kh or not secrets.compare_digest(token, r[2]):
+                return 401, dict(state="removed", error="not paired with this console: it was removed here")
+            c.execute("UPDATE computer SET last_seen = now(), name = %s, info = %s, status = %s WHERE id = %s",
+                      (name, Jsonb(info), Jsonb(status) if status is not None else None, r[0]))
+            return 200, dict(state="paired", wanted=r[4], nonce=r[6])
+        if not r:
+            c.execute("INSERT INTO computer (address, agent_id, name, info, mode, key_hash, code_hash, last_seen) "
+                      "VALUES (%s, %s, %s, %s, 'outbound', %s, %s, now())", (address, agent_id, name, Jsonb(info), kh, code_hash))
+            return 200, dict(state="waiting")
+        cid, row_kh, tok, delivered = r[0], r[1], r[2], r[3]
+        if row_kh != kh:                                     # another install with the same id: only while nobody is paired
+            if tok:
+                return 409, dict(error="this agent id is paired with another install: give this one another id (reinstall)")
+            c.execute("UPDATE computer SET key_hash = %s WHERE id = %s", (kh, cid))
+        if tok and not delivered:                            # the admin typed the right code since its last call: hand over the token
+            c.execute("UPDATE computer SET delivered = true, last_seen = now(), name = %s, info = %s WHERE id = %s", (name, Jsonb(info), cid))
+            return 200, dict(state="paired", token=tok, wanted=r[4], nonce=r[6])
+        if tok and delivered:                                # it had a token and lost it: unpaired on that computer
+            c.execute("UPDATE computer SET token = NULL, delivered = false, workers = 0, status = NULL WHERE id = %s", (cid,))
+        old_hash = c.execute("SELECT code_hash FROM computer WHERE id = %s", (cid,)).fetchone()[0]
+        if r[5] and code_hash == old_hash:                   # too many wrong codes: it must show a new one first
+            c.execute("UPDATE computer SET last_seen = now() WHERE id = %s", (cid,))
+            return 200, dict(state="waiting", new_code=True)
+        c.execute("UPDATE computer SET last_seen = now(), name = %s, info = %s, code_hash = %s, mode = 'outbound', new_code = false "
+                  "WHERE id = %s", (name, Jsonb(info), code_hash, cid))
+        return 200, dict(state="waiting")
+    st, out = await computers_db(q)
+    if st != 200:
+        return web.json_response(out, status=st)
+    if out["state"] == "paired":                             # only now: where to connect, with the database password
+        cfg = remote_config()
+        out.update(config=cfg, console=f"SupplierSync console on {MAIN_HOST}", main_host=MAIN_HOST,
+                   image=dict(url=cfg["image_url"], id=await worker_image_id(), nonce=out.pop("nonce")))
+    return web.json_response(out)
 
 
 async def img(req):
@@ -1012,10 +1410,34 @@ def main():
     app.router.add_post("/api/reviews", passes(INGESTOR, "/reviews", "POST"))
     app.router.add_get("/api/tours", passes(TOURS, "/status"))
     app.router.add_post("/api/tours/{code}/merge", passes(TOURS, "/merge/{code}", "POST"))
+    app.router.add_get("/api/sync-settings", get_sync_settings)
+    app.router.add_put("/api/sync-settings", put_sync_settings)
+    app.router.add_get("/api/models", passes(TRAINER, "/status"))
+    app.router.add_post("/api/models/train", passes(TRAINER, "/train", "POST"))
+    app.router.add_post("/api/models/rollback", passes(TRAINER, "/rollback", "POST"))
+    app.router.add_post(r"/api/models/{v:\d+}/activate", passes(TRAINER, "/models/{v}/activate", "POST"))
+    app.router.add_post(r"/api/models/{v:\d+}/test-real", passes(TRAINER, "/models/{v}/test-real", "POST"))
+    app.router.add_get("/api/computers", list_computers)
+    app.router.add_post("/api/computers/scan", scan_computers)
+    app.router.add_post("/api/computers", add_computer)
+    app.router.add_post(r"/api/computers/{id:\d+}/pair", pair_computer)
+    app.router.add_post(r"/api/computers/{id:\d+}/image", computer_image)
+    app.router.add_put(r"/api/computers/{id:\d+}/workers", computer_workers)
+    app.router.add_post(r"/api/computers/{id:\d+}/remove", remove_computer)
     app.router.add_get("/api/config", config)
     app.router.add_get("/img/{file}", img)
-    print(f"SupplierSync console on http://{a.host}:{a.port}", flush=True)
-    web.run_app(app, host=a.host, port=a.port, print=None)
+    calls = web.Application()                             # what other computers' agents reach; nothing else is on this port
+    calls.router.add_post("/agent/poll", agent_poll)
+    calls.router.add_get("/agent/hello", lambda _: web.json_response({"console": "supplier-sync", "on": bool(MAIN_HOST)}))
+
+    async def serve():
+        for application, port in ((app, a.port), (calls, CALL_PORT)):
+            r = web.AppRunner(application)
+            await r.setup()
+            await web.TCPSite(r, a.host, port).start()
+        print(f"SupplierSync console on http://{a.host}:{a.port}; node agents call it on port {CALL_PORT}", flush=True)
+        await asyncio.Event().wait()
+    asyncio.run(serve())
 
 
 if __name__ == "__main__":

@@ -93,7 +93,7 @@ def architecture():
     s.arrow([(270, 648), (455, 648), (455, 552)], "start a dump", at=(370, 632))
     # ingestor
     s.box(340, 190, 250, 360, "Ingestor", ["only producer", "", "1  dump → file, checked:", "    cut off = refused", "2  finds the TBO city:", "    Bangalore = Bengaluru",
-                                          "3  price or delete: city of", "    the hotel it belongs to", "4  hotel not seen yet:", "    the event waits", "5  saves each feed's position"], "compute")
+                                          "3  price or delete: city of", "    the hotel it belongs to", "4  hotel not seen yet:", "    the event waits", "5  saves each feed's position,", "    in order, once Kafka has it"], "compute")
     # kafka
     s.group(660, 150, 330, 480, "Kafka · 7 days · key = city")
     for i, (t, d) in enumerate([("supplier.stream", "live changes · read first"), ("supplier.batch", "pulled changes"), ("supplier.db", "full dumps, then an end marker")]):
@@ -108,7 +108,7 @@ def architecture():
         s.box(1095, y, 310, 88, n, [c], "accent")
         s.arrow([(990, 390), (1042, 390), (1042, y + 44), (1093, y + 44)], color=VIOLET)
         s.arrow([(1405, y + 44), (1470, y + 44), (1470, 345), (1528, 345)])
-    s.text(1250, 652, "a city has exactly one worker at any moment; more workers = fewer cities each", 12.5, MUTED, anchor="middle")
+    s.text(1250, 652, "one worker per city at a time; more workers, here or on other computers = fewer cities each", 12.5, MUTED, anchor="middle")
     # database
     s.box(1530, 190, 390, 300, "PostgreSQL · TBO", ["`hotel · room_type · amenity · photo", "`supplier_listing  → which TBO hotel", "`supplier_room     → which room type",
                                                    "`offer             → total in INR", "`review_queue      → a person decides", "", "`partition_state",
@@ -119,9 +119,9 @@ def architecture():
     # inside a worker
     s.group(40, 720, 1880, 220, "Inside a worker, for every hotel")
     steps = [("1  Version", ["older than what we have?", "skip it. Deleted hotels", "leave a mark, so they", "cannot come back"]),
-             ("2  Block", ["same city, and within", "2 km, or same phone,", "name, house number", "or a rare word"]),
-             ("3  Match", ["12 similarity scores", "random forest,", "300 trees → 0 to 1"]),
-             ("4  Decide", ["≥ 0.55  link, best first", "0.24–0.55, or two within", "0.05: a person decides", "nothing near: new hotel"]),
+             ("2  Block", ["same city, and within", "2 km, or same phone,", "name, house number or", "a word (≤ 50 hotels)"]),
+             ("3  Match", ["12 similarity scores", "random forest,", "300 trees → 0 to 1", "active model version"]),
+             ("4  Decide", ["≥ t_high: link, best first", "t_low–t_high, or two in", "0.05: a person decides", "nothing near: new hotel"]),
              ("5  Merge", ["rooms to room types,", "one supplier at most", "once per hotel"]),
              ("6  Enrich", ["fill empty fields,", "amenities in one", "wording, prices in INR"]),
              ("7  Save", ["everything and the Kafka", "offsets in one", "transaction"])]

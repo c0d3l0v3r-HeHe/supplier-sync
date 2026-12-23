@@ -1,0 +1,13 @@
+# Workers on other computers of the local network. Added by `sh node-agent/remote.sh on` (through COMPOSE_FILE in .env), never
+# by default: it opens Kafka, TBO's database and the trainer (model files, the node agent's install) at MAIN_HOST, this
+# computer's address on the local network. Nothing has a password but PostgreSQL: use it on a network you trust, behind a
+# firewall rule that admits only your local network (node-agent/README.md).
+services:
+  kafka:
+    ports: ["${MAIN_HOST:?set MAIN_HOST: sh node-agent/remote.sh on}:29092:29092"]
+  tbo-db:
+    ports: ["${MAIN_HOST}:${TBO_DB_PORT:-5434}:5432"]
+  trainer:
+    ports: ["${MAIN_HOST}:${TRAINER_PORT:-8860}:8860"]
+  console:                     # the console's agent port: other computers' node agents call in here (only POST /agent/poll)
+    ports: ["${MAIN_HOST}:${AGENT_PORT:-8880}:8880"]

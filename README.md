@@ -25,25 +25,45 @@ No settings are needed. To change ports or the database password, copy `.env.exa
 
 The database starts with TBO's own catalogue only. In the console, go to **Suppliers** and press **Merge** for A, B and C, and the same under **Sightseeing**. **Before and after** on the traveller site shows what changed. `docker compose down` stops everything, and `down -v` also returns it to the starting data.
 
+The hotel matcher's model has versions. Version 1 comes with the workers. After at least 50 decisions under **Unsure matches**, **Retrain** there makes a candidate; **Settings → Matcher model** compares the versions, tests any of them on real hotels (OpenStreetMap ↔ Wikidata), and activates one or rolls back. The workers switch between two batches.
+
+### Workers on other computers
+
+Other computers on the same local network can run workers too. Kafka stays on this computer; the other computer needs only Docker (Docker Desktop on Windows) and a small node agent. Every connection goes out from the other computer, so it needs no open port and no firewall rule.
+
+1. Here: `sh node-agent/remote.sh on`. It opens Kafka, TBO's database, the trainer and the console's agent port (8880, not its pages) to the local network, and prints a firewall rule that admits only that network.
+2. There: run the install command shown in **Settings → Computers** (PowerShell on Windows: `irm http://<this computer>:8860/install.ps1 | iex`). The agent calls this computer every 3 s and shows a 6-digit code at <http://localhost:8871> on that computer.
+3. Here: the computer appears under **Settings → Computers → Waiting to be added**. Type its code and click **Add**. It downloads the worker image; then set how many workers it runs.
+
+Tried with a Windows laptop on home Wi-Fi: it paired, downloaded the image and its 4 workers shared the cities with the 4 here, with identical results. On Wi-Fi it saved changes more slowly than the workers here; [tests/two_computers/](tests/two_computers/Analysis.md) has the numbers and the estimates for a wired network.
+
+The other computer's owner sets, on its own page, how many cores, which cores, threads per worker, memory and workers the main computer may use, and can pause. Kafka moves cities (partitions) to and from its workers within seconds; at most 16 workers in all have work. Details, Windows notes and limits: [node-agent/README.md](node-agent/README.md). `sh node-agent/remote.sh off` closes it again.
+
 ## Parts
 
 | Folder | What |
 |---|---|
 | `ingestor/` | Reads the suppliers' databases, batch APIs and streams, and puts everything on Kafka, keyed by city. Runs the merges |
-| `worker/` | Rust. Matches, merges and enriches hotels, and writes them to PostgreSQL. Also removes duplicate photos |
+| `worker/` | Rust. Matches, merges and enriches hotels, and writes them to PostgreSQL. Also removes duplicate photos. `worker bulk-merge` merges whole dumps in one process, without Kafka, for comparison |
 | `search/` | Live prices, cache, ranking, booking, and the traveller site |
 | `tours/` | Reads and matches sightseeing tours |
 | `console/` | The developer console |
+| `trainer/` | Retrains the hotel model from people's review decisions, as a candidate; versions, activate, roll back, test on real hotels. Features come from the Rust worker (`worker features`), so there is one implementation |
+| `node-agent/` | Runs workers on another computer of the local network: the agent and its own page (limits, pause), the install commands, `remote.sh` to open this computer to the network |
 | `common/` | Schema mapping and price reading, shared by the services |
-| `databases/` | TBO's PostgreSQL and catalogue, three mock hotel suppliers, three mock tour suppliers |
-| `tests/` | Accuracy, failures, outages, live prices, schema mapping, search load, the comparison with ordinary workers, and the testing plan |
-| `docs/` | The two diagrams above; `c4/` has the C4 diagrams (context, containers, Kafka, the Rust worker's components and code); `design-history/` has the three designs we compared before building this one |
+| `databases/` | TBO's PostgreSQL and catalogue, three mock hotel suppliers, three mock tour suppliers; `real/` has real hotels from OpenStreetMap and Wikidata, with their licences |
+| `tests/` | Accuracy, failures, outages, live prices, schema mapping, search load, the comparison with ordinary workers; scaling and accuracy of whole-database merges, the batch API and the stream; and the testing plan |
+| `docs/` | The two diagrams above; `c4/` has the C4 diagrams (context, containers, Kafka, the Rust worker's components and code, the retrain loop, workers on other computers); `design-history/` has the three designs we compared before building this one |
 
 Each folder's main file explains itself at the top.
 
 ## How it works
 
-**Merging.** Kafka has three topics (`supplier.db`, `supplier.batch`, `supplier.stream`), and a city always goes to the same worker. Within a city, hotels that are close together or share a phone, name or address are compared by 12 similarity scores and a random forest. A clear match is linked. If the match is unsure, a person decides in the console. A hotel nobody has yet becomes a new one. TBO's own details are never replaced, only its gaps are filled.
+**Merging.** Kafka has three topics (`supplier.db`, `supplier.batch`, `supplier.stream`), and a city always goes to the same worker. Within a city, hotels that are close together or share a phone, name or address are compared by 12 similarity scores and a random forest. A word or key that more than 2% of the city, or more than 50 hotels, share is no hint, so a large city does not compare every hotel with every other. A clear match is linked. If the match is unsure, a person decides in the console. A hotel nobody has yet becomes a new one. TBO's own details are never replaced, only its gaps are filled.
+
+**Cities.** A hotel goes to the city it names, or to a city that has that name as an alias. A different name joins a city within 40 km only if it is a close spelling of it ("Bengluru"); otherwise it becomes a new city, and the ingestor's log suggests an alias. A hotel without a city name goes to the nearest city within 40 km.
+
+**Reading feeds.** The ingestor sends each feed's changes to Kafka in order, and saves the feed's position only after Kafka has every earlier change. While one group is being saved it already reads the next; how far ahead is **Settings → Reading suppliers' feeds** (1 to 8, 4 by default).
 
 **Prices** are not copied and trusted. A search takes them from Redis, where the suppliers' feeds keep them current, and asks the suppliers for the rest, all at once and for 8 seconds at most. Before a booking the supplier is asked again. If the room is sold out, the next best supplier for the same room is offered.
 
@@ -88,7 +108,7 @@ The ordinary workers' mistakes can all be fixed by hand, with version checks, la
 ### What follows from the design, but was not tested
 
 - **Replay:** Kafka keeps every message for 7 days, so a fault in the matching can be repaired by reading them again.
-- **Growing:** more workers means fewer cities each, up to one worker per partition (16 now). One very large city stays with one worker.
+- **Growing:** more workers, on this computer or on others, means fewer cities each, up to one worker per partition (16 now). One very large city stays with one worker.
 - **New readers:** another service can read the same topics without touching the workers. The price cache already does.
 
 ### What it is not yet
@@ -117,6 +137,9 @@ How each test works: [tests/README.md](tests/README.md). What is still to be tes
 
 ```bash
 python3 tests/evaluate.py            # accuracy and integrity
+python3 tests/whole_db_merge/run_all.py   # whole-database merges: scaling, large cities, accuracy (about 30-45 min)
+python3 tests/batch_api/run_all.py   # the batch API: ceilings, scaling, most it keeps up with, mix (about 30-45 min)
+python3 tests/stream/run_all.py      # the stream: delay per change, scaling, bursts, reconnects (about 30-45 min)
 python3 tests/live.py                # prices, cache, suppliers and services in trouble, booking
 python3 tests/supplier_schema_mapping.py   # saved schema mappings, and a fourth supplier with other field names
 python3 tests/outages.py             # each part down for 20 s
@@ -134,7 +157,11 @@ sh tests/fresh.sh --empty            # empties everything and starts; TBO's own 
 - A changed schema mapping applies to new events at once, and to everything else at the supplier's next merge.
 - Tours are read as whole lists and do not go through Kafka. Their prices are not checked live.
 - The number of Kafka partitions is fixed once the topics exist.
-- There is no login. All ports are open to this computer only.
+- There is no login. All ports are open to this computer only, unless `node-agent/remote.sh on` opens Kafka, TBO's database, the trainer and the console's agent port to the local network. Kafka and the trainer have no password, and while it is on anyone on that network can reach the trainer's controls (train, activate, roll back), so do that only on a trusted network and switch it off afterwards.
+- Workers on other computers save every change over the network: on home Wi-Fi they were slower than the workers here ([tests/two_computers/Analysis.md](tests/two_computers/Analysis.md)).
+- A supplier that names a suburb as its city ("Andheri") gets a city of its own until someone adds the name as an alias. Hotels in different cities are never compared.
+- There is one ingestor process, and it uses one core; very large batch backlogs are limited by it.
+- `docker compose down -v` also removes retrained model versions and the list of paired computers.
 
 ## Data
 

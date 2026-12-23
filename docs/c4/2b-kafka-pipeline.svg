@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2200" height="940" viewBox="0 0 2200 940"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="64" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">C4 · 2b · Feeds → Kafka → workers</text>
-<text x="40" y="100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Key = city. Same partition number in all 3 topics, so one worker owns a city.</text>
+<text x="40" y="100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Key = city. Same partition number in all 3 topics, so one worker owns a city. Workers on other computers join the same group.</text>
 <rect x="40" y="180" width="260" height="84" rx="14" fill="#E2FF99" stroke="#101312" stroke-width="1.8"/>
 <text x="60" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Supplier A</text>
 <text x="60" y="248" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">db · batch</text>
@@ -25,13 +25,19 @@
 <rect x="400" y="420" width="280" height="84" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
 <text x="420" y="458" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Dump jobs</text>
 <text x="420" y="488" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">db · checked first</text>
-<rect x="730" y="300" width="250" height="84" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
-<text x="750" y="338" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Router</text>
-<text x="750" y="368" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">city → partition</text>
+<rect x="730" y="250" width="250" height="110" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
+<text x="750" y="288" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Router</text>
+<text x="750" y="318" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">city → partition</text>
+<text x="750" y="344" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">named city first</text>
+<rect x="730" y="440" width="250" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="750" y="478" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Saver</text>
+<text x="750" y="508" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">read-ahead 4</text>
+<text x="750" y="534" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">send, then save, in order</text>
+<path d="M855,360 L855,438" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
 <path d="M330,232 L398,232" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
 <path d="M330,462 L398,462" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
-<path d="M680,232 L700,232 L700,330 L728,330" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
-<path d="M680,462 L712,462 L712,360 L728,360" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<path d="M680,232 L700,232 L700,290 L728,290" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<path d="M680,462 L712,462 L712,330 L728,330" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
 <path d="M300,682 L540,682 L540,506" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
 <rect x="367.0" y="669" width="106.0" height="26" rx="6" fill="#FFFFFF"/>
 <text x="420" y="687" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">start dump</text>
@@ -46,7 +52,7 @@
 <text x="1505" y="618" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="600" fill="#101312" text-anchor="middle" xml:space="preserve">worker 3</text>
 <rect x="1589" y="172" width="168" height="460" rx="10" fill="#F3F4F1"/>
 <text x="1673" y="618" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="600" fill="#101312" text-anchor="middle" xml:space="preserve">worker 4</text>
-<path d="M980,342 L1040,342" fill="none" stroke="#876DFF" stroke-width="2"/>
+<path d="M980,305 L1040,305" fill="none" stroke="#876DFF" stroke-width="2"/>
 <path d="M1040,236 L1040,516" fill="none" stroke="#876DFF" stroke-width="2"/>
 <text x="1090" y="202" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="18" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">supplier.stream</text>
 <text x="1320" y="202" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">live</text>

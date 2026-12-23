@@ -6,7 +6,7 @@ How the existing tests work, for whoever runs or extends them. What is still to 
 
 | Test | What it checks | Result |
 |---|---|---|
-| `evaluate.py` | Accuracy of the merge against answer keys, and 10 integrity checks | Hotels F1 0.996, room types 0.985, tours 0.998; 0–1 duplicates; all checks pass |
+| `evaluate.py` | Accuracy of the merge against answer keys, and 10 integrity checks | Hotels F1 0.995, room types 0.986, tours 0.998 (model C); all 10 checks pass |
 | `failures.py --reset` | Crashes in the middle of a merge, bad dumps, events in awkward order | 20 of 20 |
 | `outages.py` | Each part of the system down for 20 s while changes keep coming | 7 of 7 |
 | `supplier_schema_mapping.py` | Saved schema mappings, and a fourth supplier with other field names | 9 of 9 |

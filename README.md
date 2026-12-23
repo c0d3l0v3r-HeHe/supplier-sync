@@ -117,19 +117,46 @@ There is one Kafka broker, one PostgreSQL, one Redis, one ingestor and one searc
 
 ## Accuracy
 
-All suppliers here are simulated, so these numbers show that the method works on this data, not what TBO's real suppliers would give. `python3 tests/evaluate.py` compares with answer keys the system never reads.
+All suppliers here are simulated, so these numbers show that the method works on this data, not what TBO's real suppliers would give. `python3 tests/evaluate.py` compares with answer keys the system never reads. Model C (version 1), after the large-city fix:
 
 | | Precision | Recall | F1 |
 |---|---|---|---|
-| Hotels (3,164 supplier hotels) | 0.998 | 0.994 | 0.996 |
-| Room types | 0.984 | 0.986 | 0.985 |
-| Tours (2,017 listings, 939 products) | 0.996 | 1.000 | 0.998 |
+| Hotels | 0.9985 | 0.9909 | 0.9947 |
+| Room types | 0.9852 | 0.9866 | 0.9859 |
+| Tours (2,017 listings, 939 products) | 0.9957 | 1.0000 | 0.9979 |
 
-No real hotel appeared twice in that run. In a run right after a fresh start, 1 of 1,550 did.
+Hotels TBO already had were linked to the right one for 100.0% (supplier A), 99.4% (B) and 98.7% (C); 25 waited for a person. All 10 consistency checks passed.
 
-**Filled gaps.** We took details out of TBO's catalogue on purpose (`databases/tbo/make_gaps.py`). Of those at hotels a supplier sells, the merge filled 292 of 351 phone numbers (285 correct) and 205 of 206 star ratings (201 correct), and brought back 4,180 of 5,031 amenities. 372 of 375 hotels without a photo now have one.
+**Real hotels.** 2,450 hotels from Wikidata matched against 11,137 from OpenStreetMap, with the OpenStreetMap `wikidata=` tags as the answer key (`databases/real/`, the console's "Test on real data"):
+
+| | Previous model | Model C |
+|---|---|---|
+| Linked to the right hotel automatically | 21% | 80.0% (1,959) |
+| Wrong links | 1 | 8 (precision of its own links 0.996) |
+| Sent to a person | 66% | 15.1% (the true hotel in the top 3 for 353 of 369) |
+| Missed | 13% | 4.7% |
+| Pairwise F1 | 0.35 | 0.88 |
+
+The previous model scored an empty address as "completely different", and real suppliers often send none. Model C treats it as unknown and was trained with gaps. It was trained on simulated data only; the real hotels are only used to test it.
+
+**Filled gaps** (measured with the previous model). We took details out of TBO's catalogue on purpose (`databases/tbo/make_gaps.py`). Of those at hotels a supplier sells, the merge filled 292 of 351 phone numbers (285 correct) and 205 of 206 star ratings (201 correct), and brought back 4,180 of 5,031 amenities. 372 of 375 hotels without a photo now have one.
 
 **Tours are easier than they look here.** The rules were written knowing how the dataset words things. Real suppliers will use words the rules do not know.
+
+## Speed and scale
+
+Measured on one laptop (Intel i7-12650H, 16 threads, 30 GB), everything in Docker. The numbers belong to that machine. Details, figures and how to re-run: each suite's Results.md.
+
+| What | Result |
+|---|---|
+| Whole-database merge ([whole_db_merge](tests/whole_db_merge/Results.md)) | 6 suppliers: 16.9 s with 1 worker, 5.6 s with 4. Each worker runs 4 threads, so more than 4 workers do not help on one laptop. Merge order, merging twice and 100 changed hotels give exactly the expected catalogue |
+| One large city | 10,000 hotels per supplier in one city: 56 s (estimated 3.4 hours before the fix), same matches. 1,000: 4.0 s (was 40 s) |
+| Pipeline vs one program | A single program with the same Rust code is about 2× faster on a one-off full merge, with identical matches. The pipeline pays that for live changes during merges, crash safety and more than one computer |
+| Batch API ([batch_api](tests/batch_api/Results.md)) | 100,000 waiting changes cleared in 3.9 s (26,000 changes/s) with 4 workers. Correct value by value after every test. The single ingestor (36,000-42,000 changes/s) is the limit for larger backlogs |
+| Stream ([stream](tests/stream/Results.md)) | Median 39 ms from a change at the supplier to TBO at normal rates; keeps up with 16,000 changes/s from one supplier (median 106 ms). Dropped connections and an ingestor restart: nothing lost or doubled. A change sent by batch and stream is saved once |
+| Two computers ([two_computers](tests/two_computers/Results.md)) | Identical results with workers on two laptops. On home Wi-Fi the second laptop takes load off the first (10 to 4.5 busy cores) but is not faster: the Wi-Fi carries about 6,600-9,400 changes/s. Expected on a wired network: [Analysis.md](tests/two_computers/Analysis.md) |
+
+The batch and stream suites ran before the large-city fix; their own Results.md show those earlier numbers, which are slower for hotel changes. The figures above for 100,000 changes and 16,000 changes/s were measured after it.
 
 ## Tests
 

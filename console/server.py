@@ -25,8 +25,10 @@ the password is never sent back to the browser.
   DELETE /api/suppliers/<code>     remove (refused while TBO holds listings from it)
   GET    /api/suppliers/<code>/schema   sample its feeds; its fields, TBO's columns, suggested mapping, saved mapping
   PUT    /api/suppliers/<code>/mapping  save the mapping: {links: [{tbo: "table.column", src: "kind:path", ...}]}
-  GET    /api/sync                 every feed runner: status, position, events read, rate, last events
-  POST   /api/suppliers/<code>/refresh  read the supplier's whole database once (batch and stream run by themselves)
+  GET    /api/sync                 every feed, the newest merge job of each supplier, totals (from the ingestor)
+  POST   /api/suppliers/<code>/merge    merge the supplier's whole database; POST /api/jobs/<id>/cancel and /confirm
+  GET    /api/reviews              unsure matches; POST: {listing_id, tbo_hotel_id, decision: same | different}
+  GET    /api/tours                sightseeing suppliers; POST /api/tours/<code>/merge
   GET    /img/<file>               photo files, when Settings names a local photo folder
 """
 import argparse
@@ -47,6 +49,7 @@ from psycopg.types.json import Jsonb
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
 DATA = os.environ.get("DATA_DIR") or os.path.join(HERE, "data")
+INGESTOR, TOURS = os.environ.get("INGESTOR", "http://localhost:8820"), os.environ.get("TOURS", "http://localhost:8850")
 CONN_FILE = os.path.join(DATA, "connection.json")
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 CODE = re.compile(r"^[A-Za-z0-9_-]{1,16}$")
@@ -61,7 +64,7 @@ def load_conn():
         with open(CONN_FILE) as f:
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
-        return None
+        return dict(url=os.environ["TBO_URL"], schema="tbo", label="TBO") if os.environ.get("TBO_URL") else None      # docker compose: connected from the start
 
 
 def save_conn(c):
@@ -555,7 +558,6 @@ async def add_supplier(req):
             return True
     if not await run(q):
         return jerr(409, f"A supplier with code {code} already exists")
-    SYNC.kick.set()
     return web.json_response(dict(ok=True, code=code, feeds=status))
 
 
@@ -593,7 +595,6 @@ async def patch_supplier(req):
             return conn.execute(f"UPDATE supplier SET {', '.join(sets)} WHERE code = %s", (*args, code)).rowcount
     if not await run(q):
         return jerr(404, "unknown supplier")
-    SYNC.kick.set()
     return web.json_response({"ok": True})
 
 
@@ -614,7 +615,6 @@ async def delete_supplier(req):
     msg = await run(q)
     if msg:
         return jerr(409 if "holds" in msg else 404, msg)
-    SYNC.kick.set()
     return web.json_response({"ok": True})
 
 
@@ -913,283 +913,52 @@ async def save_mapping(req):
     return web.json_response(dict(ok=True, **doc))
 
 
-# ------------------------------------------------------------------ sync runner
-# Batch and stream feeds are always on: one background task per enabled supplier feed, started and stopped
-# to match the supplier table. The whole database is read only when someone presses Refresh.
-# For now each runner reads its feed and keeps its position and counts; the merge into TBO's tables plugs in
-# at Runner.apply().
-BATCH_EVERY = 10          # seconds between batch pulls once the backlog is read
-BATCH_PAGE = 1000
-RECONCILE_EVERY = 5
+# ------------------------------------------------------------------ the running system: ingestor and tour service
+async def ask(base, path, method="GET", body=None):
+    """Pass a request on. -> (status, answer)"""
+    try:
+        async with ClientSession(timeout=ClientTimeout(total=90)) as s:
+            async with s.request(method, base + path, json=body) as r:
+                return r.status, await r.json(content_type=None)
+    except Exception as e:
+        return 502, {"error": f"the service at {base} does not answer ({why(e)})"}
 
 
-def _summary(e):
-    k = e.get("kind")
-    if k == "rate":
-        o = e.get("offer") or {}
-        p = o.get("price")
-        return dict(kind=k, id=e.get("offer_id"), text=f"{e.get('room_listing_id') or ''}"
-                    + (f" · {p} {o.get('currency') or ''}".rstrip() if p is not None else ""))
-    if k == "upsert":
-        return dict(kind=k, id=e.get("listing_id"), text=(e.get("hotel") or {}).get("name") or "")
-    return dict(kind=k or "?", id=e.get("listing_id") or e.get("offer_id"), text="")
-
-
-class Runner:
-    """One feed of one supplier: what it has read and where it is."""
-
-    def __init__(self, code, kind, url):
-        self.code, self.kind, self.url = code, kind, url
-        self.task = None
-        self.status = "idle"          # batch/stream: starting | live | waiting | retrying | stopped; db: idle | reading | done | error
-        self.error = None
-        self.position = None          # supplier change-log position read up to
-        self.supplier_position = None
-        self.read = 0
-        self.counts = {}
-        self.started_at = None
-        self.last_event_at = None
-        self.last_pull_at = None
-        self.last_pull_n = None
-        self.next_pull_at = None
-        self.hist = []                # (time, n) over the last minute, for the rate
-        self.tail = []                # the last few events
-        self.progress = None          # db refresh: (read, total)
-        self.result = None            # db refresh: what the last one read
-
-    def apply(self, events):
-        """Where the merge goes. Today: count and remember the last few."""
-        now = time.time()
-        for e in events:
-            k = e.get("kind") or "?"
-            self.counts[k] = self.counts.get(k, 0) + 1
-        self.read += len(events)
-        if events:
-            self.last_event_at = now
-            self.hist.append((now, len(events)))
-            self.tail = ([_summary(e) for e in events[-6:]][::-1] + self.tail)[:6]
-
-    def rate(self):
-        now = time.time()
-        self.hist = [(t, n) for t, n in self.hist if now - t <= 60]
-        if not self.hist:
-            return 0.0
-        span = max(10.0, min(60.0, now - (self.started_at or now)))
-        return round(sum(n for _, n in self.hist) / span, 2)
-
-    def out(self):
-        return dict(code=self.code, kind=self.kind, url=self.url, status=self.status, error=self.error,
-                    position=self.position, supplier_position=self.supplier_position, read=self.read, counts=self.counts,
-                    started_at=self.started_at, last_event_at=self.last_event_at, last_pull_at=self.last_pull_at,
-                    last_pull_n=self.last_pull_n, next_pull_at=self.next_pull_at, per_sec=self.rate(), tail=self.tail,
-                    progress=self.progress, result=self.result, now=time.time())
-
-
-class Sync:
-    def __init__(self):
-        self.runners = {}             # (code, kind) -> Runner
-        self.kick = asyncio.Event()
-        self.loop_task = None
-
-    def get(self, code, kind, url):
-        r = self.runners.get((code, kind))
-        if r is None or r.url != url:
-            if r and r.task:
-                r.task.cancel()
-            r = self.runners[(code, kind)] = Runner(code, kind, url)
-        return r
-
-    async def run(self):
-        while True:
-            try:
-                await self.reconcile()
-            except Exception as e:                       # no database yet, or it is down: try again later
-                print("sync: " + str(e), flush=True)
-            try:
-                await asyncio.wait_for(self.kick.wait(), RECONCILE_EVERY)
-            except asyncio.TimeoutError:
-                pass
-            self.kick.clear()
-
-    async def reconcile(self):
-        c = load_conn()
-        if not c:
-            rows = []
-        else:
-            def q():
-                with connect(c) as conn:
-                    return conn.execute("SELECT code, enabled, COALESCE(to_jsonb(s) -> 'feeds', '[]') FROM supplier s").fetchall()
-            rows = await run(q)
-        want = {}
-        for code, enabled, feeds in rows:
-            for f in feeds or []:
-                if f.get("kind") in FEED_KINDS:
-                    want[(code, f["kind"])] = (f["url"], enabled)
-        for key, r in list(self.runners.items()):
-            if key not in want:
-                if r.task:
-                    r.task.cancel()
-                del self.runners[key]
-        for (code, kind), (url, enabled) in want.items():
-            r = self.get(code, kind, url)
-            if kind == "db":
-                continue
-            alive = r.task and not r.task.done()
-            if enabled and not alive:
-                r.task = asyncio.create_task((self.batch if kind == "batch" else self.stream)(r))
-            elif not enabled:
-                if alive:
-                    r.task.cancel()
-                r.status = "stopped"
-
-    async def batch(self, r):
-        r.started_at, r.status, r.error = time.time(), "starting", None
-        fails = 0
-        async with ClientSession(timeout=ClientTimeout(total=20)) as s:
-            while True:
-                try:
-                    if r.position is None:                   # first start: begin at the supplier's current position
-                        async with s.get(_with_query(r.url, since=0, limit=1)) as resp:
-                            r.position = (await resp.json(content_type=None)).get("position") or 0
-                    async with s.get(_with_query(r.url, since=r.position, limit=BATCH_PAGE)) as resp:
-                        if resp.status != 200:
-                            raise ValueError(f"answered HTTP {resp.status}")
-                        body = await resp.json(content_type=None)
-                    ev = [e for e in body.get("events", []) if isinstance(e, dict)]
-                    r.apply(ev)
-                    r.position = body.get("next", r.position)
-                    r.supplier_position = body.get("position")
-                    r.last_pull_at, r.last_pull_n, r.error, fails = time.time(), len(ev), None, 0
-                    if body.get("has_more"):
-                        r.status, r.next_pull_at = "live", None
-                        continue
-                    r.status, r.next_pull_at = "waiting", time.time() + BATCH_EVERY
-                    await asyncio.sleep(BATCH_EVERY)
-                except asyncio.CancelledError:
-                    raise
-                except Exception as e:
-                    fails += 1
-                    r.status, r.error = "retrying", str(e) if isinstance(e, ValueError) else f"no answer ({why(e)})"
-                    r.next_pull_at = time.time() + min(30, 2 ** fails)
-                    await asyncio.sleep(min(30, 2 ** fails))
-
-    async def stream(self, r):
-        r.started_at, r.status, r.error = time.time(), "starting", None
-        fails = 0
-        while True:
-            try:
-                url = r.url if r.position is None else _with_query(r.url, since=r.position)
-                hdrs = {"Accept": "text/event-stream"}
-                if r.position is not None:
-                    hdrs["Last-Event-ID"] = str(r.position)
-                async with ClientSession(timeout=ClientTimeout(total=None, sock_connect=5, sock_read=60)) as s:
-                    async with s.get(url, headers=hdrs) as resp:
-                        if resp.status != 200 or "text/event-stream" not in resp.headers.get("Content-Type", ""):
-                            raise ValueError(f"not an event stream (HTTP {resp.status})")
-                        r.status, r.error, fails = "live", None, 0
-                        eid = data = None
-                        while True:
-                            line = await resp.content.readline()
-                            if not line:
-                                raise ValueError("stream closed by the supplier")
-                            t = line.decode(errors="replace").rstrip("\r\n")
-                            if t.startswith(":"):
-                                m = re.search(r"position (\d+)", t)
-                                if m:
-                                    if r.position is None:
-                                        r.position = int(m.group(1))
-                                    r.supplier_position = int(m.group(1))
-                            elif t.startswith("id:"):
-                                eid = t[3:].strip()
-                            elif t.startswith("data:"):
-                                data = t[5:].strip()
-                            elif t == "" and data is not None:
-                                try:
-                                    d = json.loads(data)
-                                except json.JSONDecodeError:
-                                    d = None
-                                if isinstance(d, dict):
-                                    r.apply([d])
-                                if eid and eid.isdigit():
-                                    r.position = int(eid)
-                                    r.supplier_position = max(r.supplier_position or 0, r.position)
-                                eid = data = None
-            except asyncio.CancelledError:
-                raise
-            except Exception as e:
-                fails += 1
-                r.status, r.error = "retrying", str(e) if isinstance(e, ValueError) else f"no answer ({why(e)})"
-                await asyncio.sleep(min(30, 2 ** fails))
-
-    async def refresh_db(self, r):
-        """Read the whole dump once."""
-        r.status, r.error, r.progress = "reading", None, (0, None)
-        t0 = time.time()
-        head, counts, total = {}, {}, None
-        try:
-            async with ClientSession(timeout=ClientTimeout(total=None, sock_connect=5, sock_read=30)) as s:
-                async with s.get(r.url) as resp:
-                    if resp.status != 200:
-                        raise ValueError(f"answered HTTP {resp.status}")
-                    n = 0
-                    async for line in resp.content:
-                        if not line.strip():
-                            continue
-                        d = json.loads(line)
-                        typ = d.get("type") if isinstance(d, dict) else None
-                        if typ == "header":
-                            head = d
-                            total = (d.get("hotels") or 0) + (d.get("offers") or 0)
-                        elif typ == "end":
-                            break
-                        elif isinstance(d, dict):
-                            k = d.get("kind") or "?"
-                            counts[k] = counts.get(k, 0) + 1
-                            n += 1
-                            if n % 250 == 0:
-                                r.progress = (n, total)
-                                await asyncio.sleep(0)
-            r.progress = None
-            r.result = dict(at=time.time(), seconds=round(time.time() - t0, 2), hotels=counts.get("upsert", 0),
-                            offers=counts.get("rate", 0), position=head.get("position"), records=sum(counts.values()))
-            r.status = "done"
-        except asyncio.CancelledError:
-            raise
-        except Exception as e:
-            r.progress, r.status = None, "error"
-            r.error = str(e) if isinstance(e, ValueError) else f"no answer ({why(e)})"
-
-
-SYNC = Sync()
+def passes(base, path, method="GET"):
+    async def f(req):
+        status, d = await ask(base, path.format(**req.match_info), method, await req.json() if method == "POST" and req.can_read_body else None)
+        return web.json_response(d, status=status)
+    return f
 
 
 async def sync_state(req):
-    return web.json_response([r.out() for r in sorted(SYNC.runners.values(), key=lambda r: (r.kind, r.code))])
+    """Feeds and merge jobs in one list: a row per supplier feed, plus "db" rows with the newest job of each supplier."""
+    status, d = await ask(INGESTOR, "/status")
+    if status != 200:
+        return web.json_response(d, status=status)
+    now, out, seen = time.time(), [], set()
+    for f in d["feeds"]:
+        out.append(dict(f, code=f["supplier"], now=now))
+    for j in d["jobs"]:                                       # newest first
+        if j["supplier"] not in seen:
+            seen.add(j["supplier"])
+            out.append(dict(j, code=j["supplier"], kind="db", status=j["state"], now=now))
+    return web.json_response(dict(rows=out, totals=d["totals"], workers=d["workers"]))
 
 
-async def refresh_db(req):
-    code = req.match_info["code"]
-    await SYNC.reconcile()
-    r = SYNC.runners.get((code, "db"))
-    if r is None:
-        return jerr(404, f"{code} has no whole-database feed")
-    if r.status == "reading":
-        return jerr(409, "A refresh is already running")
-    r.status = "reading"                                  # before the task starts, so a second click is refused
-    r.task = asyncio.create_task(SYNC.refresh_db(r))
-    return web.json_response(r.out())
-
-
-async def start_sync(app):
-    SYNC.loop_task = asyncio.create_task(SYNC.run())
-
-
-async def stop_sync(app):
-    for r in SYNC.runners.values():
-        if r.task:
-            r.task.cancel()
-    if SYNC.loop_task:
-        SYNC.loop_task.cancel()
+async def config(req):
+    """search_port, and which supplier each photo host belongs to: suppliers' photos are links the browser cannot
+    open, so the page shows them through the traveller site, which passes them on."""
+    hosts, c = {}, load_conn()
+    if c:
+        def q():
+            with connect(c) as conn:
+                return conn.execute("SELECT code, base_url FROM supplier WHERE base_url IS NOT NULL").fetchall()
+        try:
+            hosts = {urlsplit(u).netloc: code for code, u in await asyncio.to_thread(q)}
+        except psycopg.Error:
+            pass
+    return web.json_response(dict(search_port=os.environ.get("SEARCH_PORT", "8840"), photo_hosts=hosts))
 
 
 async def img(req):
@@ -1236,10 +1005,15 @@ def main():
     app.router.add_get("/api/suppliers/{code}/schema", supplier_schema)
     app.router.add_put("/api/suppliers/{code}/mapping", save_mapping)
     app.router.add_get("/api/sync", sync_state)
-    app.router.add_post("/api/suppliers/{code}/refresh", refresh_db)
+    app.router.add_post("/api/suppliers/{code}/merge", passes(INGESTOR, "/merge/{code}", "POST"))
+    app.router.add_post(r"/api/jobs/{id:\d+}/cancel", passes(INGESTOR, "/jobs/{id}/cancel", "POST"))
+    app.router.add_post(r"/api/jobs/{id:\d+}/confirm", passes(INGESTOR, "/jobs/{id}/confirm-removals", "POST"))
+    app.router.add_get("/api/reviews", passes(INGESTOR, "/reviews"))
+    app.router.add_post("/api/reviews", passes(INGESTOR, "/reviews", "POST"))
+    app.router.add_get("/api/tours", passes(TOURS, "/status"))
+    app.router.add_post("/api/tours/{code}/merge", passes(TOURS, "/merge/{code}", "POST"))
+    app.router.add_get("/api/config", config)
     app.router.add_get("/img/{file}", img)
-    app.on_startup.append(start_sync)
-    app.on_cleanup.append(stop_sync)
     print(f"SupplierSync console on http://{a.host}:{a.port}", flush=True)
     web.run_app(app, host=a.host, port=a.port, print=None)
 

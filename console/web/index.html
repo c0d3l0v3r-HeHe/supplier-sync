@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SupplierSync · Developer console</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23101312'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -325,6 +326,9 @@ pre.json{background:#F4F6F5;border-radius:12px;padding:10px;font-size:11px;max-h
 .pill .g{font-family:var(--body);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .req{font-size:10.5px;font-weight:600;color:#b3261e}
 @media(max-width:1100px){.mcanvas{grid-template-columns:1fr}.mcanvas>div:nth-child(3),.mwires{display:none}.mi-b{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.cmp{border-collapse:collapse;width:100%;font-size:14.5px} .cmp th{width:90px;text-align:left;font-weight:500;color:var(--muted)} .cmp th,.cmp td{padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top;position:static;background:none;white-space:normal;max-width:none}
+a.nav{text-decoration:none}
 </style>
 </head>
 <body>
@@ -335,9 +339,14 @@ pre.json{background:#F4F6F5;border-radius:12px;padding:10px;font-size:11px;max-h
     <div class="nav on" data-p="overview"><span class="ic">◎</span>Overview</div>
     <div class="nav" data-p="hotels"><span class="ic">⌂</span>Hotels</div>
     <div class="nav" data-p="suppliers"><span class="ic">⇄</span>Suppliers</div>
+    <div class="nav" data-p="reviews"><span class="ic">?</span>Unsure matches<span class="tag" id="rev-n" hidden></span></div>
+    <div class="nav" data-p="tours"><span class="ic">◇</span>Sightseeing</div>
     <div class="grp">Developer</div>
     <div class="nav" data-p="tables"><span class="ic">▤</span>Tables</div>
     <div class="nav" data-p="sql"><span class="ic">›_</span>SQL console</div>
+    <div class="grp">Traveller site</div>
+    <a class="nav" data-site="" target="_blank" rel="noopener"><span class="ic">↗</span>Hotel search</a>
+    <a class="nav" data-site="#/compare" target="_blank" rel="noopener"><span class="ic">↗</span>Before and after</a>
     <div class="grp">Project</div>
     <div class="nav" data-p="settings"><span class="ic">⚙</span>Settings</div>
     <div class="foot" id="connbox">Not connected</div>
@@ -396,7 +405,11 @@ function dialog({title, body = "", icon = "alert", tone = "danger", ok = "OK", c
   });
 }
 const notice = (title, msg) => dialog({title, body: esc(msg), icon: "alert", ok: "OK", cancel: null});
+let site = {search_port: "8840", photo_hosts: {}};
 function photoSrc(file) {
+  const u = /^https?:\/\//.test(file || "") ? new URL(file) : null;
+  if (u) { const code = site.photo_hosts[u.host];
+    return code ? `${location.protocol}//${location.hostname}:${site.search_port}/photo/${code}/${encodeURIComponent(u.pathname.split("/").pop())}` : file; }
   const base = conn.photos || conn.photos_default || "";
   if (!base || !file) return null;
   return /^https?:\/\//.test(base) ? base.replace(/\/$/, "") + "/" + encodeURIComponent(file) : "/img/" + encodeURIComponent(file);
@@ -425,7 +438,7 @@ async function refreshConn() {
 }
 function go(p) { page = p; history.replaceState(null, "", "#" + p); const base = p.startsWith("map/") ? "suppliers" : p;
   document.querySelectorAll(".nav").forEach(n => n.classList.toggle("on", n.dataset.p === base)); window.scrollTo(0, 0); show(p); }
-document.querySelectorAll(".nav").forEach(n => n.onclick = () => go(n.dataset.p));
+document.querySelectorAll(".nav[data-p]").forEach(n => n.onclick = () => go(n.dataset.p));
 
 async function show(p) {
   await refreshConn();
@@ -433,11 +446,12 @@ async function show(p) {
   if (!conn.connected) { V.innerHTML = head(p) + blank(); return; }
   if (!p.startsWith("map/")) V.innerHTML = head(p) + `<div class="empty">Loading…</div>`;
   try { if (p.startsWith("map/")) await mapPage(decodeURIComponent(p.slice(4)));
-        else await ({overview, hotels, suppliers, tables, sql: sqlPage})[p](); }
+        else await ({overview, hotels, suppliers, reviews, tours: toursPage, tables, sql: sqlPage})[p](); }
   catch (e) { V.innerHTML = head(p) + err(e); }
 }
 const TITLES = {overview: ["Overview", "What is in the connected database."], hotels: ["Hotels", "TBO's hotels with their rooms, photos and amenities."],
-  suppliers: ["Suppliers", "Where TBO reads hotel data from, and how far it has read each one."], tables: ["Tables", "Browse every table in the schema."],
+  suppliers: ["Suppliers", "Where TBO reads hotel data from, and how far it has read each one."], reviews: ["Unsure matches", "The matcher was not sure enough to link these. A person decides, and the decision stays."],
+  tours: ["Sightseeing", "Tours of three suppliers, matched into one list."], tables: ["Tables", "Browse every table in the schema."],
   sql: ["SQL console", "Read-only queries against the connected schema."], settings: ["Settings", "Connect the database this console reads."]};
 TITLES.map = ["Schema mapping", "Match the fields a supplier sends to TBO's tables."];
 const head = p => { const t = TITLES[p] || TITLES[p.split("/")[0]] || TITLES.overview; return `<h1 class="title">${t[0]}</h1><p class="subtitle">${t[1]}</p>`; };
@@ -557,10 +571,44 @@ async function suppliers() {
       action: () => api("/api/suppliers/" + encodeURIComponent(code), {method: "DELETE"})});
     if (done) show("suppliers"); });
 }
+// ---------------------------------------------------------------- unsure matches
+const km = (a, b) => { if ([a.lat, a.lon, b.lat, b.lon].some(x => x == null)) return null;
+  const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.sqrt(x * x + y * y) * 6371; };
+async function countReviews() {
+  try { const n = new Set((await api("/api/reviews")).map(r => r.listing_id)).size, t = el("rev-n"); t.hidden = !n; t.textContent = n; } catch (e) { /* ingestor down */ }
+}
+async function reviews() {
+  const by = {};
+  (await api("/api/reviews")).forEach(r => (by[r.listing_id] = by[r.listing_id] || []).push(r));
+  const line = (l, a, b) => `<tr><th>${l}</th><td>${a == null || a === "" ? '<span class="na">not given</span>' : esc(a)}</td><td>${b == null || b === "" ? '<span class="na">not given</span>' : esc(b)}</td></tr>`;
+  V.innerHTML = head("reviews") + (Object.keys(by).length ? Object.entries(by).map(([id, rs]) => rs.map(r => { const h = r.supplier_hotel, d = km(h, r);
+    return `<div class="card rv" style="margin-bottom:14px"><div class="row-btns" style="margin-bottom:10px"><span class="sc-code">${esc(r.supplier)}</span><b style="font-size:17px">${esc(h.name)}</b>
+        <span class="note">${esc(id)} against ${esc(r.tbo_hotel_id)} · ${Math.round(r.prob * 100)}% sure${d == null ? "" : ` · ${d < 1 ? Math.round(d * 1000) + " m" : d.toFixed(1) + " km"} apart`}</span></div>
+      <table class="cmp"><tr><th></th><td class="note">Supplier ${esc(r.supplier)}</td><td class="note">TBO</td></tr>${line("Name", h.name, r.name)}${line("Address", h.address, r.address)}${line("Phone", h.phone, r.phone)}${line("Stars", h.stars, r.stars)}</table>
+      <div class="row-btns" style="margin-top:12px"><button class="btn dark" data-d="same" data-l="${esc(id)}" data-h="${esc(r.tbo_hotel_id)}">Same hotel</button>
+        <button class="btn ghost" data-d="different" data-l="${esc(id)}" data-h="${esc(r.tbo_hotel_id)}">Different hotels</button></div></div>`; }).join("")).join("")
+    : `<div class="blank"><h2>Nothing to decide</h2><p>Every supplier hotel is linked or has become a hotel of its own.</p></div>`);
+  V.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try { await post("/api/reviews", {listing_id: b.dataset.l, tbo_hotel_id: b.dataset.h, decision: b.dataset.d}); setTimeout(() => { if (page === "reviews") show("reviews"); countReviews(); }, 900); }
+    catch (e) { notice("Not saved", e.message); b.disabled = false; } });
+}
+// ---------------------------------------------------------------- sightseeing
+async function toursPage() {
+  const d = await api("/api/tours");
+  V.innerHTML = head("tours") + `<div class="grid g3">${[["Attractions", d.attractions], ["Different tours", d.tours], ["Sold by more than one supplier", d.sold_by_several]].map(([l, v]) =>
+      `<div class="card kpi"><div class="v">${num(v)}</div><div class="l">${l}</div></div>`).join("")}</div>
+    <div class="syncs" style="margin-top:16px"><div class="sx-body">${d.suppliers.map(s => `<div class="sr"><span class="sc-code">${esc(s.code)}</span><div style="min-width:0"><div class="sr-name">${esc(s.name)}</div></div>
+      <div class="sr-m"><div><b>${num(s.listings)}</b><span>tours</span></div><div><b>${num(s.linked)}</b><span>matched to a product</span></div></div>
+      <div class="sr-side"><span class="sst ${s.merged_at ? "wait" : ""}"><span class="dot"></span>${s.merged_at ? "Merged " + ago(s.merged_at) : "Never merged"}</span>
+        <button class="btn ${s.merged_at ? "ghost" : "lime"} sm" data-t="${esc(s.code)}">${ico("refresh")} ${s.merged_at ? "Merge again" : "Merge"}</button></div></div>`).join("")}</div></div>`;
+  V.querySelectorAll("[data-t]").forEach(b => b.onclick = async () => { b.disabled = true; b.textContent = "Merging…";
+    try { await post(`/api/tours/${b.dataset.t}/merge`, {}); } catch (e) { notice("Could not merge " + b.dataset.t, e.message); } if (page === "tours") show("tours"); });
+}
 // ---------------------------------------------------------------- sync sections
 // Batch and stream feeds run by themselves on the server; the whole database is read only on Refresh.
 const SX = [
-  {k: "db",     title: "Databases",   icon: "db",     sub: "Full dumps, read only when you press Refresh"},
+  {k: "db",     title: "Databases",   icon: "db",     sub: "Whole databases, merged when you press Merge. Batch and stream keep running meanwhile"},
   {k: "batch",  title: "Batch APIs",  icon: "layers", sub: "Always on: pulls new changes every few seconds"},
   {k: "stream", title: "Streams",     icon: "bolt",   sub: "Always on: changes arrive the moment they happen"}];
 const SX_OPEN = {db: true, batch: true, stream: true};
@@ -595,36 +643,39 @@ function evChips(tail) {
 function syncRow(k, s, r) {
   const off = !s.enabled;
   if (k === "db") {
-    const busy = r && r.status === "reading", res = r && r.result, P = r && r.progress;
-    const pct = busy && P && P[1] ? Math.min(100, Math.round(100 * P[0] / P[1])) : 0;
+    const S = r && r.status, busy = ["queued", "reading", "publishing", "merging"].includes(S), ask = S === "confirm_removals";
+    const all = r ? (r.hotels || 0) + (r.offers || 0) : 0;
+    const pct = S === "merging" ? 60 + 40 * r.parts_done / r.parts : S === "publishing" && all ? 10 + 50 * (r.rows_sent || 0) / all : 5;
+    const doing = {queued: "Waiting to start", reading: "Reading the database", publishing: `Sending to the workers · ${num(r && r.rows_sent)} of ${num(all)} rows`,
+      merging: `Matching and merging · ${r && r.parts_done} of ${r && r.parts} parts done`}[S];
     const st = off ? `<span class="sst"><span class="dot"></span>Supplier disabled</span>`
-      : busy ? `<span class="sst read"><span class="spin"></span>Reading ${pct}%</span>`
-      : r && r.status === "error" ? `<span class="sst bad"><span class="dot"></span>Refresh failed</span>`
-      : res ? `<span class="sst wait"><span class="dot"></span>Refreshed ${ago(res.at, r.now)}</span>`
-      : `<span class="sst"><span class="dot"></span>Never refreshed</span>`;
-    const m = busy ? `<div style="flex:1;min-width:160px"><b>${num(P && P[0])} <span class="note" style="display:inline">of ${num(P && P[1])} records</span></b><div class="sbar"><i style="width:${pct}%"></i></div></div>`
-      : res ? `<div><b>${num(res.hotels)}</b><span>hotels</span></div><div><b>${num(res.offers)}</b><span>offers</span></div>
-              <div><b>${res.seconds} s</b><span>to read</span></div><div><b class="mono" style="font-size:15px">${num(res.position)}</b><span>dump position</span></div>`
-      : `<div><span>Press Refresh to read the full dump. Batch and stream keep it current after that.</span></div>`;
-    return `<div class="sr-m">${m}</div><div class="sr-side">${st}
-        <button class="btn ${res ? "ghost" : "lime"} sm" data-refresh="${esc(s.code)}" ${off || busy ? "disabled" : ""}>${ico("refresh")} ${busy ? "Refreshing…" : "Refresh database"}</button></div>
-      ${r && r.status === "error" ? `<div class="err">${esc(r.error)}</div>` : ""}`;
+      : busy ? `<span class="sst read"><span class="spin"></span>Merging ${Math.round(pct)}%</span>`
+      : ask ? `<span class="sst bad"><span class="dot"></span>Waiting for you</span>`
+      : S === "failed" ? `<span class="sst bad"><span class="dot"></span>Merge failed</span>`
+      : S === "cancelled" ? `<span class="sst"><span class="dot"></span>Cancelled</span>`
+      : S === "done" ? `<span class="sst wait"><span class="dot"></span>Merged ${ago(r.finished_at, r.now)}</span>`
+      : `<span class="sst"><span class="dot"></span>Never merged</span>`;
+    const m = busy ? `<div style="flex:1;min-width:200px"><b style="font-size:15px">${doing}</b><div class="sbar"><i style="width:${pct}%"></i></div></div>`
+      : ask ? `<div style="flex:1"><b style="font-size:15px">${num(r.removals)} hotels TBO has are missing from this database</b><span>They are removed only if you confirm. If the supplier made a mistake, cancel.</span></div>`
+      : S === "done" ? `<div><b>${num(r.hotels)}</b><span>hotels</span></div><div><b>${num(r.offers)}</b><span>offers</span></div>
+              <div><b>${num(r.removals)}</b><span>removed</span></div><div><b>${r.seconds} s</b><span>in total</span></div>`
+      : `<div><span>Press Merge to bring in all its hotels. Batch and stream keep them current after that.</span></div>`;
+    const btn = ask ? `<button class="btn ghost sm" data-cancel="${r.id}">Cancel</button><button class="btn red sm" data-confirm="${r.id}" data-n="${r.removals}">Remove ${num(r.removals)} hotels</button>`
+      : busy && S !== "merging" ? `<button class="btn ghost sm" data-cancel="${r.id}">Cancel</button>`
+      : `<button class="btn ${S === "done" ? "ghost" : "lime"} sm" data-merge="${esc(s.code)}" ${off || busy ? "disabled" : ""}>${ico("refresh")} ${busy ? "Merging…" : S === "done" ? "Merge again" : "Merge"}</button>`;
+    return `<div class="sr-m">${m}</div><div class="sr-side">${st}${btn}</div>
+      ${S === "failed" ? `<div class="err">${esc(r.error)}</div>` : ""}`;
   }
-  const behind = r && r.position != null && r.supplier_position != null ? Math.max(0, r.supplier_position - r.position) : null;
   let st;
-  if (off) st = `<span class="sst"><span class="dot"></span>Paused · supplier disabled</span>`;
+  if (off) st = `<span class="sst"><span class="dot"></span>Stopped · supplier disabled</span>`;
   else if (!r || r.status === "starting") st = `<span class="sst"><span class="spin"></span>Starting</span>`;
   else if (r.status === "retrying") st = `<span class="sst bad"><span class="dot"></span>Reconnecting</span>`;
   else if (k === "stream") st = `<span class="sst live"><span class="dot"></span>Live</span>`;
-  else st = r.status === "live" ? `<span class="sst live"><span class="dot"></span>Catching up</span>`
-    : `<span class="sst wait"><span class="dot"></span>Up to date · next pull ${r.next_pull_at ? "in " + Math.max(0, Math.ceil(r.next_pull_at - r.now)) + " s" : "soon"}</span>`;
-  const m = !r ? "" : k === "stream"
-    ? `<div><b>${r.per_sec}</b><span>events / s</span></div><div><b>${num(r.read)}</b><span>events read</span></div>
-       <div><b class="mono" style="font-size:15px">${num(r.position)}</b><span>position</span></div><div><b>${ago(r.last_event_at, r.now)}</b><span>last event</span></div>`
-    : `<div><b>${r.last_pull_n == null ? "—" : num(r.last_pull_n)}</b><span>in last pull · ${ago(r.last_pull_at, r.now)}</span></div>
-       <div><b>${num(r.read)}</b><span>events read</span></div>
-       <div><b class="mono" style="font-size:15px">${num(r.position)}</b><span>position</span></div><div><b>${behind == null ? "—" : num(behind)}</b><span>behind supplier</span></div>`;
+  else st = r.status === "reading" ? `<span class="sst live"><span class="dot"></span>Catching up</span>` : `<span class="sst wait"><span class="dot"></span>Up to date</span>`;
+  const m = !r ? "" : `<div><b>${r.per_sec}</b><span>events / s</span></div><div><b>${num(r.read)}</b><span>events read</span></div>
+       <div><b class="mono" style="font-size:15px">${num(r.position)}</b><span>position</span></div><div><b>${ago(r.last_event_at, r.now)}</b><span>last event</span></div>`;
   return `<div class="sr-m">${m}</div><div class="sr-side">${st}${r && counts(r.counts) ? `<span class="note">${counts(r.counts)}</span>` : ""}</div>
+    ${r && r.needs_full_merge ? `<div class="err">${esc(r.needs_full_merge)}</div>` : ""}
     ${r && r.status === "retrying" && r.error ? `<div class="err">${esc(r.error)}</div>` : ""}
     ${r && !off && r.tail && r.tail.length ? `<div class="sr-tail">${evChips(r.tail)}</div>` : ""}`;
 }
@@ -642,9 +693,9 @@ function wireSync(list) {
     });
     const R = Object.values(SYNC).filter(r => by[r.code] && by[r.code].enabled);
     const agg = {
-      db: () => { const n = R.filter(r => r.kind === "db" && r.status === "reading").length, d = R.filter(r => r.kind === "db" && r.result).length;
-        return n ? `<span class="sst read"><span class="spin"></span>${n} refreshing</span>` : `${d} of ${R.filter(r => r.kind === "db").length} refreshed`; },
-      batch: () => { const b = R.filter(r => r.kind === "batch"), up = b.filter(r => r.status === "waiting" || r.status === "live").length;
+      db: () => { const d = R.filter(r => r.kind === "db"), n = d.filter(r => ["queued", "reading", "publishing", "merging"].includes(r.status)).length;
+        return n ? `<span class="sst read"><span class="spin"></span>${n} merging</span>` : `${d.filter(r => r.status === "done").length} of ${list.filter(s => (s.feeds || []).some(f => f.kind === "db")).length} merged`; },
+      batch: () => { const b = R.filter(r => r.kind === "batch"), up = b.filter(r => r.status === "up to date" || r.status === "reading").length;
         return b.length ? `<span class="sst ${up === b.length ? "wait" : "bad"}"><span class="dot"></span>${up} of ${b.length} pulling</span>` : ""; },
       stream: () => { const t = R.filter(r => r.kind === "stream"), up = t.filter(r => r.status === "live").length, ps = t.reduce((a, r) => a + (r.per_sec || 0), 0);
         return t.length ? `<span class="note">${ps.toFixed(1)} events/s</span><span class="sst ${up === t.length ? "live" : "bad"}"><span class="dot"></span>${up} of ${t.length} live</span>` : ""; }};
@@ -652,15 +703,23 @@ function wireSync(list) {
   };
   const tick = async () => {
     if (page !== "suppliers" || !el("syncs")) { clearInterval(syncTimer); return; }
-    try { SYNC = Object.fromEntries((await api("/api/sync")).map(r => [r.code + ":" + r.kind, r])); paint(); } catch (e) { /* next tick */ }
+    try { SYNC = Object.fromEntries((await api("/api/sync")).rows.map(r => [r.code + ":" + r.kind, r])); paint(); } catch (e) { /* next tick */ }
   };
   V.querySelector("#syncs").addEventListener("click", async e => {
-    const b = e.target.closest("[data-refresh]"); if (!b) return;
-    e.preventDefault(); b.disabled = true;
-    try { const r = await post("/api/suppliers/" + encodeURIComponent(b.dataset.refresh) + "/refresh", {}); SYNC[r.code + ":db"] = r; paint(); }
-    catch (err) { notice("Could not refresh " + b.dataset.refresh, err.message); b.disabled = false; }
+    const b = e.target.closest("[data-merge],[data-cancel],[data-confirm]"); if (!b) return;
+    e.preventDefault();
+    const D = b.dataset;
+    if (D.confirm) {
+      await dialog({title: `Remove ${num(D.n)} hotels?`, icon: "trash", ok: "Remove them", body: "These hotels of the supplier disappear from TBO, with their prices. Hotels that other suppliers still sell stay.",
+        action: () => post(`/api/jobs/${D.confirm}/confirm`, {})});
+      return tick();
+    }
+    b.disabled = true;
+    try { await post(D.merge ? `/api/suppliers/${encodeURIComponent(D.merge)}/merge` : `/api/jobs/${D.cancel}/cancel`, {}); }
+    catch (err) { notice(D.merge ? "Could not merge " + D.merge : "Could not cancel", err.message); }
+    tick();
   });
-  paint(); tick(); syncTimer = setInterval(tick, 1500);
+  paint(); tick(); syncTimer = setInterval(tick, 700);
 }
 function supCard(s) {
   const L = s.live || {}, FS = s.feed_status || [], feeds = s.feeds || [];
@@ -1124,7 +1183,10 @@ function settings(result) {
     if (done) { await refreshConn(); settings(); } };
 }
 
-{ const h = decodeURIComponent(location.hash.slice(1)); go(TITLES[h] || h.startsWith("map/") ? h : "overview"); }
+api("/api/config").catch(() => site).then(c => { site = c; document.querySelectorAll("[data-site]").forEach(a => a.href = `${location.protocol}//${location.hostname}:${c.search_port}/${a.dataset.site}`);
+  const h = decodeURIComponent(location.hash.slice(1)); go(TITLES[h] || h.startsWith("map/") ? h : "overview"); });
+countReviews(); setInterval(countReviews, 8000);
+
 </script>
 </body>
 </html>

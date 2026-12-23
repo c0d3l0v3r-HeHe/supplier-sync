@@ -9,7 +9,10 @@ One supplier service: its own database, a change simulator, and three ways to ha
   GET  /                         who this supplier is, counts, current position, simulator settings
   GET  /health                   liveness
   GET  /images/<file>            photo files referenced by hotels
-  POST /simulator?state=pause|resume&rate=<events/s>   control the change simulator (demo use)
+  POST /rates {"listings": [...]} or {"offers": [...]}   live prices, asked for while a traveller waits: takes LIVE_MS (median), and some
+                                 calls fail or take far too long, as real suppliers' do
+  POST /book {"key", "offer_id", "version"}   book; the same key again returns the first answer. GET /book?key= asks what became of it
+  POST /simulator?state=pause|resume&rate=<events/s>&live_ms=&live_fail=&live_slow=&book_fail=   control the simulator (demo use)
 
 All three modes read one numbered change log, so they agree: take /db (position P), then /batch or /stream from P,
 and every change is seen exactly once. Messages use the format the system's consumers already read:
@@ -45,10 +48,15 @@ CFG = dict(
     price_share=env("PRICE_SHARE", 0.80, float),
     new_share=env("NEW_HOTEL_SHARE", 0.10, float),          # of content events
     delete_share=env("DELETE_SHARE", 0.02, float),          # of content events
+    min_live_share=env("MIN_LIVE_SHARE", 0.90, float),
     geo_fix_share=env("GEO_FIX_SHARE", 0.10, float),        # of content events (only where fixes exist)
     seed=env("SEED", 7, int),
     batch_default=env("BATCH_DEFAULT_LIMIT", 1000, int),
     batch_max=env("BATCH_MAX_LIMIT", 5000, int),
+    live_ms=env("LIVE_MS", 300.0, float),                   # median answer time of /rates and /book
+    live_fail=env("LIVE_FAIL_SHARE", 0.01, float),          # /rates calls answered with an error
+    live_slow=env("LIVE_SLOW_SHARE", 0.01, float),          # /rates calls that take 9 to 12 s
+    book_fail=env("BOOK_FAIL_SHARE", 0.03, float),          # bookings the supplier turns down
     heartbeat=env("STREAM_HEARTBEAT_S", 15.0, float),
 )
 
@@ -61,6 +69,7 @@ CREATE TABLE IF NOT EXISTS geo_fix(listing_id TEXT PRIMARY KEY, lat REAL, lon RE
 CREATE TABLE IF NOT EXISTS rate_change(ord INTEGER PRIMARY KEY, item TEXT);
 CREATE TABLE IF NOT EXISTS changelog(seq INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, kind TEXT, msg TEXT);
 CREATE TABLE IF NOT EXISTS meta   (k TEXT PRIMARY KEY, v TEXT);
+CREATE TABLE IF NOT EXISTS booking(key TEXT PRIMARY KEY, offer_id TEXT, answer TEXT);
 CREATE INDEX IF NOT EXISTS offer_listing ON offer(listing_id);
 """
 
@@ -186,6 +195,11 @@ class Simulator(threading.Thread):
         return True
 
     def delete(self):
+        # Keep at least MIN_LIVE_SHARE of the hotels: held-back hotels run out, deletions would not, and a supplier left
+        # running overnight would end up empty.
+        live, every = self.c.execute("SELECT count(*) FILTER (WHERE deleted=0), count(*) FROM hotel").fetchone()
+        if live <= CFG["min_live_share"] * every:
+            return False
         h = self.pick_live()
         if not h:
             return False
@@ -292,9 +306,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.batch(q)
             if path == "/stream":
                 return self.stream(q)
+            if path == "/book":
+                row = self.c.execute("SELECT answer FROM booking WHERE key=?", (q.get("key"),)).fetchone()
+                return self.send_json(json.loads(row[0]) if row else {"status": "unknown"})
             if path.startswith("/images/"):
                 return self.image(path[len("/images/"):])
-            self.send_json({"error": "not found", "endpoints": ["/", "/db", "/batch", "/stream", "/images/<file>"]}, 404)
+            self.send_json({"error": "not found", "endpoints": ["/", "/db", "/batch", "/stream", "/rates", "/book", "/images/<file>"]}, 404)
         except ValueError as e:
             self.send_json({"error": str(e)}, 400)
         except (BrokenPipeError, ConnectionResetError):
@@ -304,8 +321,22 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path, q = self.query()
+        body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        if path in ("/rates", "/book"):
+            self.c = connect()
+            try:
+                return (self.rates if path == "/rates" else self.book)(json.loads(body))
+            except (BrokenPipeError, ConnectionResetError):
+                return None
+            except (ValueError, KeyError, TypeError) as e:
+                return self.send_json({"error": f"bad request: {e!r}"}, 400)
+            finally:
+                self.c.close()
         if path != "/simulator":
             return self.send_json({"error": "not found"}, 404)
+        for k in ("live_ms", "live_fail", "live_slow", "book_fail"):
+            if k in q:
+                CFG[k] = float(q[k])
         if q.get("state") in ("pause", "resume"):
             SIM.running = q["state"] == "resume"
         if "rate" in q:
@@ -313,7 +344,54 @@ class Handler(BaseHTTPRequestHandler):
                 SIM.rate = max(0.0, float(q["rate"]))
             except ValueError:
                 return self.send_json({"error": "'rate' must be a number"}, 400)
-        self.send_json({"running": SIM.running, "events_per_sec": SIM.rate})
+        self.send_json({"running": SIM.running, "events_per_sec": SIM.rate, **{k: CFG[k] for k in ("live_ms", "live_fail", "live_slow", "book_fail")}})
+
+    def think(self):
+        """The time a supplier's own system takes. False: it answered with an error."""
+        slow = random.random() < CFG["live_slow"]
+        time.sleep(random.uniform(9, 12) if slow else CFG["live_ms"] / 1000 * random.lognormvariate(0, 0.35))
+        if random.random() < CFG["live_fail"]:
+            self.send_json({"error": "temporarily unavailable"}, 503)
+            return False
+        return True
+
+    def rates(self, b):
+        if not self.think():
+            return
+        col, ids = ("offer_id", b["offers"]) if "offers" in b else ("listing_id", b["listings"])
+        out = []
+        for i in range(0, len(ids), 500):
+            part = ids[i:i + 500]
+            out += [m for (m,) in self.c.execute(f"SELECT msg FROM offer WHERE {col} IN ({','.join('?' * len(part))})", part)]
+        body = ('{"position":%d,"offers":[%s]}' % (position(self.c), ",".join(out))).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def book(self, b):
+        time.sleep(CFG["live_ms"] / 1000 * random.lognormvariate(0, 0.35))
+        c = self.c
+        c.execute("BEGIN IMMEDIATE")
+        done = c.execute("SELECT answer FROM booking WHERE key=?", (b["key"],)).fetchone()
+        if done:
+            c.execute("COMMIT")
+            return self.send_json(json.loads(done[0]))
+        row = c.execute("SELECT msg FROM offer WHERE offer_id=?", (b["offer_id"],)).fetchone()
+        offer = json.loads(row[0]) if row else None
+        if not offer or str(offer["offer"]["availability"]).upper() in ("SOLD OUT", "SOLD_OUT", "STOP SALE", "ALLOT 0"):
+            a = {"status": "sold_out"}
+        elif offer["version"] != b["version"]:
+            a = {"status": "changed", "offer": offer}                # not the price the traveller agreed to
+        elif random.random() < CFG["book_fail"]:
+            a = {"status": "failed"}
+        else:
+            a = {"status": "confirmed", "ref": f"{CFG['code']}{random.randrange(16 ** 8):08X}"}
+        if a["status"] in ("confirmed", "failed"):
+            c.execute("INSERT INTO booking VALUES (?,?,?)", (b["key"], b["offer_id"], dumps(a)))
+        c.execute("COMMIT")
+        self.send_json(a)
 
     def info(self):
         c = self.c

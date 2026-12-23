@@ -1,0 +1,319 @@
+attraction_id,name,other_name,country,city,lat,lon,category
+Q9141,Taj Mahal,Taj Mahal,IN,Agra,27.175,78.041944444,landmark
+Q12495,Burj Khalifa,Burj Khalifa,AE,Dubai,25.197222222,55.274166666,landmark
+Q6373,British Museum,British Museum,GB,London,51.519444444,-0.126944444,museum
+Q42182,Buckingham Palace,Buckingham Palace,GB,London,51.501,-0.142,landmark
+Q5933,Westminster Abbey,Westminster Abbey,GB,London,51.4994,-0.127367,landmark
+Q41225,Big Ben,Elizabeth Tower,GB,London,51.50067,-0.12457,landmark
+Q62378,Tower of London,Tower of London,GB,London,51.5082,-0.076198055,landmark
+Q180422,Harmandir Sahib,Shri Harmandir Sahib,IN,Amritsar,31.62,74.876667,landmark
+Q179046,Fatehpur Sikri,Fatehpur Sikri,IN,Agra,27.091111111,77.661111111,landmark
+Q62408,Palace of Westminster,Palace of Westminster,GB,London,51.499444444,-0.124166666,landmark
+Q83125,Tower Bridge,Tower Bridge,GB,London,51.505555555,-0.075277777,landmark
+Q42646,Windsor Castle,Windsor Castle,GB,London,51.483888888,-0.604444444,landmark
+Q128468,Wembley Stadium,Wembley Stadium,GB,London,51.555555555,-0.279444444,landmark
+Q130206,London Bridge,London Bridge,GB,London,51.508055555,-0.087777777,landmark
+Q160659,London Eye,London Eye,GB,London,51.503333333,-0.119722222,landmark
+Q23308,British Library,British Library,GB,London,51.529444,-0.126944,landmark
+Q45957,Red Fort,Red Fort,IN,Delhi,28.655833333,77.240277777,landmark
+Q173882,St Paul's Cathedral,St Paul's Cathedral,GB,London,51.513777777,-0.098305555,landmark
+Q129143,Trafalgar Square,Trafalgar Square,GB,London,51.508055555,-0.128055555,landmark
+Q180788,National Gallery,National Gallery,GB,London,51.508888888,-0.128333333,museum
+Q189648,Humayun's tomb,Humayun's Tomb,IN,Delhi,28.593264,77.250602,landmark
+Q186309,Madame Tussauds,Madame Tussauds,GB,London,51.52279,-0.15517,museum
+Q169101,10 Downing Street,10 Downing Street,GB,London,51.503333333,-0.127777777,landmark
+Q123738,Hyde Park,Hyde Park,GB,London,51.508611111,-0.163611111,landmark
+Q131108,Greenwich meridian,Greenwich Meridian,GB,London,51.477811111,-0.001475,landmark
+Q18536,The Shard,The Shard,GB,London,51.504444444,-0.086666666,landmark
+Q233678,"Jama Masjid, Delhi",Jama Masjid,IN,Delhi,28.650833,77.233056,landmark
+Q836531,Hawa Mahal,Hawa Mahal,IN,Jaipur,26.924,75.82672,landmark
+Q212065,Edinburgh Castle,Edinburgh Castle,GB,Edinburgh,55.9487,-3.20073,landmark
+Q206171,Scottish Parliament,The Scottish Parliament,GB,Edinburgh,55.952222222,-3.174722222,landmark
+Q649384,Elephanta Caves,Elephanta Caves,IN,Mumbai,18.963333333,72.931388888,landmark
+Q82133,Bodleian Library,Bodleian Library,GB,Oxford,51.753972222,-1.255138888,landmark
+Q235884,Chhatrapati Shivaji Terminus,Chhatrapati Shivaji Maharaj Terminus,IN,Mumbai,18.9398,72.8355,landmark
+Q695604,Sheikh Zayed Mosque,Sheikh Zayed Grand Mosque,AE,Abu Dhabi,24.412,54.474,landmark
+Q940843,Lotus Temple,Lotus Temple,IN,Delhi,28.553325,77.2586,landmark
+Q208181,Blenheim Palace,Blenheim Palace,GB,Oxford,51.841362665,-1.360948307,landmark
+Q1771696,Charminar,Charminar,IN,Hyderabad,17.36160692,78.47465723,landmark
+Q245347,India Gate,India Gate,IN,Delhi,28.612863888,77.229305555,landmark
+Q677555,Rashtrapati Bhavan,Rashtrapati Bhavan,IN,Delhi,28.614342,77.199804,landmark
+Q508634,Jantar Mantar,Jantar Mantar,IN,Jaipur,26.924722222,75.825,landmark
+Q873769,Grand Palace,Grand Palace,TH,Bangkok,13.750138888,100.492027777,landmark
+Q222013,Battle of Bosworth Field,Battle of Bosworth 1485,GB,Birmingham,52.591111111,-1.410277777,landmark
+Q636400,Ashmolean Museum,Ashmolean Museum,GB,Oxford,51.75556,-1.26056,museum
+Q1045876,Wat Phra Kaew,Wat Phra Kaew,TH,Bangkok,13.751388888,100.492777777,landmark
+Q4141623,Golconda,Golconda Fort,IN,Hyderabad,17.383336111,78.404169444,landmark
+Q724970,Wat Arun,Wat Arun,TH,Bangkok,13.743688888,100.488919444,landmark
+Q505950,Holyrood Palace,Palace of Holyroodhouse,GB,Edinburgh,55.9527,-3.17229,landmark
+Q661855,Avebury,Avebury Stone Circle,GB,Bath,51.428611111,-1.854166666,landmark
+Q756268,Stirling Castle,Stirling Castle,GB,Glasgow,56.123888888,-3.947777777,landmark
+Q252575,York Minster,York Minster,GB,York,53.961944,-1.081944,landmark
+Q99327,Falkirk Wheel,Falkirk Wheel,GB,Glasgow,56.000277777,-3.841666666,landmark
+Q942713,Scottish National Gallery,National Gallery,GB,Edinburgh,55.950899738,-3.195660636,museum
+Q1133309,Dubai Mall,The Dubai Mall,AE,Dubai,25.1975,55.279166666,landmark
+Q1461465,Manchester Arena,AO Arena,GB,Manchester,53.488055555,-2.243888888,landmark
+Q579004,Ely Cathedral,Ely Cathedral,GB,Cambridge,52.398611111,0.263888888,landmark
+Q3176133,Louvre Abu Dhabi,Louvre Museum Abu Dhabi,AE,Abu Dhabi,24.533,54.40001,museum
+Q941276,Warwick Castle,Warwick Castle,GB,Birmingham,52.2796,-1.58561,landmark
+Q1061094,Kelvingrove Art Gallery and Museum,Kelvingrove Art Gallery and Museum,GB,Glasgow,55.868608412,-4.290636382,museum
+Q1074330,Qutb Minar complex,Qutub Minar Complex,IN,Delhi,28.524382,77.18543,landmark
+Q1633842,National Museum of Scotland,National Museum of Scotland,GB,Edinburgh,55.946944,-3.19,museum
+Q745967,Christ Church,Christ Church,GB,Oxford,51.7502,-1.25585,landmark
+Q1356352,Victoria Memorial,Victoria Memorial,IN,Kolkata,22.5449,88.3425,museum
+Q805285,Balliol College,Balliol College,GB,Oxford,51.7547,-1.2578,landmark
+Q1421440,Fitzwilliam Museum,Fitzwilliam Museum,GB,Cambridge,52.200278,0.119444,museum
+Q1547466,St Giles' Cathedral,St Giles' Cathedral,GB,Edinburgh,55.949444444,-3.190833333,landmark
+Q81092,All Souls College,All Souls College,GB,Oxford,51.753333333,-1.252777777,landmark
+Q1049514,Castle Howard,Castle Howard,GB,York,54.121388888,-0.905833333,landmark
+Q1138070,Coventry Cathedral,Coventry Cathedral Church of St Michael,GB,Birmingham,52.408333333,-1.507222222,landmark
+Q1364900,Indian Museum,Indian Museum,IN,Kolkata,22.558055555,88.350833333,museum
+Q81087,"University College, Oxford",University College,GB,Oxford,51.752453,-1.251996,landmark
+Q899030,Brasenose College,Brasenose College,GB,Oxford,51.753194,-1.254722,landmark
+Q1035742,Cardiff Castle,Cardiff Castle,GB,Cardiff,51.482309,-3.1811056,landmark
+Q1059910,Wat Pho,Wat Phra Chettuphon Wimon Mangkhalaram Ratchaworamahawihan,TH,Bangkok,13.746388888,100.493611111,landmark
+Q1318766,Tomb of I'timād-ud-Daulah,I'timād-ud-Daulah's Tomb,IN,Agra,27.1925,78.03138889,landmark
+Q1356138,National Museum,National Museum,IN,Delhi,28.611811,77.219262,museum
+Q1866506,Liverpool Cathedral,Liverpool Cathedral,GB,Liverpool,53.39751,-2.97305,landmark
+Q739641,Howrah Bridge,Howrah Bridge,IN,Kolkata,22.58527,88.34694,landmark
+Q1067672,Ski Dubai,Ski Dubai,AE,Dubai,25.117222222,55.198333333,landmark
+Q1318670,Chinatown,Chinatown,SG,Singapore,1.283611111,103.844166666,landmark
+Q162170,Clifton Suspension Bridge,Clifton Suspension Bridge,GB,Bristol,51.455,-2.62776,landmark
+Q2165719,Wat Benchamabophit,Wat Benchamabophit Dusit Wanaram Ratchaworawihan,TH,Bangkok,13.766111111,100.514169444,landmark
+Q2709506,Singapore Zoo,Singapore Zoo,SG,Singapore,1.404709,103.79105,park
+Q2757538,Jal Mahal,Lake Palace,IN,Jaipur,26.953333333,75.846111111,landmark
+Q1356198,Kanheri Caves,Kanheri Cave Complex,IN,Mumbai,19.2083,72.9064,landmark
+Q1438739,Fort St. George,Fort St. George,IN,Chennai,13.07972222,80.28694444,landmark
+Q1864572,Salar Jung Museum,Salar Jung Museum,IN,Hyderabad,17.371426,78.480347,museum
+Q2177200,Dumbarton Castle,Dumbarton Castle,GB,Glasgow,55.936,-4.5628,landmark
+Q2384491,The Dubai Fountain,Dubai Fountain,AE,Dubai,25.195186111,55.275061111,landmark
+Q334399,Bath Abbey,Bath Abbey,GB,Bath,51.381388888,-2.358888888,landmark
+Q673656,Ferrari World Abu Dhabi,Ferrari World,AE,Abu Dhabi,24.48366,54.60704,park
+Q682601,Caerphilly Castle,Caerphilly Castle,GB,Cardiff,51.576052,-3.2203334,landmark
+Q744086,SS Great Britain,SS Great Britain,GB,Bristol,51.4492,-2.6084,landmark
+Q774057,HTMS Chakri Naruebet,HTMS Chakri Naruebet,TH,Pattaya,12.6258,100.914,landmark
+Q1203550,Khaosan Road,Khao San Road,TH,Bangkok,13.758888888,100.497222222,landmark
+Q1255815,Bangkok National Museum,Bangkok National Museum,TH,Bangkok,13.757826,100.492307,museum
+Q1263246,King's College Chapel,King's College Chapel,GB,Cambridge,52.204722222,0.116388888,landmark
+Q1470975,Liverpool Metropolitan Cathedral,Metropolitan Cathedral of Christ the King,GB,Liverpool,53.404722222,-2.968888888,landmark
+Q2681107,The Helix Bridge,The Helix Bridge,SG,Singapore,1.28762,103.861,landmark
+Q966862,Holyrood Abbey,Holyrood Abbey,GB,Edinburgh,55.953161111,-3.171575,landmark
+Q1321874,National Museum Cardiff,National Museum Cardiff,GB,Cardiff,51.485577,-3.177128,museum
+Q49642,"Rosslyn Chapel, Roslin",Rosslyn Chapel,GB,Edinburgh,55.8554,-3.1599,landmark
+Q539538,Beeston Castle,Beeston Castle,GB,Liverpool,53.128654482,-2.6935414,landmark
+Q632689,National Museum of Singapore,National Museum of Singapore,SG,Singapore,1.29672,103.84864,museum
+Q80637,York Castle,Clifford's Tower,GB,York,53.955833333,-1.08,landmark
+Q1381516,Gandhi Smriti,Gandhi Smriti,IN,Delhi,28.601861111,77.214361111,museum
+Q1529544,HMY Britannia,HMY Britannia,GB,Edinburgh,55.9821331,-3.1773017,museum
+Q1585938,Rhuddlan Castle,Rhuddlan Castle,GB,Liverpool,53.2892,-3.46425,landmark
+Q1786944,Ramoji Film City,Ramoji Film City,IN,Hyderabad,17.2523,78.6802,park
+Q2014458,Dunfermline Palace,Dunfermline Palace & Abbey (ruins),GB,Edinburgh,56.0695,-3.46461,landmark
+Q3236763,Chandni Chowk,Chandni Chowk,IN,Delhi,28.65596,77.23392,landmark
+Q5306379,Echo Arena Liverpool,M&S Bank Arena,GB,Liverpool,53.39756,-2.99164,landmark
+Q579958,National Railway Museum,National Railway Museum,GB,York,53.9598,-1.09771,museum
+Q1068812,Cheddar Gorge,Cheddar Gorge & Caves,GB,Bristol,51.282409,-2.76546,landmark
+Q1439379,Tintern Abbey,Tintern Abbey,GB,Bristol,51.6971,-2.67722,landmark
+Q1518029,Yaowarat Road,Yaowarat Road,TH,Bangkok,13.73880146,100.51217794,landmark
+Q1536471,Walker Art Gallery,Walker Art Gallery,GB,Liverpool,53.410068,-2.979666,landmark
+Q1799857,Birmingham Museum and Art Gallery,Birmingham Museum & Art Gallery,GB,Birmingham,52.480277777,-1.903611111,museum
+Q20386392,Dubai Frame,Dubai Frame,AE,Dubai,25.23553,55.30032,museum
+Q2289728,Royal Crescent,Royal Crescent,GB,Bath,51.38694444,-2.36833333,landmark
+Q22948398,Museum of the Future,Museum Of The Future,AE,Dubai,25.21912,55.2821,museum
+Q40132250,Ain Dubai,Ain Dubai,AE,Dubai,25.08011111,55.12405556,landmark
+Q2540426,Roman Baths,The Roman Baths,GB,Bath,51.381,-2.35949,landmark
+Q2722759,Jaigarh Fort,Jaighar Fort,IN,Jaipur,26.982777777,75.844722222,landmark
+Q781931,Wat Phra Sri Sanphet,Wat Phra Si Sanphet,TH,Ayutthaya,14.35583333,100.55833333,landmark
+Q1068311,Chatuchak Weekend Market,Chatuchak Market,TH,Bangkok,13.800833333,100.551388888,landmark
+Q10904104,Jallianwala Bagh,Jallianwala Bagh,IN,Amritsar,31.6205,74.8806,landmark
+Q1151529,Purana Qila,Purana Qila,IN,Delhi,28.609444444,77.244166666,landmark
+Q1186714,Universal Studios Singapore,Universal Studios Singapore,SG,Singapore,1.255,103.821666666,park
+Q1252715,Doune Castle,Doune Castle,GB,Glasgow,56.185158333,-4.050252777,landmark
+Q1586957,Lady Lever Art Gallery,Lady Lever Art Gallery,GB,Liverpool,53.35576,-2.99932,museum
+Q1726158,Longleat,Longleat House,GB,Bath,51.18568,-2.27435,landmark
+Q2045115,Jantar Mantar,"Jantar Mantar Astronomical Observatory, Delhi",IN,Delhi,28.62710833,77.21647778,landmark
+Q2638817,Manchester Art Gallery,Manchester Art Gallery,GB,Manchester,53.478611111,-2.241388888,museum
+Q2723395,City Palace,City Palace,IN,Jaipur,26.9255,75.8236,landmark
+Q3595372,St. Francis Church,St Francis Church,IN,Kochi,9.965926573,76.24107837,landmark
+Q514388,Loch Leven Castle,Loch Leven Castle,GB,Edinburgh,56.2008,-3.39179,landmark
+Q648548,Guindy National Park,Guindy National Park,IN,Chennai,13.00259,80.23079,landmark
+Q7338547,Riverside Museum,Riverside Museum,GB,Glasgow,55.865111111,-4.306388888,museum
+Q1071500,Chhatrapati Shivaji Maharaj Vastu Sangrahalaya,Chhatrapati Shivaji Maharaj Vastu Sangrahalaya,IN,Mumbai,18.926667,72.832222,museum
+Q1338832,National Gallery of Modern Art,National Gallery of Modern Art,IN,Delhi,28.610182,77.234401,museum
+Q1684271,Jawaharlal Nehru International Stadium,Jawaharlal Nehru International Stadium,IN,Kochi,9.997222222,76.301111111,landmark
+Q2044924,Dunfermline Abbey,Dunfermline Abbey,GB,Edinburgh,56.0697028,-3.463541394,landmark
+Q2087619,Manchester Museum,The Manchester Museum,GB,Manchester,53.466388888,-2.234444444,museum
+Q3275994,Hussain Sagar,Hussain Sagar,IN,Hyderabad,17.42222,78.47389,landmark
+Q6970475,National Gallery Singapore,National Gallery Singapore,SG,Singapore,1.29049,103.85186,museum
+Q1070187,Chepstow Castle,Chepstow Castle,GB,Bristol,51.6439,-2.6757,landmark
+Q16988858,The Kelpies,The Kelpies,GB,Glasgow,56.0191,-3.7553,landmark
+Q200711,"Lalbagh Botanical Garden, Bangalore",Lalbagh Botanical Gardens,IN,Bengaluru,12.95,77.59,landmark
+Q2063779,Wat Chaiwatthanaram,Wat Chai Watthanaram,TH,Ayutthaya,14.343055555,100.541944444,landmark
+Q2287825,SS Nomadic,SS Nomadic,GB,Belfast,54.606371,-5.911152,landmark
+Q2511605,Tughlaqabad Fort,Tughlakabad Fort,IN,Delhi,28.514614343,77.259971285,landmark
+Q2716995,Belfast Castle,Belfast Castle,GB,Belfast,54.6427,-5.94232,landmark
+Q2744014,ArtScience Museum,ArtScience Museum,SG,Singapore,1.28611,103.859,museum
+Q660585,Wat Mahathat,Wat Maha That,TH,Ayutthaya,14.356944444,100.5675,landmark
+Q1196073,Kashmiri Gate,Kashmiri Gate,IN,Delhi,28.666388888,77.228888888,landmark
+Q1548655,Phuket Giant Buddha,Phuket Big Buddha,TH,Phuket,7.827680555,98.3129,landmark
+Q21036724,Dubai Miracle Garden,Dubai Miracle Garden,AE,Dubai,25.05981,55.24454,landmark
+Q2166761,Wat Suthat,Wat Suthat Thep Wararam Ratchaworamahawihan,TH,Bangkok,13.75105,100.50107,landmark
+Q2263539,Falaknuma Palace,Falaknuma Palace,IN,Hyderabad,17.330955,78.467504,landmark
+Q255574,Peveril Castle,Peveril Castle,GB,Manchester,53.3402,-1.7772,landmark
+Q256754,St Catharine's College,St Catharine's College (University of Cambridge),GB,Cambridge,52.203,0.1169,landmark
+Q2704850,Castell Coch,Castell Coch,GB,Cardiff,51.535833333,-3.254722222,landmark
+Q3351920,Belfast City Hall,Belfast City Hall,GB,Belfast,54.5965,-5.93005,landmark
+Q1469988,Royal Liver Building,Royal Liver Building,GB,Liverpool,53.4058,-2.9958,landmark
+Q1515582,Wat Chiang Man,Wat Chiang Man,TH,Chiang Mai,18.79379,98.9894,landmark
+Q2969173,Dunster Castle,Dunster Castle,GB,Cardiff,51.1814,-3.44427,landmark
+Q301338,Stourhead,Stourhead Gardens,GB,Bath,51.106111111,-2.317777777,landmark
+Q3632268,Nariman Point,Nariman Point,IN,Mumbai,18.926,72.823,landmark
+Q4891993,Berkeley Castle,Berkeley Castle,GB,Bristol,51.688611111,-2.456944444,landmark
+Q633033,Asian Civilisations Museum,Asian Civilisations Museum,SG,Singapore,1.2875,103.851388888,museum
+Q1267941,Mattancherry Palace,Mattancherry Dutch Palace Complex,IN,Kochi,9.958269857,76.259359,landmark
+Q2086562,Yorkshire Museum,Yorkshire Museum,GB,York,53.9618,-1.08744,museum
+Q262459,Sanctuary of Truth,Sanctuary of Truth,TH,Pattaya,12.97277778,100.88888889,museum
+Q3495970,Paradesi Synagogue,Mattancherry Paradesi Synagogue,IN,Kochi,9.95722222,76.25944444,landmark
+Q4492020,Ramnagar Fort,Ramnagar Fort,IN,Varanasi,25.269722222,83.024722222,landmark
+Q1130188,Bangkok Art and Culture Centre,Bangkok Art and Culture Centre,TH,Bangkok,13.74670111,100.53022385,museum
+Q1758240,Imperial War Museum Duxford,IWM Duxford,GB,Cambridge,52.093055555,0.129444444,museum
+Q2509765,The Great Banyan,The Great Banyan Tree,IN,Kolkata,22.56111111,88.28666667,landmark
+Q2522114,Bang Pa-In Royal Palace,Bang Pa-In Palace,TH,Ayutthaya,14.2325,100.57916667,museum
+Q3050371,Lyme Park,Lyme Hall,GB,Manchester,53.3381,-2.0548,landmark
+Q3094799,Gallery of Modern Art,Gallery of Modern Art,GB,Glasgow,55.860129688,-4.25237543,museum
+Q3230299,Fort Vasai,Vasai,IN,Mumbai,19.32987469,72.81460489,landmark
+Q3846171,Ranganthittu Bird Sanctuary,Ranganathittu Bird Sanctuary,IN,Mysuru,12.4,76.65,landmark
+Q924254,Titanic Belfast,Titanic Belfast,GB,Belfast,54.6083,-5.90975,landmark
+Q1247496,Rievaulx Abbey,Rievaulx Abbey,GB,York,54.2575,-1.11667,landmark
+Q1477677,Wat Mahathat Yuwaratrangsarit,Wat Maha That Yuwarat Rangsarit Ratchaworamahawihan,TH,Bangkok,13.75536,100.49,landmark
+Q1770409,Shakespeare's Birthplace,Shakespeare's Birthplace,GB,Birmingham,52.1939,-1.708,landmark
+Q2265733,National Football Museum,National Football Museum,GB,Manchester,53.486361111,-2.242416666,museum
+Q2495649,Walking Street,Pattaya Sai Nueng Road,TH,Pattaya,12.9255,100.871,landmark
+Q2552284,Wat Chet Yot,Wat Jed Yod,TH,Chiang Mai,18.809083333,98.97165,landmark
+Q3034913,Chiang Mai Zoo,Chiang Mai Zoo,TH,Chiang Mai,18.809,98.947,park
+Q3595657,Ras Al Khor,Ras al Khor Wildlife Sanctuary,AE,Dubai,25.195619444,55.3438,landmark
+Q6310943,Jumeirah Beach,Jumeirah Beach,AE,Dubai,25.1647,55.2072,landmark
+Q1279344,Sao Chingcha,Giant Swing,TH,Bangkok,13.75182844,100.50127208,landmark
+Q1393304,Imperial War Museum North,Imperial War Museum North,GB,Manchester,53.4697,-2.29889,museum
+Q1421579,Kirkstall Abbey,Kirkstall Abbey (Ruins),GB,York,53.82054,-1.60806,landmark
+Q1504233,HMS Caroline,HMS Caroline,GB,Belfast,54.61305556,-5.90277778,landmark
+Q1968373,National Art Gallery,The National Gallery,TH,Bangkok,13.75894607,100.49384236,museum
+Q2094764,Al Bastakiya,Al Fahidi Historical Neighbourhood,AE,Dubai,25.263888888,55.3,landmark
+Q2234723,Night Safari,Night Safari,SG,Singapore,1.404015,103.789223,park
+Q2349145,Zayed National Museum,Zayed National Museum,AE,Abu Dhabi,24.53456,54.4188,museum
+Q2552379,Wat Ratchaburana,Wat Ratchaburana,TH,Ayutthaya,14.35861111,100.56722222,landmark
+Q3078303,Peranakan Museum,Peranakan Museum,SG,Singapore,1.29422,103.849,museum
+Q3321537,Monsoon Palace,Sajjan Garh - Monsoon Palace,IN,Udaipur,24.594,73.639,landmark
+Q3380670,Chowmahalla Palace,Chowmahalla Palace,IN,Hyderabad,17.357725,78.471705,landmark
+Q3520057,Bengaluru Palace,Bangalore Palace,IN,Bengaluru,12.998529,77.592103,landmark
+Q441839,Nana Plaza,Nana Plaza,TH,Bangkok,13.741361111,100.553166666,landmark
+Q4991900,Fort Aguada,Fort Aguada,IN,Goa,15.492288,73.773647,landmark
+Q5182895,Crawford Market,Crawford Market,IN,Mumbai,18.947414,72.83471,landmark
+Q99341,Anderton Boat Lift,Anderton Boat Lift,GB,Manchester,53.2728,-2.5305,landmark
+Q1018484,Haw Par Villa,Haw Par Villa,SG,Singapore,1.284166666,103.782222222,landmark
+Q1789059,Ogmore Castle,Ogmore Castle,GB,Cardiff,51.4806,-3.61149,landmark
+Q2444945,Nong Nooch Tropical Botanical Garden,Nong nooch,TH,Pattaya,12.766666666,100.933333333,landmark
+Q2552414,Wat Yai Chai Mongkhon,Wat Yai Chai Mongkhon Worawihan,TH,Ayutthaya,14.34527778,100.5925,landmark
+Q3072027,Film City,Dadasaheb Phalke Film City,IN,Mumbai,19.1613,72.8867,landmark
+Q3347163,Jorasanko Thakur Bari,Jorasanko Thakur Bari,IN,Kolkata,22.585,88.3592,museum
+Q3536763,"Government Museum, Chennai",Chennai Government Museum,IN,Chennai,13.07065,80.257289,museum
+Q3547979,Ulster Museum,Ulster Museum,GB,Belfast,54.582,-5.935,museum
+Q3633207,Mahim Fort,Mahim Fort,IN,Mumbai,19.039848,72.837768,landmark
+Q5024019,Caludon Castle,Caludon Castle,GB,Birmingham,52.4182,-1.45171,landmark
+Q5310547,Dubai Gold Souk,Deira Gold Souk,AE,Dubai,25.27166667,55.29861111,landmark
+Q6421781,Knaresborough Castle,Knaresborough Castle,GB,York,54.0069,-1.4689,landmark
+Q839965,Buddha Tooth Relic Temple and Museum,Buddha Tooth Relic Museum,SG,Singapore,1.28155,103.844,museum
+Q969593,Kasu Brahmananda Reddy National Park,Kasu Brahmananda Reddy National Park,IN,Hyderabad,17.42,78.41,landmark
+Q283257,Vidhana Soudha,Vidhana Soudha,IN,Bengaluru,12.979693,77.590658,landmark
+Q3272101,Royal Flora Ratchaphruek,Royal Flora Ratchaphruek Park,TH,Chiang Mai,18.75181,98.923046,landmark
+Q3634413,Mani Bhavan,Mani Bhavan,IN,Mumbai,18.95993,72.81137,museum
+Q4210560,Science Centre Singapore,Science Centre Singapore,SG,Singapore,1.33287,103.736,museum
+Q4710411,Albert Hall Museum,Albert Hall,IN,Jaipur,26.9118,75.8195,museum
+Q4810979,Aston Hall,Aston Hall,GB,Birmingham,52.5063,-1.88436,museum
+Q4859590,Barber Institute of Fine Arts,The Barber Institute of Fine Arts,GB,Birmingham,52.450331,-1.927827,museum
+Q5310610,Dubai Spice Souk,Spice Souk,AE,Dubai,25.26753,55.296992,landmark
+Q1134736,Raja Dinkar Kelkar Museum,Raja Dinkar Kelkar Museum,IN,Pune,18.510751204,73.854431462,museum
+Q14220372,Hat Kata,Kata Beach,TH,Phuket,7.820377,98.297865,landmark
+Q18206594,IMG Worlds of Adventure,IMG Worlds of Adventure,AE,Dubai,25.083055555,55.318055555,park
+Q19891598,Gobindgarh Fort,Gobindgarh Fort,IN,Amritsar,31.6269,74.86,landmark
+Q3523523,Mysore Zoo,Sri Chamarajendra Zoological Garden,IN,Mysuru,12.3008,76.6677,park
+Q3585454,Church of St Mary the Great,"Great Saint Mary, The University Church",GB,Cambridge,52.2053,0.1182,landmark
+Q3764957,Birla Science Museum,B M Birla Science Museum,IN,Hyderabad,17.40334722,78.47064722,museum
+Q4346630,Deira Clocktower,Deira Clocktower,AE,Dubai,25.258611111,55.326388888,landmark
+Q5509524,"Furfura, Shrrerampur",Furfura Sharif,IN,Kolkata,22.74,88.13,landmark
+Q7809034,Tipu Sultan's Summer Palace,Tippu's Summer Palace,IN,Bengaluru,12.959494,77.573572,landmark
+Q19840336,Lee Kong Chian Natural History Museum,Lee Kong Chian Natural History Museum,SG,Singapore,1.3016,103.774,museum
+Q2509435,Valluvar Kottam,Valluvar Kottam,IN,Chennai,13.05503,80.24177,landmark
+Q3493970,Nehru Zoological Park,Nehru Zoological Park,IN,Hyderabad,17.35111111,78.44972222,park
+Q3576017,Khao Kheow Open Zoo,Khao Kheow Open Zoo,TH,Pattaya,13.216462,101.056382,park
+Q4294192,Mini Siam,mini Siam,TH,Pattaya,12.9544692,100.909692,landmark
+Q5575071,Goa Chitra Museum,Goa Chitra museum,IN,Goa,15.264694444,73.941611111,museum
+Q5762228,Hill Palace,Hill Palace Complex,IN,Kochi,9.9528,76.3639,museum
+Q647766,Jijamata Udyaan,Veermata Jijabai Bhosale Zoo & Botanical Garden,IN,Mumbai,18.9781154,72.8367457,park
+Q6630347,Mushrif Park,Mushrif National Park,AE,Sharjah,25.21944444,55.45055556,landmark
+Q6741538,Malay Heritage Centre,Malay Heritage Centre,SG,Singapore,1.302222222,103.860277777,museum
+Q7144785,Pathiramanal,Pathiramanal,IN,Kochi,9.618731,76.3852143,landmark
+Q7338999,Riwa Fort,Riwa Fort,IN,Mumbai,19.051107746,72.859982225,landmark
+Q11325387,Netaji Bhawan,Netaji Bhavan,IN,Kolkata,22.537586,88.351246,museum
+Q1739999,Kettle's Yard,Kettle's Yard House,GB,Cambridge,52.210851,0.114637,museum
+Q461025,Wat Chalong,Wat Chalong,TH,Phuket,7.84666667,98.33666667,landmark
+Q5025605,Museum of Zoology,Museum of Zoology,GB,Cambridge,52.2033,0.1204,museum
+Q5464421,Folk Lore Museum Mysore,University Folklore Museum,IN,Mysuru,12.313651,76.622322,museum
+Q7144204,Pataleshwar,Pataleshwar,IN,Pune,18.52695,73.849725,landmark
+Q1642767,Chiang Mai National Museum,Chiang Mai National Museum,TH,Chiang Mai,18.81152964,98.9762485,museum
+Q17077814,"National Gallery of Modern Art, Bengaluru",National Gallery of Modern Art,IN,Bengaluru,12.989747,77.58815,museum
+Q24942720,Museum of Goa,Museum of Goa,IN,Goa,15.525516,73.795263,museum
+Q2983675,"Saint Paul's College, Goa",Gate of St. Paul's College,IN,Goa,15.499194469,73.918505811,landmark
+Q3043083,Madras Crocodile Bank Trust,Crocodile Bank,IN,Chennai,12.743875,80.240107,park
+Q3531991,Rajiv Gandhi Memorial,Rajiv Gandhi Memorial,IN,Chennai,12.9602,79.9452,landmark
+Q3532605,Birla Industrial & Technological Museum,Birla Industrial & Technological Museum,IN,Kolkata,22.534863629,88.363731361,museum
+Q3537014,Visvesvaraya Industrial and Technological Museum,Visvesvaraya Industrial and Technological Museum,IN,Bengaluru,12.9751,77.5964,museum
+Q3635786,Bharat Itihas Sanshodhak Mandal,Bharat Itihas Sanshodhak Mandal,IN,Pune,18.510978236,73.849980295,museum
+Q4036104,Chiang Mai Night Safari,Chiang Mai Night Safari,TH,Chiang Mai,18.74222222,98.91722222,park
+Q4923810,Sriracha Tiger Zoo,Tiger Topia Zoo,TH,Pattaya,13.149167,101.0125,park
+Q5287736,Dodda Alada Mara,Big Banyan Tree,IN,Bengaluru,12.9094,77.3956,landmark
+Q647587,Arignar Anna Zoological Park,Vandalur Zoo,IN,Chennai,12.885,80.0953,park
+Q7497295,Shinde Chhatri,Shinde Chhatri,IN,Pune,18.49154,73.89731,landmark
+Q22079942,Mother's Wax Museum,Mother's Wax Museum,IN,Kolkata,22.5994216,88.472085,museum
+Q30590075,Warner Bros. World Abu Dhabi,Warner Bros World Abu Dhabi,AE,Abu Dhabi,24.49197,54.60002,park
+Q31502,Bengaluru Aquarium,Bangalore Aquarium,IN,Bengaluru,12.9765,77.5985,park
+Q3350092,Vivekanandar Illam,Vivekanandar Illam,IN,Chennai,13.0492,80.2803,landmark
+Q4902096,Bhubing Palace,Bhubing Palace,TH,Chiang Mai,18.8059,98.8977,landmark
+Q4916535,Birla Planetarium,Birla Planetarium,IN,Chennai,13.012,80.2437,landmark
+Q5104278,Cholamandal Artists' Village,Cholamandal Artists' Village,IN,Chennai,12.922222222,80.251944444,landmark
+Q6940795,Museum of Christian Art,Museum of Christian Art,IN,Goa,15.501346,73.907297,museum
+Q7433497,Science City,Science City,IN,Kolkata,22.540555555,88.395833333,museum
+Q7920543,Venugopala Swamy Temple,Venugopala Swami Temple,IN,Mysuru,12.4444,76.5678,landmark
+Q12063607,Naval Aviation Museum,Naval Aviation Museum,IN,Goa,15.374743,73.838543,museum
+Q13016585,Tha Phae Gate,Thapae Gate,TH,Chiang Mai,18.787753,98.993236,landmark
+Q13024492,Khao Khanap Nam,Khao Khanap Nam Cave,TH,Krabi,8.079363,98.92133,landmark
+Q15229762,Joshi's Museum of Miniature Railway,Joshi's Museum of Miniature Railways,IN,Pune,18.50163,73.822213,museum
+Q5575103,Goa Science Centre,Science Center,IN,Goa,15.477427,73.809075,landmark
+Q7309109,Regional Museum of Natural History Mysore,Regional Museum of Natural History Mysore,IN,Mysuru,12.30585278,76.6741,museum
+Q7399592,Saheliyon-ki-Bari,Saheliyon-Ki-Bari,IN,Udaipur,24.60277778,73.68527778,landmark
+Q9627847,Arch of The Viceroys,Arch of Viceroys,IN,Goa,15.5060224,73.91371009,landmark
+Q13424403,Kata Noi beach,Kata Noi Beach,TH,Phuket,7.80638889,98.29888889,landmark
+Q22080053,Sajjangarh Biological Park,SajjanGarh Biological Park,IN,Udaipur,24.5931841,73.6497259,park
+Q28154058,Gangaur Ghat,Gangaur Ghat,IN,Udaipur,24.579947,73.6817402,landmark
+Q5095199,Chiang Mai Night Bazaar,Night Market,TH,Chiang Mai,18.7859,99.0007,landmark
+Q7423180,Sarasbaug,Sarasbaug,IN,Pune,18.5008677,73.8529396,landmark
+Q85787143,Museum of Art & Photography,Museum of Art and Photography,IN,Bengaluru,12.974549,77.596832,museum
+Q109237442,Lanna Folklife Museum,Lanna Folklife Museum,TH,Chiang Mai,18.790222,98.988437,museum
+Q13018175,Thalang National Museum,Thalang National Museum,TH,Phuket,7.980996944,98.366785,museum
+Q136439312,Shell Cemetery,Fossil Shell Beach,TH,Krabi,8.022858,98.883744,landmark
+Q17063772,Old Phuket Town,Phuket Old Town,TH,Phuket,7.885714,98.387558,landmark
+Q24952067,Vintage and Classic Car Museum,Vintage and Classic Car Collection,IN,Udaipur,24.575699,73.6945131,museum
+Q64555724,Phuket Thai Hua Museum,Phuket Thai Hua Museum,TH,Phuket,7.885534,98.38685,museum
+Q108439897,Nevta Dam,Neota Dam,IN,Jaipur,26.804083333,75.68225,landmark
+Q108462128,Wat Latthi Wanaram,,TH,Phuket,7.835,98.346944444,landmark
+Q111464720,The National Aquarium Abu Dhabi,The National Aquarium Abu Dhabi,AE,Abu Dhabi,24.402052654,54.495836879,park
+Q136768099,Klang Cave,Klang cave,TH,Krabi,8.337986,98.745596,landmark
+Q137802807,Huai To Waterfall,Huai To waterfall (Wang Tewada),TH,Krabi,8.237577472,98.918742606,landmark
+Q138348423,Sa Yuan Thong Cave,Yuan Thong cave,TH,Krabi,8.363101,98.74565,landmark
+Q16306287,Pattaya Floating Market railway station,Pattaya Floating Market,TH,Pattaya,12.869472222,100.909666666,landmark
+Q21737834,Ḩadīqat al Mamzar,Al Mamzar Park,AE,Sharjah,25.322222222,55.35,landmark
+Q24895427,Rajiv Gandhi Garden,Rajiv Gandhi Garden,IN,Udaipur,24.5967,73.6613,landmark
+Q59601028,Central Sikh Museum,Central Sikh Museum,IN,Amritsar,31.6206274,74.8771665,museum
+Q98360092,Diwan-i-Khas,Diwan-i Khas,IN,Agra,27.09783056,77.66606944,landmark
+Q98360518,Mariam's House,Miriam's House,IN,Agra,27.096846723,77.665447414,landmark
+Q137733701,Wat Khlong Thom Museum,Wat Khlong Thom Museum,TH,Krabi,7.928916,99.148088,museum
+Q98360169,Jodh Bai's Palace,Jodha Bai palace,IN,Agra,27.096397,77.664913,landmark

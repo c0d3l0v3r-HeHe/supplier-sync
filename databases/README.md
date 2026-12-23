@@ -1,19 +1,10 @@
 # Databases
 
-The three mock suppliers and TBO's database.
-
-```bash
-cd databases
-[ -f tbo/.env ] || cp tbo/.env.example tbo/.env     # first time only: then set TBO_DB_PASSWORD in it
-docker compose up -d --build                         # all four
-docker compose down                                  # stop all (data kept)
-docker compose down -v                               # stop all and reset every database to its starting data
-```
+The mock suppliers and TBO's database. They start with everything else, from the top folder: `docker compose up -d --build`.
 
 | Folder | What | Port |
 |---|---|---|
-| [suppliers/](suppliers/README.md) | Supplier 1, 2, 3: each has its own database and serves `/db` (full dump), `/batch` (changes since a position) and `/stream` (live events) | 8101, 8102, 8103 |
-| [tbo/](tbo/README.md) | TBO's database: PostgreSQL 16, schema `tbo`, loaded with TBO's catalogue on first start | 5433 |
-| [source/](source/README.md) | the inputs `suppliers/build_data.py` rebuilds the data from | |
-
-Each part can also be started on its own from its folder. Both ways use the same data volumes, so when you switch, Docker prints a warning that a volume "was created for project …". It is harmless.
+| [suppliers/](suppliers/README.md) | Hotel suppliers A, B, C: each has its own database and serves `/db` (full dump), `/batch` (changes since a position), `/stream` (live events), and `/rates` and `/book` (live prices and bookings) | 8201, 8202, 8203 |
+| [tour_suppliers/](tour_suppliers/service.py) | Sightseeing suppliers X, Y, Z: 2,017 tour listings between them | inside Docker only |
+| [tbo/](tbo/README.md) | TBO's database: PostgreSQL 16, schema `tbo`, loaded with TBO's catalogue on first start | 5434 |
+| [source/](source/README.md) | The inputs `suppliers/build_data.py` rebuilds the supplier data from | |

@@ -4,20 +4,14 @@ TBO's own database: PostgreSQL 16. It starts with TBO's catalogue (`catalogue/`)
 
 ## Start
 
-```bash
-cd "2nd submission/tbo"
-[ -f .env ] || cp .env.example .env    # only if .env is missing; then set TBO_DB_PASSWORD in it
-docker compose up -d            # first start: creates the tables and loads the catalogue
-docker compose down             # stop (data kept)
-docker compose down -v          # stop and delete the data; the next start loads the catalogue again
-```
+It starts with everything else, from the top folder of the repository (`docker compose up -d --build`; the password is `TBO_DB_PASSWORD` in `.env`). On first start it creates the tables and loads the catalogue; `docker compose down -v` deletes the data, and the next start loads the catalogue again.
 
-The suppliers (`../suppliers`) create the `supplier-net` Docker network, so start them first. The database is on that network as `tbo-db:5432`, and on this machine at `localhost:5433`.
+Inside Docker the database is `tbo-db:5432`; on this machine it is `localhost:5434`.
 
 Connection string, for the dashboard's Settings page or any client:
 
 ```
-postgresql://tbo:<TBO_DB_PASSWORD from .env>@localhost:5433/tbo
+postgresql://tbo:<TBO_DB_PASSWORD from .env>@localhost:5434/tbo
 ```
 
 ## Another Postgres (Supabase, a server, …)
@@ -51,14 +45,15 @@ It only creates what is missing, and loads the catalogue only into an empty `hot
 
 | File | What |
 |---|---|
-| `.env` | password, host port (5433), CPU cores (8–11), memory (1 GB). Keep it out of git; `.env.example` is the template |
+| `../../.env` | password (`TBO_DB_PASSWORD`) and host port (`TBO_DB_PORT`, 5434). Keep it out of git; `../../.env.example` is the template |
 | `tbo.env` | database name, user, schema name (`TBO_SCHEMA`); these apply when the volume is first created |
 
 ## Files
 
 | Path | What |
 |---|---|
-| `db/schema.sql` | every table |
+| `db/schema.sql` | every table of the catalogue |
+| `db/schema_sync.sql` | the tables the merge, search, booking and sightseeing add |
 | `db/load_catalogue.sql` | loads `catalogue/*.csv` if the hotel table is empty |
 | `db/setup.sh` | runs both; used by the container on first start and by `db/load.sh` |
 | `db/init/10-tbo.sh` | the first-start hook |

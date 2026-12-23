@@ -5,21 +5,19 @@ suppliers do in practice. TBO's own catalogue (the data TBO already has) is in `
 
 | Service | Code | Style | Port | At start | Held back (appear later as new hotels) |
 |---|---|---|---|---|---|
-| `supplier1` | A | wholesaler: clean names, exact locations | 8101 | 1,126 hotels, 8,000 offers | 125 |
-| `supplier2` | B | OTA feed: city in names, phone often missing, USD prices | 8102 | 1,014 hotels, 6,571 offers | 113 |
-| `supplier3` | C | bed bank: abbreviations, typos, rough locations, `DLX KNG SV` rooms | 8103 | 863 hotels, 4,859 offers | 96 |
+| `supplier1` | A | wholesaler: clean names, exact locations | 8201 | 1,126 hotels, 8,000 offers | 125 |
+| `supplier2` | B | OTA feed: city in names, phone often missing, USD prices | 8202 | 1,014 hotels, 6,571 offers | 113 |
+| `supplier3` | C | bed bank: abbreviations, typos, rough locations, `DLX KNG SV` rooms | 8203 | 863 hotels, 4,859 offers | 96 |
 
 Every city has photos and amenities. Each supplier serves its own copies of the photos: A full size; B smaller, some cropped; C low quality, some watermarked. Supplier 1 has 3,651 photos, Supplier 2 has 2,154 and Supplier 3 has 1,684.
 
 ## Start
 
+They start with everything else, from the top folder of the repository:
+
 ```bash
-cd "2nd submission/suppliers"
-docker compose up -d --build        # all three
-docker compose ps                   # healthy after a few seconds
-python3 check_supplier.py http://localhost:8101    # checks the three modes agree (see below)
-docker compose down                 # stop (data kept)
-docker compose down -v              # stop and reset every supplier to its starting data
+docker compose up -d --build
+python3 databases/suppliers/check_supplier.py http://localhost:8201    # checks the three modes agree (see below)
 ```
 
 ## The three modes
@@ -42,11 +40,11 @@ Other endpoints:
 - `POST /simulator?state=pause|resume&rate=<events/s>`: control the simulator during a demo.
 
 ```bash
-curl -s localhost:8103/ | python3 -m json.tool
-curl -s localhost:8103/db | head -3
-curl -s "localhost:8103/batch?since=0&limit=5"
-curl -sN localhost:8103/stream                       # Ctrl-C to stop
-curl -s -X POST "localhost:8103/simulator?state=pause"
+curl -s localhost:8203/ | python3 -m json.tool
+curl -s localhost:8203/db | head -3
+curl -s "localhost:8203/batch?since=0&limit=5"
+curl -sN localhost:8203/stream                       # Ctrl-C to stop
+curl -s -X POST "localhost:8203/simulator?state=pause"
 ```
 
 ### Message format
@@ -81,8 +79,8 @@ At `EVENTS_PER_SEC` (default 5 per second):
 
 | Where | What |
 |---|---|
-| `.env` | host ports, CPU cores (`CPUSET=8-11`, the same 4 as the benchmarks), memory per supplier |
-| `supplierN/supplier.env` | that supplier's simulator and API settings; edit, then `docker compose up -d supplierN` |
+| `../../.env` | host ports (`SUPPLIER1_PORT` …) |
+| `supplierN/supplier.env` | that supplier's simulator and API settings; edit, then `docker compose up -d supplierN` from the top folder |
 | `supplierN/Dockerfile` | the defaults baked into the image |
 
 ## Files

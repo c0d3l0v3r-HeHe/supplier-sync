@@ -45,7 +45,7 @@ What this means for the results:
 - [ ] Also report the share of listings linked exactly right. Pairwise scores weigh a hotel sold by four suppliers (6 pairs) more than one sold by two (1 pair).
 - [ ] Count unmapped rooms in the room type score, instead of leaving them out.
 - [ ] Print how many listings are missing from the answer key (for example new hotels the simulator adds later), instead of skipping them without a word.
-- [ ] The data is our own: also measure accuracy on real data (section 1).
+- [x] The data is our own: also measure accuracy on real data. Done by the trainer: **Settings → Matcher model → Test on real data**.
 
 `failures.py`:
 - [ ] Kill at random moments: a seeded random time and a random set of containers, repeated 10 times.
@@ -59,36 +59,54 @@ What this means for the results:
 
 ## 1  Full database merge: scaling and accuracy
 
+Done: [whole_db_merge/](whole_db_merge/README.md), results in its [Results.md](whole_db_merge/Results.md).
+
 Scaling:
-- [ ] **Strong.** The same dumps (3 suppliers, then 6) with 1, 2, 4, 8, 16 workers. Measure merge time, hotels per second, and F1 (which must not change with the number of workers).
-- [ ] **Weak.** One supplier per worker: 1/1, 2/2, 4/4, 8/8. Needs generated suppliers (see "Additional suppliers").
-- [ ] **Dump size.** 1,000, 10,000 and 100,000 hotels per supplier. Does the time grow in a straight line?
-- [ ] **One very large city.** For example 20,000 hotels in one city. One city is handled by one worker, so this is the weak spot of the design; show it honestly.
+- [x] **Strong.** The same dumps (3 suppliers, then 6) with 1, 2, 4, 8 workers; merge time, speed-up, F1. `whole_db_merge/Strong/`
+- [x] **Weak.** One supplier per worker: 1/1, 2/2, 4/4, 8/8, with generated suppliers. `whole_db_merge/Weak/`
+- [x] **Dump size.** 1,000 and 10,000 hotels per supplier, over 10 cities. `whole_db_merge/Dump/`
+- [x] **One very large city.** 1,000 to 10,000 hotels per supplier in one city, before and after the blocking fix, against the same hotels over 16 cities. `whole_db_merge/Skew/`
+- [x] **A single program without Kafka**, the same Rust code (`worker bulk-merge`), for comparison. `whole_db_merge/Baseline/`
 
 Accuracy:
-- [ ] Any order gives the same result: A→B→C, C→B→A, all six orders, and all at once.
-- [ ] Merging the same dump twice changes nothing: 0 rows changed, no new hotels.
-- [ ] Re-merging after 100 hotels changed at a supplier changes exactly those 100.
-- [ ] Accuracy on real data: the OpenStreetMap ↔ Wikidata hotels (2,515 links made by volunteers).
-- [ ] Compared with simpler matchers: exact name, and fuzzy name only. Same data, same metrics.
-- [ ] Errors broken down by cause: same chain in one city, no coordinates, spelling, city in the name.
-- [ ] A person's decisions on unsure matches survive a re-merge.
+- [x] Any order gives the same result: A→B→C, C→B→A, B→A→C, and all at once. `whole_db_merge/Accuracy/order.py`
+- [x] Merging the same dump twice changes nothing. `Accuracy/merge_twice.py`
+- [x] Re-merging after 100 hotels changed at a supplier changes exactly those 100. `Accuracy/hundred_changed.py`
+- [x] Accuracy on real data: the OpenStreetMap ↔ Wikidata hotels. **Settings → Matcher model → Test on real data** (the trainer).
+- [x] Compared with simpler matchers: exact name, and fuzzy name only. `Accuracy/simple_matchers.py`
+- [x] Errors broken down by cause. `Accuracy/error_causes.py`
 
 ## 2  Batch API: scaling and accuracy
 
-- [ ] **Strong.** One fixed backlog of 100,000 changes pulled from the batch API, 1–16 workers: time to clear it.
-- [ ] **Weak.** A fixed number of changes per second per worker (for example 300), with workers 1–16. Measure how far behind the workers are (seconds and changes), and whether it stays flat.
-- [ ] **Most it keeps up with.** Raise the rate until the delay keeps growing.
-- [ ] **Correct.** Afterwards TBO equals every supplier, values included.
-- [ ] **The mix.** All prices; the normal 80% prices / 20% hotels; 50/50. Hotel changes need matching and cost more.
-- [ ] **A faster mock supplier first.** Each mock supplier makes at most about 480 changes per second (its own SQLite database), so above that we would measure the mock. Plan: a load supplier that serves pre-made events from memory at a set rate.
+Done: [batch_api/](batch_api/README.md), results in its [Results.md](batch_api/Results.md).
+
+- [x] **A faster mock supplier first:** load suppliers that serve pre-made changes from memory, checked to be at least 3× faster than the highest rate tested.
+- [x] **Ceilings:** the ingestor alone, and the workers alone. `batch_api/Ceiling/`
+- [x] **Strong.** A backlog of 100,000 changes, 1–16 workers. `batch_api/Strong/`
+- [x] **Weak.** 300 changes per second per worker, 1–16 workers: how far behind, in seconds and changes. `batch_api/Weak/`
+- [x] **Most it keeps up with.** The rate raised until the delay keeps growing. `batch_api/MaxRate/`
+- [x] **The mix.** All prices; 80% prices / 20% hotels; 50/50. `batch_api/Mix/`
+- [x] **Correct.** After every test TBO equals the supplier, values included. `batch_api/Correct/`
 
 ## 3  Stream: scaling and accuracy
 
-- [ ] The same as the batch API, with the stream.
-- [ ] Time from a change at the supplier to it being saved in TBO, for every change: median, 95%, worst.
-- [ ] Nothing lost or doubled when the stream connection breaks and reconnects.
-- [ ] A supplier that sends both batch and stream (C): every change is saved once.
+Done: [stream/](stream/README.md), results in its [Results.md](stream/Results.md).
+
+- [x] The same as the batch API, with the stream: rate, number of suppliers, strong, weak, mix, one city, bursts, catalogue size.
+- [x] Time from a change at the supplier to it being saved in TBO, for every change: median, 95%, worst (checked every 100 ms, and against the saved times).
+- [x] Nothing lost or doubled when the stream connection breaks and reconnects, and when the ingestor restarts. `stream/Reconnect/`
+- [x] A supplier that sends both batch and stream: every change is saved once. `stream/BatchAndStream/`
+
+## Still open from sections 1–3
+
+- [ ] Re-run the batch API and stream tests after the blocking fix in the matcher: their hotel-change costs and throughput were measured before it, and are too pessimistic.
+- [ ] Measure the read-ahead setting in every batch and stream test, not only in the ceiling and rate tests.
+- [ ] Whole-database merge: 16 workers, 100,000 hotels per supplier, and a third run of strong scaling, which were cut to fit the time limit.
+- [ ] One city of 100,000 hotels (only estimated so far).
+- [ ] A person's decisions on unsure matches survive a re-merge.
+- [x] Workers on another computer, on a real second laptop (Windows, Docker Desktop, home Wi-Fi): [two_computers/](two_computers/README.md). Correct everywhere; slower than local workers on Wi-Fi ([Analysis.md](two_computers/Analysis.md)).
+- [ ] Two computers on a wired network (Ethernet), to confirm the estimates in [two_computers/Analysis.md](two_computers/Analysis.md).
+- [ ] Settle a city once when several dumps end together, instead of once per dump; then compare with the single program again.
 
 ## 4  All together
 
@@ -126,17 +144,10 @@ Only the Merge buttons have been clicked in a browser so far.
 - [ ] Map a supplier's schema from the console.
 - [ ] Cancel a merge from the console.
 
-## Open question: the randomness of additional suppliers
+## Decided: additional suppliers
 
-Sections 1, 2 and 5 need more suppliers than A, B and C. To decide before building them:
+Sections 1–3 needed more suppliers than A, B and C:
 
-- **Where they come from.** Either copies of A, B and C under new ids (easy, but the same noise again), or new suppliers drawn from the true hotel list (more realistic, more work).
-- **Which hotels each sells.** How much each overlaps with TBO's catalogue and with the other suppliers. Real suppliers share most big hotels and differ on small ones.
-- **How messy each is**, as a profile with numbers:
-  - typos and abbreviations in names, city in the name
-  - how far coordinates are off
-  - share of missing phones, stars and photos
-  - currency, room-name style
-  - share of hotels held back to appear later as new
-- **How each changes.** Events per second, the mix of prices, hotel changes and deletes.
-- **Proposal.** Each new supplier picks a profile at random from ranges measured on A, B and C, with its own seed, and writes its answer key as it is made. The settings and the seed go into `truth/`, so every run can be repeated. Check the result is realistic by comparing its noise with A, B and C.
+- **Strong scaling with 6 suppliers:** D, E and F are copies of A, B and C with 20–30% of hotels dropped, names noised again, locations moved, some phones and stars blanked, and new ids. Their answer keys come from A, B and C's.
+- **Weak scaling, dump size, one large city, batch and stream:** load suppliers generated with a fixed seed in test cities, with their own answer key.
+- Both are made by the tests themselves, served from inside the ingestor container, and removed afterwards.

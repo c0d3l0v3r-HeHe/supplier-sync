@@ -6,6 +6,8 @@ Hotels from several suppliers become one clean list in TBO's database, and a tra
 
 ![Search and booking](docs/search.png)
 
+The same system as C4 diagrams, from the whole system down to the code inside the Rust worker: [docs/c4](docs/c4/README.md).
+
 ## Start
 
 Needs Docker with Compose, about 2 GB of memory and 4 GB of disk.
@@ -35,7 +37,7 @@ The database starts with TBO's own catalogue only. In the console, go to **Suppl
 | `common/` | Schema mapping and price reading, shared by the services |
 | `databases/` | TBO's PostgreSQL and catalogue, three mock hotel suppliers, three mock tour suppliers |
 | `tests/` | Accuracy, failures, outages, live prices, schema mapping, search load, the comparison with ordinary workers, and the testing plan |
-| `docs/` | The two diagrams above; `design-history/` has the three designs we compared before building this one |
+| `docs/` | The two diagrams above; `c4/` has the C4 diagrams (context, containers, Kafka, the Rust worker's components and code); `design-history/` has the three designs we compared before building this one |
 
 Each folder's main file explains itself at the top.
 
@@ -111,7 +113,7 @@ No real hotel appeared twice in that run. In a run right after a fresh start, 1 
 
 ## Tests
 
-What each test does, how, and what is still to be tested: [tests/testing_plan.md](tests/testing_plan.md).
+How each test works: [tests/README.md](tests/README.md). What is still to be tested: [tests/testing_plan.md](tests/testing_plan.md).
 
 ```bash
 python3 tests/evaluate.py            # accuracy and integrity
@@ -122,6 +124,7 @@ python3 tests/failures.py --reset    # crashes and bad data; empties TBO's datab
 python3 tests/simple_workers.py      # the comparison with ordinary workers
 python3 tests/tours.py               # tour matching alone
 sh tests/fresh.sh                    # empties everything, starts and merges all
+sh tests/fresh.sh --empty            # empties everything and starts; TBO's own catalogue only, nothing merged
 ```
 
 ## Limits

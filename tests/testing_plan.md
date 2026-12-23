@@ -1,15 +1,35 @@
 # Testing plan
 
-What is tested already, how, and what is still to be tested. Tick a box when its result is in `tests/results/` and in the README.
+What is still to be tested. How the existing tests work is in [README.md](README.md). Tick a box when its result is in `tests/results/` and in the README.
 
-All suppliers are simulated. Every number belongs to the machine it ran on (so far: one laptop, 16 cores, 30 GB), so the useful part of a result is how it changes as the load grows, and whether the data stays correct.
+All suppliers are simulated. Every number belongs to the machine it ran on (so far: one laptop, see below), so the useful part of a result is how it changes as the load grows, and whether the data stays correct.
+
+### The test machine
+
+Measured on 2026-12-23. Everything (PostgreSQL, Kafka, Redis, workers, mock suppliers) runs in Docker on this one machine.
+
+| Part | Spec |
+|---|---|
+| Laptop | Acer Nitro AN515-58 |
+| CPU | Intel Core i7-12650H: 10 cores, 16 threads (6 fast P-cores with 2 threads each, up to 4.7 GHz; 4 slower E-cores, up to 3.5 GHz) |
+| Memory | 30 GB RAM, 8 GB swap |
+| Disk | Samsung 1 TB NVMe SSD (PM9A1) |
+| OS | Ubuntu 26.04.1 LTS, Linux 7.0.0-48 |
+| Software | Docker 29.1.3 (no CPU or memory limit; it sees all 16 threads and 30 GB), Python 3.14.7 |
+| Power | On mains, "performance" power profile |
+
+What this means for the results:
+- **Above 12 workers the cores are not equal.** Only 12 threads run on P-cores; the last 4 land on E-cores, and the databases and mock suppliers share the same CPU. Expect 16 workers to fall short of ideal for this reason alone, not only because of the design.
+- Write the power source and profile into each result: a laptop on battery runs slower.
 
 ## Rules for every new test
 
-- [ ] Start from a known state: `sh tests/fresh.sh` (empties everything, starts, merges all suppliers).
+- [ ] Start from a known state. Both commands delete every volume and start again:
+  - `sh tests/fresh.sh` then merges every supplier (hotels A, B, C; tours X, Y, Z). Use it for tests that need the merged system.
+  - `sh tests/fresh.sh --empty` stops before the merges: TBO holds only its own catalogue, with its gaps (missing phones, stars, photos, amenities). Use it for tests of the merge itself (section 1).
 - [ ] Fixed random seeds, written into the result, so a run can be repeated.
 - [ ] Each point run 3 times; report the median and the spread.
-- [ ] Correctness checked after every run, not only speed: `evaluate.py` and "TBO equals the suppliers" (see below).
+- [ ] Correctness checked after every run, not only speed: `evaluate.py` and "TBO equals the suppliers" (as in `outages.py`, see [README.md](README.md)).
 - [ ] A time limit: at most 5 minutes per point. The ranges below are chosen so that no section runs for hours.
 - [ ] Results saved as JSON in `tests/results/`, with the machine, the settings and the seed.
 
@@ -19,80 +39,22 @@ All suppliers are simulated. Every number belongs to the machine it ran on (so f
 - **Weak scaling:** the work grows with the workers (for example 300 changes per second per worker, or one supplier per worker). Ideal: the time, or how far behind the workers are, stays flat.
 - 16 is the upper limit: Kafka has 16 partitions, and one partition is read by one worker.
 
-## Already done
+## Improvements to existing tests
 
-| Test | What it checks | Result |
-|---|---|---|
-| `evaluate.py` | Accuracy of the merge against answer keys, and 10 integrity checks | Hotels F1 0.996, room types 0.985, tours 0.998; 0–1 duplicates; all checks pass |
-| `failures.py --reset` | Crashes in the middle of a merge, bad dumps, events in awkward order | 20 of 20 |
-| `outages.py` | Each part of the system down for 20 s while changes keep coming | 7 of 7 |
-| `supplier_schema_mapping.py` | Saved schema mappings, and a fourth supplier with other field names | 9 of 9 |
-| `simple_workers.py` | Ordinary workers on the same data, for comparison | Ordinary: 183–219 outdated prices, 93–99 rows lost when a worker died. Ours: 0 and 0 |
-| `live.py` | Live prices and booking (the virtual side; kept for section 5) | 21 of 21 |
-| `tours.py` | Tour matching alone | 2,017 of 2,017 |
-| `fresh.sh` | Not a test: loads the system fresh, used before every test | |
+`evaluate.py`:
+- [ ] Also report the share of listings linked exactly right. Pairwise scores weigh a hotel sold by four suppliers (6 pairs) more than one sold by two (1 pair).
+- [ ] Count unmapped rooms in the room type score, instead of leaving them out.
+- [ ] Print how many listings are missing from the answer key (for example new hotels the simulator adds later), instead of skipping them without a word.
+- [ ] The data is our own: also measure accuracy on real data (section 1).
 
-Helpers: `fake_supplier.py` (a supplier that misbehaves on request) and `foreign_supplier.py` (supplier B's hotels under other ids and field names). `truth/` holds the answer keys.
-
-### How `evaluate.py` works
-
-1. **Answer keys.** `truth/` says which real hotel ("property") every TBO catalogue hotel and every supplier listing is, which real room type every supplier room is, and which tour product every tour listing is. They come from the data generator. The system never reads them.
-2. **Hotels: pairwise precision and recall.** Every TBO catalogue hotel and every supplier listing is an item. Two items are a *pair* when they ended up in the same TBO hotel (predicted) or are the same real hotel (true).
-   - Precision = correct pairs / predicted pairs.
-   - Recall = correct pairs / true pairs.
-   - A listing still waiting for a person counts as a hotel of its own. That lowers recall, never precision.
-3. **Per supplier.** For hotels TBO already had: how many of each supplier's listings were linked to the right TBO hotel.
-4. **Duplicates.** Real hotels that ended up as more than one TBO hotel.
-5. **Room types and tours.** The same pairwise method.
-6. **Gaps.** `make_gaps.py` took phones, stars, photos and amenities out of TBO's catalogue. The full catalogue is in `truth/tbo_catalogue_full/`. This step counts how many of those gaps the merge filled, and how many filled values are the true one.
-7. **Integrity.** 10 SQL checks: one supplier twice in one hotel, deleted hotels still linked, rooms mapped to another hotel's room type, prices not converted, and others. If any fails, the script exits with an error.
-
-Weak points to fix:
-- [ ] **Bigger groups count more.** Pairwise scores weigh a hotel sold by four suppliers (6 pairs) more than one sold by two (1 pair). Also report the share of listings linked exactly right, which weighs every listing the same.
-- [ ] **Unmapped rooms are left out of the room type score.** That can make recall look better. The integrity check "linked hotels with unmapped rooms" partly covers it; count them in the score instead.
-- [ ] **Listings missing from the answer key are skipped without a word.** For example, new hotels the simulator adds later. Print how many.
-- [ ] **The data is our own.** Accuracy on data we generated proves less than accuracy on real data (see 1.2).
-
-### How `failures.py` kills things
-
-It is **not random**: the timing is fixed, so every run does the same thing.
-
-1. **Baseline.** Merge A, B and C with the suppliers paused, and take a snapshot: which listings are in which TBO hotel, which wait for a person, and every price with its version.
-2. **Crash run.** Delete the database, Kafka and the ingestor's files, and start again.
-   - 0.25 s after the three merges start: `docker kill` (immediate, like pulling the plug) the ingestor and 2 of the 4 workers.
-   - Restart the ingestor and one worker. 1.5 s later, kill a third worker, then restart both.
-   - The test checks that the kill really landed in the middle: last run, 2,733 of 3,127 hotels were saved at that moment.
-3. **Compare.** The result after the crashes must equal the baseline: same groups, same waiting listings, same prices, nothing damaged.
-4. **Bad dumps** from `fake_supplier.py`:
-   - cut off halfway: refused
-   - half the hotels missing: waits for a person
-   - 10 missing from a complete dump: exactly those 10 removed
-   - the complete dump again: they come back
-5. **Events in awkward order** from a test supplier:
-   - a price before its hotel
-   - "Bangalore" for Bengaluru
-   - an older price after a newer one
-   - a hotel moving city
-   - late events after a delete
-   - a message that is not JSON
-6. **Merges during live changes.** Three merges at once while each supplier makes 50 changes per second. B's prices must still reach TBO within 2 s, and TBO must end equal to the suppliers.
-
-To make it stronger:
+`failures.py`:
 - [ ] Kill at random moments: a seeded random time and a random set of containers, repeated 10 times.
 - [ ] Kill during each input type (dump, batch, stream), not only during a dump.
 - [ ] Cut the network instead of killing (`docker network disconnect`), and kill everything at once (power cut).
 
-### How `outages.py` works
-
-1. Merge A, B and C, then let each supplier make 20 changes per second.
-2. One after another, take down PostgreSQL, Kafka, the ingestor and supplier B with `docker compose kill`. Each stays down for 20 s, then is started again.
-   - While B is down, it checks that A's changes still arrive.
-3. After each one: pause the suppliers and wait until everything has caught up. Then download every supplier's whole database and compare it with TBO, version by version, for every listing and price. 0 different means nothing was lost or doubled. Plus the integrity checks.
-4. Kill the worker that owns partition 0. Time until the other workers own its partitions (11–12 s; this is Kafka's session timeout), then compare as above.
-
-To make it stronger:
-- [ ] The comparison looks at versions only. Also compare the values (price, availability).
-- [ ] One fixed order and one 20 s outage. Also try longer outages (5 minutes) and two parts down at once.
+`outages.py`:
+- [ ] Compare the values (price, availability), not only the versions.
+- [ ] Longer outages (5 minutes), and two parts down at once.
 - [ ] The output says "cities" where it means partitions; fix the wording.
 
 ## 1  Full database merge: scaling and accuracy

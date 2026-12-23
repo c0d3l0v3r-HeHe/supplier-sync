@@ -10,9 +10,9 @@ import time
 import urllib.error
 import urllib.request
 
-from evaluate import CHECKS, ROOT, sql
+from evaluate import CHECKS, ROOT, setting, sql, url
 
-API, SUP = "http://127.0.0.1:8820", {"A": 8201, "B": 8202, "C": 8203}
+API, SUP = url("INGESTOR_PORT", 8820), {c: int(setting(f"SUPPLIER{i}_PORT", 8200 + i)) for i, c in enumerate("ABC", 1)}
 results = []
 
 
@@ -104,8 +104,9 @@ def main():
 
     print("\nEmpty database and Kafka; merge everything while workers and the ingestor are killed")
     sh("docker", "compose", "rm", "-sf", "tbo-db", "kafka", "ingestor", "worker", "enricher")
+    project = json.loads(sh("docker", "compose", "config", "--format", "json"))["name"]
     for v in ("tbo-db", "kafka", "stage"):
-        sh("docker", "volume", "rm", f"final-submission_{v}")
+        sh("docker", "volume", "rm", f"{project}_{v}")
     sh("docker", "compose", "up", "-d", "--wait", "ingestor")
     sh("docker", "compose", "up", "-d", "worker", "enricher")
     time.sleep(4)

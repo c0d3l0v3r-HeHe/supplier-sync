@@ -2,8 +2,8 @@
 #   docker compose up -d --build          start, then open  http://localhost:8830  (console)  and  http://localhost:8840  (traveller site)
 #   docker compose up -d --scale worker=8            more workers (at most one per partition is useful)
 #   docker compose down                              stop (data kept);  add -v to reset everything to its starting data
-# Settings: .env (copy .env.example)
-name: final-submission
+# Settings: none needed. To change ports or the password, copy .env.example to .env
+name: supplier-sync
 
 x-supplier: &supplier
   restart: unless-stopped
@@ -33,7 +33,7 @@ services:
     image: postgres:16
     restart: unless-stopped
     env_file: databases/tbo/tbo.env
-    environment: { POSTGRES_PASSWORD: "${TBO_DB_PASSWORD:?copy .env.example to .env and set TBO_DB_PASSWORD}" }
+    environment: { POSTGRES_PASSWORD: "${TBO_DB_PASSWORD:-tbo-local}" }
     ports: ["127.0.0.1:${TBO_DB_PORT:-5434}:5432"]
     volumes:
       - tbo-db:/var/lib/postgresql/data
@@ -76,7 +76,7 @@ services:
     build: { context: ., dockerfile: ingestor/Dockerfile }
     restart: unless-stopped
     environment: &env
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo"
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
       KAFKA: kafka:9092
       PARTITIONS: "16"                     # one per TBO city today; fixed once the topics exist
     ports: ["127.0.0.1:${INGESTOR_PORT:-8820}:8820"]
@@ -95,7 +95,7 @@ services:
     restart: unless-stopped
     environment:
       <<: *env
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
       THREADS: "4"
     deploy: { replicas: "${WORKERS:-4}" }
     depends_on: { ingestor: { condition: service_healthy } }
@@ -112,7 +112,7 @@ services:
     build: { context: ., dockerfile: search/Dockerfile }
     restart: unless-stopped
     environment:
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo"
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
       KAFKA: kafka:9092
       REDIS_URL: redis://redis:6379
     ports: ["127.0.0.1:${SEARCH_PORT:-8840}:8840"]
@@ -124,7 +124,7 @@ services:
     build: console
     restart: unless-stopped
     environment:
-      TBO_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo"
+      TBO_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
       INGESTOR: http://ingestor:8820
       TOURS: http://tours:8850
       SEARCH_PORT: "${SEARCH_PORT:-8840}"
@@ -148,7 +148,7 @@ services:
   tours:
     build: tours
     restart: unless-stopped
-    environment: { DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo" }
+    environment: { DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo" }
     ports: ["127.0.0.1:${TOURS_PORT:-8850}:8850"]
     depends_on: { tbo-db: { condition: service_healthy } }
 
@@ -158,7 +158,7 @@ services:
     command: ["photos"]
     restart: unless-stopped
     environment:
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
       THREADS: "4"
     volumes: ["./databases/tbo/catalogue:/catalogue:ro"]
     depends_on: { worker: { condition: service_started } }

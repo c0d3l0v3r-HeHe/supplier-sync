@@ -4,12 +4,29 @@ Needs only Python and a running system. The answer keys are never read by the sy
 """
 import csv
 import io
+import os
 import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 T = ROOT / "tests" / "truth"
+
+
+def setting(name, default):
+    """The same settings docker compose uses: the environment, then .env, then the default."""
+    if name in os.environ:
+        return os.environ[name]
+    env = ROOT / ".env"
+    for ln in env.read_text().splitlines() if env.exists() else []:
+        k, _, v = ln.partition("=")
+        if k.strip() == name and not ln.lstrip().startswith("#"):
+            return v.strip().strip('"')
+    return default
+
+
+def url(name, default):
+    return f"http://127.0.0.1:{setting(name, default)}"
 
 
 def sql(q):

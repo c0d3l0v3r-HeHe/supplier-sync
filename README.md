@@ -11,11 +11,10 @@ Hotels from several suppliers become one clean list in TBO's database, and a tra
 Needs Docker with Compose, about 2 GB of memory and 4 GB of disk.
 
 ```bash
-cp .env.example .env        # then set TBO_DB_PASSWORD
-```
-```bash
 docker compose up -d --build
 ```
+
+No settings are needed. To change ports or the database password, copy `.env.example` to `.env` and edit it; the tests read the same file.
 
 | Open | What |
 |---|---|
@@ -35,7 +34,7 @@ The database starts with TBO's own catalogue only. In the console, go to **Suppl
 | `console/` | The developer console |
 | `common/` | Schema mapping and price reading, shared by the services |
 | `databases/` | TBO's PostgreSQL and catalogue, three mock hotel suppliers, three mock tour suppliers |
-| `tests/` | Accuracy, failures, outages, live prices, mapping, load, and the comparison with ordinary workers |
+| `tests/` | Accuracy, failures, outages, live prices, schema mapping, search load, the comparison with ordinary workers, and the testing plan |
 | `docs/` | The two diagrams above; `design-history/` has the three designs we compared before building this one |
 
 Each folder's main file explains itself at the top.
@@ -84,16 +83,6 @@ The ordinary workers' mistakes can all be fixed by hand, with version checks, la
 | **Load on suppliers** | 100 travellers searching one city at once | 3 supplier calls instead of 300 |
 | **New suppliers** | A fourth supplier with different names for every field | Works after mapping its schema, without new code: all 1,040 hotels landed where they should |
 
-### How much it takes
-
-`tests/load.py` raised the suppliers' change rate step by step, then stopped the workers for 3 minutes and timed how fast they cleared the backlog.
-
-- The three mock suppliers make at most about 580 changes per second together. At every rate up to that, the workers saved each change as it came, never more than 28 behind.
-- Clearing a backlog of 80,000 to 140,000 changes: one worker about 10,500 per second, two about 17,300, four about 30,300, eight about 62,700. Doubling the workers roughly doubled the speed.
-- Afterwards TBO matched the suppliers exactly: 22,398 rows compared, 0 different.
-
-Many changes in that backlog are the same prices changing again, which is cheaper than as many different changes, so take these as upper limits. Search and booking under load are not measured yet (`tests/search_load.py` is written, not run).
-
 ### What follows from the design, but was not tested
 
 - **Replay:** Kafka keeps every message for 7 days, so a fault in the matching can be repaired by reading them again.
@@ -122,15 +111,16 @@ No real hotel appeared twice in that run. In a run right after a fresh start, 1 
 
 ## Tests
 
+What each test does, how, and what is still to be tested: [tests/testing_plan.md](tests/testing_plan.md).
+
 ```bash
 python3 tests/evaluate.py            # accuracy and integrity
 python3 tests/live.py                # prices, cache, suppliers and services in trouble, booking
-python3 tests/mapping.py             # schema mappings, with a fourth supplier
+python3 tests/supplier_schema_mapping.py   # saved schema mappings, and a fourth supplier with other field names
 python3 tests/outages.py             # each part down for 20 s
 python3 tests/failures.py --reset    # crashes and bad data; empties TBO's database first
 python3 tests/simple_workers.py      # the comparison with ordinary workers
-python3 tests/tours.py               # tour matching alone; needs: pip install rapidfuzz
-python3 tests/load.py                # how many changes per second the workers keep up with
+python3 tests/tours.py               # tour matching alone
 sh tests/fresh.sh                    # empties everything, starts and merges all
 ```
 

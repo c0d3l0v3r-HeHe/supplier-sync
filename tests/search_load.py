@@ -16,10 +16,10 @@ import subprocess
 import threading
 import time
 
-from evaluate import sql
+from evaluate import sql, url
 from failures import SUP, http, sh, simulators
 
-SITE = "http://127.0.0.1:" + os.environ.get("SEARCH_PORT", "8840")
+SITE = url("SEARCH_PORT", 8840)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 PROBE = r"""

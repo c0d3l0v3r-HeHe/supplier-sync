@@ -11,13 +11,13 @@ import urllib.request
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
-from evaluate import ROOT
+from evaluate import ROOT, url
 from failures import SUP, check, http, merge, results, settled, sh, sql, wait
 
 sys.path.insert(0, str(ROOT / "common"))
 import offers as O  # noqa: E402
 
-S = "http://127.0.0.1:8840"
+S = url("SEARCH_PORT", 8840)
 CITIES = ["Mumbai", "Goa", "Jaipur", "Kochi", "London", "Dubai", "Bangkok", "Chennai"]
 NORMAL = {"A": dict(live_ms=300, live_fail=.01, live_slow=0, book_fail=.03), "B": dict(live_ms=600, live_fail=.02, live_slow=.01, book_fail=.08), "C": dict(live_ms=1200, live_fail=.04, live_slow=.03, book_fail=.15)}
 CLEAN = dict(live_fail=0, live_slow=0, book_fail=0)

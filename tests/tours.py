@@ -1,11 +1,17 @@
-"""Checks tour matching against the answer key, without the running system.    python3 tests/tours.py      (needs: pip install rapidfuzz)"""
+"""Checks tour matching against the answer key, without the running system.    python3 tests/tours.py
+Without rapidfuzz on this computer it runs itself inside the tours image (built by docker compose up)."""
 import csv
 import json
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:
+    import rapidfuzz  # noqa: F401
+except ImportError:
+    raise SystemExit(subprocess.run(["docker", "compose", "run", "--rm", "--no-deps", "-T", "-v", f"{ROOT}:/repo:ro", "--entrypoint", "python", "tours", "/repo/tests/tours.py"], cwd=ROOT).returncode)
 sys.path[:0] = [str(ROOT / "tours"), str(ROOT / "tests")]
 import matching as M  # noqa: E402
 from evaluate import prf  # noqa: E402

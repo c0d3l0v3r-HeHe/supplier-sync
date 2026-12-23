@@ -1,0 +1,5 @@
+[
+  {"code": "A", "name": "Supplier 1 - wholesaler", "base_url": "http://supplier1:8000", "feeds": ["db", "batch"]},
+  {"code": "B", "name": "Supplier 2 - OTA feed", "base_url": "http://supplier2:8000", "feeds": ["db", "stream"]},
+  {"code": "C", "name": "Supplier 3 - bed bank", "base_url": "http://supplier3:8000", "feeds": ["db", "batch", "stream"]}
+]

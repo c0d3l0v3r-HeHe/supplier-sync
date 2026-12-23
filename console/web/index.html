@@ -26,7 +26,7 @@ body{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-
 .nav:hover{background:#F3F5F4}
 .nav.on{background:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(16,19,18,.25)}
 .nav.on{isolation:isolate} .nav.on:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(60% 140% at 15% 20%,rgba(186,249,26,.30),transparent 70%),radial-gradient(55% 140% at 85% 90%,rgba(186,249,26,.36),transparent 70%),radial-gradient(45% 120% at 55% 50%,rgba(226,255,153,.16),transparent 70%);background-size:150% 150%;animation:aurora 6s ease-in-out infinite alternate}
-.nav .ic{width:22px;font-size:16px;text-align:center;opacity:.85} .nav .tag{margin-left:auto;font-family:var(--mono);font-size:10px;background:#EEF0F2;color:var(--ink);padding:2px 7px;border-radius:6px;position:relative;z-index:1}
+.nav .ic{width:22px;font-size:16px;text-align:center;opacity:.85;display:flex;justify-content:center} .nav .ic .i{width:19px;height:19px} .nav .tag{margin-left:auto;font-family:var(--mono);font-size:10px;background:#EEF0F2;color:var(--ink);padding:2px 7px;border-radius:6px;position:relative;z-index:1}
 .nav.on .tag{background:var(--lime)}
 .side .foot{margin-top:auto;background:#F4F6F5;border-radius:16px;padding:14px 16px;font-size:13.5px} .side .foot b{font-weight:600;font-size:16px}
 .main{min-width:0;padding:2px 4px 40px}
@@ -46,7 +46,14 @@ h1.title em{font-style:normal;color:var(--ink);background:linear-gradient(180deg
 .card h3{font-family:var(--display);font-weight:500;font-size:17px;margin:0 0 14px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 .card h3:before{content:"";width:28px;height:28px;border-radius:9px;background:var(--lime-l) center/14px no-repeat;flex:none}
 .card h3 .sm{margin-left:auto;font-family:var(--body);font-size:12px;color:var(--muted);font-weight:500;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.card h3.wire:before{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 2v4M15 2v4'/><path d='M6 6h12v4a6 6 0 0 1-12 0z'/><path d='M12 16v2a4 4 0 0 1-4 4H6'/></svg>");background-size:18px}
+.card h3.wire:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-5'/%3E %3Cpath d='M9 8V2'/%3E %3Cpath d='M15 8V2'/%3E %3Cpath d='M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z'/%3E%3C/svg%3E");background-size:16px}
+.card h3.hi-map-pin:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/%3E %3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");background-size:16px}
+.card h3.hi-database:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E %3Cpath d='M3 5V19A9 3 0 0 0 21 19V5'/%3E %3Cpath d='M3 12A9 3 0 0 0 21 12'/%3E%3C/svg%3E");background-size:16px}
+.card h3.hi-brain-circuit:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z'/%3E %3Cpath d='M9 13a4.5 4.5 0 0 0 3-4'/%3E %3Cpath d='M6.003 5.125A3 3 0 0 0 6.401 6.5'/%3E %3Cpath d='M3.477 10.896a4 4 0 0 1 .585-.396'/%3E %3Cpath d='M6 18a4 4 0 0 1-1.967-.516'/%3E %3Cpath d='M12 13h4'/%3E %3Cpath d='M12 18h6a2 2 0 0 1 2 2v1'/%3E %3Cpath d='M12 8h8'/%3E %3Cpath d='M16 8V5a2 2 0 0 1 2-2'/%3E %3Ccircle cx='16' cy='13' r='.5'/%3E %3Ccircle cx='18' cy='3' r='.5'/%3E %3Ccircle cx='20' cy='21' r='.5'/%3E %3Ccircle cx='20' cy='8' r='.5'/%3E%3C/svg%3E");background-size:16px}
+.card h3.hi-refresh-cw:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8'/%3E %3Cpath d='M21 3v5h-5'/%3E %3Cpath d='M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16'/%3E %3Cpath d='M8 16H3v5'/%3E%3C/svg%3E");background-size:16px}
+.card h3.hi-server:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='8' x='2' y='2' rx='2' ry='2'/%3E %3Crect width='20' height='8' x='2' y='14' rx='2' ry='2'/%3E %3Cline x1='6' x2='6.01' y1='6' y2='6'/%3E %3Cline x1='6' x2='6.01' y1='18' y2='18'/%3E%3C/svg%3E");background-size:16px}
+.card h3.hi-rss:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11a9 9 0 0 1 9 9'/%3E %3Cpath d='M4 4a16 16 0 0 1 16 16'/%3E %3Ccircle cx='5' cy='19' r='1'/%3E%3C/svg%3E");background-size:16px}
+.card h3.hi-table:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E %3Crect width='18' height='18' x='3' y='3' rx='2'/%3E %3Cpath d='M3 9h18'/%3E %3Cpath d='M3 15h18'/%3E%3C/svg%3E");background-size:16px}
 .card.limeb{background:var(--lime-l)} .card.limeb h3:before{background:#fff}
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:24px;min-height:220px;color:#fff;background:var(--ink)}
 .hero{isolation:isolate} .hero:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(38% 60% at 12% 18%,rgba(186,249,26,.26),transparent 70%),radial-gradient(42% 70% at 88% 25%,rgba(226,255,153,.18),transparent 70%),radial-gradient(45% 75% at 30% 95%,rgba(186,249,26,.30),transparent 70%),radial-gradient(40% 65% at 78% 88%,rgba(150,220,20,.24),transparent 70%);background-size:140% 140%;animation:aurora 11s ease-in-out infinite alternate}
@@ -337,19 +344,19 @@ a.nav{text-decoration:none}
   <aside class="side">
     <div class="brand"><div class="dot"></div>SupplierSync</div>
     <div class="grp">Data</div>
-    <div class="nav on" data-p="overview"><span class="ic">◎</span>Overview</div>
-    <div class="nav" data-p="hotels"><span class="ic">⌂</span>Hotels</div>
-    <div class="nav" data-p="suppliers"><span class="ic">⇄</span>Suppliers</div>
-    <div class="nav" data-p="reviews"><span class="ic">?</span>Unsure matches<span class="tag" id="rev-n" hidden></span></div>
-    <div class="nav" data-p="tours"><span class="ic">◇</span>Sightseeing</div>
+    <div class="nav on" data-p="overview"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/> <rect width="7" height="5" x="14" y="3" rx="1"/> <rect width="7" height="9" x="14" y="12" rx="1"/> <rect width="7" height="5" x="3" y="16" rx="1"/></svg></span>Overview</div>
+    <div class="nav" data-p="hotels"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22v-6.57"/> <path d="M12 11h.01"/> <path d="M12 7h.01"/> <path d="M14 15.43V22"/> <path d="M15 16a5 5 0 0 0-6 0"/> <path d="M16 11h.01"/> <path d="M16 7h.01"/> <path d="M8 11h.01"/> <path d="M8 7h.01"/> <rect x="4" y="2" width="16" height="20" rx="2"/></svg></span>Hotels</div>
+    <div class="nav" data-p="suppliers"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/> <path d="M15 18H9"/> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/> <circle cx="17" cy="18" r="2"/> <circle cx="7" cy="18" r="2"/></svg></span>Suppliers</div>
+    <div class="nav" data-p="reviews"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/> <path d="M12 17h.01"/></svg></span>Unsure matches<span class="tag" id="rev-n" hidden></span></div>
+    <div class="nav" data-p="tours"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/> <line x1="6" x2="6" y1="18" y2="11"/> <line x1="10" x2="10" y1="18" y2="11"/> <line x1="14" x2="14" y1="18" y2="11"/> <line x1="18" x2="18" y1="18" y2="11"/> <polygon points="12 2 20 7 4 7"/></svg></span>Sightseeing</div>
     <div class="grp">Developer</div>
-    <div class="nav" data-p="tables"><span class="ic">▤</span>Tables</div>
-    <div class="nav" data-p="sql"><span class="ic">›_</span>SQL console</div>
+    <div class="nav" data-p="tables"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg></span>Tables</div>
+    <div class="nav" data-p="sql"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 2-2-2-2"/> <path d="M11 13h4"/> <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span>SQL console</div>
     <div class="grp">Traveller site</div>
-    <a class="nav" data-site="" target="_blank" rel="noopener"><span class="ic">↗</span>Hotel search</a>
-    <a class="nav" data-site="#/compare" target="_blank" rel="noopener"><span class="ic">↗</span>Before and after</a>
+    <a class="nav" data-site="" target="_blank" rel="noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/> <path d="m21 21-4.3-4.3"/></svg></span>Hotel search</a>
+    <a class="nav" data-site="#/compare" target="_blank" rel="noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/> <circle cx="6" cy="6" r="3"/> <path d="M13 6h3a2 2 0 0 1 2 2v7"/> <path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg></span>Before and after</a>
     <div class="grp">Project</div>
-    <div class="nav" data-p="settings"><span class="ic">⚙</span>Settings</div>
+    <div class="nav" data-p="settings"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/> <circle cx="12" cy="12" r="3"/></svg></span>Settings</div>
     <div class="foot" id="connbox">Not connected</div>
   </aside>
   <main class="main">
@@ -467,9 +474,9 @@ async function overview() {
       <div class="tiles" style="grid-template-columns:repeat(4,1fr)">${tiles.map(([l, v]) => `<div class="tile"><div class="l">${l}</div><div class="v">${num(v)}</div></div>`).join("")}</div></div>
     <div class="grid g4" style="margin-top:16px">${merge.map(([l, v]) => `<div class="card kpi"><div class="v">${num(v)}</div><div class="l">${l}</div></div>`).join("")}</div>
     <div class="grid g2" style="margin-top:16px">
-      <div class="card"><h3>Hotels by city</h3><div class="cities">${(d.cities || []).map(([city, n]) =>
+      <div class="card"><h3 class="hi-map-pin">Hotels by city</h3><div class="cities">${(d.cities || []).map(([city, n]) =>
         `<button class="city" onclick="hotelCity='${esc(city)}';go('hotels')">${esc(city)}<small>${n}</small></button>`).join("") || '<span class="na">No hotels</span>'}</div></div>
-      <div class="card"><h3>Database info</h3>${table(["key", "value"], Object.entries(d.meta || {}))}</div>
+      <div class="card"><h3 class="hi-database">Database info</h3>${table(["key", "value"], Object.entries(d.meta || {}))}</div>
     </div>`;
 }
 
@@ -610,7 +617,7 @@ async function modelsCard() {
   const box = el("mdl"); if (!box) return;
   let d;
   try { d = await api("/api/models"); }
-  catch (e) { box.innerHTML = `<div class="card"><h3>Matcher model</h3><p class="note">The trainer does not answer: ${esc(e.message)}</p></div>`; return; }
+  catch (e) { box.innerHTML = `<div class="card"><h3 class="hi-brain-circuit">Matcher model</h3><p class="note">The trainer does not answer: ${esc(e.message)}</p></div>`; return; }
   const row = v => { const m = v.meta || {}, sim = m.sim, real = m.real;
     return `<tr${v.active ? ' class="best"' : ""}><td><b>v${v.version}</b>${v.active ? ' <span class="tag" style="padding:3px 9px;background:var(--lime)">active</span>' : ""}</td>
       <td>${esc(m.source || v.origin)}<br><span class="note">${esc((m.created_at || v.created_at || "").slice(0, 16).replace("T", " "))}${m.review_decisions ? ` · ${num(m.review_decisions)} review decisions` : ""}</span></td>
@@ -620,7 +627,7 @@ async function modelsCard() {
       <td><div class="row-btns" style="justify-content:flex-end;flex-wrap:nowrap"><button class="btn ghost" data-real="${v.version}">Test on real data</button>
         ${v.active ? "" : `<button class="btn dark" data-act="${v.version}">Activate</button>`}</div></td></tr>`; };
   const hist = d.history.length ? `v${d.history[0].version} since ${esc(d.history[0].at.slice(0, 16))} (${esc(d.history[0].by_whom || "")})` : "v1, shipped with the workers";
-  box.innerHTML = `<div class="card"><h3>Matcher model <span class="sm">active: ${hist}</span></h3>
+  box.innerHTML = `<div class="card"><h3 class="hi-brain-circuit">Matcher model <span class="sm">active: ${hist}</span></h3>
     <p class="note" style="margin:-4px 0 12px">${SWITCH_NOTE} Retrain from Unsure matches; a retrain makes a candidate and changes nothing until it is activated here.</p>
     <div class="scroll"><table><thead><tr><th>Version</th><th>Made by</th><th>Thresholds (link / review)</th><th>Simulated F1</th><th>Real hotels</th><th></th></tr></thead>
       <tbody>${d.versions.map(row).join("")}</tbody></table></div>
@@ -653,10 +660,10 @@ async function retrainCard() {
   const box = el("retrain"); if (!box || page !== "reviews") return;
   let d;
   try { d = await api("/api/models"); }
-  catch (e) { box.innerHTML = `<div class="card"><h3>Retrain the matcher</h3><p class="note">The trainer does not answer: ${esc(e.message)}</p></div>`; return; }
+  catch (e) { box.innerHTML = `<div class="card"><h3 class="hi-refresh-cw">Retrain the matcher</h3><p class="note">The trainer does not answer: ${esc(e.message)}</p></div>`; return; }
   const j = d.job || {}, running = j.state === "running", enough = d.decisions >= d.min_decisions;
   const newest = d.versions[d.versions.length - 1], cand = newest && !newest.active && newest.version > 1 && newest.meta && newest.meta.held_out ? newest : null;
-  box.innerHTML = `<div class="card"><h3>Retrain the matcher <span class="sm">${enough ? `${num(d.decisions)} decisions` : `${num(d.decisions)} of ${d.min_decisions} decisions`}</span></h3>
+  box.innerHTML = `<div class="card"><h3 class="hi-refresh-cw">Retrain the matcher <span class="sm">${enough ? `${num(d.decisions)} decisions` : `${num(d.decisions)} of ${d.min_decisions} decisions`}</span></h3>
     <p class="note" style="margin:-4px 0 12px">Learns from the simulated training set and every decision made on this page. It makes a candidate: the matcher keeps its model until you activate the candidate.</p>
     <div class="row-btns"><button class="btn dark" id="rt-go" ${enough && !running ? "" : "disabled"} title="${enough ? "" : `Needs ${d.min_decisions} decisions`}">${running ? "Training…" : "Retrain"}</button>
       <span class="note">${running ? `${esc(j.step || "")} · ${Math.round(j.at || 0)} s` : j.state === "failed" ? `Failed: ${esc(j.error)}` : enough ? "" : `${d.min_decisions - d.decisions} more decisions needed`}</span></div>
@@ -1164,7 +1171,7 @@ async function tables() {
   const d = curTable ? await api(`/api/table/${encodeURIComponent(curTable)}?limit=50&offset=${tOff}`) : null;
   V.innerHTML = head("tables") + `<div class="split">
     <div class="card"><div class="tlist">${list.map(t => `<div class="titem ${t.name === curTable ? "on" : ""}" data-t="${esc(t.name)}">${esc(t.name)}<span>${num(t.rows)}</span></div>`).join("") || '<span class="na">No tables</span>'}</div></div>
-    <div class="card">${d ? `<h3>${esc(curTable)} <span class="sm">${num(d.total)} rows</span></h3>
+    <div class="card">${d ? `<h3 class="hi-table">${esc(curTable)} <span class="sm">${num(d.total)} rows</span></h3>
       <div class="cols">${meta.columns.map(c => `<span class="chip">${esc(c.name)} · ${esc(c.type)}${c.nullable ? "" : " · not null"}</span>`).join("")}</div>
       ${table(d.columns, d.rows)}
       <div class="pager"><button class="btn" ${tOff ? "" : "disabled"} onclick="tOff=Math.max(0,tOff-50);show('tables')">← Prev</button>
@@ -1195,19 +1202,23 @@ async function sqlPage() {
 }
 
 // ---------------------------------------------------------------- settings
-const ICO = {
-  tag: "<path d='M20 12l-8 8-9-9V3h8z'/><circle cx='7.5' cy='7.5' r='1.5'/>",
-  link: "<path d='M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1'/><path d='M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1'/>",
-  layers: "<path d='M12 3l9 5-9 5-9-5z'/><path d='M3 13l9 5 9-5'/>",
-  image: "<rect x='3' y='4' width='18' height='16' rx='3'/><circle cx='9' cy='10' r='2'/><path d='M21 16l-5-5-9 9'/>",
-  eye: "<path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>",
-  db: "<ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5'/><path d='M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/>",
-  check: "<path d='M5 12l5 5 9-10'/>", x: "<path d='M6 6l12 12M18 6L6 18'/>",
-  bolt: "<path d='M13 2L4 14h7l-1 8 9-12h-7z'/>", down: "<path d='M6 9l6 6 6-6'/>",
-  refresh: "<path d='M20 11a8 8 0 1 0-2.3 5.7'/><path d='M20 4v7h-7'/>", left: "<path d='M19 12H5'/><path d='M11 6l-6 6 6 6'/>",
-  trash: "<path d='M3 6h18'/><path d='M8 6V4h8v2'/><path d='M6 6l1 14h10l1-14'/><path d='M10 11v5M14 11v5'/>",
-  alert: "<path d='M12 3l10 18H2z'/><path d='M12 10v4M12 17.5v.5'/>",
-  unplug: "<path d='M9 2v4M15 2v4'/><path d='M6 6h12v4a6 6 0 0 1-12 0z'/><path d='M12 16v6'/><path d='M3 3l18 18'/>"};
+const ICO = {   // Lucide icons (lucide.dev, ISC licence), inlined so the console works offline
+  tag: "<path d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/> <circle cx='7.5' cy='7.5' r='.5' fill='currentColor'/>",
+  link: "<path d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/> <path d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/>",
+  layers: "<path d='M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z'/> <path d='M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12'/> <path d='M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17'/>",
+  image: "<rect width='18' height='18' x='3' y='3' rx='2' ry='2'/> <circle cx='9' cy='9' r='2'/> <path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/>",
+  eye: "<path d='M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0'/> <circle cx='12' cy='12' r='3'/>",
+  db: "<ellipse cx='12' cy='5' rx='9' ry='3'/> <path d='M3 5V19A9 3 0 0 0 21 19V5'/> <path d='M3 12A9 3 0 0 0 21 12'/>",
+  check: "<path d='M20 6 9 17l-5-5'/>",
+  x: "<path d='M18 6 6 18'/> <path d='m6 6 12 12'/>",
+  bolt: "<path d='M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z'/>",
+  down: "<path d='m6 9 6 6 6-6'/>",
+  refresh: "<path d='M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8'/> <path d='M21 3v5h-5'/> <path d='M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16'/> <path d='M8 16H3v5'/>",
+  left: "<path d='m15 18-6-6 6-6'/>",
+  trash: "<path d='M3 6h18'/> <path d='M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6'/> <path d='M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'/> <line x1='10' x2='10' y1='11' y2='17'/> <line x1='14' x2='14' y1='11' y2='17'/>",
+  alert: "<path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/> <path d='M12 9v4'/> <path d='M12 17h.01'/>",
+  unplug: "<path d='m19 5 3-3'/> <path d='m2 22 3-3'/> <path d='M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z'/> <path d='M7.5 13.5 10 11'/> <path d='M10.5 16.5 13 14'/> <path d='m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z'/>"
+};
 const ico = (k, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
 const PRESETS = [["Bundled TBO · Docker", "postgresql://tbo:PASSWORD@tbo-db:5432/tbo"], ["This machine", "postgresql://tbo:PASSWORD@host.docker.internal:5433/tbo"],
   ["Supabase", "postgresql://postgres.PROJECT:PASSWORD@aws-0-REGION.pooler.supabase.com:5432/postgres"]];
@@ -1284,9 +1295,9 @@ async function computersCard(quiet) {
   if (quiet && box.contains(document.activeElement) && document.activeElement.tagName === "INPUT") { compTimer = setTimeout(() => computersCard(true), 5000); return; }
   let d;
   try { d = await api("/api/computers"); }
-  catch (e) { box.innerHTML = `<div class="card"><h3>Computers</h3><p class="note">${esc(e.message)}</p></div>`; return; }
+  catch (e) { box.innerHTML = `<div class="card"><h3 class="hi-server">Computers</h3><p class="note">${esc(e.message)}</p></div>`; return; }
   if (!d.on) {
-    box.innerHTML = `<div class="card"><h3>Computers <span class="sm">workers on other computers</span></h3>
+    box.innerHTML = `<div class="card"><h3 class="hi-server">Computers <span class="sm">workers on other computers</span></h3>
       <p class="note" style="margin:-4px 0 10px">Other computers on this network can run workers too: Kafka gives them some of the ${d.partitions} partitions (cities).
         It is off: only this computer works now (${d.local.workers} workers, ${d.local.partitions} partitions).</p>
       <p style="margin:0">On this computer run <span class="mono" style="background:var(--lime-l);padding:3px 8px;border-radius:8px">sh node-agent/remote.sh on</span></p>
@@ -1332,7 +1343,7 @@ async function computersCard(quiet) {
           <button class="btn dark sm" data-pair="${c.id}">Add</button></div>${c.error ? `<span class="note">${esc(c.error)}</span>` : ""}</td></tr>`).join("")}</tbody></table>`
     : `<p class="note" style="margin:8px 0 0">None yet. After the install, that computer appears here within a few seconds: it calls this computer
         at <span class="mono">${esc(d.call_url || "")}</span>, so nothing on it has to accept connections.</p>`;
-  box.innerHTML = `<div class="card"><h3>Computers <span class="sm">this computer ${esc(d.main_host)} · ${d.local.workers} workers here · ${d.remote_running} on other computers</span></h3>
+  box.innerHTML = `<div class="card"><h3 class="hi-server">Computers <span class="sm">this computer ${esc(d.main_host)} · ${d.local.workers} workers here · ${d.remote_running} on other computers</span></h3>
     <p class="note" style="margin:-4px 0 12px">Workers on other computers join this computer's Kafka like the ones here: Kafka shares the ${d.partitions} partitions (cities) among all of them
       and moves them when one joins, stops or fails. ${d.local.partitions} partitions are held here now.</p>
     ${over ? `<p class="note" style="color:#9a6200;margin:0 0 12px">${d.total_workers} workers in all, but only ${d.partitions} partitions: ${d.total_workers - d.partitions} of them sit idle.</p>` : ""}
@@ -1376,8 +1387,8 @@ async function feedCard() {                              // how the ingestor rea
   const box = el("feedset"); if (!box) return;
   let d;
   try { d = await api("/api/sync-settings"); }
-  catch (e) { box.innerHTML = `<div class="card"><h3>Reading suppliers' feeds</h3><p class="note">${esc(e.message)}</p></div>`; return; }
-  box.innerHTML = `<div class="card"><h3>Reading suppliers' feeds</h3>
+  catch (e) { box.innerHTML = `<div class="card"><h3 class="hi-rss">Reading suppliers' feeds</h3><p class="note">${esc(e.message)}</p></div>`; return; }
+  box.innerHTML = `<div class="card"><h3 class="hi-rss">Reading suppliers' feeds</h3>
     <p class="note" style="margin:-4px 0 12px">How many groups of a supplier's changes the ingestor may send to the workers while earlier groups are still
       being confirmed and saved. <b>1</b>: read, send, save, then read the next group. Default 4. Higher keeps up with faster feeds; changes still reach
       TBO in order, and a feed's saved position only moves once everything before it is saved. Applies within a few seconds, no restart.</p>

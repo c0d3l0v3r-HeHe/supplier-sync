@@ -401,7 +401,7 @@ def model_loop():
     W = 380
     for i, (t, ln, k) in enumerate([("Unsure match", ["matcher not sure", "`review_queue"], "compute"),
                                     ("Person decides", ["same / different", "`console · POST /reviews"], "ui"),
-                                    ("Retrain", ["≥ 50 decisions", "`trainer · worker features"], "accent"),
+                                    ("Retrain", ["≥ 25 decisions", "`trainer · worker features"], "accent"),
                                     ("Candidate", ["`models/hotel_model_vN.json", "not active"], "store")]):
         x = 40 + i * 440
         box(s, x, 180, W, t, ln, k)

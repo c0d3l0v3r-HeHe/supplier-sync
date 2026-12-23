@@ -25,7 +25,7 @@ No settings are needed. To change ports or the database password, copy `.env.exa
 
 The database starts with TBO's own catalogue only. In the console, go to **Suppliers** and press **Merge** for A, B and C, and the same under **Sightseeing**. **Before and after** on the traveller site shows what changed. `docker compose down` stops everything, and `down -v` also returns it to the starting data.
 
-The hotel matcher's model has versions. Version 1 comes with the workers. After at least 50 decisions under **Unsure matches**, **Retrain** there makes a candidate; **Settings → Matcher model** compares the versions, tests any of them on real hotels (OpenStreetMap ↔ Wikidata), and activates one or rolls back. The workers switch between two batches.
+The hotel matcher's model has versions. Version 1 comes with the workers. After at least 25 decisions under **Unsure matches**, **Retrain** there makes a candidate; **Settings → Matcher model** compares the versions, tests any of them on real hotels (OpenStreetMap ↔ Wikidata), and activates one or rolls back. The workers switch between two batches.
 
 ### Workers on other computers
 

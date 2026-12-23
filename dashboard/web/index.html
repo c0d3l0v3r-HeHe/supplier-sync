@@ -166,6 +166,49 @@ pre.json{background:#F4F6F5;border-radius:12px;padding:10px;font-size:11px;max-h
 .sc-stats div{background:#F6F7F6;border-radius:14px;padding:12px} .sc-stats b{display:block;font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.03em}
 .sc-stats span{font-size:12px;color:var(--muted)}
 .sc-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#3a403e}
+/* sync sections: Databases / Batch APIs / Streams */
+.syncs{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+.sx{background:var(--white);border-radius:24px;border:1px solid transparent;transition:border-color .15s}
+.sx[open]{border-color:var(--line)}
+.sx>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none}
+.sx>summary::-webkit-details-marker{display:none}
+.sx-ic{width:44px;height:44px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--lime-l);color:var(--ink)}
+.sx-ic .i{width:20px;height:20px} .sx[data-k=db] .sx-ic{background:#ECE8FF;color:var(--violet)}
+.sx-t b{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.02em}
+.sx-t small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.sx-n{font-family:var(--mono);font-size:11px;font-weight:600;background:var(--ink);color:var(--lime);border-radius:999px;padding:2px 8px;letter-spacing:0}
+.sx-agg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#3a403e;white-space:nowrap}
+.sx-chev{width:32px;height:32px;border-radius:50%;background:#F3F5F4;display:flex;align-items:center;justify-content:center;transition:transform .2s;flex:none}
+.sx-chev .i{width:15px;height:15px} .sx[open] .sx-chev{transform:rotate(180deg)}
+.sx-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.sx-empty{padding:14px 16px;border:1.5px dashed #D5D9D7;border-radius:16px;color:var(--muted);font-size:13px}
+.sr{background:#F6F7F6;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,2fr) auto;gap:16px;align-items:center}
+.sr.off{opacity:.55}
+.sr .sc-code{min-width:40px;height:40px;border-radius:13px;font-size:15px}
+.sr-name{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-url{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.sr-m{display:flex;gap:18px;flex-wrap:wrap;align-items:center;min-width:0}
+.sr-m div{min-width:0} .sr-m b{display:block;font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.sr-m span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sst{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;white-space:nowrap;background:#E9ECEB;color:#3a403e}
+.sst .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.sst.live{background:rgba(186,249,26,.35);color:var(--ink)} .sst.live .dot{background:#4f9a12;animation:pulse 1.4s ease-out infinite}
+.sst.wait{background:#fff;color:var(--ink)} .sst.wait .dot{background:var(--lime)}
+.sst.read{background:#ECE8FF;color:#4b37b8} .sst.bad{background:#FFE9E9;color:#b3261e}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,154,18,.5)}100%{box-shadow:0 0 0 8px rgba(79,154,18,0)}}
+.sr-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sr-tail{grid-column:2/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:-4px}
+.ev{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:10px;padding:4px 9px;font-size:11.5px;max-width:300px;min-width:0}
+.ev i{font-style:normal;font-family:var(--mono);font-size:10px;font-weight:600;border-radius:5px;padding:1px 5px;background:var(--lime-l)}
+.ev.delete i{background:#FFE9E9;color:#b3261e} .ev.upsert i{background:#ECE8FF;color:#4b37b8}
+.ev span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3a403e} .ev code{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap;flex:none}
+.sbar{height:6px;border-radius:99px;background:#E3E7E5;overflow:hidden;width:100%;margin-top:6px} .sbar i{display:block;height:100%;background:var(--violet);border-radius:99px;transition:width .3s}
+.sr .err{grid-column:2/-1;font-size:12px;color:#b3261e;margin-top:-4px}
+.sc-kinds{display:flex;gap:6px;flex-wrap:wrap}
+.sc-k{display:inline-flex;align-items:center;gap:7px;background:#F6F7F6;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600}
+.sc-k .i{width:13px;height:13px;color:var(--violet)} .sc-k .note{font-weight:400}
+.sup-h{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:-.02em;margin:6px 0 12px}
+@media(max-width:1100px){.sr{grid-template-columns:auto 1fr}.sr-m,.sr-side{grid-column:1/-1}.sr-side{align-items:flex-start;flex-direction:row}.sr-tail,.sr .err{grid-column:1/-1}}
 .probe{display:flex;align-items:center;gap:10px;border-radius:14px;padding:11px 14px;font-size:14px} .probe .i{width:18px;height:18px;flex:none}
 .probe.ok{background:rgba(186,249,26,.25)} .probe.bad{background:#FFE9E9;color:#b3261e} .probe span{color:inherit;opacity:.85}
 .two.nc{grid-template-columns:minmax(0,1fr) 200px} .two>*,.form>*,.fld>.inp{min-width:0} .inp.ro{background:#F1F3F2} .inp.ro input{color:var(--muted)}
@@ -492,13 +535,15 @@ async function suppliers() {
     <div class="row-btns" style="margin:-6px 0 16px"><span class="note">${list.length} registered</span><span class="spacer"></span>
       <button class="btn ${supForm ? "" : "lime"}" id="sup-toggle">${supForm ? "Cancel" : "+ Add supplier"}</button></div>
     ${supForm ? supFormHtml() : ""}
-    ${list.length ? `<div class="supgrid">${list.map(supCard).join("")}</div>`
+    ${list.length ? `<div class="syncs" id="syncs">${syncSections(list)}</div>
+      <h2 class="sup-h">Registered suppliers</h2><div class="supgrid">${list.map(supCard).join("")}</div>`
       : supForm ? "" : `<div class="blank"><div class="big">⇄</div><h2>No suppliers yet</h2><p>Add a supplier and list what it provides: its whole database, batches of changes, or a live stream, each at its own URL.</p>
           <button class="btn dark" id="sup-first">+ Add supplier</button></div>`}`;
   const open = mode => { supForm = mode; SF = null; show("suppliers"); };
   el("sup-toggle").onclick = () => open(supForm ? null : {mode: "add"});
   if (el("sup-first")) el("sup-first").onclick = () => open({mode: "add"});
   if (supForm) wireSupForm();
+  if (list.length) wireSync(list);
   V.querySelectorAll("[data-map]").forEach(b => b.onclick = () => go("map/" + b.dataset.map));
   V.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { open({mode: "edit", code: b.dataset.ed}); window.scrollTo({top: 0, behavior: "smooth"}); });
   V.querySelectorAll("[data-en]").forEach(b => b.onclick = async () => {
@@ -512,6 +557,111 @@ async function suppliers() {
       action: () => api("/api/suppliers/" + encodeURIComponent(code), {method: "DELETE"})});
     if (done) show("suppliers"); });
 }
+// ---------------------------------------------------------------- sync sections
+// Batch and stream feeds run by themselves on the server; the whole database is read only on Refresh.
+const SX = [
+  {k: "db",     title: "Databases",   icon: "db",     sub: "Full dumps, read only when you press Refresh"},
+  {k: "batch",  title: "Batch APIs",  icon: "layers", sub: "Always on: pulls new changes every few seconds"},
+  {k: "stream", title: "Streams",     icon: "bolt",   sub: "Always on: changes arrive the moment they happen"}];
+const SX_OPEN = {db: true, batch: true, stream: true};
+let syncTimer = null, SYNC = {};
+const ago = (t, now) => { if (!t) return "never"; const s = Math.max(0, (now || Date.now() / 1000) - t);
+  return s < 2 ? "just now" : s < 60 ? Math.round(s) + " s ago" : s < 3600 ? Math.round(s / 60) + " min ago" : Math.round(s / 3600) + " h ago"; };
+const EVK = {upsert: "hotel", rate: "price", delete: "removed"};
+
+function syncSections(list) {
+  return SX.map(x => {
+    const rows = list.filter(s => (s.feeds || []).some(f => f.kind === x.k));
+    return `<details class="sx" data-k="${x.k}" ${SX_OPEN[x.k] ? "open" : ""}>
+      <summary><span class="sx-ic">${ico(x.icon)}</span>
+        <div class="sx-t"><b>${x.title} <span class="sx-n">${rows.length}</span></b><small>${x.sub}</small></div>
+        <span class="spacer"></span><span class="sx-agg" data-agg="${x.k}"></span><span class="sx-chev">${ico("down")}</span></summary>
+      <div class="sx-body">${rows.length ? rows.map(s => { const f = s.feeds.find(f => f.kind === x.k);
+        return `<div class="sr ${s.enabled ? "" : "off"}" data-sr="${esc(s.code)}:${x.k}"><span class="sc-code">${esc(s.code)}</span>
+          <div style="min-width:0"><div class="sr-name">${esc(s.name)}</div><div class="sr-url" title="${esc(f.url)}">${esc(f.url)}</div></div>
+          ${syncRow(x.k, s, null)}</div>`; }).join("")
+        : `<div class="sx-empty">No supplier offers ${x.k === "db" ? "a whole database" : x.k === "batch" ? "a batch API" : "a stream"} yet.</div>`}</div></details>`;
+  }).join("");
+}
+
+function counts(c) {
+  const parts = Object.entries(c || {}).filter(([, n]) => n).map(([k, n]) => `${num(n)} ${EVK[k] || k}`);
+  return parts.length ? parts.join(" · ") : "";
+}
+function evChips(tail) {
+  return (tail || []).slice(0, 4).map(e => `<span class="ev ${esc(e.kind)}"><i>${esc(EVK[e.kind] || e.kind)}</i><code>${esc(e.id || "")}</code>${e.text ? `<span>${esc(e.text)}</span>` : ""}</span>`).join("");
+}
+// the right-hand part of one row: status, numbers, action
+function syncRow(k, s, r) {
+  const off = !s.enabled;
+  if (k === "db") {
+    const busy = r && r.status === "reading", res = r && r.result, P = r && r.progress;
+    const pct = busy && P && P[1] ? Math.min(100, Math.round(100 * P[0] / P[1])) : 0;
+    const st = off ? `<span class="sst"><span class="dot"></span>Supplier disabled</span>`
+      : busy ? `<span class="sst read"><span class="spin"></span>Reading ${pct}%</span>`
+      : r && r.status === "error" ? `<span class="sst bad"><span class="dot"></span>Refresh failed</span>`
+      : res ? `<span class="sst wait"><span class="dot"></span>Refreshed ${ago(res.at, r.now)}</span>`
+      : `<span class="sst"><span class="dot"></span>Never refreshed</span>`;
+    const m = busy ? `<div style="flex:1;min-width:160px"><b>${num(P && P[0])} <span class="note" style="display:inline">of ${num(P && P[1])} records</span></b><div class="sbar"><i style="width:${pct}%"></i></div></div>`
+      : res ? `<div><b>${num(res.hotels)}</b><span>hotels</span></div><div><b>${num(res.offers)}</b><span>offers</span></div>
+              <div><b>${res.seconds} s</b><span>to read</span></div><div><b class="mono" style="font-size:15px">${num(res.position)}</b><span>dump position</span></div>`
+      : `<div><span>Press Refresh to read the full dump. Batch and stream keep it current after that.</span></div>`;
+    return `<div class="sr-m">${m}</div><div class="sr-side">${st}
+        <button class="btn ${res ? "ghost" : "lime"} sm" data-refresh="${esc(s.code)}" ${off || busy ? "disabled" : ""}>${ico("refresh")} ${busy ? "Refreshing…" : "Refresh database"}</button></div>
+      ${r && r.status === "error" ? `<div class="err">${esc(r.error)}</div>` : ""}`;
+  }
+  const behind = r && r.position != null && r.supplier_position != null ? Math.max(0, r.supplier_position - r.position) : null;
+  let st;
+  if (off) st = `<span class="sst"><span class="dot"></span>Paused · supplier disabled</span>`;
+  else if (!r || r.status === "starting") st = `<span class="sst"><span class="spin"></span>Starting</span>`;
+  else if (r.status === "retrying") st = `<span class="sst bad"><span class="dot"></span>Reconnecting</span>`;
+  else if (k === "stream") st = `<span class="sst live"><span class="dot"></span>Live</span>`;
+  else st = r.status === "live" ? `<span class="sst live"><span class="dot"></span>Catching up</span>`
+    : `<span class="sst wait"><span class="dot"></span>Up to date · next pull ${r.next_pull_at ? "in " + Math.max(0, Math.ceil(r.next_pull_at - r.now)) + " s" : "soon"}</span>`;
+  const m = !r ? "" : k === "stream"
+    ? `<div><b>${r.per_sec}</b><span>events / s</span></div><div><b>${num(r.read)}</b><span>events read</span></div>
+       <div><b class="mono" style="font-size:15px">${num(r.position)}</b><span>position</span></div><div><b>${ago(r.last_event_at, r.now)}</b><span>last event</span></div>`
+    : `<div><b>${r.last_pull_n == null ? "—" : num(r.last_pull_n)}</b><span>in last pull · ${ago(r.last_pull_at, r.now)}</span></div>
+       <div><b>${num(r.read)}</b><span>events read</span></div>
+       <div><b class="mono" style="font-size:15px">${num(r.position)}</b><span>position</span></div><div><b>${behind == null ? "—" : num(behind)}</b><span>behind supplier</span></div>`;
+  return `<div class="sr-m">${m}</div><div class="sr-side">${st}${r && counts(r.counts) ? `<span class="note">${counts(r.counts)}</span>` : ""}</div>
+    ${r && r.status === "retrying" && r.error ? `<div class="err">${esc(r.error)}</div>` : ""}
+    ${r && !off && r.tail && r.tail.length ? `<div class="sr-tail">${evChips(r.tail)}</div>` : ""}`;
+}
+
+function wireSync(list) {
+  clearInterval(syncTimer);
+  V.querySelectorAll(".sx").forEach(d => d.ontoggle = () => { SX_OPEN[d.dataset.k] = d.open; });
+  const by = Object.fromEntries(list.map(s => [s.code, s]));
+  const paint = () => {
+    V.querySelectorAll("[data-sr]").forEach(row => {
+      const [code, k] = row.dataset.sr.split(":"), s = by[code]; if (!s) return;
+      const html = syncRow(k, s, SYNC[code + ":" + k] || null);
+      const keep = row.querySelectorAll(":scope > .sc-code, :scope > div:nth-child(2)");
+      row.innerHTML = ""; keep.forEach(n => row.appendChild(n)); row.insertAdjacentHTML("beforeend", html);
+    });
+    const R = Object.values(SYNC).filter(r => by[r.code] && by[r.code].enabled);
+    const agg = {
+      db: () => { const n = R.filter(r => r.kind === "db" && r.status === "reading").length, d = R.filter(r => r.kind === "db" && r.result).length;
+        return n ? `<span class="sst read"><span class="spin"></span>${n} refreshing</span>` : `${d} of ${R.filter(r => r.kind === "db").length} refreshed`; },
+      batch: () => { const b = R.filter(r => r.kind === "batch"), up = b.filter(r => r.status === "waiting" || r.status === "live").length;
+        return b.length ? `<span class="sst ${up === b.length ? "wait" : "bad"}"><span class="dot"></span>${up} of ${b.length} pulling</span>` : ""; },
+      stream: () => { const t = R.filter(r => r.kind === "stream"), up = t.filter(r => r.status === "live").length, ps = t.reduce((a, r) => a + (r.per_sec || 0), 0);
+        return t.length ? `<span class="note">${ps.toFixed(1)} events/s</span><span class="sst ${up === t.length ? "live" : "bad"}"><span class="dot"></span>${up} of ${t.length} live</span>` : ""; }};
+    V.querySelectorAll("[data-agg]").forEach(a => a.innerHTML = agg[a.dataset.agg]());
+  };
+  const tick = async () => {
+    if (page !== "suppliers" || !el("syncs")) { clearInterval(syncTimer); return; }
+    try { SYNC = Object.fromEntries((await api("/api/sync")).map(r => [r.code + ":" + r.kind, r])); paint(); } catch (e) { /* next tick */ }
+  };
+  V.querySelector("#syncs").addEventListener("click", async e => {
+    const b = e.target.closest("[data-refresh]"); if (!b) return;
+    e.preventDefault(); b.disabled = true;
+    try { const r = await post("/api/suppliers/" + encodeURIComponent(b.dataset.refresh) + "/refresh", {}); SYNC[r.code + ":db"] = r; paint(); }
+    catch (err) { notice("Could not refresh " + b.dataset.refresh, err.message); b.disabled = false; }
+  });
+  paint(); tick(); syncTimer = setInterval(tick, 1500);
+}
 function supCard(s) {
   const L = s.live || {}, FS = s.feed_status || [], feeds = s.feeds || [];
   const up = L.ok || FS.some(f => f.ok), ms = L.ok ? L.ms : (FS.find(f => f.ok) || {}).ms;
@@ -519,9 +669,8 @@ function supCard(s) {
     <div class="sc-top"><span class="sc-code">${esc(s.code)}</span>
       <div style="min-width:0"><div class="sc-name">${esc(s.name)}</div><div class="mono sc-url">${esc(s.base_url)}</div></div>
       <span class="spacer"></span><span class="sc-live ${up ? "ok" : "bad"}" title="${esc(up ? "" : L.error || "")}"><span class="led ${up ? "ok" : "bad"}"></span>${up ? `Online · ${ms} ms` : "Offline"}</span></div>
-    <div class="sc-feeds">${feeds.map((f, i) => { const st = FS[i] || {}, K = KINDS[f.kind] || {label: f.kind, icon: "link"};
-      return `<div class="sc-feed" title="${esc(st.ok ? "" : st.error || "")}"><span class="led ${st.ok ? "ok" : "bad"}"></span><span class="kchip">${ico(K.icon)}${esc(K.label)}</span>
-        <span class="mono sc-furl">${esc(f.url)}</span><span class="spacer"></span><span class="note">${st.ok ? st.ms + " ms" : "no answer"}</span></div>`; }).join("")
+    <div class="sc-kinds">${feeds.map((f, i) => { const st = FS[i] || {}, K = KINDS[f.kind] || {label: f.kind, icon: "link"};
+      return `<span class="sc-k" title="${esc(f.url + (st.ok ? "" : " · " + (st.error || "")))}"><span class="led ${st.ok ? "ok" : "bad"}"></span>${ico(K.icon)}${esc(K.label)}<span class="note">${st.ok ? st.ms + " ms" : "no answer"}</span></span>`; }).join("")
       || '<span class="note">No feeds listed. Edit the supplier to add one.</span>'}</div>
     <div class="sc-stats">
       <div><b>${L.ok ? num(L.hotels) : "—"}</b><span>hotels at supplier</span></div>
@@ -908,7 +1057,8 @@ const ICO = {
   eye: "<path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>",
   db: "<ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5'/><path d='M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/>",
   check: "<path d='M5 12l5 5 9-10'/>", x: "<path d='M6 6l12 12M18 6L6 18'/>",
-  bolt: "<path d='M13 2L4 14h7l-1 8 9-12h-7z'/>", left: "<path d='M19 12H5'/><path d='M11 6l-6 6 6 6'/>",
+  bolt: "<path d='M13 2L4 14h7l-1 8 9-12h-7z'/>", down: "<path d='M6 9l6 6 6-6'/>",
+  refresh: "<path d='M20 11a8 8 0 1 0-2.3 5.7'/><path d='M20 4v7h-7'/>", left: "<path d='M19 12H5'/><path d='M11 6l-6 6 6 6'/>",
   trash: "<path d='M3 6h18'/><path d='M8 6V4h8v2'/><path d='M6 6l1 14h10l1-14'/><path d='M10 11v5M14 11v5'/>",
   alert: "<path d='M12 3l10 18H2z'/><path d='M12 10v4M12 17.5v.5'/>",
   unplug: "<path d='M9 2v4M15 2v4'/><path d='M6 6h12v4a6 6 0 0 1-12 0z'/><path d='M12 16v6'/><path d='M3 3l18 18'/>"};

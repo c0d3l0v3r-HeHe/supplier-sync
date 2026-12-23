@@ -113,7 +113,7 @@ The ordinary workers' mistakes can all be fixed by hand, with version checks, la
 
 ### What it is not yet
 
-There is one Kafka broker, one PostgreSQL, one Redis, one ingestor and one search service. The system **recovers from** losing any of the first four, and none of our tests lost data, but it is **not highly available**: merging stops while they are down. Production needs three Kafka brokers with replicated topics, a PostgreSQL standby, and two or more search services.
+There is one Kafka broker, one PostgreSQL, one Redis, one ingestor and one search service. The system **recovers from** losing any of the first four, and none of our tests lost data, but it is **not highly available**: merging stops while they are down. Production needs three Kafka brokers with replicated topics, a PostgreSQL standby, two or more ingestors (this one needs a code change: a lock or feed ownership) and two or more search services. What each part needs, what it would cost on this laptop and on servers, and how it maps to Kubernetes: [docs/production.md](docs/production.md).
 
 ## Accuracy
 

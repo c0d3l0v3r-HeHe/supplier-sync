@@ -1,5 +1,5 @@
 """
-Checks that saved schema mappings are really used.      python3 tests/mapping.py      (needs a merged system; leaves it as it was)
+Checks that saved schema mappings are really used.      python3 tests/supplier_schema_mapping.py      (needs a merged system; leaves it as it was)
 """
 import json
 import sys
@@ -7,12 +7,12 @@ import time
 import urllib.request
 
 from failures import API, SUP, check, http, intact, merge, results, settled, sh, simulators, snapshot, sql, wait
-from evaluate import ROOT
+from evaluate import ROOT, url
 
 sys.path.insert(0, str(ROOT / "common"))
 import mapping as M  # noqa: E402
 
-CONSOLE = "http://127.0.0.1:8830"
+CONSOLE = url("CONSOLE_PORT", 8830)
 LINKS = {"hotel.name": "property:info.title", "hotel.address": "property:info.street", "hotel.city": "property:info.town", "hotel.lat": "property:info.position.latitude",
          "hotel.lon": "property:info.position.longitude", "hotel.phone": "property:info.tel", "hotel.stars": "property:info.rating", "photo.file": "property:media.pictures[].href",
          "photo.width": "property:media.pictures[].w", "photo.height": "property:media.pictures[].h", "amenity.amenity": "property:facilities[].text",

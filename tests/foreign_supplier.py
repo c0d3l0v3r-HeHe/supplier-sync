@@ -1,4 +1,4 @@
-"""Supplier 2's hotels under other ids and entirely different field names; runs inside the ingestor container during tests/mapping.py.
+"""Supplier 2's hotels under other ids and entirely different field names; runs inside the ingestor container during tests/supplier_schema_mapping.py.
 /db   its whole database        /empty   a dump without hotels"""
 import json
 import urllib.request

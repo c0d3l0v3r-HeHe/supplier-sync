@@ -10,5 +10,6 @@ The system, from the outside in, down to the code of the Rust worker. Read them 
 | 3 · Components | [3-worker-components.png](3-worker-components.png) | The parts of the Rust worker (`worker/src`) |
 | 4 · Code | [4a-worker-batch.png](4a-worker-batch.png) | One batch of messages through a worker, and what happens when something fails |
 | 4 · Code | [4b-worker-matching.png](4b-worker-matching.png) | One hotel listing, from event to saved hotel |
+| Dependencies | [5-dependencies.png](5-dependencies.png) | Which service depends on which (HTTP, Kafka, SQL), start-up order, and what nothing depends on |
 
 To change them, edit [`../make_c4.py`](../make_c4.py) and run `python3 docs/make_c4.py` (needs Chrome for the PNGs; without it, only the SVGs are written).

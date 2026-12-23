@@ -1,110 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2150" height="1000" viewBox="0 0 2150 1000"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="58" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">C4 · Level 4 · Code: one batch of messages through a worker</text>
-<text x="40" y="88" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">main.rs and store.rs. The happy path runs left to right; what goes wrong is handled below it.</text>
-<rect x="40" y="180" width="270" height="210" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
-<text x="56" y="208" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">1  Poll</text>
-<text x="56" y="232" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[run_matcher]</text>
-<text x="56" y="252" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">up to 4,000 messages</text>
-<text x="56" y="272" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">or 50 ms</text>
-<text x="56" y="292" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">each: topic, offset,</text>
-<text x="56" y="312" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">payload</text>
-<rect x="340" y="180" width="270" height="210" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
-<text x="356" y="208" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">2  Group</text>
-<text x="356" y="232" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">by partition; inside</text>
-<text x="356" y="252" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">one, sort by topic</text>
-<text x="356" y="272" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">then offset:</text>
-<text x="356" y="292" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">stream → batch → db</text>
-<path d="M310,285 L338,285" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
-<rect x="640" y="180" width="270" height="210" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
-<text x="656" y="208" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">3  Share out</text>
-<text x="656" y="232" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">4 threads take</text>
-<text x="656" y="252" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">partitions, biggest</text>
-<text x="656" y="272" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">batch first; each</text>
-<text x="656" y="292" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">thread its own</text>
-<text x="656" y="312" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">DB connection</text>
-<path d="M610,285 L638,285" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
-<rect x="940" y="180" width="270" height="210" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
-<text x="956" y="208" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">4  Load if needed</text>
-<text x="956" y="232" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[store::load]</text>
-<text x="956" y="252" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">epoch + 1 in</text>
-<text x="956" y="272" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">partition_state</text>
-<text x="956" y="292" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">read cities with</text>
-<text x="956" y="312" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">id mod 16 = p</text>
-<text x="956" y="332" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">topic emptied: from 0</text>
-<path d="M910,285 L938,285" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
-<rect x="1240" y="180" width="270" height="210" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.6"/>
-<text x="1256" y="208" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">5  Apply</text>
-<text x="1256" y="232" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">[Part::apply]</text>
-<text x="1256" y="252" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">offset &lt; saved: skip</text>
-<text x="1256" y="272" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">not JSON / unknown:</text>
-<text x="1256" y="292" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">dead_event, go on</text>
-<text x="1256" y="312" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">else change memory</text>
-<path d="M1210,285 L1238,285" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
-<rect x="1540" y="180" width="270" height="210" rx="14" fill="#101312" stroke="#101312" stroke-width="1.6"/>
-<text x="1556" y="208" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#BAF91A" text-anchor="start" xml:space="preserve">6  Save</text>
-<text x="1556" y="232" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">[store::save]</text>
-<text x="1556" y="252" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">enrich changed hotels</text>
-<text x="1556" y="272" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">BEGIN</text>
-<text x="1556" y="292" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">UPDATE partition_state</text>
-<text x="1556" y="312" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">  WHERE epoch = mine</text>
-<text x="1556" y="332" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">write every change</text>
-<text x="1556" y="352" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">COMMIT</text>
-<path d="M1510,285 L1538,285" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
-<rect x="1840" y="180" width="270" height="210" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.6"/>
-<text x="1856" y="208" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">7  Tell Kafka</text>
-<text x="1856" y="232" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">commit offsets, async</text>
-<text x="1856" y="252" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">only for restarts and</text>
-<text x="1856" y="272" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">lag figures: the</text>
-<text x="1856" y="292" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">offsets in PostgreSQL</text>
-<text x="1856" y="312" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">decide what is done</text>
-<path d="M1810,285 L1838,285" fill="none" stroke="#101312" stroke-width="1.8" marker-end="url(#a)"/>
-<rect x="40" y="530" width="270" height="120" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.6"/>
-<text x="56" y="558" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Partitions moved</text>
-<text x="56" y="582" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">a rebalance happened:</text>
-<text x="56" y="602" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">drop memory and this</text>
-<text x="56" y="622" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">batch, poll again</text>
-<path d="M175,390 L175,528" fill="none" stroke="#101312" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#a)"/>
-<rect x="138.95" y="456" width="72.1" height="20" rx="6" fill="#FFFFFF" opacity="0.95"/>
-<text x="175" y="470" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" font-weight="400" fill="#5C615E" text-anchor="middle" xml:space="preserve">rebalance</text>
-<rect x="1540" y="530" width="270" height="140" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.6"/>
-<text x="1556" y="558" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Refused: 0 rows</text>
-<text x="1556" y="582" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">another worker loaded</text>
-<text x="1556" y="602" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">the partition: nothing</text>
-<text x="1556" y="622" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">was written; load it</text>
-<text x="1556" y="642" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">again, try again</text>
-<rect x="1840" y="530" width="270" height="140" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.6"/>
-<text x="1856" y="558" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Database error</text>
-<text x="1856" y="582" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">wait 1 s, reconnect,</text>
-<text x="1856" y="602" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">try the batch again;</text>
-<text x="1856" y="622" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">skipped offsets keep</text>
-<text x="1856" y="642" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">it from doubling</text>
-<path d="M1650,390 L1650,528" fill="none" stroke="#101312" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#a)"/>
-<rect x="1607.05" y="456" width="85.9" height="20" rx="6" fill="#FFFFFF" opacity="0.95"/>
-<text x="1650" y="470" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" font-weight="400" fill="#5C615E" text-anchor="middle" xml:space="preserve">epoch moved</text>
-<path d="M1720,390 L1720,470 L1975,470 L1975,528" fill="none" stroke="#101312" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#a)"/>
-<rect x="1827.75" y="446" width="44.5" height="20" rx="6" fill="#FFFFFF" opacity="0.95"/>
-<text x="1850" y="460" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" font-weight="400" fill="#5C615E" text-anchor="middle" xml:space="preserve">error</text>
-<path d="M1540,600 L1175,600 L1175,392" fill="none" stroke="#101312" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#a)"/>
-<rect x="1323.95" y="576" width="72.1" height="20" rx="6" fill="#FFFFFF" opacity="0.95"/>
-<text x="1360" y="590" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" font-weight="400" fill="#5C615E" text-anchor="middle" xml:space="preserve">back to 4</text>
-<text x="40" y="760" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">A crash at any moment</text>
-<rect x="40" y="785" width="660" height="100" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.6"/>
-<text x="56" y="813" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Before COMMIT</text>
-<text x="56" y="837" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">nothing was written;</text>
-<text x="56" y="857" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Kafka sends the batch again</text>
-<rect x="740" y="785" width="660" height="100" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.6"/>
-<text x="756" y="813" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">After COMMIT, before step 7</text>
-<text x="756" y="837" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">the offsets saved with the hotels</text>
-<text x="756" y="857" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">say it is done: skipped in step 5</text>
-<rect x="1440" y="785" width="660" height="100" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.6"/>
-<text x="1456" y="813" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Lost the partition, did not know</text>
-<text x="1456" y="837" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">the epoch check refuses the save;</text>
-<text x="1456" y="857" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">the new owner has it</text>
-<rect x="40" y="940" width="18" height="18" rx="5" fill="#F3F4F1" stroke="#101312"/>
-<text x="66" y="954" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">what goes wrong</text>
-<rect x="208.0" y="940" width="18" height="18" rx="5" fill="#BAF91A" stroke="#101312"/>
-<text x="234.0" y="954" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">the matching</text>
-<rect x="354.4" y="940" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#101312"/>
-<text x="380.4" y="954" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">step</text>
-<rect x="443.2" y="940" width="18" height="18" rx="5" fill="#101312" stroke="#101312"/>
-<text x="469.2" y="954" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">the database write</text>
-<text x="2110" y="978" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="12" font-weight="400" fill="#5C615E" text-anchor="end" xml:space="preserve">C4 · level 4 of 4 · generated by docs/make_c4.py</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="2150" height="860" viewBox="0 0 2150 860"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="64" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">C4 · 4a · One batch through a worker</text>
+<text x="40" y="100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">main.rs, store.rs. Happy path on top, failure paths below.</text>
+<rect x="40" y="180" width="270" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="60" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">1 Poll</text>
+<text x="60" y="248" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">run_matcher</text>
+<text x="60" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">≤ 4,000 / 50 ms</text>
+<rect x="340" y="180" width="270" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="360" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">2 Group</text>
+<text x="360" y="248" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">by partition</text>
+<text x="360" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">stream → batch → db</text>
+<path d="M310,235 L338,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="640" y="180" width="270" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="660" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">3 Share out</text>
+<text x="660" y="248" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">4 threads</text>
+<text x="660" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">biggest batch first</text>
+<path d="M610,235 L638,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="940" y="180" width="270" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="960" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">4 Load</text>
+<text x="960" y="248" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">store::load</text>
+<text x="960" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">epoch + 1</text>
+<path d="M910,235 L938,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1240" y="180" width="270" height="110" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
+<text x="1260" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">5 Apply</text>
+<text x="1260" y="248" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">Part::apply</text>
+<text x="1260" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">skip offset &lt; saved</text>
+<path d="M1210,235 L1238,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1540" y="180" width="270" height="110" rx="14" fill="#101312" stroke="#101312" stroke-width="1.8"/>
+<text x="1560" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#BAF91A" text-anchor="start" xml:space="preserve">6 Save</text>
+<text x="1560" y="248" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">store::save</text>
+<text x="1560" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">1 txn: data + offsets</text>
+<path d="M1510,235 L1538,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1840" y="180" width="270" height="110" rx="14" fill="#FFFFFF" stroke="#101312" stroke-width="1.8"/>
+<text x="1860" y="218" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">7 Commit</text>
+<text x="1860" y="248" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">to Kafka, async</text>
+<text x="1860" y="274" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">lag figures only</text>
+<path d="M1810,235 L1838,235" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="420" width="270" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="60" y="458" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Rebalance</text>
+<text x="60" y="488" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">drop memory, re-poll</text>
+<rect x="1240" y="420" width="270" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="1260" y="458" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Bad message</text>
+<text x="1260" y="488" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">→ dead_event, go on</text>
+<rect x="1540" y="420" width="270" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="1560" y="458" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Epoch moved</text>
+<text x="1560" y="488" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">reload, retry</text>
+<rect x="1840" y="420" width="270" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="1860" y="458" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">DB error</text>
+<text x="1860" y="488" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">wait 1 s, retry</text>
+<path d="M175,290 L175,418" fill="none" stroke="#101312" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#a)"/>
+<path d="M1375,290 L1375,418" fill="none" stroke="#101312" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#a)"/>
+<path d="M1675,290 L1675,418" fill="none" stroke="#101312" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#a)"/>
+<path d="M1780,290 L1780,370 L1975,370 L1975,418" fill="none" stroke="#101312" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#a)"/>
+<path d="M1675,504 L1675,560 L1175,560 L1175,292" fill="none" stroke="#101312" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#a)"/>
+<rect x="1376.6" y="547" width="96.8" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1425" y="565" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">back to 4</text>
+<text x="40" y="640" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Crash at any point</text>
+<rect x="40" y="660" width="660" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="60" y="698" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Before COMMIT</text>
+<text x="60" y="728" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">nothing written · Kafka resends</text>
+<rect x="740" y="660" width="660" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="760" y="698" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">After COMMIT</text>
+<text x="760" y="728" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">saved offsets → skipped</text>
+<rect x="1440" y="660" width="660" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="1460" y="698" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Stale owner</text>
+<text x="1460" y="728" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">epoch check refuses the save</text>
+<rect x="40" y="790" width="22" height="22" rx="6" fill="#F3F4F1" stroke="#101312"/>
+<text x="72" y="807" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">failure path</text>
+<rect x="213.2" y="790" width="22" height="22" rx="6" fill="#BAF91A" stroke="#101312"/>
+<text x="245.2" y="807" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">matching</text>
+<rect x="352.0" y="790" width="22" height="22" rx="6" fill="#FFFFFF" stroke="#101312"/>
+<text x="384.0" y="807" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">step</text>
+<rect x="456.4" y="790" width="22" height="22" rx="6" fill="#101312" stroke="#101312"/>
+<text x="488.4" y="807" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">database write</text>
+<text x="2110" y="838" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="400" fill="#5C615E" text-anchor="end" xml:space="preserve">C4 · level 4 of 4</text></svg>

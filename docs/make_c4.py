@@ -6,41 +6,77 @@
   2-containers         the services in docker-compose and how they talk
   2b-kafka-pipeline    supplier feeds -> ingestor -> 3 topics x 16 partitions -> the worker group
   3-worker-components  the parts of the Rust worker (worker/src)
-  4a-worker-batch      code: one batch of messages through a worker, and what happens when something fails
+  4a-worker-batch      code: one batch of messages through a worker, and the failure paths
   4b-worker-matching   code: one hotel listing, from event to saved hotel
+  5-dependencies       which service depends on which: HTTP, Kafka, SQL, and start-up order
 
-Same look as make_diagram.py. Numbers are from the code: worker/src, ingestor/ingestor.py, docker-compose.yml, worker/model.
+Short labels, large text: for engineers who read the code next. Same colours as make_diagram.py.
 """
 from pathlib import Path
 
 import make_diagram as md
-from make_diagram import GREY, INK, LIGHT, LIME, MUTED, STYLES, VIOLET, WHITE, Svg, to_png
+from make_diagram import GREY, INK, LIGHT, MUTED, STYLES, VIOLET, WHITE, Svg, to_png
 
 OUT = Path(__file__).resolve().parent / "c4"
 OUT.mkdir(exist_ok=True)
 md.OUT = OUT                                        # Svg.save writes here
 
-NAMES = {"ui": "person", "accent": "our system / main part", "supplier": "outside system (simulated)", "compute": "container / component",
+LH = 26                                             # line height inside a box
+NAMES = {"ui": "person", "accent": "our system / core", "supplier": "outside (simulated)", "compute": "container / component",
          "kafka": "Kafka", "store": "data store"}
 
 
-def h_of(lines):
-    return 60 + 20 * len(lines)
+def page(w, h, title, subtitle):
+    s = Svg(w, h, "", "")
+    s.parts = []
+    s.text(40, 64, title, 34, INK, weight=700)
+    s.text(40, 100, subtitle, 18, MUTED)
+    return s
 
 
-def el(s, x, y, w, title, lines, kind="compute", tag=None, h=None):
-    """A C4 element. Returns its box (x, y, w, h)."""
-    h = h or h_of(lines)
-    s.box(x, y, w, h, title, lines, kind, tag)
-    return x, y, w, h
+def box(s, x, y, w, title, lines=(), kind="compute", tag=None, h=None):
+    """A C4 element: name, then short lines. A line starting with ` is set in mono (technology, file)."""
+    fill, stroke, tc, lc = STYLES[kind]
+    h = h or (58 + LH * len(lines) if lines else 60)
+    s.parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>')
+    s.text(x + 20, y + 38, title, 22, tc, weight=650)
+    if tag:
+        tw = 14 + 9.5 * len(tag)
+        s.parts.append(f'<rect x="{x + w - tw - 14}" y="{y + 16}" width="{tw}" height="28" rx="14" fill="{INK if kind == "accent" else LIGHT}"/>')
+        s.text(x + w - tw / 2 - 14, y + 36, tag, 15, LIGHT if kind == "accent" else INK, weight=600, anchor="middle", mono=True)
+    for i, ln in enumerate(lines):
+        mono = ln.startswith("`")
+        s.text(x + 20, y + 68 + i * LH, ln.strip("`"), 16 if mono else 17, lc, mono=mono)
+    return h
 
 
-def person(s, x, y, w, title, lines):
-    b = el(s, x, y, w, title, ["`[Person]", *lines], "ui")
-    cx = x + w - 30
-    s.parts.append(f'<circle cx="{cx}" cy="{y + 22}" r="8" fill="none" stroke="{INK}" stroke-width="1.6"/>'
-                   f'<path d="M{cx - 14},{y + 48} Q{cx},{y + 26} {cx + 14},{y + 48}" fill="none" stroke="{INK}" stroke-width="1.6"/>')
-    return b
+def person(s, x, y, w, title):
+    box(s, x, y, w, title, ["`[Person]"], "ui")
+    cx = x + w - 34
+    s.parts.append(f'<circle cx="{cx}" cy="{y + 26}" r="9" fill="none" stroke="{INK}" stroke-width="1.8"/>'
+                   f'<path d="M{cx - 16},{y + 56} Q{cx},{y + 32} {cx + 16},{y + 56}" fill="none" stroke="{INK}" stroke-width="1.8"/>')
+
+
+def arrow(s, pts, label=None, at=None, color=INK, dashed=False):
+    d = "M" + " L".join(f"{x},{y}" for x, y in pts)
+    dash = ' stroke-dasharray="6 6"' if dashed else ""
+    mk = "url(#av)" if color == VIOLET else "url(#a)"
+    s.parts.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2"{dash} marker-end="{mk}"/>')
+    if label:
+        lx, ly = at or ((pts[0][0] + pts[-1][0]) / 2, (pts[0][1] + pts[-1][1]) / 2)
+        tw = 14 + 9.2 * len(label)
+        s.parts.append(f'<rect x="{lx - tw / 2}" y="{ly - 13}" width="{tw}" height="26" rx="6" fill="{WHITE}"/>')
+        s.text(lx, ly + 5, label, 15, INK, anchor="middle", mono=True)
+
+
+def line(s, pts, color=INK):
+    s.parts.append('<path d="M' + " L".join(f"{x},{y}" for x, y in pts) + f'" fill="none" stroke="{color}" stroke-width="2"/>')
+
+
+def group(s, x, y, w, h, label):
+    s.parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="none" stroke="{INK}" stroke-width="1.4" stroke-dasharray="7 7"/>')
+    s.parts.append(f'<rect x="{x + 18}" y="{y - 13}" width="{16 + 9.5 * len(label)}" height="26" fill="{WHITE}"/>')
+    s.text(x + 26, y + 6, label, 16, INK, weight=600, mono=True)
 
 
 def legend(s, x, y, kinds, extra=()):
@@ -48,266 +84,279 @@ def legend(s, x, y, kinds, extra=()):
     for k in kinds:
         k, name = k if isinstance(k, tuple) else (k, NAMES[k])
         fill, stroke = STYLES[k][:2]
-        s.parts.append(f'<rect x="{cx}" y="{y}" width="18" height="18" rx="5" fill="{fill}" stroke="{stroke}"/>')
-        s.text(cx + 26, y + 14, name, 13, MUTED)
-        cx += 60 + 7.2 * len(name)
+        s.parts.append(f'<rect x="{cx}" y="{y}" width="22" height="22" rx="6" fill="{fill}" stroke="{stroke}"/>')
+        s.text(cx + 32, y + 17, name, 16, MUTED)
+        cx += 70 + 8.6 * len(name)
     for dashed, label in extra:
-        dash = ' stroke-dasharray="5 5"' if dashed else ""
-        s.parts.append(f'<path d="M{cx},{y + 9} L{cx + 34},{y + 9}" stroke="{INK}" stroke-width="1.8"{dash} marker-end="url(#a)"/>')
-        s.text(cx + 44, y + 14, label, 13, MUTED)
-        cx += 80 + 7.2 * len(label)
+        dash = ' stroke-dasharray="6 6"' if dashed else ""
+        s.parts.append(f'<path d="M{cx},{y + 11} L{cx + 40},{y + 11}" stroke="{INK}" stroke-width="2"{dash} marker-end="url(#a)"/>')
+        s.text(cx + 52, y + 17, label, 16, MUTED)
+        cx += 90 + 8.6 * len(label)
 
 
 def footer(s, level):
-    s.text(s.w - 40, s.h - 22, f"C4 · {level} · generated by docs/make_c4.py", 12, MUTED, anchor="end", mono=True)
+    s.text(s.w - 40, s.h - 22, f"C4 · {level}", 14, MUTED, anchor="end", mono=True)
 
 
 # ---------------------------------------------------------------------------------------------------------- 1  context
 def context():
-    s = Svg(1680, 680, "C4 · Level 1 · System context",
-            "Who uses TBO Supplier Sync, and which outside systems it talks to. All suppliers are simulated for the hackathon.")
-    person(s, 60, 190, 300, "Traveller", ["searches hotels and tours,", "compares prices, books"])
-    person(s, 60, 400, 300, "TBO operations team", ["starts merges, decides unsure", "matches, maps a new schema"])
-    el(s, 560, 180, 480, "TBO Supplier Sync", ["`[Software system]", "", "Merges many suppliers' hotels, rooms,", "prices and tours into one TBO catalogue,",
-                                                 "and keeps it up to date while the", "suppliers keep changing.", "",
-                                                 "Serves search and booking on top of it."], "accent", h=340)
-    el(s, 1260, 190, 380, "Hotel suppliers A, B, C", ["`[Outside system · simulated]", "own ids, names, currencies", "full dump, batch API, stream",
-                                                       "live rates and booking"], "supplier")
-    el(s, 1260, 400, 380, "Tour suppliers X, Y, Z", ["`[Outside system · simulated]", "three tour lists, each in", "its own style"], "supplier")
-    s.arrow([(360, 254), (558, 254)], "search, compare, book", at=(460, 244))
-    s.arrow([(360, 464), (558, 464)], "merge, review, map", at=(460, 454))
-    s.arrow([(1040, 264), (1258, 264)], "read data, live rates, book", at=(1150, 254))
-    s.arrow([(1040, 464), (1258, 464)], "read tour lists", at=(1150, 454))
-    legend(s, 40, 590, ["ui", "accent", "supplier"])
+    s = page(1700, 640, "C4 · 1 · System context", "Who uses it, and what it talks to.")
+    person(s, 60, 190, 300, "Traveller")
+    person(s, 60, 380, 300, "TBO operations")
+    box(s, 600, 170, 460, "TBO Supplier Sync", ["`[Software system]", "many suppliers → one catalogue"], "accent", h=314)
+    box(s, 1300, 190, 340, "Hotel suppliers", ["`A · B · C (simulated)"], "supplier")
+    box(s, 1300, 380, 340, "Tour suppliers", ["`X · Y · Z (simulated)"], "supplier")
+    arrow(s, [(360, 232), (598, 232)], "search, book")
+    arrow(s, [(360, 422), (598, 422)], "merge, review")
+    arrow(s, [(1060, 232), (1298, 232)], "feeds, rates, book")
+    arrow(s, [(1060, 422), (1298, 422)], "tour lists")
+    legend(s, 40, 560, ["ui", "accent", "supplier"])
     footer(s, "level 1 of 4")
     return s.save("1-context")
 
 
 # ---------------------------------------------------------------------------------------------------------- 2  containers
 def containers():
-    s = Svg(1980, 1200, "C4 · Level 2 · Containers",
-            "The services that make up TBO Supplier Sync (one docker-compose file), and how they talk to each other.")
-    person(s, 380, 110, 300, "TBO operations team", ["merges, reviews, schema mapping"])
-    person(s, 1600, 110, 320, "Traveller", ["searches, compares, books"])
-    s.group(340, 290, 1610, 810, "TBO Supplier Sync")
-    el(s, 380, 330, 300, "Console", ["`[Container: Python · aiohttp]", "merge buttons, reviews,", "schema mapping, tables;", "reads TBO's tables directly"])
-    el(s, 1180, 330, 320, "Redis", ["`[Container: Redis 7]", "live prices, newest version", "wins; safe to empty"], "store")
-    el(s, 1600, 330, 320, "Search service", ["`[Container: Python · aiohttp]", "traveller site and API: search,", "ranking, live check, booking"])
-    el(s, 380, 570, 300, "Ingestor", ["`[Container: Python · aiohttp]", "the only Kafka producer: reads", "every feed, finds the TBO", "city, runs full dumps"])
-    el(s, 780, 570, 300, "Kafka", ["`[Container: Kafka 3.9]", "supplier.stream · .batch · .db", "16 partitions each", "key = city · kept 7 days"], "kafka")
-    el(s, 1180, 570, 320, "Sync workers", ["`[Container: Rust · rdkafka]", "block, match, merge, enrich;", "hotels and Kafka offsets in", "one transaction"], "accent", tag="× N")
-    el(s, 1600, 570, 320, "PostgreSQL · TBO", ["`[Container: PostgreSQL 16]", "hotels, rooms, listings, prices,", "reviews, partition state,", "bookings, tours"], "store")
-    el(s, 380, 870, 300, "Tours service", ["`[Container: Python · aiohttp]", "matches the tour lists;", "started from the console"])
-    el(s, 1180, 870, 320, "Photo enricher", ["`[Container: Rust · same image]", "downloads suppliers' photos,", "drops copies, adds new ones"])
-    el(s, 40, 570, 260, "Hotel suppliers", ["`[Outside · simulated]", "A: /db  /batch", "B: /db  /stream", "C: /db  /batch  /stream", "all: /rates  /book"], "supplier")
-    el(s, 40, 870, 260, "Tour suppliers", ["`[Outside · simulated]", "X, Y, Z: tour lists"], "supplier")
+    s = page(1960, 1080, "C4 · 2 · Containers", "The services in docker-compose.yml.")
+    person(s, 380, 110, 300, "TBO operations")
+    person(s, 1580, 110, 320, "Traveller")
+    group(s, 340, 260, 1590, 710, "TBO Supplier Sync")
+    box(s, 380, 290, 300, "Console", ["`Python"])
+    box(s, 1180, 290, 300, "Redis", ["`live prices"], "store")
+    box(s, 1580, 290, 320, "Search", ["`Python · traveller API"])
+    box(s, 380, 500, 300, "Ingestor", ["`Python · only producer"])
+    box(s, 780, 500, 300, "Kafka", ["`3 topics × 16 partitions"], "kafka")
+    box(s, 1180, 500, 300, "Sync workers", ["`Rust · rdkafka"], "accent", tag="×N")
+    box(s, 1580, 500, 320, "PostgreSQL", ["`TBO database"], "store")
+    box(s, 380, 740, 300, "Tours", ["`Python"])
+    box(s, 1180, 740, 300, "Photo enricher", ["`Rust · same image"])
+    box(s, 40, 500, 250, "Hotel suppliers", ["`A · B · C"], "supplier")
+    box(s, 40, 740, 250, "Tour suppliers", ["`X · Y · Z"], "supplier")
 
-    s.arrow([(530, 210), (530, 328)], "browser", at=(585, 236))
-    s.arrow([(1760, 210), (1760, 328)], "browser", at=(1815, 236))
-    s.arrow([(1640, 330), (1640, 255), (170, 255), (170, 568)], "live rates, booking · HTTP", at=(1000, 245))
-    s.arrow([(300, 640), (378, 640)], "pull", at=(339, 628))
-    s.arrow([(680, 640), (778, 640)], "produce", at=(729, 628), color=VIOLET)
-    s.arrow([(1080, 640), (1178, 640)], "consume", at=(1129, 628), color=VIOLET)
-    s.arrow([(1500, 640), (1598, 640)], "save", at=(1549, 628))
-    s.arrow([(530, 470), (530, 568)], "merge, review · HTTP", at=(610, 525))
-    s.arrow([(380, 450), (360, 450), (360, 900), (378, 900)])
-    s.arrow([(960, 570), (960, 525), (1680, 525), (1680, 452)], "prices · group price-cache", at=(1320, 515), color=VIOLET)
-    s.arrow([(1598, 395), (1502, 395)], "prices", at=(1550, 385))
-    s.arrow([(1840, 450), (1840, 568)], "hotels, bookings", at=(1840, 510))
-    s.arrow([(530, 710), (530, 810), (1700, 810), (1700, 712)], "routes, feed positions, merge jobs · SQL", at=(1100, 800))
-    s.arrow([(1500, 935), (1780, 935), (1780, 712)], "photo_todo, photo · SQL", at=(1640, 925))
-    s.arrow([(530, 990), (530, 1060), (1890, 1060), (1890, 712)], "tours · SQL", at=(1200, 1050))
-    s.arrow([(378, 955), (302, 955)], "pull", at=(340, 943))
-    legend(s, 40, 1130, ["ui", "accent", "compute", "kafka", "store", "supplier"], [(False, "request / data flow")])
+    arrow(s, [(620, 194), (620, 288)], "browser", at=(620, 214))
+    arrow(s, [(1740, 194), (1740, 288)], "browser", at=(1740, 214))
+    arrow(s, [(1620, 290), (1620, 240), (165, 240), (165, 498)], "rates, booking", at=(1000, 240))
+    arrow(s, [(290, 542), (378, 542)], "HTTP")
+    arrow(s, [(680, 542), (778, 542)], "produce", color=VIOLET)
+    arrow(s, [(1080, 542), (1178, 542)], "consume", color=VIOLET)
+    arrow(s, [(1480, 542), (1578, 542)], "SQL")
+    arrow(s, [(530, 374), (530, 498)], "HTTP")
+    arrow(s, [(380, 340), (360, 340), (360, 760), (378, 760)])
+    arrow(s, [(930, 500), (930, 445), (1660, 445), (1660, 376)], "price feed", at=(1300, 445), color=VIOLET)
+    arrow(s, [(1578, 332), (1482, 332)], "cache")
+    arrow(s, [(1840, 374), (1840, 498)], "SQL")
+    arrow(s, [(530, 584), (530, 670), (1680, 670), (1680, 586)], "SQL", at=(1100, 670))
+    arrow(s, [(1480, 782), (1760, 782), (1760, 586)], "SQL", at=(1620, 782))
+    arrow(s, [(530, 824), (530, 910), (1880, 910), (1880, 586)], "SQL", at=(1200, 910))
+    arrow(s, [(378, 800), (292, 800)], "HTTP")
+    legend(s, 40, 1010, ["ui", "accent", "compute", "kafka", "store", "supplier"])
     footer(s, "level 2 of 4")
     return s.save("2-containers")
 
 
 # ---------------------------------------------------------------------------------------------------------- 2b  Kafka zoom
 def kafka_pipeline():
-    s = Svg(2280, 1140, "C4 · Level 2, zoomed in · Supplier feeds, Kafka and the worker group",
-            "Every message is keyed by TBO city. A city is always in the same partition number in all three topics, so one worker sees everything about it.")
-    for i, (sup, feeds) in enumerate([("A", ["`GET /db      full dump", "`GET /batch   every 5 s"]),
-                                      ("B", ["`GET /db      full dump", "`GET /stream  live"]),
-                                      ("C", ["`GET /db      full dump", "`GET /batch   every 5 s", "`GET /stream  live"])]):
-        el(s, 40, 170 + i * 175, 280, f"Supplier {sup}", ["`[Outside · simulated]", *feeds], "supplier")
-        s.parts.append(f'<path d="M320,{220 + i * 175} L346,{220 + i * 175}" stroke="{INK}" stroke-width="1.8" fill="none"/>')
-    s.parts.append(f'<path d="M346,220 L346,570" stroke="{INK}" stroke-width="1.8" fill="none"/>')
-    el(s, 40, 760, 280, "Merge button", ["`[Console, used by TBO staff]", "`POST /merge/{code}"], "ui")
+    s = page(2200, 940, "C4 · 2b · Feeds → Kafka → workers", "Key = city. Same partition number in all 3 topics, so one worker owns a city.")
+    for i, (sup, feeds) in enumerate([("A", "`db · batch"), ("B", "`db · stream"), ("C", "`db · batch · stream")]):
+        y = 180 + i * 140
+        box(s, 40, y, 260, f"Supplier {sup}", [feeds], "supplier")
+        line(s, [(300, y + 42), (330, y + 42)])
+    line(s, [(330, 222), (330, 502)])
+    box(s, 40, 640, 260, "Merge button", ["`console"], "ui")
 
-    s.group(370, 140, 720, 560, "Ingestor · Python · the only producer")
-    el(s, 400, 180, 320, "Feed readers", ["one task per supplier and feed", "batch: asks for changes since", "  the saved position", "stream: keeps the connection",
-                                          "  open, reads as they come"])
-    el(s, 400, 470, 320, "Dump jobs", ["whole database → file, checked:", "cut off → refused", "half the hotels gone → waits", "  for a person", "then sent to Kafka in pieces"])
-    el(s, 770, 270, 290, "Router", ["finds the TBO city:", "  \"Bangalore\" = Bengaluru", "price or delete: the city", "  of its hotel", "hotel not seen yet:",
-                                    "  the event waits", "partition = city id mod 16", "saves each feed's position"], "accent")
-    s.arrow([(346, 262), (398, 262)])
-    s.arrow([(346, 552), (398, 552)])
-    s.arrow([(320, 820), (560, 820), (560, 640)], "start a dump", at=(440, 810))
-    s.arrow([(720, 300), (768, 300)])
-    s.arrow([(720, 490), (768, 490)])
+    group(s, 370, 140, 640, 520, "Ingestor")
+    box(s, 400, 190, 280, "Feed readers", ["`batch · stream"])
+    box(s, 400, 420, 280, "Dump jobs", ["`db · checked first"])
+    box(s, 730, 300, 250, "Router", ["`city → partition"], "accent")
+    arrow(s, [(330, 232), (398, 232)])
+    arrow(s, [(330, 462), (398, 462)])
+    arrow(s, [(680, 232), (700, 232), (700, 330), (728, 330)])
+    arrow(s, [(680, 462), (712, 462), (712, 360), (728, 360)])
+    arrow(s, [(300, 682), (540, 682), (540, 506)], "start dump", at=(420, 682))
 
-    # Kafka: 3 topics x 16 partitions, coloured by the worker that owns them
-    kx, cw = 1170, 40
-    s.group(1140, 140, 690, 560, "Kafka · 3 topics × 16 partitions · kept 7 days")
-    bands = [LIGHT, GREY, LIGHT, GREY]
+    kx, cw = 1090, 42
+    group(s, 1060, 140, 720, 520, "Kafka")
     for w in range(4):
-        s.parts.append(f'<rect x="{kx - 4 + w * 4 * cw}" y="178" width="{4 * cw}" height="470" rx="10" fill="{bands[w]}"/>')
-        s.text(kx - 4 + w * 4 * cw + 2 * cw, 638, f"worker {w + 1}", 12.5, INK, weight=600, anchor="middle", mono=True)
-    for i, (t, d) in enumerate([("supplier.stream", "live changes · a worker reads these first"), ("supplier.batch", "pulled changes"),
-                                ("supplier.db", "full dumps, then an end marker per city")]):
-        y = 200 + i * 140
-        s.text(kx, y + 16, t, 15, INK, weight=650, mono=True)
-        s.text(kx + 170, y + 16, d, 13, MUTED)
+        s.parts.append(f'<rect x="{kx - 5 + w * 4 * cw}" y="172" width="{4 * cw}" height="460" rx="10" fill="{(LIGHT, GREY)[w % 2]}"/>')
+        s.text(kx - 5 + w * 4 * cw + 2 * cw, 618, f"worker {w + 1}", 16, INK, weight=600, anchor="middle", mono=True)
+    line(s, [(980, 342), (1040, 342)], VIOLET)
+    line(s, [(1040, 236), (1040, 516)], VIOLET)
+    for i, (t, d) in enumerate([("supplier.stream", "live"), ("supplier.batch", "pulled"), ("supplier.db", "dumps")]):
+        y = 180 + i * 140
+        s.text(kx, y + 22, t, 18, INK, weight=650, mono=True)
+        s.text(kx + 230, y + 22, d, 16, MUTED)
         for p in range(16):
-            s.parts.append(f'<rect x="{kx + p * cw}" y="{y + 32}" width="{cw - 6}" height="40" rx="6" fill="{VIOLET}"/>')
-            s.text(kx + p * cw + (cw - 6) / 2, y + 57, str(p), 13, WHITE, weight=600, anchor="middle", mono=True)
-        s.arrow([(1060, 394), (1100, 394), (1100, y + 52), (kx - 6, y + 52)], color=VIOLET)
-    s.text(1485, 668, "partition = city id mod 16, the same number in all three topics", 12.5, MUTED, anchor="middle")
+            s.parts.append(f'<rect x="{kx + p * cw}" y="{y + 34}" width="{cw - 6}" height="44" rx="7" fill="{VIOLET}"/>')
+            s.text(kx + p * cw + (cw - 6) / 2, y + 62, str(p), 15, WHITE, weight=600, anchor="middle", mono=True)
+        arrow(s, [(1040, y + 56), (kx - 6, y + 56)], color=VIOLET)
 
-    s.group(1890, 140, 350, 560, "group sync-workers")
+    group(s, 1840, 140, 320, 520, "group sync-workers")
     for w in range(4):
-        y = 170 + w * 125
-        el(s, 1910, y, 310, f"Worker {w + 1}", [f"`partitions {4 * w}–{4 * w + 3}, all 3 topics", "4 threads, one partition each"], "accent", h=100)
-        s.arrow([(1830, y + 50), (1908, y + 50)], color=VIOLET)
-    el(s, 1910, 760, 310, "Search · price cache", ["`group price-cache", "reads every partition,", "only prices → Redis"])
-    s.arrow([(1700, 700), (1700, 820), (1908, 820)], "prices", at=(1780, 810), color=VIOLET)
-
-    s.text(40, 940, "Why it is built this way", 16, INK, weight=650)
-    s.note(40, 965, ["One city, one partition, one worker: two suppliers bringing the same new hotel at once land on the same worker, one after the other, so it cannot be created twice.",
-                     "Kafka keeps order inside a partition, so a hotel's changes arrive in the order they were made. A worker takes stream before batch before db, so a big dump cannot hold up live prices.",
-                     "4 workers shown (the default). Up to 16 are useful, one per partition. When a worker stops, Kafka gives its partitions to the others after about 10 s (measured 11–12 s)."], 13.5)
-    legend(s, 40, 1070, [("ui", "console"), "accent", "compute", "kafka", "supplier"])
+        y = 170 + w * 120
+        box(s, 1860, y, 280, f"Worker {w + 1}", [f"`p{4 * w}–{4 * w + 3} · 4 threads"], "accent")
+        arrow(s, [(1780, y + 42), (1858, y + 42)], color=VIOLET)
+    box(s, 1860, 720, 280, "Search", ["`group price-cache"])
+    arrow(s, [(1700, 660), (1700, 762), (1858, 762)], "prices", at=(1780, 762), color=VIOLET)
+    legend(s, 40, 860, [("ui", "console"), "accent", "compute", "kafka", "supplier"])
     footer(s, "level 2, zoomed in")
     return s.save("2b-kafka-pipeline")
 
 
 # ---------------------------------------------------------------------------------------------------------- 3  worker components
 def worker_components():
-    s = Svg(2160, 1230, "C4 · Level 3 · Components of the Rust worker",
-            "One process, started as 'worker match'. Each box is a part of the code in worker/src; the file and function are under its name.")
-    el(s, 40, 250, 220, "Kafka", ["`[Container]", "supplier.stream", "supplier.batch", "supplier.db"], "kafka", h=270)
-    el(s, 40, 660, 220, "hotel_model.json", ["`[File in the image]", "300 trees,", "2 TF-IDF vocabularies,", "t_low 0.24 · t_high 0.55"], "ui")
-    el(s, 1910, 250, 220, "PostgreSQL · TBO", ["`[Container]", "`partition_state", "`hotel · room_type", "`supplier_listing", "`supplier_room", "`offer · amenity",
-                                                "`review_queue", "`photo_todo", "`dead_event"], "store")
-    s.group(300, 190, 1555, 880, "Rust worker · container")
-    el(s, 330, 240, 360, "Consumer loop", ["`[main.rs · run_matcher]", "rdkafka consumer, group", "  sync-workers, no auto-commit", "polls up to 4,000 messages",
-                                           "  or 50 ms, groups them", "  by partition", "partitions moved: drops what is", "  in memory, starts from the DB"])
-    el(s, 740, 240, 320, "Thread pool", ["`[main.rs · thread::scope]", "THREADS = 4, each with its", "  own PostgreSQL connection", "one partition per thread at",
-                                         "  a time, biggest batch first"])
-    el(s, 1110, 240, 340, "Partition runner", ["`[main.rs · run_partition]", "loads the partition if needed", "skips offsets already saved",
-                                                "applies each message", "saves; if refused or failed:", "  reads it again, tries again"])
-    el(s, 1500, 240, 330, "Store", ["`[store.rs · load, save]", "load: epoch + 1, then read", "  the partition's cities", "save: one transaction with",
-                                    "  the epoch check, every", "  change, and Kafka offsets"])
-    el(s, 740, 620, 320, "Matcher", ["`[matching.rs]", "normalise names, addresses", "CityIndex: blocking by rare", "  word, phone, core name,",
-                                     "  house number, 2 km grid", "12 similarity features", "random forest → 0 to 1"], "accent")
-    el(s, 1110, 620, 340, "Partition state", ["`[state.rs · Part]", "one partition's cities, in", "  memory: hotels, listings,", "  room types, city index",
-                                               "apply(): upsert, delete, rate,", "  dump_end, decision, move_out", "decide · settle · map_rooms", "enrich (just before saving)"], "accent")
-    el(s, 1500, 620, 330, "Converter", ["`[convert.rs]", "room names → class, beds, view", "prices → total in INR, board,", "  free cancellation, pay later",
-                                        "amenities → catalogue wording"])
-    el(s, 330, 900, 360, "Photo enricher mode", ["`[photos.rs · worker photos]", "separate container, same binary:", "photo_todo → download →",
-                                                  "  difference hash → add only", "  pictures not seen yet"], "ui")
+    s = page(2100, 960, "C4 · 3 · Rust worker components", "worker/src. One process per container, \"worker match\".")
+    box(s, 40, 250, 200, "Kafka", ["`3 topics", "`16 partitions"], "kafka")
+    box(s, 40, 550, 220, "Model", ["`hotel_model.json", "300 trees"], "ui")
+    box(s, 1860, 250, 200, "PostgreSQL", ["`TBO", "`partition_state"], "store")
+    group(s, 300, 190, 1520, 650, "Rust worker")
+    box(s, 330, 250, 320, "Consumer loop", ["`main.rs", "≤ 4,000 msgs / 50 ms"])
+    box(s, 700, 250, 300, "Thread pool", ["`main.rs", "4 threads, 1 partition each"])
+    box(s, 1050, 250, 320, "Partition runner", ["`main.rs", "skip saved offsets, retry"])
+    box(s, 1430, 250, 310, "Store", ["`store.rs", "1 transaction + offsets"])
+    box(s, 690, 520, 300, "Matcher", ["`matching.rs", "block · 12 features · RF"], "accent")
+    box(s, 1050, 520, 320, "Partition state", ["`state.rs", "its cities, in memory"], "accent")
+    box(s, 1430, 520, 310, "Converter", ["`convert.rs", "rooms · prices · amenities"])
+    box(s, 330, 690, 320, "Photo enricher", ["`photos.rs", "own container"], "ui")
 
-    s.arrow([(260, 320), (328, 320)], "poll", at=(294, 310), color=VIOLET)
-    s.arrow([(330, 470), (262, 470)], "commit", at=(296, 460), color=VIOLET, dashed=True)
-    s.arrow([(690, 320), (738, 320)])
-    s.arrow([(1060, 320), (1108, 320)])
-    s.arrow([(1450, 320), (1498, 320)])
-    s.arrow([(1830, 320), (1908, 320)], "SQL", at=(1884, 308))
-    s.arrow([(1250, 420), (1250, 618)], "apply(message)", at=(1250, 520))
-    s.arrow([(1600, 420), (1600, 570), (1400, 570), (1400, 618)], "enrich, read changes", at=(1500, 560), dashed=True)
-    s.arrow([(1110, 720), (1062, 720)], "score", at=(1086, 710))
-    s.arrow([(1450, 720), (1498, 720)], "parse", at=(1474, 710))
-    s.arrow([(260, 740), (738, 740)], "loaded once, at start", at=(500, 730))
-    s.arrow([(690, 1000), (2020, 1000), (2020, 492)], "photo_todo, photo · SQL", at=(1300, 990))
-
-    s.text(40, 1105, "Exactly once", 16, INK, weight=650)
-    s.note(40, 1130, ["A crash before the save's COMMIT leaves nothing behind, and Kafka sends the messages again. After it, the offsets saved with the hotels make the worker skip them.",
-                      "A worker that lost its partition without knowing it is refused by the epoch check, and reads the partition again."], 13.5)
-    legend(s, 40, 1185, [("ui", "file, or the other mode"), ("accent", "main parts"), ("compute", "component"), "kafka", "store"], [(True, "called back / async")])
+    arrow(s, [(240, 285), (328, 285)], "poll", color=VIOLET)
+    arrow(s, [(330, 330), (242, 330)], "commit", color=VIOLET, dashed=True)
+    arrow(s, [(650, 300), (698, 300)])
+    arrow(s, [(1000, 300), (1048, 300)])
+    arrow(s, [(1370, 300), (1428, 300)])
+    arrow(s, [(1740, 300), (1858, 300)], "SQL", at=(1800, 300))
+    arrow(s, [(1210, 360), (1210, 518)], "apply", at=(1210, 440))
+    arrow(s, [(1580, 360), (1580, 470), (1330, 470), (1330, 518)], "enrich", at=(1455, 470), dashed=True)
+    arrow(s, [(1050, 575), (992, 575)], "score")
+    arrow(s, [(1370, 575), (1428, 575)], "parse")
+    arrow(s, [(260, 605), (688, 605)], "loaded at start", at=(470, 605))
+    arrow(s, [(650, 745), (1960, 745), (1960, 362)], "SQL", at=(1300, 745))
+    legend(s, 40, 890, [("ui", "file / other mode"), ("accent", "core"), ("compute", "component"), "kafka", "store"], [(True, "async / callback")])
     footer(s, "level 3 of 4")
     return s.save("3-worker-components")
 
 
 # ---------------------------------------------------------------------------------------------------------- 4a  one batch
 def worker_batch():
-    s = Svg(2150, 1000, "C4 · Level 4 · Code: one batch of messages through a worker",
-            "main.rs and store.rs. The happy path runs left to right; what goes wrong is handled below it.")
-    steps = [("1  Poll", ["`[run_matcher]", "up to 4,000 messages", "or 50 ms", "each: topic, offset,", "payload"], "compute"),
-             ("2  Group", ["by partition; inside", "one, sort by topic", "then offset:", "stream → batch → db"], "compute"),
-             ("3  Share out", ["4 threads take", "partitions, biggest", "batch first; each", "thread its own", "DB connection"], "compute"),
-             ("4  Load if needed", ["`[store::load]", "epoch + 1 in", "partition_state", "read cities with", "id mod 16 = p", "topic emptied: from 0"], "compute"),
-             ("5  Apply", ["`[Part::apply]", "offset < saved: skip", "not JSON / unknown:", "dead_event, go on", "else change memory"], "accent"),
-             ("6  Save", ["`[store::save]", "enrich changed hotels", "`BEGIN", "`UPDATE partition_state", "`  WHERE epoch = mine", "write every change", "`COMMIT"], "store"),
-             ("7  Tell Kafka", ["commit offsets, async", "only for restarts and", "lag figures: the", "offsets in PostgreSQL", "decide what is done"], "compute")]
+    s = page(2150, 860, "C4 · 4a · One batch through a worker", "main.rs, store.rs. Happy path on top, failure paths below.")
+    steps = [("1 Poll", ["`run_matcher", "≤ 4,000 / 50 ms"], "compute"), ("2 Group", ["by partition", "stream → batch → db"], "compute"),
+             ("3 Share out", ["4 threads", "biggest batch first"], "compute"), ("4 Load", ["`store::load", "epoch + 1"], "compute"),
+             ("5 Apply", ["`Part::apply", "skip offset < saved"], "accent"), ("6 Save", ["`store::save", "1 txn: data + offsets"], "store"),
+             ("7 Commit", ["to Kafka, async", "lag figures only"], "compute")]
     for i, (t, ln, k) in enumerate(steps):
         x = 40 + i * 300
-        s.box(x, 180, 270, 210, t, ln, k)
+        box(s, x, 180, 270, t, ln, k)
         if i:
-            s.arrow([(x - 30, 285), (x - 2, 285)])
-    el(s, 40, 530, 270, "Partitions moved", ["a rebalance happened:", "drop memory and this", "batch, poll again"], "ui")
-    s.arrow([(175, 390), (175, 528)], "rebalance", at=(175, 470), dashed=True)
-    el(s, 1540, 530, 270, "Refused: 0 rows", ["another worker loaded", "the partition: nothing", "was written; load it", "again, try again"], "ui")
-    el(s, 1840, 530, 270, "Database error", ["wait 1 s, reconnect,", "try the batch again;", "skipped offsets keep", "it from doubling"], "ui")
-    s.arrow([(1650, 390), (1650, 528)], "epoch moved", at=(1650, 470), dashed=True)
-    s.arrow([(1720, 390), (1720, 470), (1975, 470), (1975, 528)], "error", at=(1850, 460), dashed=True)
-    s.arrow([(1540, 600), (1175, 600), (1175, 392)], "back to 4", at=(1360, 590), dashed=True)
+            arrow(s, [(x - 30, 235), (x - 2, 235)])
+    box(s, 40, 420, 270, "Rebalance", ["drop memory, re-poll"], "ui")
+    box(s, 1240, 420, 270, "Bad message", ["→ dead_event, go on"], "ui")
+    box(s, 1540, 420, 270, "Epoch moved", ["reload, retry"], "ui")
+    box(s, 1840, 420, 270, "DB error", ["wait 1 s, retry"], "ui")
+    arrow(s, [(175, 290), (175, 418)], dashed=True)
+    arrow(s, [(1375, 290), (1375, 418)], dashed=True)
+    arrow(s, [(1675, 290), (1675, 418)], dashed=True)
+    arrow(s, [(1780, 290), (1780, 370), (1975, 370), (1975, 418)], dashed=True)
+    arrow(s, [(1675, 504), (1675, 560), (1175, 560), (1175, 292)], "back to 4", at=(1425, 560), dashed=True)
 
-    s.text(40, 760, "A crash at any moment", 16, INK, weight=650)
-    for i, (t, ln) in enumerate([("Before COMMIT", ["nothing was written;", "Kafka sends the batch again"]),
-                                 ("After COMMIT, before step 7", ["the offsets saved with the hotels", "say it is done: skipped in step 5"]),
-                                 ("Lost the partition, did not know", ["the epoch check refuses the save;", "the new owner has it"])]):
-        el(s, 40 + i * 700, 785, 660, t, ln, "ui")
-    legend(s, 40, 940, [("ui", "what goes wrong"), ("accent", "the matching"), ("compute", "step"), ("store", "the database write")])
+    s.text(40, 640, "Crash at any point", 22, INK, weight=650)
+    for i, (t, ln) in enumerate([("Before COMMIT", "nothing written · Kafka resends"), ("After COMMIT", "saved offsets → skipped"),
+                                 ("Stale owner", "epoch check refuses the save")]):
+        box(s, 40 + i * 700, 660, 660, t, [ln], "ui")
+    legend(s, 40, 790, [("ui", "failure path"), ("accent", "matching"), ("compute", "step"), ("store", "database write")])
     footer(s, "level 4 of 4")
     return s.save("4a-worker-batch")
 
 
 # ---------------------------------------------------------------------------------------------------------- 4b  one hotel
 def worker_matching():
-    s = Svg(1910, 1120, "C4 · Level 4 · Code: one hotel listing, from event to saved hotel",
-            "state.rs, matching.rs and convert.rs. All of it runs in memory on one thread; nothing is written until the save.")
-    el(s, 40, 180, 350, "Part::apply · by event kind", ["`upsert    hotel new or changed", "`delete    keep a mark, unlink", "`rate      price → INR, newest wins",
-                                                        "`dump_end  missing from the dump:", "`            gone; then settle", "`decision  a person said same or", "`            different",
-                                                        "`move_out  moved to another", "`            partition's city"], h=250)
-    steps = [("Version check", ["older or same version:", "skip", "matching fields the", "same: keep the hotel,", "redo rooms, photos"], "compute"),
-             ("Prepare", ["`[matching::prep]", "lower case, htl → hotel,", "rd → road; core name", "without generic words;", "phone: last 8 digits;", "name, address trigrams"], "compute"),
-             ("Block", ["`[CityIndex::candidates]", "same city, other", "suppliers, with a rare", "shared word, same phone,", "core name or house", "number, or within 2 km"], "compute"),
-             ("Score", ["`[features · predict]", "12 similarities: name,", "core name, address,", "house, distance, phone,", "stars → 300 trees", "→ p, from 0 to 1"], "accent"),
-             ("Decide", ["`[Part::decide]", "per TBO hotel, the best", "p of its records;", "below 0.24: ignored", "a person's \"different\"", "is never linked"], "accent")]
-    for i, (t, ln, k) in enumerate(steps):
-        x = 440 + i * 290
-        s.box(x, 180, 260, 250, t, ln, k)
-        s.arrow([(x - 50 if i == 0 else x - 30, 260), (x - 2, 260)], "upsert" if i == 0 else None, at=(415, 248))
-    outcomes = [("Link", ["best p ≥ 0.55, and the", "next best not within", "0.05; takes the place", "of a weaker listing of the", "same supplier, which is", "decided again"], "accent"),
-                ("A person decides", ["some p ≥ 0.24, but none", "clear, or two too close:", "review_queue, top 3;", "linked to nothing", "until then"], "ui"),
-                ("New hotel", ["nothing close:", "a new TBO hotel,", "`TBO-M<partition>-<n>", "only this partition's", "worker makes these ids"], "compute")]
-    s.parts.append(f'<path d="M1730,430 L1730,480 L1150,480" stroke="{INK}" stroke-width="1.8" fill="none"/>')
-    for i, (t, ln, k) in enumerate(outcomes):
-        x = 1020 + i * 290
-        s.box(x, 530, 260, 190, t, ln, k)
-        s.arrow([(x + 130, 480), (x + 130, 528)])
-    for i, (t, ln, k) in enumerate([("Map rooms", ["`[Part::map_rooms]", "class, beds, view from", "the name; pair one to", "one, best first; the", "rest: new room types"], "compute"),
-                                     ("Enrich", ["`[Part::enrich]", "at save: fill the TBO", "hotel's empty fields", "from its suppliers;", "amenities in one wording"], "compute"),
-                                     ("Save", ["`[store::save]", "with the Kafka offsets,", "in one transaction", "", "photos: photo_todo"], "store")]):
-        x = 1020 + i * 290
-        s.box(x, 820, 260, 170, t, ln, k)
+    s = page(1930, 820, "C4 · 4b · One hotel listing", "state.rs, matching.rs, convert.rs. In memory, one thread, saved at the end.")
+    box(s, 40, 180, 320, "Part::apply", ["`upsert", "`delete", "`rate", "`dump_end", "`decision", "`move_out"])
+    for i, (t, ln, k) in enumerate([("Version check", ["`state.rs", "skip if not newer"], "compute"),
+                                    ("Prepare", ["`matching::prep", "normalise · trigrams"], "compute"),
+                                    ("Block", ["`CityIndex", "word · phone · 2 km"], "compute"),
+                                    ("Score", ["`predict", "12 features · 300 trees"], "accent"),
+                                    ("Decide", ["`Part::decide", "0.24 / 0.55 / 0.05"], "accent")]):
+        x = 430 + i * 300
+        box(s, x, 180, 260, t, ln, k)
+        arrow(s, [(x - 70 if i == 0 else x - 40, 235), (x - 2, 235)], "upsert" if i == 0 else None, at=(395, 208))
+    line(s, [(1760, 290), (1760, 370), (1160, 370)])
+    for i, (t, ln, k) in enumerate([("Link", ["p ≥ 0.55, clear best"], "accent"), ("Review", ["unsure → a person"], "ui"), ("New hotel", ["nothing close"], "compute")]):
+        x = 1030 + i * 300
+        box(s, x, 420, 260, t, ln, k)
+        arrow(s, [(x + 130, 370), (x + 130, 418)])
+    for i, (t, ln, k) in enumerate([("Map rooms", ["`map_rooms"], "compute"), ("Enrich", ["`enrich"], "compute"), ("Save", ["`store::save"], "store")]):
+        x = 1030 + i * 300
+        box(s, x, 600, 260, t, ln, k)
         if i:
-            s.arrow([(x - 30, 905), (x - 2, 905)])
-    s.arrow([(1150, 720), (1150, 818)])
-    s.arrow([(1730, 720), (1730, 770), (1180, 770), (1180, 818)])
-
-    el(s, 40, 530, 560, "After a whole dump: settle", ["`[Part::settle]", "Each city is grouped again as a whole, best pair first,", "never two listings of one supplier in a hotel; unsure",
-                                                       "ones go to a person; hotels keep their ids. So the result", "does not depend on which supplier came first."], "ui")
-    s.arrow([(220, 430), (220, 528)], "dump_end", at=(220, 480))
-    s.text(40, 830, "Where the numbers come from", 16, INK, weight=650)
-    s.note(40, 855, ["0.24 and 0.55: t_low and t_high in hotel_model.json,", "chosen when the model was trained.", "0.05: CLOSE in state.rs.",
-                     "2 km and rare words (in at most 2% of a city's", "records, or 3): matching.rs."], 13.5)
-    legend(s, 40, 1060, [("ui", "other path"), ("accent", "the matching"), ("compute", "step"), ("store", "the database write")])
+            arrow(s, [(x - 40, 642), (x - 2, 642)])
+    arrow(s, [(1160, 504), (1160, 598)])
+    arrow(s, [(1760, 504), (1760, 552), (1190, 552), (1190, 598)])
+    box(s, 40, 460, 320, "Settle", ["`dump_end", "regroup city, best first"], "ui")
+    arrow(s, [(200, 394), (200, 458)])
+    legend(s, 40, 750, [("ui", "other path"), ("accent", "matching"), ("compute", "step"), ("store", "database write")])
     footer(s, "level 4 of 4")
     return s.save("4b-worker-matching")
 
 
+# ---------------------------------------------------------------------------------------------------------- 5  dependencies
+def dependencies():
+    s = page(2040, 1040, "Dependencies between the services",
+             "Arrow = depends on. leaf = nothing depends on it. after = waits for it at start (docker-compose.yml).")
+    sql = "#8A8F8B"
+    s.parts.append(f'<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">'
+                   f'<path d="M0,0 L10,5 L0,10 z" fill="{sql}"/></marker></defs>')
+
+    def to_db(pts):
+        s.parts.append('<path d="M' + " L".join(f"{x},{y}" for x, y in pts) + f'" fill="none" stroke="{sql}" stroke-width="2" marker-end="url(#ag)"/>')
+
+    box(s, 230, 170, 280, "Console", ["`after: ingestor"], tag="leaf")
+    box(s, 60, 370, 280, "Tours", ["`after: postgres"])
+    box(s, 400, 370, 280, "Ingestor", ["`after: kafka, postgres"])
+    box(s, 740, 370, 280, "Sync workers", ["`after: ingestor"], "accent", tag="leaf")
+    box(s, 1080, 370, 280, "Search", ["`after: redis, ingestor"], tag="leaf")
+    box(s, 1420, 370, 280, "Photo enricher", ["`after: worker image"], tag="leaf")
+    box(s, 1760, 370, 230, "Hotel suppliers", ["`used by 3"], "supplier")
+    box(s, 60, 620, 240, "Tour suppliers", ["`used by 1"], "supplier")
+    box(s, 820, 620, 220, "Kafka", ["`used by 3"], "kafka")
+    box(s, 1240, 620, 200, "Redis", ["`used by 1"], "store")
+    box(s, 60, 818, 1640, "PostgreSQL · TBO", ["`used by all 6 services: the main coupling"], "store")
+
+    # HTTP
+    arrow(s, [(290, 254), (290, 310), (200, 310), (200, 368)], "HTTP", at=(245, 310))
+    arrow(s, [(450, 254), (450, 310), (540, 310), (540, 368)], "HTTP", at=(495, 310))
+    arrow(s, [(180, 454), (180, 618)], "HTTP", at=(180, 536))
+    for x in (660, 1340, 1500):
+        line(s, [(x, 370), (x, 330)])
+    line(s, [(660, 330), (1875, 330)])
+    arrow(s, [(1875, 330), (1875, 368)])
+    s.parts.append(f'<rect x="{1100 - 30}" y="{330 - 13}" width="60" height="26" rx="6" fill="{WHITE}"/>')
+    s.text(1100, 335, "HTTP", 15, INK, anchor="middle", mono=True)
+    # Kafka and Redis
+    arrow(s, [(590, 454), (590, 560), (860, 560), (860, 618)], "produce", at=(725, 560), color=VIOLET)
+    arrow(s, [(900, 454), (900, 618)], "consume", at=(900, 520), color=VIOLET)
+    arrow(s, [(1110, 454), (1110, 560), (1000, 560), (1000, 618)], "consume", at=(1055, 590), color=VIOLET)
+    arrow(s, [(1300, 454), (1300, 618)], "cache", at=(1300, 536))
+    # SQL: every service
+    to_db([(230, 212), (30, 212), (30, 860), (58, 860)])
+    to_db([(320, 454), (320, 816)])
+    to_db([(440, 454), (440, 816)])
+    to_db([(770, 454), (770, 816)])
+    to_db([(1170, 454), (1170, 816)])
+    to_db([(1620, 454), (1620, 816)])
+
+    cx, y = 40, 960
+    for k, name in [("compute", "service"), ("accent", "core"), ("kafka", "Kafka"), ("store", "data store"), ("supplier", "outside (simulated)")]:
+        fill, stroke = STYLES[k][:2]
+        s.parts.append(f'<rect x="{cx}" y="{y}" width="22" height="22" rx="6" fill="{fill}" stroke="{stroke}"/>')
+        s.text(cx + 32, y + 17, name, 16, MUTED)
+        cx += 70 + 8.6 * len(name)
+    for color, mk, name in [(INK, "a", "HTTP"), (VIOLET, "av", "Kafka"), (sql, "ag", "SQL")]:
+        s.parts.append(f'<path d="M{cx},{y + 11} L{cx + 40},{y + 11}" stroke="{color}" stroke-width="2" marker-end="url(#{mk})"/>')
+        s.text(cx + 52, y + 17, name, 16, MUTED)
+        cx += 100 + 8.6 * len(name)
+    footer(s, "dependencies")
+    return s.save("5-dependencies")
+
+
 if __name__ == "__main__":
-    for f in (context(), containers(), kafka_pipeline(), worker_components(), worker_batch(), worker_matching()):
+    for f in (context(), containers(), kafka_pipeline(), worker_components(), worker_batch(), worker_matching(), dependencies()):
         print(f.name, "->", to_png(f) or "no Chrome: SVG only")

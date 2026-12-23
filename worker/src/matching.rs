@@ -1,5 +1,6 @@
 // Normalising, the 12 similarity features, the random forest and the per-city blocking index.
-// Taken unchanged from Plan 3 (system/plan3/rust_matcher), which was parity-tested against core/hotel.py.
+// From Plan 3 (system/plan3/rust_matcher), parity-tested against core/hotel.py; since then an empty address counts as unknown.
+// This is the only implementation of the features: the trainer computes its training data with `worker features` (offline.rs).
 use serde_json::Value;
 use std::collections::{BTreeSet, HashMap, HashSet};
 
@@ -45,16 +46,38 @@ pub struct Tfidf { vocab: HashMap<String, u32>, idf: Vec<f64> }
 pub struct Model { trees: Vec<Tree>, name: Tfidf, addr: Tfidf, pub t_high: f64, pub t_low: f64 }
 
 pub fn load_model(path: &str) -> Model {
-    let v: Value = serde_json::from_str(&std::fs::read_to_string(path).expect("model json")).unwrap();
-    let vi = |x: &Value| x.as_array().unwrap().iter().map(|y| y.as_i64().unwrap()).collect::<Vec<i64>>();
-    let vf = |x: &Value| x.as_array().unwrap().iter().map(|y| y.as_f64().unwrap()).collect::<Vec<f64>>();
-    let trees = v["trees"].as_array().unwrap().iter().map(|t| Tree {
-        left: vi(&t["left"]), right: vi(&t["right"]), feature: vi(&t["feature"]), threshold: vf(&t["threshold"]),
-        missing_left: vi(&t["missing_left"]), value: vf(&t["value"]) }).collect();
-    let tf = |x: &Value| Tfidf {
-        vocab: x["vocab"].as_object().unwrap().iter().map(|(k, i)| (k.clone(), i.as_u64().unwrap() as u32)).collect(),
-        idf: vf(&x["idf"]) };
-    Model { trees, name: tf(&v["tfidf_name"]), addr: tf(&v["tfidf_addr"]), t_high: v["t_high"].as_f64().unwrap(), t_low: v["t_low"].as_f64().unwrap() }
+    try_load_model(path).unwrap_or_else(|e| panic!("model {path}: {e}"))
+}
+
+/// Read a model file written by the trainer; an error instead of a panic, so a running worker can refuse a bad file and go on.
+pub fn try_load_model(path: &str) -> Result<Model, String> {
+    let v: Value = serde_json::from_str(&std::fs::read_to_string(path).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+    let vi = |x: &Value| x.as_array().ok_or("not a list")?.iter().map(|y| y.as_i64().ok_or("not an integer")).collect::<Result<Vec<i64>, _>>();
+    let vf = |x: &Value| x.as_array().ok_or("not a list")?.iter().map(|y| y.as_f64().ok_or("not a number")).collect::<Result<Vec<f64>, _>>();
+    let mut trees = vec![];
+    for t in v["trees"].as_array().ok_or("no trees")? {
+        let tree = Tree { left: vi(&t["left"])?, right: vi(&t["right"])?, feature: vi(&t["feature"])?, threshold: vf(&t["threshold"])?,
+                          missing_left: vi(&t["missing_left"])?, value: vf(&t["value"])? };
+        let n = tree.left.len();
+        if [tree.right.len(), tree.feature.len(), tree.threshold.len(), tree.missing_left.len(), tree.value.len()].iter().any(|k| *k != n)
+            || tree.feature.iter().any(|f| *f >= 12) {
+            return Err("a tree is inconsistent".into());
+        }
+        trees.push(tree);
+    }
+    let tf = |x: &Value| -> Result<Tfidf, String> {
+        let vocab = x["vocab"].as_object().ok_or("no vocabulary")?.iter()
+            .map(|(k, i)| i.as_u64().map(|i| (k.clone(), i as u32)).ok_or("bad vocabulary")).collect::<Result<HashMap<_, _>, _>>()?;
+        let idf = vf(&x["idf"])?;
+        if vocab.values().any(|i| *i as usize >= idf.len()) { return Err("vocabulary and idf differ".into()); }
+        Ok(Tfidf { vocab, idf })
+    };
+    Ok(Model { trees, name: tf(&v["tfidf_name"])?, addr: tf(&v["tfidf_addr"])?, t_high: v["t_high"].as_f64().ok_or("no t_high")?,
+               t_low: v["t_low"].as_f64().ok_or("no t_low")? })
+}
+
+impl Model {
+    pub fn has_trees(&self) -> bool { !self.trees.is_empty() }
 }
 
 pub fn predict(m: &Model, x: &[f64; 12]) -> f64 {
@@ -182,8 +205,9 @@ pub fn prep(m: &Value, model: &Model) -> Rec {
     if !phone.is_empty() { keys.insert(format!("p {phone}")); }
     if !core_s.is_empty() { keys.insert(format!("n {core_s}")); }
     // the number may follow a landmark: "Near Metro Station, 32, Station Avenue"
-    for n in n_addr.split_whitespace().filter(|t| t.len() < 5 && t.chars().all(|c| c.is_ascii_digit())) {
-        for t in n_addr.split_whitespace().filter(|t| t.chars().count() > 2 && !t.chars().any(|c| c.is_ascii_digit())) { keys.insert(format!("h {n} {t}")); }
+    // the city's own name is neither a house number nor a street ("Sector 5 Noida", "Loadcity 01"): every address in the city has it
+    for n in n_addr.split_whitespace().filter(|t| t.len() < 5 && t.chars().all(|c| c.is_ascii_digit()) && !ct.contains(*t)) {
+        for t in n_addr.split_whitespace().filter(|t| t.chars().count() > 2 && !t.chars().any(|c| c.is_ascii_digit()) && !ct.contains(*t)) { keys.insert(format!("h {n} {t}")); }
     }
     Rec {
         id: s_of(&m["listing_id"]), sup: s_of(&m["supplier"]), city, name_c: n_name.chars().collect(), core_c: core_s.chars().collect(),
@@ -202,8 +226,11 @@ pub fn haversine(a: &Rec, b: &Rec) -> f64 {
 
 pub fn same(x: &str, y: &str) -> f64 { if x.is_empty() || y.is_empty() { f64::NAN } else if x == y { 1.0 } else { 0.0 } }
 
+/// The 12 pair features. Missing on either side is NaN ("unknown"), never 0 ("completely different"): an empty address
+/// included, since many suppliers send none.
 pub fn features(a: &Rec, b: &Rec) -> [f64; 12] {
     let both = !a.core_s.is_empty() && !b.core_s.is_empty();
+    let addr = !a.n_addr.is_empty() && !b.n_addr.is_empty();
     [
         jaro_winkler(&a.name_c, &b.name_c),
         token_sort_ratio(&a.n_name, &b.n_name),
@@ -211,8 +238,8 @@ pub fn features(a: &Rec, b: &Rec) -> [f64; 12] {
         dot(&a.vn, &b.vn),
         if both { jaro_winkler(&a.core_c, &b.core_c) } else { f64::NAN },
         if both { token_set_ratio(&a.core_s, &b.core_s) } else { f64::NAN },
-        token_set_ratio(&a.n_addr, &b.n_addr),
-        dot(&a.va, &b.va),
+        if addr { token_set_ratio(&a.n_addr, &b.n_addr) } else { f64::NAN },
+        if addr { dot(&a.va, &b.va) } else { f64::NAN },
         same(&a.house, &b.house),
         haversine(a, b),
         same(&a.phone, &b.phone),
@@ -243,14 +270,15 @@ impl CityIndex {
         }
     }
     pub fn candidates(&self, r: &Rec) -> Vec<String> {
-        let limit = (3.0f64).max(0.02 * self.recs.len() as f64);
+        // a word or key shared by more than 2% of the city, or by more than 50 records, is no hint: in a large city 2% is hundreds
+        let limit = (0.02 * self.recs.len() as f64).min(50.0).max(3.0);
         let mut out: HashSet<String> = HashSet::new();
         for t in &r.toks {
             if (*self.df.get(t).unwrap_or(&0) as f64) <= limit {
                 if let Some(s) = self.inv.get(t) { out.extend(s.iter().cloned()); }
             }
         }
-        for k in &r.keys { if let Some(s) = self.by_key.get(k) { out.extend(s.iter().cloned()); } }
+        for k in &r.keys { if let Some(s) = self.by_key.get(k) { if (s.len() as f64) <= limit { out.extend(s.iter().cloned()); } } }
         if !r.lat.is_nan() {
             let (ci, cj) = Self::cell(r.lat, r.lon);
             let coslat = r.lat.to_radians().cos();
@@ -275,3 +303,44 @@ impl CityIndex {
     }
 }
 
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn empty_model() -> Model {
+        let tf = || Tfidf { vocab: HashMap::new(), idf: vec![] };
+        Model { trees: vec![], name: tf(), addr: tf(), t_high: 0.5, t_low: 0.2 }
+    }
+
+    fn rec(id: &str, sup: &str, address: &str) -> Rec {
+        prep(&json!({"listing_id": id, "supplier": sup, "hotel": {"name": "Lemon Tree Hotel Vagator", "address": address, "city": "Goa",
+                                                                  "lat": 15.4878, "lon": 73.8299, "phone": "+91 832 5062 8605", "stars": 3.0}}), &empty_model())
+    }
+
+    #[test]
+    fn an_empty_address_is_unknown_not_different() {
+        let full = rec("A-1", "A", "222, College Lane, Vagator, Goa");
+        for (a, b) in [(&full, &rec("B-1", "B", "")), (&rec("B-2", "B", ""), &full), (&rec("B-3", "B", ""), &rec("C-1", "C", ""))] {
+            let x = features(a, b);
+            assert!(x[6].is_nan() && x[7].is_nan(), "address features must be unknown: {:?}", &x[6..8]);
+            assert!(!x[0].is_nan(), "name features stay");
+        }
+        let x = features(&full, &rec("C-2", "C", "222 College Ln, Vagator"));
+        assert!(!x[6].is_nan() && x[6] > 0.5, "both addresses known: compared as before");
+    }
+
+    #[test]
+    fn a_number_in_the_city_name_is_not_a_house_number_shared_by_the_whole_city() {
+        // every address ends in the city's own name and number ("Loadcity 01"); names, phones and locations are all different
+        let word = |mut i: usize| { let mut s = String::new(); for _ in 0..4 { s.push((b'a' + (i % 26) as u8) as char); i /= 26; } s };
+        let mk = |id: String, sup: &str, i: usize| prep(&json!({"listing_id": id, "supplier": sup, "hotel": {
+            "name": format!("Hotel {}", word(i * 7 + 3)), "address": format!("{} Ring Road, Loadcity 01", 100 + i), "city": "Loadcity 01",
+            "lat": null, "lon": null, "phone": "", "stars": null}}), &empty_model());
+        let mut idx = CityIndex::default();
+        for i in 0..200 { idx.add(mk(format!("A-{i}"), "A", i)); idx.add(mk(format!("B-{i}"), "B", i + 1000)); }
+        let worst = (0..200).map(|i| idx.candidates(&idx.recs[&format!("A-{i}")]).len()).max().unwrap();
+        assert!(worst < 10, "a key every record shares must not make every record a candidate: {worst} of 200");
+    }
+}

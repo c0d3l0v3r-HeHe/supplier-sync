@@ -217,6 +217,39 @@ services:
     volumes: [sightseeing-supplier-r:/var/lib/supplier]
     depends_on: [sightseeing-supplier-p]
 
+  # sightseeing feeds -> Kafka: topics tour.db, tour.batch, tour.stream, keyed by city. Creates the schema sightseeing at start
+  sightseeing-ingestor:
+    build: { context: sightseeing, dockerfile: ingestor/Dockerfile }
+    image: hackvoyage/sightseeing-ingestor
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      KAFKA: kafka:9092
+      PARTITIONS: "16"
+    ports: ["127.0.0.1:${SIGHTSEEING_INGESTOR_PORT:-8822}:8820"]
+    volumes: [sightseeing-stage:/data/stage]
+    depends_on: { kafka: { condition: service_healthy }, tbo-db: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8820/status', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Kafka -> schema sightseeing: read, block, score, link or new product, rate plans. Each worker owns some partitions, so some cities
+  sightseeing-worker:
+    build: sightseeing/worker
+    image: hackvoyage/sightseeing-worker
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dsightseeing"
+      KAFKA: kafka:9092
+      PARTITIONS: "16"
+      THREADS: "2"
+      MODELS_DIR: /models                  # tour model versions made by the sightseeing trainer; version 1 is baked into the image
+    volumes: ["sightseeing-models:/models:ro"]
+    deploy: { replicas: "${SIGHTSEEING_WORKERS:-2}" }
+    depends_on: { sightseeing-ingestor: { condition: service_healthy } }
+
 volumes:
   supplier1:
   supplier2:
@@ -229,3 +262,5 @@ volumes:
   sightseeing-supplier-p:
   sightseeing-supplier-q:
   sightseeing-supplier-r:
+  sightseeing-stage:
+  sightseeing-models:

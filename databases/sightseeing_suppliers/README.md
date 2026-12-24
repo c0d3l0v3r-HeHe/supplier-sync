@@ -11,7 +11,11 @@ answers live quotes and bookings. The exact messages and answers are in [`sights
 | `sightseeing-supplier-r` | R | tour supplier Z | trade wholesaler: `TAJ MAHAL ENTRY W/ FAST TRACK`, local currency, often no operator | 8213 | 524 tours, 623 rate plans | 52 |
 
 The tours are those of `../tour_suppliers/` (X, Y and Z), in the same words. `build_data.py` adds what a real tour supplier also
-has: the operator who runs the tour, departure times, options, and a rate plan per option.
+has: the operator who runs the tour, departure times, options, and a rate plan per option. It also makes some tours harder to
+match, as real feeds are: Q shortens a place to its first word in 8% of its titles ("Explore Burj with licensed guide"), Q and R
+state another duration than the others for 8% of their tours, and R gives 60% of its tours of several places, 15% of its guided
+tours and 5% of its tickets a title that names no place ("AGRA SIGHTSEEING HALF DAY CITY TOUR W/ GUIDE"), with the places in the
+description only.
 
 ## Rate plans
 

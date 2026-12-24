@@ -1,0 +1,5 @@
+[
+  {"code": "P", "name": "Sightseeing supplier P - activity marketplace", "base_url": "http://sightseeing-supplier-p:8000", "feeds": ["db", "batch"]},
+  {"code": "Q", "name": "Sightseeing supplier Q - travel agency feed", "base_url": "http://sightseeing-supplier-q:8000", "feeds": ["db", "stream"]},
+  {"code": "R", "name": "Sightseeing supplier R - trade wholesaler", "base_url": "http://sightseeing-supplier-r:8000", "feeds": ["db", "batch", "stream"]}
+]

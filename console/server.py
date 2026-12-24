@@ -10,7 +10,8 @@ the password is never sent back to the browser.
   GET    /api/connection           current connection (password hidden), or connected=false
   POST   /api/connection/test      try a URL + schema without saving
   POST   /api/connection           test, then save
-  DELETE /api/connection           forget the connection
+  DELETE /api/connection           forget the connection (the console's only; the system keeps its database)
+  (POST /api/connection with system=true also makes it the database of every service: CONFIG_DIR/database.url)
   GET    /api/overview             row counts per table, suppliers, sync state
   GET    /api/hotels               hotels (filter: city, q; paged)
   GET    /api/hotel/<id>           one hotel: rooms, photos, amenities, supplier listings linked to it
@@ -63,6 +64,10 @@ DATA = os.environ.get("DATA_DIR") or os.path.join(HERE, "data")
 INGESTOR, TOURS = os.environ.get("INGESTOR", "http://localhost:8820"), os.environ.get("TOURS", "http://localhost:8850")
 TRAINER = os.environ.get("TRAINER", "http://localhost:8860")    # hotel model versions
 CONN_FILE = os.path.join(DATA, "connection.json")
+# The database of the whole system. docker compose mounts the shared volume tbo-config at CONFIG_DIR; every service
+# reads CONFIG_DIR/database.url when it starts and starts again on the new database when the file changes.
+# No file: the services use TBO_DATABASE_URL from .env, or the bundled database (the console's TBO_URL).
+SYS_FILE = os.path.join(os.environ["CONFIG_DIR"], "database.url") if os.environ.get("CONFIG_DIR") else ""
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 CODE = re.compile(r"^[A-Za-z0-9_-]{1,16}$")
 EXPECTED = ["meta", "hotel", "room_type", "photo", "amenity", "supplier", "supplier_listing", "supplier_room",
@@ -86,6 +91,33 @@ def save_conn(c):
     with os.fdopen(fd, "w") as f:
         json.dump(c, f, indent=2)
     os.replace(tmp, CONN_FILE)
+
+
+def system_url():
+    if SYS_FILE:
+        try:
+            with open(SYS_FILE) as f:
+                u = f.read().strip()
+            if u:
+                return u
+        except FileNotFoundError:
+            pass
+    return os.environ.get("TBO_URL", "")
+
+
+def save_system(url):
+    tmp = SYS_FILE + ".tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
+    with os.fdopen(fd, "w") as f:
+        f.write(url + "\n")
+    os.replace(tmp, SYS_FILE)
+
+
+def public_system(console_url=None):
+    """Which database the services use (password hidden), and whether the console looks at the same one."""
+    u = urlsplit(system_url())
+    return dict(switchable=bool(SYS_FILE), host=u.hostname, port=u.port or 5432, database=(u.path or "/").lstrip("/") or None,
+                user=u.username, same=bool(console_url) and console_url == system_url())
 
 
 def public(c):
@@ -166,7 +198,8 @@ def count(conn, t):
 # ------------------------------------------------------------------ API: connection
 async def get_connection(req):
     c = load_conn()
-    return web.json_response(public(c) if c else {"connected": False, "photos_default": os.environ.get("PHOTOS_DIR", "")})
+    out = public(c) if c else {"connected": False, "photos_default": os.environ.get("PHOTOS_DIR", "")}
+    return web.json_response(dict(out, system=public_system(c and c["url"])))
 
 
 async def _body(req):
@@ -196,10 +229,15 @@ async def put_connection(req):
         info = await asyncio.to_thread(check, url, schema)
     except ValueError as e:
         return web.json_response({"ok": False, "error": str(e)}, status=400)
+    whole = bool(b.get("system")) and bool(SYS_FILE)
+    if whole and (schema != "tbo" or "?" in url):
+        return web.json_response({"ok": False, "error": "For the whole system use schema tbo and a URL without ?options"}, status=400)
     c = dict(url=url, schema=schema, label=(b.get("label") or "").strip(), photos=(b.get("photos") or "").strip(),
              saved_at=datetime.datetime.now().isoformat(timespec="seconds"))
     save_conn(c)
-    return web.json_response(dict(ok=True, **info, connection=public(c)))
+    if whole and url != system_url():
+        save_system(url)                      # every service starts again on this database within seconds
+    return web.json_response(dict(ok=True, **info, connection=public(c), system=public_system(url), switched=whole))
 
 
 async def delete_connection(req):

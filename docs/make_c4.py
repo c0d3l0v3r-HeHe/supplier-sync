@@ -12,6 +12,7 @@
   6-model-loop         review queue -> retrain -> candidate -> activate -> workers switch
   7-remote-workers     workers on another computer: install, the agent calls in, pair, download the image, owner's limits
   8-sightseeing-mediator  the sightseeing pipeline and the mediator beside the hotel side, on the same Kafka, PostgreSQL and Redis
+  9-own-database       your own PostgreSQL: the console or .env chooses it, tbo-init sets it up, every service moves to it
 
 Short labels, large text: for engineers who read the code next. Same colours as make_diagram.py.
 """
@@ -103,43 +104,58 @@ def footer(s, level):
 
 # ---------------------------------------------------------------------------------------------------------- 1  context
 def context():
-    s = page(1700, 640, "C4 · 1 · System context", "Who uses it, and what it talks to.")
-    person(s, 60, 190, 300, "Traveller")
-    person(s, 60, 380, 300, "TBO operations")
-    box(s, 600, 170, 460, "TBO Supplier Sync", ["`[Software system]", "many suppliers → one catalogue"], "accent", h=314)
-    box(s, 1300, 190, 340, "Hotel suppliers", ["`A · B · C (simulated)"], "supplier")
-    box(s, 1300, 380, 340, "Tour suppliers", ["`X · Y · Z (simulated)"], "supplier")
-    arrow(s, [(360, 232), (598, 232)], "search, book")
-    arrow(s, [(360, 422), (598, 422)], "merge, review")
-    arrow(s, [(1060, 232), (1298, 232)], "feeds, rates, book")
-    arrow(s, [(1060, 422), (1298, 422)], "tour lists")
-    legend(s, 40, 560, ["ui", "accent", "supplier"])
+    s = page(1840, 860, "C4 · 1 · System context", "Who uses it, and what it talks to.")
+    person(s, 60, 170, 320, "Traveller")
+    person(s, 60, 360, 320, "TBO operations")
+    person(s, 60, 550, 320, "Seller of tours")
+    box(s, 660, 150, 480, "TBO Supplier Sync", ["`[Software system]", "hotels and tours from many", "suppliers → one catalogue", "",
+                                                  "one virtual schema for live", "prices and availability"], "accent", h=540)
+    box(s, 1420, 170, 380, "Hotel suppliers", ["`A · B · C (simulated)"], "supplier")
+    box(s, 1420, 330, 380, "Tour suppliers", ["`X · Y · Z (simulated)"], "supplier")
+    box(s, 1420, 490, 380, "Sightseeing suppliers", ["`P · Q · R (simulated)"], "supplier")
+    box(s, 1420, 630, 380, "PostgreSQL", ["`bundled, or your own URL"], "store")
+    arrow(s, [(380, 212), (658, 212)], "search, prices")
+    arrow(s, [(380, 402), (658, 402)], "merge, review, settings")
+    arrow(s, [(380, 592), (658, 592)], "offers, book")
+    arrow(s, [(1140, 212), (1418, 212)], "feeds, rates, book")
+    arrow(s, [(1140, 372), (1418, 372)], "tour lists")
+    arrow(s, [(1140, 532), (1418, 532)], "feeds, quotes, book")
+    arrow(s, [(1140, 672), (1418, 672)], "SQL")
+    legend(s, 40, 780, ["ui", "accent", "supplier", "store"])
     footer(s, "level 1 of 4")
     return s.save("1-context")
 
 
 # ---------------------------------------------------------------------------------------------------------- 2  containers
 def containers():
-    s = page(1960, 1480, "C4 · 2 · Containers", "The services in docker-compose.yml, and workers on other computers.")
+    s = page(2380, 1480, "C4 · 2 · Containers",
+             "The services in docker-compose.yml, and workers on other computers. PostgreSQL is the bundled one or your own (diagram 9).")
     person(s, 380, 110, 300, "TBO operations")
     person(s, 1580, 110, 320, "Traveller")
-    group(s, 340, 260, 1590, 850, "TBO Supplier Sync · main computer")
+    person(s, 1990, 110, 310, "Seller of tours")
+    group(s, 340, 260, 2000, 850, "TBO Supplier Sync · main computer")
     box(s, 380, 290, 300, "Console", ["`Python"])
     box(s, 1180, 290, 300, "Redis", ["`live prices"], "store")
     box(s, 1580, 290, 320, "Search", ["`Python · traveller API"])
     box(s, 380, 500, 300, "Ingestor", ["`Python · only producer"])
     box(s, 780, 500, 300, "Kafka", ["`3 topics × 16 partitions", "`:29092 for other computers"], "kafka")
     box(s, 1180, 500, 300, "Sync workers", ["`Rust · rdkafka"], "accent", tag="×N")
-    box(s, 1580, 500, 320, "PostgreSQL", ["`TBO database"], "store")
+    box(s, 1580, 500, 320, "PostgreSQL", ["`bundled or your own", "`tbo · sightseeing · mediator"], "store")
     box(s, 380, 740, 300, "Tours", ["`Python"])
     box(s, 780, 740, 300, "Trainer", ["`Python · scikit-learn", "`serves models, installs"])
     box(s, 1180, 740, 300, "Models volume", ["`hotel_model_v<N>.json"], "store")
     box(s, 1180, 960, 300, "Photo enricher", ["`Rust · same image"])
     box(s, 40, 500, 250, "Hotel suppliers", ["`A · B · C"], "supplier")
     box(s, 40, 740, 250, "Tour suppliers", ["`X · Y · Z"], "supplier")
+    # beside the hotel side: the virtual schema, sightseeing (diagram 8) and the database chosen in the console (diagram 9)
+    box(s, 1990, 290, 310, "Mediator", ["`Python · :8870", "`one virtual schema", "`asks suppliers live"], "accent")
+    box(s, 1990, 500, 310, "Sightseeing", ["`ingestor · tour workers", "`trainer · console :8831", "`diagram 8"])
+    box(s, 1990, 740, 310, "DB setup", ["`tbo-init · empty database:", "`schema + catalogue"])
+    box(s, 1990, 940, 310, "Database URL", ["`/config/database.url", "`written by the console", "`services restart on it"], "store")
 
     arrow(s, [(620, 194), (620, 288)], "browser", at=(620, 214))
     arrow(s, [(1740, 194), (1740, 288)], "browser", at=(1740, 214))
+    arrow(s, [(2145, 194), (2145, 288)], "offers, book", at=(2145, 214))
     arrow(s, [(1620, 290), (1620, 240), (165, 240), (165, 498)], "rates, booking", at=(1000, 240))
     arrow(s, [(290, 542), (378, 542)], "HTTP")
     arrow(s, [(680, 542), (778, 542)], "produce", color=VIOLET)
@@ -150,17 +166,21 @@ def containers():
     arrow(s, [(360, 700), (730, 700), (730, 770), (778, 770)], "HTTP", at=(600, 700))
     arrow(s, [(1330, 586), (1330, 738)], "read", at=(1330, 710))
     arrow(s, [(1080, 782), (1178, 782)], "write", at=(1150, 782))
-    arrow(s, [(1000, 850), (1000, 870), (1720, 870), (1720, 588)], "SQL", at=(1600, 870))
+    arrow(s, [(1000, 850), (1000, 870), (1720, 870), (1720, 612)], "SQL", at=(1600, 870))
     arrow(s, [(930, 500), (930, 445), (1660, 445), (1660, 376)], "price feed", at=(1300, 445), color=VIOLET)
     arrow(s, [(1578, 332), (1482, 332)], "cache")
     arrow(s, [(1840, 374), (1840, 498)], "SQL")
-    arrow(s, [(530, 584), (530, 670), (1680, 670), (1680, 586)], "SQL", at=(900, 670))
-    arrow(s, [(1480, 1002), (1800, 1002), (1800, 588)], "SQL", at=(1640, 1002))
-    arrow(s, [(530, 824), (530, 915), (1760, 915), (1760, 588)], "SQL", at=(1200, 915))
+    arrow(s, [(530, 584), (530, 670), (1680, 670), (1680, 612)], "SQL", at=(900, 670))
+    arrow(s, [(1480, 1002), (1800, 1002), (1800, 612)], "SQL", at=(1640, 1002))
+    arrow(s, [(530, 824), (530, 915), (1760, 915), (1760, 612)], "SQL", at=(1200, 915))
     arrow(s, [(378, 800), (292, 800)], "HTTP")
+    arrow(s, [(1988, 400), (1950, 400), (1950, 522), (1902, 522)], "SQL", at=(1950, 455))
+    arrow(s, [(1988, 562), (1902, 562)])
+    arrow(s, [(1988, 790), (1950, 790), (1950, 598), (1902, 598)], "SQL", at=(1950, 700))
+    arrow(s, [(2145, 938), (2145, 852)], "read", at=(2145, 895))
 
     # another computer on the same network
-    group(s, 340, 1190, 1590, 190, "Another computer · same network")
+    group(s, 340, 1190, 2000, 190, "Another computer · same network")
     person(s, 40, 1260, 250, "Its owner")
     box(s, 380, 1250, 300, "Node agent", ["`Python · calls out"])
     box(s, 980, 1250, 300, "Remote workers", ["`Rust · same image"], "accent", tag="×N")
@@ -170,7 +190,7 @@ def containers():
     arrow(s, [(600, 1250), (600, 1150), (850, 1150), (850, 852)], "install, image", at=(720, 1150))
     arrow(s, [(1020, 1250), (1020, 1080), (950, 1080), (950, 852)], "models", at=(1020, 1160))
     arrow(s, [(1100, 1250), (1100, 640), (1050, 640), (1050, 612)], ":29092", at=(1100, 1215), color=VIOLET)
-    arrow(s, [(1280, 1300), (1915, 1300), (1915, 560), (1902, 560)], "SQL :5434", at=(1600, 1300))
+    arrow(s, [(1280, 1300), (1870, 1300), (1870, 612)], "SQL :5434", at=(1600, 1300))
     legend(s, 40, 1420, ["ui", "accent", "compute", "kafka", "store", "supplier"])
     footer(s, "level 2 of 4")
     return s.save("2-containers")
@@ -323,7 +343,7 @@ def worker_matching():
 
 # ---------------------------------------------------------------------------------------------------------- 5  dependencies
 def dependencies():
-    s = page(2440, 1100, "Dependencies between the services",
+    s = page(2440, 1340, "Dependencies between the services",
              "Arrow = depends on. leaf = nothing depends on it. after = waits for it at start (docker-compose.yml).")
     sql = "#8A8F8B"
     s.parts.append(f'<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">'
@@ -333,18 +353,18 @@ def dependencies():
         s.parts.append('<path d="M' + " L".join(f"{x},{y}" for x, y in pts) + f'" fill="none" stroke="{sql}" stroke-width="2" marker-end="url(#ag)"/>')
 
     box(s, 230, 160, 280, "Console", ["`after: ingestor"], tag="leaf")
-    box(s, 60, 370, 280, "Tours", ["`after: postgres"])
-    box(s, 400, 370, 280, "Ingestor", ["`after: kafka, postgres"])
+    box(s, 60, 370, 280, "Tours", ["`after: tbo-init"])
+    box(s, 400, 370, 280, "Ingestor", ["`after: kafka, tbo-init"])
     box(s, 740, 370, 280, "Sync workers", ["`after: ingestor"], "accent", tag="leaf")
     box(s, 1080, 370, 280, "Search", ["`after: redis, ingestor"], tag="leaf")
     box(s, 1420, 370, 280, "Photo enricher", ["`after: worker image"], tag="leaf")
-    box(s, 1760, 370, 230, "Hotel suppliers", ["`used by 3"], "supplier")
+    box(s, 1760, 370, 230, "Hotel suppliers", ["`used by 4"], "supplier")
     box(s, 60, 620, 240, "Tour suppliers", ["`used by 1"], "supplier")
-    box(s, 820, 620, 220, "Kafka", ["`used by 3"], "kafka")
-    box(s, 1240, 620, 200, "Redis", ["`used by 1"], "store")
-    box(s, 2100, 370, 260, "Trainer", ["`after: postgres"])
+    box(s, 820, 620, 220, "Kafka", ["`used by 6"], "kafka")
+    box(s, 1240, 620, 200, "Redis", ["`used by 2"], "store")
+    box(s, 2100, 370, 260, "Trainer", ["`after: tbo-init"])
     box(s, 760, 160, 260, "Models volume", ["`used by 2"], "store")
-    box(s, 60, 818, 1640, "PostgreSQL · TBO", ["`used by all 7 services and remote workers: the main coupling"], "store")
+    box(s, 60, 818, 1640, "PostgreSQL · TBO", ["`used by 13 services and remote workers: the main coupling · the bundled tbo-db or your own URL (diagram 9)"], "store")
     box(s, 1650, 620, 230, "Node agent", ["`other computer"])
     box(s, 1930, 620, 300, "Remote workers", ["`other computer"], "accent", tag="leaf")
 
@@ -382,7 +402,22 @@ def dependencies():
     arrow(s, [(1980, 704), (1980, 770), (980, 770), (980, 706)], "consume :29092", at=(1400, 770), color=VIOLET)
     to_db([(2060, 704), (2060, 880), (1702, 880)])
 
-    cx, y = 40, 1020
+    # the virtual schema, sightseeing and the database set-up, below the database they all use
+    box(s, 60, 1010, 260, "DB setup", ["`tbo-init · after: tbo-db", "`loads an empty database"])
+    box(s, 350, 1010, 330, "Mediator", ["`after: kafka, redis, tbo-init", "`asks A · B · C and P · Q · R"], "accent", tag="leaf")
+    box(s, 710, 1010, 300, "Sightseeing ingestor", ["`after: kafka, tbo-init"])
+    box(s, 1040, 1010, 270, "Tour workers", ["`after: its ingestor"], "accent", tag="leaf")
+    box(s, 1340, 1010, 270, "Sightseeing trainer", ["`after: tbo-init"])
+    box(s, 1640, 1010, 330, "Sightseeing console", ["`after: tbo-init"], tag="leaf")
+    box(s, 2000, 1010, 280, "Sightseeing suppliers", ["`P · Q · R · used by 2"], "supplier")
+    for x in (190, 420, 760, 1100, 1400, 1660):
+        to_db([(x, 1008), (x, 906)])
+    arrow(s, [(860, 1094), (860, 1150), (2110, 1150), (2110, 1096)], "HTTP", at=(1500, 1150))
+    line(s, [(600, 1120), (600, 1175), (2190, 1175)])
+    arrow(s, [(2190, 1175), (2190, 1096)])
+    arrow(s, [(1700, 1094), (1700, 1125), (1480, 1125), (1480, 1096)], "HTTP", at=(1590, 1125))
+
+    cx, y = 40, 1260
     for k, name in [("compute", "service"), ("accent", "core"), ("kafka", "Kafka"), ("store", "data store"), ("supplier", "outside (simulated)")]:
         fill, stroke = STYLES[k][:2]
         s.parts.append(f'<rect x="{cx}" y="{y}" width="22" height="22" rx="6" fill="{fill}" stroke="{stroke}"/>')
@@ -457,7 +492,7 @@ def remote_workers():
 # ---------------------------------------------------------------------------------------------------------- 8  sightseeing and mediator
 def sightseeing_mediator():
     s = page(2010, 1300, "C4 · 8 · Sightseeing and the mediator",
-             "Beside the hotel side (diagram 2), on the same Kafka, PostgreSQL and Redis, with their own topics, schemas and Redis database.")
+             "Beside the hotel side (diagram 2), on the same Kafka, PostgreSQL (bundled or yours, diagram 9) and Redis, with their own topics, schemas and Redis database.")
     person(s, 380, 110, 300, "TBO operations")
     person(s, 1580, 110, 320, "Seller of tours")
     group(s, 340, 260, 1590, 800, "TBO Supplier Sync · main computer")
@@ -498,7 +533,42 @@ def sightseeing_mediator():
     return s.save("8-sightseeing-mediator")
 
 
+# ---------------------------------------------------------------------------------------------------------- 9  your own database
+def own_database():
+    s = page(2000, 1130, "C4 · 9 · Your own database",
+             "Paste a PostgreSQL URL in the console, or put it in .env: every service moves to that database within seconds.")
+    person(s, 40, 150, 300, "TBO operations")
+    box(s, 40, 330, 300, "Console · Settings", ["`Save & connect", "`Use for the whole system"])
+    box(s, 40, 800, 300, ".env", ["`TBO_DATABASE_URL", "`when the console has", "`not chosen one"], "ui")
+    box(s, 460, 330, 360, "Database URL", ["`volume tbo-config", "`/config/database.url", "`/config/ready = set up"], "store")
+    box(s, 460, 600, 360, "DB setup · tbo-init", ["`schema or catalogue missing:", "`databases/tbo/db/setup.sh", "`then writes /config/ready"])
+    box(s, 950, 340, 460, "with-db.sh · in every service", ["`URL: the file, else .env,", "`else the bundled tbo-db", "`checks the file every 2 s",
+                                                              "`changed: stop the service, wait", "`for /config/ready, start again"], "accent")
+    box(s, 950, 600, 460, "13 services", ["`ingestor · workers · search · enricher", "`trainer · tours · mediator · console",
+                                          "`sightseeing: ingestor, workers, trainer"])
+    box(s, 1560, 330, 400, "Bundled PostgreSQL", ["`tbo-db · :5434 on this computer", "`postgresql://tbo:…@tbo-db:5432/tbo"], "store")
+    box(s, 1560, 560, 400, "Your PostgreSQL", ["`empty, or with TBO's schema", "`host.docker.internal = this computer", "`or a server on the network"], "store")
+
+    arrow(s, [(190, 234), (190, 328)], "browser", at=(190, 280))
+    arrow(s, [(340, 372), (458, 372)], "writes", at=(400, 350))
+    arrow(s, [(820, 400), (948, 400)], "read", at=(885, 380))
+    arrow(s, [(600, 466), (600, 598)], "read", at=(600, 530))
+    arrow(s, [(740, 598), (740, 468)], "ready", at=(740, 530))
+    arrow(s, [(1180, 528), (1180, 598)], "starts again", at=(1180, 563))
+    arrow(s, [(1410, 640), (1558, 640)])
+    arrow(s, [(1490, 640), (1490, 400), (1558, 400)], "SQL", at=(1490, 520))
+    arrow(s, [(720, 736), (720, 780), (1660, 780), (1660, 698)], "creates the schema, loads the catalogue", at=(1450, 780))
+    arrow(s, [(340, 862), (1240, 862), (1240, 738)], "docker compose: DATABASE_URL", at=(800, 862))
+    arrow(s, [(600, 862), (600, 738)])
+    s.text(40, 990, "Which database: the console's choice (/config/database.url), else TBO_DATABASE_URL in .env, else the bundled tbo-db.", 18, MUTED)
+    s.text(40, 1020, "An empty database gets TBO's schema and catalogue first, then Merge fills it. A database that already has them is not touched.", 18, MUTED)
+    s.text(40, 1050, "Local, unencrypted connections; no ?options in the URL. Disconnect in the console stops only the console reading it.", 18, MUTED)
+    legend(s, 40, 1080, ["ui", "accent", "compute", "store"])
+    footer(s, "your own database")
+    return s.save("9-own-database")
+
+
 if __name__ == "__main__":
     for f in (context(), containers(), kafka_pipeline(), worker_components(), worker_batch(), worker_matching(), dependencies(), model_loop(),
-              remote_workers(), sightseeing_mediator()):
+              remote_workers(), sightseeing_mediator(), own_database()):
         print(f.name, "->", to_png(f) or "no Chrome: SVG only")

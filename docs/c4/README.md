@@ -14,5 +14,6 @@ The system, from the outside in, down to the code of the Rust worker. Read them 
 | Model versions | [6-model-loop.png](6-model-loop.png) | Review decisions → retrain → candidate → a person activates → workers switch between batches; roll back |
 | Other computers | [7-remote-workers.png](7-remote-workers.png) | Workers on another computer: install the agent, it calls the main computer, pair with a code, it downloads the image, the owner's limits. Every connection starts on the other computer |
 | Sightseeing and mediator | [8-sightseeing-mediator.png](8-sightseeing-mediator.png) | The sightseeing pipeline (tour suppliers P, Q, R → ingestor → `tour.*` topics → Rust tour workers → schema `sightseeing`, its trainer and console) and the mediator (asks hotel and tour suppliers live, Redis database 1, invalidated from Kafka), beside the hotel side |
+| Your own database | [9-own-database.png](9-own-database.png) | The PostgreSQL URL from the console's Settings (`/config/database.url`) or `TBO_DATABASE_URL` in `.env`; tbo-init sets an empty database up; `with-db.sh` moves every service to it within seconds |
 
 To change them, edit [`../make_c4.py`](../make_c4.py) and run `python3 docs/make_c4.py` (needs Chrome for the PNGs; without it, only the SVGs are written).

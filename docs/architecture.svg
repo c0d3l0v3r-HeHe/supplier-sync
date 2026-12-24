@@ -85,7 +85,7 @@
 <text x="1546" y="282" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">supplier_room     → which room type</text>
 <text x="1546" y="302" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">offer             → total in INR</text>
 <text x="1546" y="322" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">review_queue      → a person decides</text>
-<text x="1546" y="342" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve"></text>
+<text x="1546" y="342" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">bundled tbo-db, or your own URL</text>
 <text x="1546" y="362" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">partition_state</text>
 <text x="1546" y="382" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">  offsets + epoch, saved in the SAME</text>
 <text x="1546" y="402" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">  transaction as the hotels</text>

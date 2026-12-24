@@ -29,7 +29,7 @@ docker compose up -d --build
 
 No settings are needed. To change ports or the database password, copy `.env.example` to `.env` and edit it; the tests read the same file.
 
-**Your own PostgreSQL** instead of the bundled one: in the console, Settings → Database → **Save & connect** with **Use for the whole system**. Every service starts again on it within seconds; an empty database gets TBO's schema and catalogue first, then you merge the suppliers. Local and network PostgreSQL only, without TLS ([databases/tbo/README.md](databases/tbo/README.md#your-own-postgresql-for-the-whole-system)).
+**Your own PostgreSQL** instead of the bundled one: in the console, Settings → Database → **Save & connect** with **Use for the whole system**. Every service starts again on it within seconds; an empty database gets TBO's schema and catalogue first, then you merge the suppliers. Or set `TBO_DATABASE_URL` in `.env`. Local and network PostgreSQL only, without TLS ([databases/tbo/README.md](databases/tbo/README.md#your-own-postgresql-for-the-whole-system); diagram: [docs/c4/9-own-database.png](docs/c4/9-own-database.png)).
 
 | Open | What |
 |---|---|
@@ -90,7 +90,7 @@ The other computer's owner sets, on its own page, how many cores, which cores, t
 | `common/` | Schema mapping and price reading, shared by the services |
 | `databases/` | TBO's PostgreSQL and catalogue, three mock hotel suppliers, two sets of three mock tour suppliers (X, Y, Z and, with rate plans, P, Q, R); `real/` has real hotels and attractions from OpenStreetMap and Wikidata, with their licences |
 | `tests/` | Accuracy, failures, outages, live prices, schema mapping, search load, the comparison with ordinary workers; scaling and accuracy of whole-database merges, the batch API and the stream; the sightseeing pipeline, the mediator, and all of them together; and the testing plan |
-| `docs/` | The two diagrams above; `c4/` has the C4 diagrams (context, containers, Kafka, the Rust worker's components and code, the retrain loop, workers on other computers, sightseeing and the mediator); `design-history/` has the three designs we compared before building this one |
+| `docs/` | The two diagrams above; `c4/` has the C4 diagrams (context, containers, Kafka, the Rust worker's components and code, the retrain loop, workers on other computers, sightseeing and the mediator, your own database); `design-history/` has the three designs we compared before building this one |
 
 Each folder's main file explains itself at the top.
 

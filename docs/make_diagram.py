@@ -111,7 +111,7 @@ def architecture():
     s.text(1250, 652, "one worker per city at a time; more workers, here or on other computers = fewer cities each", 12.5, MUTED, anchor="middle")
     # database
     s.box(1530, 190, 390, 300, "PostgreSQL · TBO", ["`hotel · room_type · amenity · photo", "`supplier_listing  → which TBO hotel", "`supplier_room     → which room type",
-                                                   "`offer             → total in INR", "`review_queue      → a person decides", "", "`partition_state",
+                                                   "`offer             → total in INR", "`review_queue      → a person decides", "`bundled tbo-db, or your own URL", "`partition_state",
                                                    "`  offsets + epoch, saved in the SAME", "`  transaction as the hotels"], "store")
     s.box(1530, 545, 390, 86, "Photo enricher", ["downloads photos, drops copies, adds the new ones"], "compute")
     s.arrow([(1650, 490), (1650, 543)])

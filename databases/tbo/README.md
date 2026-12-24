@@ -16,6 +16,8 @@ postgresql://tbo:<TBO_DB_PASSWORD from .env>@localhost:5434/tbo
 
 ## Your own PostgreSQL for the whole system
 
+![Your own database](../../docs/c4/9-own-database.png)
+
 Every service (the ingestor, the workers, search, the trainers, both consoles, the mediator) can use another PostgreSQL instead of
 the bundled one:
 

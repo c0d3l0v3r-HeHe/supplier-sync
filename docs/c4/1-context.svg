@@ -1,39 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="640" viewBox="0 0 1700 640"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="64" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">C4 · 1 · System context</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="860" viewBox="0 0 1840 860"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101312"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#876DFF"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><text x="40" y="64" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="#101312" text-anchor="start" xml:space="preserve">C4 · 1 · System context</text>
 <text x="40" y="100" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">Who uses it, and what it talks to.</text>
-<rect x="60" y="190" width="300" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
-<text x="80" y="228" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Traveller</text>
-<text x="80" y="258" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[Person]</text>
-<circle cx="326" cy="216" r="9" fill="none" stroke="#101312" stroke-width="1.8"/><path d="M310,246 Q326,222 342,246" fill="none" stroke="#101312" stroke-width="1.8"/>
-<rect x="60" y="380" width="300" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
-<text x="80" y="418" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">TBO operations</text>
-<text x="80" y="448" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[Person]</text>
-<circle cx="326" cy="406" r="9" fill="none" stroke="#101312" stroke-width="1.8"/><path d="M310,436 Q326,412 342,436" fill="none" stroke="#101312" stroke-width="1.8"/>
-<rect x="600" y="170" width="460" height="314" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
-<text x="620" y="208" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">TBO Supplier Sync</text>
-<text x="620" y="238" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">[Software system]</text>
-<text x="620" y="264" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">many suppliers → one catalogue</text>
-<rect x="1300" y="190" width="340" height="84" rx="14" fill="#E2FF99" stroke="#101312" stroke-width="1.8"/>
-<text x="1320" y="228" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Hotel suppliers</text>
-<text x="1320" y="258" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">A · B · C (simulated)</text>
-<rect x="1300" y="380" width="340" height="84" rx="14" fill="#E2FF99" stroke="#101312" stroke-width="1.8"/>
-<text x="1320" y="418" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Tour suppliers</text>
-<text x="1320" y="448" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">X · Y · Z (simulated)</text>
-<path d="M360,232 L598,232" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
-<rect x="416.8" y="219.0" width="124.39999999999999" height="26" rx="6" fill="#FFFFFF"/>
-<text x="479.0" y="237.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">search, book</text>
-<path d="M360,422 L598,422" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
-<rect x="412.2" y="409.0" width="133.6" height="26" rx="6" fill="#FFFFFF"/>
-<text x="479.0" y="427.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">merge, review</text>
-<path d="M1060,232 L1298,232" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
-<rect x="1089.2" y="219.0" width="179.6" height="26" rx="6" fill="#FFFFFF"/>
-<text x="1179.0" y="237.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">feeds, rates, book</text>
-<path d="M1060,422 L1298,422" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
-<rect x="1126.0" y="409.0" width="106.0" height="26" rx="6" fill="#FFFFFF"/>
-<text x="1179.0" y="427.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">tour lists</text>
-<rect x="40" y="560" width="22" height="22" rx="6" fill="#F3F4F1" stroke="#101312"/>
-<text x="72" y="577" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">person</text>
-<rect x="161.6" y="560" width="22" height="22" rx="6" fill="#BAF91A" stroke="#101312"/>
-<text x="193.6" y="577" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">our system / core</text>
-<rect x="377.79999999999995" y="560" width="22" height="22" rx="6" fill="#E2FF99" stroke="#101312"/>
-<text x="409.79999999999995" y="577" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">outside (simulated)</text>
-<text x="1660" y="618" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="400" fill="#5C615E" text-anchor="end" xml:space="preserve">C4 · level 1 of 4</text></svg>
+<rect x="60" y="170" width="320" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="80" y="208" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Traveller</text>
+<text x="80" y="238" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[Person]</text>
+<circle cx="346" cy="196" r="9" fill="none" stroke="#101312" stroke-width="1.8"/><path d="M330,226 Q346,202 362,226" fill="none" stroke="#101312" stroke-width="1.8"/>
+<rect x="60" y="360" width="320" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="80" y="398" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">TBO operations</text>
+<text x="80" y="428" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[Person]</text>
+<circle cx="346" cy="386" r="9" fill="none" stroke="#101312" stroke-width="1.8"/><path d="M330,416 Q346,392 362,416" fill="none" stroke="#101312" stroke-width="1.8"/>
+<rect x="60" y="550" width="320" height="84" rx="14" fill="#F3F4F1" stroke="#101312" stroke-width="1.8"/>
+<text x="80" y="588" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Seller of tours</text>
+<text x="80" y="618" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">[Person]</text>
+<circle cx="346" cy="576" r="9" fill="none" stroke="#101312" stroke-width="1.8"/><path d="M330,606 Q346,582 362,606" fill="none" stroke="#101312" stroke-width="1.8"/>
+<rect x="660" y="150" width="480" height="540" rx="14" fill="#BAF91A" stroke="#101312" stroke-width="1.8"/>
+<text x="680" y="188" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">TBO Supplier Sync</text>
+<text x="680" y="218" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">[Software system]</text>
+<text x="680" y="244" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">hotels and tours from many</text>
+<text x="680" y="270" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">suppliers → one catalogue</text>
+<text x="680" y="296" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve"></text>
+<text x="680" y="322" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">one virtual schema for live</text>
+<text x="680" y="348" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">prices and availability</text>
+<rect x="1420" y="170" width="380" height="84" rx="14" fill="#E2FF99" stroke="#101312" stroke-width="1.8"/>
+<text x="1440" y="208" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Hotel suppliers</text>
+<text x="1440" y="238" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">A · B · C (simulated)</text>
+<rect x="1420" y="330" width="380" height="84" rx="14" fill="#E2FF99" stroke="#101312" stroke-width="1.8"/>
+<text x="1440" y="368" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Tour suppliers</text>
+<text x="1440" y="398" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">X · Y · Z (simulated)</text>
+<rect x="1420" y="490" width="380" height="84" rx="14" fill="#E2FF99" stroke="#101312" stroke-width="1.8"/>
+<text x="1440" y="528" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#101312" text-anchor="start" xml:space="preserve">Sightseeing suppliers</text>
+<text x="1440" y="558" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#101312" text-anchor="start" xml:space="preserve">P · Q · R (simulated)</text>
+<rect x="1420" y="630" width="380" height="84" rx="14" fill="#101312" stroke="#101312" stroke-width="1.8"/>
+<text x="1440" y="668" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#BAF91A" text-anchor="start" xml:space="preserve">PostgreSQL</text>
+<text x="1440" y="698" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="16" font-weight="400" fill="#D9DCD7" text-anchor="start" xml:space="preserve">bundled, or your own URL</text>
+<path d="M380,212 L658,212" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="447.6" y="199.0" width="142.79999999999998" height="26" rx="6" fill="#FFFFFF"/>
+<text x="519.0" y="217.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">search, prices</text>
+<path d="M380,402 L658,402" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="406.2" y="389.0" width="225.6" height="26" rx="6" fill="#FFFFFF"/>
+<text x="519.0" y="407.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">merge, review, settings</text>
+<path d="M380,592 L658,592" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="456.8" y="579.0" width="124.39999999999999" height="26" rx="6" fill="#FFFFFF"/>
+<text x="519.0" y="597.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">offers, book</text>
+<path d="M1140,212 L1418,212" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1189.2" y="199.0" width="179.6" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1279.0" y="217.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">feeds, rates, book</text>
+<path d="M1140,372 L1418,372" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1226.0" y="359.0" width="106.0" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1279.0" y="377.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">tour lists</text>
+<path d="M1140,532 L1418,532" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1184.6" y="519.0" width="188.79999999999998" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1279.0" y="537.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">feeds, quotes, book</text>
+<path d="M1140,672 L1418,672" fill="none" stroke="#101312" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1258.2" y="659.0" width="41.599999999999994" height="26" rx="6" fill="#FFFFFF"/>
+<text x="1279.0" y="677.0" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="15" font-weight="400" fill="#101312" text-anchor="middle" xml:space="preserve">SQL</text>
+<rect x="40" y="780" width="22" height="22" rx="6" fill="#F3F4F1" stroke="#101312"/>
+<text x="72" y="797" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">person</text>
+<rect x="161.6" y="780" width="22" height="22" rx="6" fill="#BAF91A" stroke="#101312"/>
+<text x="193.6" y="797" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">our system / core</text>
+<rect x="377.79999999999995" y="780" width="22" height="22" rx="6" fill="#E2FF99" stroke="#101312"/>
+<text x="409.79999999999995" y="797" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">outside (simulated)</text>
+<rect x="611.1999999999999" y="780" width="22" height="22" rx="6" fill="#101312" stroke="#101312"/>
+<text x="643.1999999999999" y="797" font-family="Geist, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#5C615E" text-anchor="start" xml:space="preserve">data store</text>
+<text x="1800" y="838" font-family="'Geist Mono', 'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="400" fill="#5C615E" text-anchor="end" xml:space="preserve">C4 · level 1 of 4</text></svg>

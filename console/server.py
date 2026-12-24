@@ -79,7 +79,8 @@ SQL_ROWS, SQL_TIMEOUT_MS = 500, 5000
 def load_conn():
     try:
         with open(CONN_FILE) as f:
-            return json.load(f)
+            c = json.load(f)
+        return None if c.get("disconnected") else c     # Disconnect: stays off until Save & connect, even with TBO_URL set
     except (FileNotFoundError, json.JSONDecodeError):
         return dict(url=os.environ["TBO_URL"], schema="tbo", label="TBO") if os.environ.get("TBO_URL") else None      # docker compose: connected from the start
 
@@ -241,9 +242,8 @@ async def put_connection(req):
 
 
 async def delete_connection(req):
-    if os.path.exists(CONN_FILE):
-        os.remove(CONN_FILE)
-    return web.json_response({"connected": False})
+    save_conn({"disconnected": True})          # not just removed: without a file the console would use TBO_URL again
+    return web.json_response({"connected": False, "system": public_system()})
 
 
 # ------------------------------------------------------------------ API: data

@@ -1,0 +1,6 @@
+# The stub tour supplier (tests only). Built by compose.stubs.yml.
+FROM python:3.12-slim
+WORKDIR /app
+COPY stub_data.py stub_tour_supplier.py ./
+ENV PYTHONUNBUFFERED=1
+CMD ["python", "stub_tour_supplier.py"]

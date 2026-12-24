@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tbo-mediator/offer.schema.json",
+  "title": "Offer",
+  "description": "One row of the mediated (virtual) schema: one supplier's price and availability for one option of one product, for one question (date and travellers). The same row for hotels and tours. Rows are made when a question is asked and are never stored as the truth.",
+  "type": "object",
+  "required": ["kind", "product_id", "supplier", "listing_id", "option_id", "date", "nights", "adults", "children", "price_inr", "price", "currency",
+               "taxes", "cancellation", "payment", "availability", "fetched_at", "freshness"],
+  "properties": {
+    "kind": {"enum": ["hotel", "tour"]},
+    "product_id": {"type": "string", "description": "TBO's id: tbo.hotel.tbo_hotel_id for hotels, sightseeing.product.product_id for tours"},
+    "supplier": {"type": "string", "description": "the supplier's code"},
+    "listing_id": {"type": "string", "description": "the supplier's own id for the product (several, comma separated, in a failed row)"},
+    "option_id": {"type": ["string", "null"], "description": "what is sold. Hotels: <TBO room type>:<board> (the supplier's room id when it has no TBO room type), so the same room and meals compare across suppliers. Tours: <the supplier's option id>@<start time HH:MM>"},
+    "name": {"type": ["string", "null"], "description": "room type name, or the tour option's name"},
+    "slot": {"type": ["string", "null"], "description": "tours: start time HH:MM"},
+    "date": {"type": "string", "format": "date", "description": "check-in, or the tour's date"},
+    "nights": {"type": ["integer", "null"], "description": "hotels only"},
+    "adults": {"type": "integer", "minimum": 1},
+    "children": {"type": "integer", "minimum": 0},
+    "price_inr": {"type": ["number", "null"], "description": "the total for the whole question in INR, taxes included: all nights and all travellers"},
+    "price": {"type": ["number", "string", "null"], "description": "the price as the supplier quoted it"},
+    "currency": {"type": ["string", "null"], "description": "the supplier's currency"},
+    "price_basis": {"type": ["string", "null"], "description": "what the supplier's price is for: per night, total, per person"},
+    "taxes": {"type": ["string", "null"], "description": "the supplier's word on taxes (INCL, EXCL, included). Excluded taxes are added in price_inr"},
+    "cancellation": {"type": ["string", "null"], "description": "the supplier's cancellation terms, as written"},
+    "free_cancel_h": {"type": ["integer", "null"], "description": "free cancellation until this many hours before; null: not refundable or not known"},
+    "payment": {"type": ["string", "null"], "description": "the supplier's payment terms, as written"},
+    "pay_later": {"type": ["boolean", "null"]},
+    "availability": {
+      "type": "object",
+      "required": ["available", "left", "reason"],
+      "properties": {
+        "available": {"type": ["boolean", "null"], "description": "can be booked for exactly this question"},
+        "left": {"type": ["integer", "null"], "description": "rooms or seats left, when the supplier says"},
+        "reason": {"type": ["string", "null"], "description": "why not: sold out, does not run that weekday, closed that day, not enough seats, supplier failed"}
+      }
+    },
+    "booking": {"type": "object", "description": "what the wrapper needs to book this row. Hotels: offer_id, version, room_listing_id, board, tbo_room_id. Tours: option_id, slot"},
+    "fetched_at": {"type": ["string", "null"], "format": "date-time", "description": "when the supplier gave this price (UTC)"},
+    "freshness": {
+      "enum": ["live", "cached", "last_known", "failed"],
+      "description": "live: the supplier answered this question now. cached: it answered the same question within the cache time (a few minutes) and nothing changed since. last_known: it was late or failed now; this is its last answer, old, shown so the product does not disappear. failed: it sells the product but did not answer and no price is known"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Only what the mediator's image needs (this file is used instead of the top folder's .dockerignore)
+*
+!common/mapping.py
+!common/offers.py
+!mediator/*.py
+!mediator/offer.schema.json

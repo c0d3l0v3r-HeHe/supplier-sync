@@ -35,7 +35,7 @@ With these changes nothing is single any more. Kafka and PostgreSQL only need mo
 
 ### The ingestor's speed limit
 
-- One ingestor reads at most about **36,000–42,000 changes per second**, using one full core (*measured* after the large-city fix). The workers on the same laptop could save 48,000–56,000.
+- One ingestor reads at most about **36,000–47,500 changes per second**, using one full core (*measured* in several runs after the large-city fix; 47,506 in the batch suite). The workers on the same laptop could save 48,000–58,000.
 - Several ingestors that each own some suppliers' feeds raise this limit with every process added. The same change also gives the ingestor redundancy.
 - A single very large supplier is still read by one process, because its changes must stay in order. For that case, either parse its changes in several processes and publish them in order, or rewrite the ingestor's hot loop in Rust.
 - More computers with workers do not raise this limit, because the ingestor runs on the main computer ([two-computer test](../tests/two_computers/Analysis.md)).

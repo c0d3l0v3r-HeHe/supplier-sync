@@ -89,8 +89,8 @@ class Usage(threading.Thread):
                 s = system.ingestor_status()
                 self.status.append(dict(t=time.time(), feeds=[dict(supplier=f["supplier"], kind=f["kind"], status=f["status"], per_sec=f.get("per_sec"))
                                                               for f in s["feeds"]]))
-            except OSError:
-                self.status.append(dict(t=time.time(), feeds=None))      # the ingestor is restarting
+            except (OSError, KeyError):
+                self.status.append(dict(t=time.time(), feeds=None))      # the ingestor is restarting, or answered without its feeds
 
     def stop(self):
         self.halt.set()

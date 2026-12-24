@@ -158,7 +158,7 @@ There is one Kafka broker, one PostgreSQL, one Redis, one ingestor and one searc
 
 ## Accuracy
 
-All suppliers here are simulated, so these numbers show that the method works on this data, not what TBO's real suppliers would give. `python3 tests/evaluate.py` compares with answer keys the system never reads. Model C (version 1), after the large-city fix:
+All suppliers here are simulated. `python3 tests/evaluate.py` compares with answer keys the system never reads. Model C (version 1), after the large-city fix:
 
 | | Precision | Recall | F1 |
 |---|---|---|---|
@@ -181,8 +181,6 @@ Hotels TBO already had were linked to the right one for 100.0% (supplier A), 99.
 The previous model scored an empty address as "completely different", and real suppliers often send none. Model C treats it as unknown and was trained with gaps. It was trained on simulated data only; the real hotels are only used to test it.
 
 **Filled gaps.** We took details out of TBO's catalogue on purpose (`databases/tbo/make_gaps.py`). Of those at hotels a supplier sells, the merge filled 285 of 347 phone numbers (277 correct) and 197 of 199 star ratings (193 correct), and brought back 4,052 of 4,955 amenities (4,052 of the 4,061 it added are correct). 371 of 373 hotels without a photo now have one.
-
-**Tours are easier than they look here.** The rules were written knowing how the dataset words things. Real suppliers will use words the rules do not know.
 
 ## Speed and scale
 

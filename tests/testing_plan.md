@@ -99,7 +99,7 @@ Done: [stream/](stream/README.md), results in its [Results.md](stream/Results.md
 
 ## Still open from sections 1–3
 
-- [ ] Re-run the batch API and stream tests after the blocking fix in the matcher: their hotel-change costs and throughput were measured before it, and are too pessimistic.
+- [x] Re-run the batch API and stream tests after the blocking fix in the matcher (both on 2026-12-24).
 - [ ] Measure the read-ahead setting in every batch and stream test, not only in the ceiling and rate tests.
 - [ ] Whole-database merge: 16 workers, 100,000 hotels per supplier, and a third run of strong scaling, which were cut to fit the time limit.
 - [ ] One city of 100,000 hotels (only estimated so far).

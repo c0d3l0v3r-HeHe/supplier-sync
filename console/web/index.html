@@ -163,6 +163,7 @@ pre.json{background:var(--soft);border-radius:12px;padding:10px;font-size:11px;m
 .inp{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:16px;padding:0 14px;background:var(--soft);transition:.15s}
 .inp:focus-within{border-color:var(--text);background:var(--white);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.35)}
 .inp .i{width:18px;height:18px;color:var(--muted);flex:none} .inp input{border:0;outline:0;background:transparent;font:inherit;font-size:15px;padding:13px 0;flex:1;min-width:0}
+.inp input.masked{-webkit-text-security:disc;text-security:disc}
 .eye{border:0;background:transparent;cursor:pointer;color:var(--muted);padding:4px;display:flex} .eye:hover{color:var(--text)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .btn.ghost{background:transparent;border:1px solid var(--line)} .btn.ghost:hover{border-color:var(--text)} .btn.danger{color:var(--bad-t)}
@@ -181,6 +182,16 @@ pre.json{background:var(--soft);border-radius:12px;padding:10px;font-size:11px;m
 .form .sysck{display:flex;flex-direction:row;align-items:flex-start} .form .sysck>span{flex:1;min-width:0}
 .sysck input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
 .sysck b{display:block;font-weight:600;color:var(--text)} .sysck small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--muted)}
+.demo{margin-top:16px} .demo p{margin:4px 0 14px;font-size:14px;line-height:1.5;color:var(--muted)}
+.dopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dopt{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;cursor:pointer;padding:16px 18px;border-radius:16px;
+  border:1px solid rgba(var(--accent-rgb),.35);background:rgba(var(--accent-rgb),.08);color:var(--text);transition:background .15s,border-color .15s}
+.dopt:hover:not(:disabled){background:rgba(var(--accent-rgb),.16);border-color:rgba(var(--accent-rgb),.6)}
+.dopt:disabled{opacity:.45;cursor:not-allowed} .dopt b{font-size:16px;font-weight:600} .dopt small{font-size:13px;line-height:1.45;color:var(--muted)}
+.dline{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--text)} .dline .i{width:18px;height:18px;flex:none;color:var(--ok)}
+.dline.no .i{color:#E5484D} .dline.run .i{color:var(--accent)} .dline .dt{margin-left:auto;color:var(--muted);font-size:12px}
+.dline code{font-family:var(--mono);font-size:13px;padding:2px 6px;border-radius:6px;background:rgba(var(--accent-rgb),.12)}
+@media (max-width:900px){.dopts{grid-template-columns:1fr}}
 .chk .i{width:20px;height:20px;color:var(--ok);flex:none} .chk.no .i{color:#FFA3A5} .chk span{word-break:break-word}
 @media(max-width:1100px){.setgrid,.two{grid-template-columns:1fr}}
 @keyframes aurora{0%{background-position:0% 0%}33%{background-position:100% 30%}66%{background-position:40% 100%}100%{background-position:90% 70%}}
@@ -1544,7 +1555,7 @@ const ICO = {   // Lucide icons (lucide.dev, ISC licence), inlined so the consol
   unplug: "<path d='m19 5 3-3'/> <path d='m2 22 3-3'/> <path d='M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z'/> <path d='M7.5 13.5 10 11'/> <path d='M10.5 16.5 13 14'/> <path d='m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z'/>"
 };
 const ico = (k, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
-const PRESETS = [["Bundled TBO · Docker", "postgresql://tbo:PASSWORD@tbo-db:5432/tbo"], ["This machine", "postgresql://tbo:PASSWORD@host.docker.internal:5433/tbo"],
+const PRESETS = [["Bundled TBO · .env", "postgresql://tbo:PASSWORD@tbo-db:5432/tbo"], ["This machine", "postgresql://tbo:PASSWORD@host.docker.internal:5433/tbo"],
   ["Office server", "postgresql://USER:PASSWORD@SERVER-ADDRESS:5432/DATABASE"]];
 function setTab(t) {                                    // Settings is split in sections; one is shown at a time
   if (!document.querySelector(`.spane[data-pane="${t}"]`)) t = "db";
@@ -1565,8 +1576,8 @@ function settings(result) {
     <div class="card"><h3 class="wire">Database connection</h3>
       <div class="presets">${PRESETS.map(([n, u], i) => `<button class="preset" data-i="${i}">${ico("db")}${n}</button>`).join("")}</div>
       <div class="form">
-        ${field("s-label", "tag", "Name", `placeholder="TBO local" value="${esc(c.label || "")}"`)}
-        ${field("s-url", "link", "PostgreSQL URL", `type="password" autocomplete="off" spellcheck="false" placeholder="${c.connected ? "Saved · leave empty to keep" : "postgresql://user:password@host:5432/db"}"`,
+        ${field("s-label", "tag", "Name", `autocomplete="off" name="conn-name-nofill" data-lpignore="true" placeholder="TBO local" value="${esc(c.label || "")}"`)}
+        ${field("s-url", "link", "PostgreSQL URL", `type="text" class="masked" name="pg-url-nofill" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false" autocapitalize="off" placeholder="${c.connected ? "Saved · leave empty to keep" : "postgresql://user:password@host:5432/db"}"`,
           `<button class="eye" type="button" title="Show / hide">${ico("eye")}</button>`)}
         <div class="two">
           ${field("s-schema", "layers", "Schema", `value="${esc(c.schema || "tbo")}"`)}
@@ -1577,14 +1588,15 @@ function settings(result) {
         <div class="row-btns"><button class="btn ghost" id="s-test">Test</button><button class="btn dark" id="s-save">Save &amp; connect</button>
           ${c.connected ? '<span class="spacer"></span><button class="btn ghost danger" id="s-del">Disconnect</button>' : ""}</div>
       </div></div>
-    <div class="status ${c.connected ? "on" : ""}" id="s-status"></div></div></section>
+    <div class="status ${c.connected ? "on" : ""}" id="s-status"></div></div><div id="demo"></div></section>
     <section class="spane" data-pane="matcher"><div id="mdl"></div></section>
     <section class="spane" data-pane="feeds"><div id="feedset"></div></section>
     <section class="spane" data-pane="remote"><div id="comps"></div></section>`;
   setTab(localStorage.getItem("ss-settab") || "db");
   el("stabs").onclick = e => { const b = e.target.closest("[data-t]"); if (b) setTab(b.dataset.t); };
   const v = id => document.getElementById(id).value.trim();
-  const body = () => ({label: v("s-label"), url: v("s-url"), schema: v("s-schema") || "tbo", photos: v("s-photos"), system: !!(el("s-sys") && el("s-sys").checked)});
+  const fromEnv = () => document.getElementById("s-url").dataset.env === "1";   // the Bundled preset: the server fills in the URL from .env
+  const body = () => ({label: v("s-label"), url: fromEnv() ? "" : v("s-url"), from_env: fromEnv(), schema: v("s-schema") || "tbo", photos: v("s-photos"), system: !!(el("s-sys") && el("s-sys").checked)});
   const st = document.getElementById("s-status");
   const status = (state, d) => {
     const conn_ = conn.connected;
@@ -1609,19 +1621,25 @@ function settings(result) {
   if (!result && c.connected)                         // show live checks for the saved connection
     post("/api/connection/test", {url: "", schema: c.schema}).then(d => status(null, d)).catch(e => status("bad", {error: e.message}));
   document.querySelectorAll(".preset").forEach(b => b.onclick = () => {
-    const u = document.getElementById("s-url"); u.type = "text"; u.value = PRESETS[b.dataset.i][1]; u.focus();
-    const i = u.value.indexOf("PASSWORD"); u.setSelectionRange(i, i + 8);
+    const u = document.getElementById("s-url"); u.classList.remove("masked");
+    if (b.dataset.i === "0" && conn.env_url) {           // from .env: shown with the password as dots, never sent to the browser
+      u.value = conn.env_url; u.dataset.env = "1"; u.focus();
+    } else {
+      u.value = PRESETS[b.dataset.i][1]; delete u.dataset.env; u.focus();
+      const i = u.value.indexOf("PASSWORD"); u.setSelectionRange(i, i + 8);
+    }
     if (!v("s-label")) document.getElementById("s-label").value = PRESETS[b.dataset.i][0].split(" ·")[0];
   });
-  document.querySelector(".eye").onclick = () => { const u = document.getElementById("s-url"); u.type = u.type === "password" ? "text" : "password"; };
+  document.getElementById("s-url").addEventListener("input", e => delete e.target.dataset.env);   // typed over: use what was typed
+  document.querySelector(".eye").onclick = () => { document.getElementById("s-url").classList.toggle("masked"); };
   document.getElementById("s-test").onclick = async () => {
     try { status("ok", await post("/api/connection/test", body())); } catch (e) { status("bad", {error: e.message}); } };
   document.getElementById("s-save").onclick = async () => {
     const btn = document.getElementById("s-save");
-    if (!v("s-url") && !conn.connected) {
+    if (!fromEnv() && !v("s-url") && !conn.connected) {
       status("bad", {error: "Enter the PostgreSQL URL first, or pick a preset and type its password in place of PASSWORD."});
       document.getElementById("s-url").focus(); return; }
-    if (/PASSWORD/.test(v("s-url"))) {
+    if (!fromEnv() && /PASSWORD/.test(v("s-url"))) {
       status("bad", {error: "Type the database's password in place of PASSWORD in the URL."});
       document.getElementById("s-url").focus(); return; }
     btn.disabled = true; btn.textContent = "Saving…";
@@ -1637,6 +1655,40 @@ function settings(result) {
   modelsCard();
   feedCard();
   computersCard();
+  demoCard();
+}
+
+// Demo: start the system again from TBO's own catalogue, with or without the suppliers merged. docker compose down -v stops the
+// console too, so this runs in demo/control.py on this computer; the page calls it directly and reloads once it has finished.
+const DEMO = "http://localhost:8890";
+let demoT = null, demoRan = false;
+async function demoCard() {
+  clearTimeout(demoT);
+  if (!el("demo")) return;
+  let st = null;
+  try { st = await (await fetch(DEMO + "/status", {cache: "no-store"})).json(); } catch (e) { /* helper not started */ }
+  const box = el("demo"); if (!box) return;
+  if (st && st.running) demoRan = true;
+  else if (demoRan && st) { demoRan = false; if (st.ok) { location.reload(); return; } }
+  const busy = !st || st.running;
+  const opt = (m, title, text) => `<button class="dopt" data-m="${m}" ${busy ? "disabled" : ""}><b>${title}</b><small>${text}</small></button>`;
+  const last = st && st.steps.length ? st.steps[st.steps.length - 1] : null;
+  const line = !st ? `<div class="dline no">${ico("alert")}<span>The demo helper is not running. On this computer, in the supplier-sync folder: <code>python3 demo/control.py</code></span></div>`
+    : last ? `<div class="dline ${st.running ? "run" : st.ok ? "" : "no"}">${ico(st.running ? "refresh" : st.ok ? "check" : "x")}<span>${esc(last.text)}${st.running ? "…" : ""}</span><span class="dt mono">${last.t} s</span></div>` : "";
+  box.innerHTML = `<div class="card demo"><h3 class="wire">Demo</h3>
+    <p>Start the whole system again from TBO's own database. Every merge, review decision, retrained model and database choice is deleted.</p>
+    <div class="dopts">${opt("empty", "TBO only, nothing merged", "TBO's own catalogue with its gaps: missing phones, photos and amenities. Merge the suppliers during the demo.")}
+      ${opt("merged", "TBO and the suppliers merged", "Hotel suppliers A, B and C and tour suppliers X, Y and Z merged: the gaps are filled in.")}</div>${line}</div>`;
+  box.querySelectorAll(".dopt").forEach(b => b.onclick = async () => {
+    const m = b.dataset.m;
+    const done = await dialog({title: m === "empty" ? "Start with TBO only?" : "Start with everything merged?", icon: "refresh", ok: "Start again",
+      body: "The whole system stops and starts again, about a minute" + (m === "merged" ? " and the merges after it" : "") +
+            ". Every merge, review decision, retrained model and database choice is deleted. This page reloads by itself when it is ready.",
+      action: async () => { const r = await fetch(`${DEMO}/start?mode=${m}`, {method: "POST"}); const d = await r.json().catch(() => ({}));
+                            if (!r.ok) throw new Error(d.error || r.statusText); }});
+    if (done) { demoRan = true; demoCard(); }
+  });
+  if (!st || st.running) demoT = setTimeout(demoCard, st ? 1500 : 5000);   // running: follow it; no helper: look again
 }
 // ---- other computers running workers: node agents on the local network (node-agent/)
 let compTimer = null, compScan = null;

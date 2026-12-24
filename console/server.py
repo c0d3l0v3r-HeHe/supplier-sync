@@ -200,7 +200,16 @@ def count(conn, t):
 async def get_connection(req):
     c = load_conn()
     out = public(c) if c else {"connected": False, "photos_default": os.environ.get("PHOTOS_DIR", "")}
-    return web.json_response(dict(out, system=public_system(c and c["url"])))
+    return web.json_response(dict(out, system=public_system(c and c["url"]), env_url=masked(os.environ.get("TBO_URL", ""))))
+
+
+def masked(url):
+    """The URL with its password replaced by dots: what the browser may show for the .env database."""
+    u = urlsplit(url)
+    if not u.hostname:
+        return ""
+    who = (u.username or "") + (":••••••" if u.password else "")
+    return f"{u.scheme}://{who}@{u.netloc.rsplit('@', 1)[-1]}{u.path}"
 
 
 async def _body(req):
@@ -210,6 +219,8 @@ async def _body(req):
         raise web.HTTPBadRequest(text=json.dumps({"error": "JSON body expected"}), content_type="application/json")
     url = (b.get("url") or "").strip()
     schema = (b.get("schema") or "tbo").strip()
+    if b.get("from_env"):                     # the Bundled preset: the URL docker compose gave the console from .env
+        url = os.environ.get("TBO_URL", "")
     cur = load_conn()
     if not url and cur:                       # keep the saved URL (and password) when only other fields change
         url = cur["url"]
@@ -229,6 +240,7 @@ async def put_connection(req):
     try:
         info = await asyncio.to_thread(check, url, schema)
     except ValueError as e:
+        print(f"save connection to {urlsplit(url).hostname or '?'}: refused: {e}", flush=True)
         return web.json_response({"ok": False, "error": str(e)}, status=400)
     whole = bool(b.get("system")) and bool(SYS_FILE)
     if whole and (schema != "tbo" or "?" in url):
@@ -239,6 +251,7 @@ async def put_connection(req):
     switched = whole and url != system_url()
     if switched:
         save_system(url)                      # every service starts again on this database within seconds
+    print(f"save connection to {c['label'] or urlsplit(url).hostname}: saved, whole system {'switched' if switched else 'unchanged'}", flush=True)
     return web.json_response(dict(ok=True, **info, connection=public(c), system=public_system(url), switched=switched))
 
 

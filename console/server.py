@@ -236,9 +236,10 @@ async def put_connection(req):
     c = dict(url=url, schema=schema, label=(b.get("label") or "").strip(), photos=(b.get("photos") or "").strip(),
              saved_at=datetime.datetime.now().isoformat(timespec="seconds"))
     save_conn(c)
-    if whole and url != system_url():
+    switched = whole and url != system_url()
+    if switched:
         save_system(url)                      # every service starts again on this database within seconds
-    return web.json_response(dict(ok=True, **info, connection=public(c), system=public_system(url), switched=whole))
+    return web.json_response(dict(ok=True, **info, connection=public(c), system=public_system(url), switched=switched))
 
 
 async def delete_connection(req):

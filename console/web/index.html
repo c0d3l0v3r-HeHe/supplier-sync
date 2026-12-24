@@ -1617,8 +1617,17 @@ function settings(result) {
   document.getElementById("s-test").onclick = async () => {
     try { status("ok", await post("/api/connection/test", body())); } catch (e) { status("bad", {error: e.message}); } };
   document.getElementById("s-save").onclick = async () => {
+    const btn = document.getElementById("s-save");
+    if (!v("s-url") && !conn.connected) {
+      status("bad", {error: "Enter the PostgreSQL URL first, or pick a preset and type its password in place of PASSWORD."});
+      document.getElementById("s-url").focus(); return; }
+    if (/PASSWORD/.test(v("s-url"))) {
+      status("bad", {error: "Type the database's password in place of PASSWORD in the URL."});
+      document.getElementById("s-url").focus(); return; }
+    btn.disabled = true; btn.textContent = "Saving…";
     try { const d = await post("/api/connection", body()); await refreshConn(); settings(d);
-      if (d.switched) document.querySelector("#s-status .chks").insertAdjacentHTML("beforeend", `<div class="chk">${ico("refresh")}<span>The services are starting again on ${esc(d.system.host || "the new database")}. Once it is set up, press Merge for each supplier.</span></div>`); } catch (e) { status("bad", {error: e.message}); } };
+      if (d.switched) document.querySelector("#s-status .chks").insertAdjacentHTML("beforeend", `<div class="chk">${ico("refresh")}<span>The services are starting again on ${esc(d.system.host || "the new database")}. Once it is set up, press Merge for each supplier.</span></div>`); }
+    catch (e) { btn.disabled = false; btn.textContent = "Save & connect"; status("bad", {error: e.message}); } };
   const del = document.getElementById("s-del");
   if (del) del.onclick = async () => {
     const done = await dialog({title: "Forget this connection?", icon: "unplug", ok: "Forget connection",

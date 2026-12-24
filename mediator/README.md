@@ -53,7 +53,8 @@ answered with 422 and the reason. Leave date, nights and travellers out to get t
 number of travellers.
 
 All wrappers share one caller: 8 s for an answer, 2 s to connect, and a supplier that failed 3 times in a row is not asked for 20 s
-(state `resting`). The same question asked twice at the same time is sent once.
+(state `resting`). The same question asked twice at the same time is sent once. The 8 s are exact: aiohttp rounds a time limit of 5 s
+or more up to the next whole second unless told not to (`ceil_threshold`), which would make it 8 to 9 s.
 
 ## Tours by date and travellers
 
@@ -80,6 +81,9 @@ A question is: kind, a city or product ids, date, nights, adults, children ([pla
    on a tie, free cancellation, then paying later. A supplier that is late or fails gets its last known prices, marked `last_known`.
    For hotels with nothing in Redis, the prices the feeds last saved in TBO's database are used. Without either, one `failed` row says that
    it sells the product.
+
+A search that is asked again while it is still being answered waits for that answer (`joined` in `/status`), so a hundred travellers
+asking the same at once cost one question per supplier. The check before a booking is never shared.
 
 ## Cache and invalidation
 

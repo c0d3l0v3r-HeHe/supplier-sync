@@ -34,6 +34,18 @@ def http(url, body=None, timeout=60):
         return e.code, json.loads(e.read() or b"null")
 
 
+def get_raw(path, **q):
+    """-> (status, bytes, ms): timed to the last byte, without reading the JSON, so that a test client with many threads measures the server."""
+    t = time.monotonic()
+    url = MED + path + ("?" + "&".join(f"{k}={v}" for k, v in q.items() if v is not None) if q else "")
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            body, s = r.read(), r.status
+    except urllib.error.HTTPError as e:
+        body, s = e.read(), e.code
+    return s, body, (time.monotonic() - t) * 1000
+
+
 def get(path, **q):
     t = time.monotonic()
     s, a = http(MED + path + ("?" + "&".join(f"{k}={v}" for k, v in q.items() if v is not None) if q else ""))

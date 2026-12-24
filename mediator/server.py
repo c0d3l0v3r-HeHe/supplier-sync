@@ -11,7 +11,7 @@ per kind of supplier, and their answers become rows of one mediated table, Offer
   POST /book   {"ref", "offer": <an Offer row as returned>, "accept_price_change": false, "fallback": true}
                                    asks the suppliers again first; if the supplier declines or sold out, books the next best supplier's
                                    comparable offer. The same ref always gives the same booking
-  GET  /status                     searches, cache hits, supplier calls, invalidations, latency
+  GET  /status?recent=30           searches, cache hits, supplier calls, invalidations (the last ones), latency
   GET  /schema                     the Offer schema
 
 How a question is answered: planner.py (which suppliers, one sub-query each, all at once, 8 s limit, fusion), wrappers.py (the
@@ -58,6 +58,18 @@ async def aq(*a):
     return await asyncio.to_thread(sql, *a)
 
 
+BODIES = {}                                                 # id(answer) -> (answer, JSON): an answer shared by joined searches is written once
+
+
+def reply(answer):
+    k = id(answer)
+    if BODIES.get(k, (None,))[0] is not answer:
+        if len(BODIES) > 16:
+            BODIES.clear()
+        BODIES[k] = (answer, json.dumps(answer).encode())
+    return web.Response(body=BODIES[k][1], content_type="application/json")
+
+
 def pct(xs, p):
     xs = sorted(xs)
     return xs[min(len(xs) - 1, int(len(xs) * p))] if xs else None
@@ -73,7 +85,7 @@ async def offers(req):
     ids = [x for x in a.get("products", "").split(",") if x]
     if not a.get("city") and not ids:
         return web.json_response({"error": "give city or products"}, status=400)
-    return web.json_response(await PLANNER.run(kind, q, city=a.get("city") if not ids else None, ids=ids, live=a.get("live") == "1"))
+    return reply(await PLANNER.run(kind, q, city=a.get("city") if not ids else None, ids=ids, live=a.get("live") == "1"))
 
 
 async def one(req):
@@ -84,6 +96,7 @@ async def one(req):
     r = await PLANNER.run(kind, q, ids=[pid], live=req.query.get("live") == "1")
     if not r["products"]:
         return web.json_response({"error": f"no supplier sells {kind} {pid}"}, status=404)
+    r = dict(r)                                             # the answer may be shared with joined searches
     r["product"] = r.pop("products")[0]
     return web.json_response(r)
 
@@ -176,13 +189,13 @@ async def run_booking(ref, kind, row, q, b):
 
 
 # ------------------------------------------------------------------ status and start
-async def status(_):
-    lat = PLANNER.latency
+async def status(req):
+    lat, n = PLANNER.latency, max(0, min(2000, int(req.query.get("recent") or 30)))
     return web.json_response(dict(
         database=CAT.ok, cache=CACHE.ok, **PLANNER.count, supplier_calls=CALLER.calls, resting=CALLER.resting(), bookings=BOOKINGS,
         latency_ms=dict(n=len(lat), median=pct(lat, .5), p95=pct(lat, .95)),
         invalidation=dict(events_read=CACHE.events, products_invalidated=CACHE.invalidated, entries_dropped=CACHE.dropped,
-                          recent=[dict(at=t, kind=k, product=p, first=f, last=l, dropped=n) for t, k, p, f, l, n in list(CACHE.recent)[-30:]]),
+                          recent=[dict(at=t, kind=k, product=p, first=f, last=l, dropped=d) for t, k, p, f, l, d in list(CACHE.recent)[-n:]] if n else []),
         suppliers=dict(hotel=sorted(W["hotel"].known), tour=sorted(W["tour"].known))))
 
 

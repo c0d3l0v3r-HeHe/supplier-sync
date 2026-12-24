@@ -9,13 +9,14 @@ plans (stub_data.py). It stands in for the real tour suppliers while they are bu
                  the same ref again returns the first answer; a confirmed booking takes its seats
 
 For the tests only:
-  POST /control  {"delay_s": 10, "fail": true, "down": true, "decline_share": 0.3, "decline_next": 2}   (any of them; {} puts all back)
+  POST /control  {"think_ms": 150, "delay_s": 10, "book_delay_s": 10, "fail": true, "down": true, "decline_share": 0.3, "decline_next": 2}
+                 (any of them; {} puts all back). delay_s: quotes answer late; book_delay_s: bookings do.
                  fail: answer 503.  down: close the connection without an answer, like a machine that went away
   POST /rateplan {"listing_id", "factor", "from", "to"}   a new season for that listing, on top of the others (a price change)
   GET  /stats    calls so far;  POST /reset   seats, bookings, controls, rate plans and counters back to the start
   GET  /health
 
-  SUPPLIER_CODE=STUB-P python3 stub_tour_supplier.py      (port 8000, or PORT)
+  SUPPLIER_CODE=STUB-P THINK_MS=150 python3 stub_tour_supplier.py      (port 8000, or PORT; THINK_MS: usual answer time)
 """
 import copy
 import datetime
@@ -32,6 +33,7 @@ import stub_data
 CODE = os.environ.get("SUPPLIER_CODE", "STUB-P")
 INFO = stub_data.SUPPLIERS[CODE]
 DAYS = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"]
+THINK_MS = float(os.environ.get("THINK_MS", 0))     # the supplier's usual answer time (median), as a real one would take
 LOCK = threading.Lock()
 STATE = {}
 
@@ -113,8 +115,11 @@ class Handler(BaseHTTPRequestHandler):
             except OSError:
                 pass
             return None
+        time.sleep(float(c.get("think_ms", THINK_MS)) / 1000 * random.lognormvariate(0, 0.35))
         if self.path == "/quote" and c.get("delay_s"):
             time.sleep(float(c["delay_s"]))
+        if self.path == "/book" and c.get("book_delay_s"):
+            time.sleep(float(c["book_delay_s"]))
         if c.get("fail"):
             return self.send({"error": "temporarily unavailable"}, 503)
         try:

@@ -98,11 +98,24 @@ def best_of(offers):
 class Planner:
     def __init__(self, catalogue, cache: Cache, wrappers):
         self.cat, self.cache, self.w = catalogue, cache, wrappers
-        self.count = dict(searches=0, entries_from_cache=0, entries_asked=0, last_known_used=0, failed_rows=0)
+        self.count = dict(searches=0, joined=0, entries_from_cache=0, entries_asked=0, last_known_used=0, failed_rows=0)
         self.latency = []                               # ms of the last searches, for /status
+        self.running = {}
 
     async def run(self, kind, q, city=None, ids=(), live=False):
-        """-> the fused answer (see README: GET /offers)."""
+        """-> the fused answer (see README: GET /offers). The same search asked again while it is being answered waits for that answer
+        ("joined"), so a hundred travellers asking at once cost one question per supplier. live=True (before a booking) is never shared."""
+        if live:
+            return await self._run(kind, q, city, ids, live)
+        key = (kind, city, tuple(sorted(ids)), tuple(sorted(q.items())))
+        if key in self.running:
+            self.count["joined"] += 1
+            return await asyncio.shield(self.running[key])
+        t = self.running[key] = asyncio.create_task(self._run(kind, q, city, ids, live))
+        t.add_done_callback(lambda _: self.running.pop(key, None))
+        return await asyncio.shield(t)
+
+    async def _run(self, kind, q, city, ids, live):
         t0 = time.monotonic()
         self.count["searches"] += 1
         products = await self.cat.products(kind, city, ids)

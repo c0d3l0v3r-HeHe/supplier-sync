@@ -62,7 +62,7 @@ class Cache:
         self.put, self.drop = self.r.register_script(PUT), self.r.register_script(DROP)
         self.ok = True
         self.events, self.dropped, self.invalidated = 0, 0, 0
-        self.recent = deque(maxlen=100)                   # (time, kind, product, from, to, entries dropped)
+        self.recent = deque(maxlen=2000)                   # (time, kind, product, from, to, entries dropped)
 
     async def gens(self, kind, products):
         """{product: its counter now}, read before asking the suppliers."""

@@ -45,7 +45,8 @@ class Caller:
         self.fails, self.rest, self.running, self.calls = {}, {}, {}, {}
 
     async def open(self):
-        self.s = ClientSession(timeout=ClientTimeout(total=LIMIT_S, connect=CONNECT_S), connector=TCPConnector(limit=0))
+        # ceil_threshold: aiohttp would otherwise round a limit of 5 s or more up to the next whole second, so 8 s became 8 to 9
+        self.s = ClientSession(timeout=ClientTimeout(total=LIMIT_S, connect=CONNECT_S, ceil_threshold=3600), connector=TCPConnector(limit=0))
 
     def resting(self):
         t = time.monotonic()
@@ -144,7 +145,7 @@ class HotelWrapper:
         except (ClientError, asyncio.TimeoutError, OSError, ValueError):
             for _ in range(3):
                 try:
-                    async with s.get(url + "/book", params={"key": ref}, timeout=ClientTimeout(total=3)) as r:
+                    async with s.get(url + "/book", params={"key": ref}, timeout=ClientTimeout(total=3, ceil_threshold=3600)) as r:
                         return await r.json(content_type=None)
                 except (ClientError, asyncio.TimeoutError, OSError, ValueError):
                     await asyncio.sleep(0.5)

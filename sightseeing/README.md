@@ -40,6 +40,10 @@ gets exactly the same result.
 training cities and the decisions people made under Unsure matches; nothing changes until a person activates it. The workers
 check the active version between batches and switch there (about 2 s); Roll back returns to the previous one.
 
+**Real data.** Test on real data (Settings in the console) scores a model version on real attractions: OpenStreetMap's
+attractions in TBO's 38 cities as the catalogue, the Wikidata items they link to as a new supplier, OpenStreetMap's `wikidata=`
+tags as the answer key (`databases/real/osm_wikidata_attractions/`). The models are trained on simulated tours only.
+
 **Rate plans** are kept as the suppliers send them, one row per plan and date range (`sightseeing.rate_plan`), never per date.
 
 ## Run and test

@@ -583,8 +583,13 @@ function realNums(r) {                                   // the real-data test: 
       [num(r.wrong), "wrong links"], [pct(r.auto_precision), "of its own links are right"],
       [r.to_person_pct + "%", `sent to a person · right attraction in the top 3 for ${num(r.to_person_true_in_top3)} of ${num(r.to_person)}`],
       [r.missed_pct + "%", "missed: no link, no review"], [r.pair_f1.toFixed(3), "pairwise F1"]].map(([v, l]) =>
-    `<div class="card kpi" style="background:var(--white)"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")}</div>`;
+    `<div class="card kpi" style="background:var(--white)"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")}</div>
+    <p class="note" style="margin:10px 0 0">${num(r.items)} Wikidata items against ${num(r.catalogue)} OpenStreetMap attractions in ${num(r.cities)} cities, ${r.seconds} s.
+      ${num(r.tbo_places)} of the items are among TBO's own places (TBO's place list comes from Wikidata): ${num(r.tbo_places_right)} of those were linked right without a person.</p>`;
 }
+const realHead = (v, r, what) => `<p style="margin:16px 0 0"><b>v${v} on real attractions</b> <span class="note">${what} (${esc((r.tested_at || "").slice(0, 16).replace("T", " "))}).
+  OpenStreetMap as TBO's catalogue, Wikidata as the supplier; the answer key is OpenStreetMap's wikidata= tags, never shown to the matcher.
+  Trained on simulated tours only. Kept with the version.</span></p>`;
 async function modelsCard() {
   const box = el("mdl"); if (!box) return;
   let d;
@@ -592,10 +597,10 @@ async function modelsCard() {
   catch (e) { box.innerHTML = `<div class="card"><h3 class="hi-brain-circuit">Matcher model</h3><p class="note">The trainer does not answer: ${esc(e.message)}</p></div>`; return; }
   const row = v => { const m = v.meta || {}, sim = m.sim, real = m.real;
     return `<tr${v.active ? ' class="best"' : ""}><td><b>v${v.version}</b>${v.active ? ' <span class="tag" style="padding:3px 9px;background:var(--lime)">active</span>' : ""}</td>
-      <td style="white-space:normal;min-width:220px">${esc(m.source || v.origin)}<br><span class="note">${esc((m.created_at || v.created_at || "").slice(0, 16).replace("T", " "))}${m.review_decisions ? ` · ${num(m.review_decisions)} review decisions` : ""}</span></td>
+      <td style="white-space:normal;min-width:170px;max-width:240px">${esc(m.source || v.origin)}<br><span class="note">${esc((m.created_at || v.created_at || "").slice(0, 16).replace("T", " "))}${m.review_decisions ? ` · ${num(m.review_decisions)} review decisions` : ""}</span></td>
       <td class="mono">${m.t_high != null ? m.t_high.toFixed(3) + " / " + m.t_low.toFixed(3) : "—"}</td>
       <td class="mono">${sim ? `${sim.f1.toFixed(3)} / ${sim.merge_f1.toFixed(3)}` : '<span class="na">—</span>'}</td>
-      <td class="mono">${real ? `${real.auto_right_pct}% · ${real.wrong} wrong · F1 ${real.pair_f1.toFixed(3)}` : '<span class="na">not tested</span>'}</td>
+      <td class="mono">${real ? `${real.auto_right_pct}% right · ${real.wrong} wrong` : '<span class="na">not tested</span>'}</td>
       <td><div class="row-btns" style="justify-content:flex-end;flex-wrap:nowrap"><button class="btn ghost" data-real="${v.version}" ${d.real_data ? "" : 'disabled title="No real data in the trainer image"'}>Test on real data</button>
         ${v.active ? "" : `<button class="btn dark" data-act="${v.version}">Activate</button>`}</div></td></tr>`; };
   const hist = d.history.length ? `v${d.history[0].version} since ${esc(d.history[0].at.slice(0, 16))} (${esc(d.history[0].by_whom || "")})` : "v1, shipped with the workers";
@@ -605,7 +610,8 @@ async function modelsCard() {
     <div class="scroll"><table><thead><tr><th>Version</th><th>Made by</th><th>Thresholds (link / review)</th><th>Simulated F1 (pairs / merge)</th><th>Real attractions</th><th></th></tr></thead>
       <tbody>${d.versions.map(row).join("")}</tbody></table></div>
     <div class="row-btns" style="margin-top:12px"><button class="btn ghost" id="m-back" ${d.history.length ? "" : "disabled"}>Roll back to the previous version</button>
-      <span class="note" id="m-msg"></span></div><div id="m-real"></div></div>`;
+      <span class="note" id="m-msg"></span></div><div id="m-real">${(() => { const a = d.versions.find(v => v.active), r = a && a.meta && a.meta.real;
+        return r ? realHead(a.version, r, "Last test of the active version") + realNums(r) : ""; })()}</div></div>`;
   box.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => {
     const v = b.dataset.act, done = await dialog({title: `Activate version ${v}?`, icon: "refresh", tone: "info", ok: "Activate",
       body: esc(SWITCH_NOTE) + " The workers switch between two batches.", action: () => post(`/api/models/${v}/activate`, {by: "console"})});
@@ -620,8 +626,7 @@ async function modelsCard() {
     tick(); const timer = setInterval(tick, 1000);
     try { const r = await post(`/api/models/${v}/test-real`, {});
       clearInterval(timer); await modelsCard();
-      el("m-real").innerHTML = `<p style="margin:16px 0 0"><b>v${v} on real attractions</b> <span class="note">OpenStreetMap as TBO's catalogue, Wikidata as the supplier, in ${num(r.cities)} cities;
-        the answer key is OpenStreetMap's wikidata= tags, never shown to the matcher. Kept with the version.</span></p>` + realNums(r); }
+      el("m-real").innerHTML = realHead(v, r, "Just tested") + realNums(r); }
     catch (e) { clearInterval(timer);
       const busy = /busy/i.test(e.message), m = el("m-msg");
       if (m) m.innerHTML = `<span class="na" style="color:var(--red,#c0392b)">${busy ? "Not started: the trainer is busy with a retrain or another test. Try again when it has finished."

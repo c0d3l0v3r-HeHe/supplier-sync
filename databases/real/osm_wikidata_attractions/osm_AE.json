@@ -1,0 +1,1988 @@
+{
+"source": "OpenStreetMap through https://qlever.dev/api/osm-planet, 2026-12-24. © OpenStreetMap contributors, ODbL 1.0",
+"elements": [
+{
+"type": "node",
+"id": 260810847,
+"lat": 25.2586502,
+"lon": 55.3264496,
+"tags": {
+"name": "Deira Clocktower",
+"name:en": "Deira Clocktower",
+"wikidata": "Q4346630",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 574351626,
+"lat": 25.2684326,
+"lon": 55.2949192,
+"tags": {
+"name": "Al Ahmadiya School",
+"name:en": "Al Ahmadiya School",
+"historic": "memorial"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 574351637,
+"lat": 25.268624,
+"lon": 55.2947472,
+"tags": {
+"name": "Heritage House",
+"name:en": "Heritage House",
+"historic": "monument"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 838298272,
+"lat": 25.1952904,
+"lon": 55.2794654,
+"tags": {
+"name": "The Waterfall",
+"name:en": "The Waterfall",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 923870728,
+"lat": 24.4212383,
+"lon": 54.485454,
+"tags": {
+"name": "Maqta Fort",
+"name:en": "Al Maqtaa Fort",
+"tourism": "attraction",
+"historic": "fort"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 2246355036,
+"lat": 25.1977146,
+"lon": 55.2788458,
+"tags": {
+"name": "دبي أكواريوم وحديقة الحيوانات المائية",
+"name:en": "Dubai Aquarium & Underwater Zoo",
+"wikidata": "Q135002799",
+"tourism": "aquarium"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 2246365936,
+"lat": 25.1176774,
+"lon": 55.1981968,
+"tags": {
+"name": "Ski Hall",
+"name:en": "Ski Hall",
+"tourism": "theme_park"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 2488004018,
+"lat": 25.2648235,
+"lon": 55.2968259,
+"tags": {
+"name": "معبد هندوسي",
+"name:en": "Hindu Temple",
+"wikidata": "Q5766383",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 3129080913,
+"lat": 25.2698651,
+"lon": 55.3027737,
+"tags": {
+"name": "Sabka Bus Station",
+"name:en": "Sabka Bus Station",
+"tourism": "viewpoint"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 3717446089,
+"lat": 25.2635211,
+"lon": 55.2971827,
+"tags": {
+"name": "متحف دبي",
+"name:en": "Dubai Museum",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4106443490,
+"lat": 25.2584445,
+"lon": 55.3177318,
+"tags": {
+"name": "Sightseeing Cruise at Pier 1",
+"name:en": "Sightseeing Cruise at Pier 1",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4175867883,
+"lat": 25.2622546,
+"lon": 55.3359651,
+"tags": {
+"name": "Monument",
+"name:en": "Monument",
+"historic": "monument"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4212624789,
+"lat": 25.2524206,
+"lon": 55.3085026,
+"tags": {
+"name": "Ansar Gallery",
+"name:en": "Ansar Gallery",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4401270408,
+"lat": 25.2700565,
+"lon": 55.3164446,
+"tags": {
+"name": "دوار السمك",
+"name:en": "Fish Roundabout",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4434443291,
+"lat": 25.2768502,
+"lon": 55.3129514,
+"tags": {
+"name": "Diplomat hotel",
+"name:en": "Diplomat hotel",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4466949490,
+"lat": 25.2742719,
+"lon": 55.3104791,
+"tags": {
+"name": "Traditional Souq",
+"name:en": "Traditional Souq",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4466960289,
+"lat": 25.2738746,
+"lon": 55.3115422,
+"tags": {
+"name": "Al Falasi Building",
+"name:en": "Al Falasi Building",
+"tourism": "viewpoint"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4521783461,
+"lat": 25.1950306,
+"lon": 55.2799891,
+"tags": {
+"name": "KidZania",
+"name:en": "KidZania",
+"tourism": "theme_park"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4529352694,
+"lat": 25.2573556,
+"lon": 55.3270779,
+"tags": {
+"name": "Entrepreneur Business Village Deira Dubai",
+"name:en": "Entrepreneur Business Village Deira Dubai",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4587086378,
+"lat": 25.2275747,
+"lon": 55.2973222,
+"tags": {
+"name": "Dinosaur Park Dubai Zabeel",
+"name:en": "Dinosaur Park + Garden Glow",
+"tourism": "theme_park"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4656375730,
+"lat": 25.2559917,
+"lon": 55.3215438,
+"tags": {
+"name": "Dhow Wharfage",
+"name:en": "Dhow Wharfage",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4695589391,
+"lat": 24.4054974,
+"lon": 54.4766346,
+"tags": {
+"name": "Public park",
+"name:en": "Public park",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 4751797223,
+"lat": 25.272394,
+"lon": 55.3045541,
+"tags": {
+"name": "محل شاحن متنقل ب 30 درهم دبي",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4753480623,
+"lat": 25.2724101,
+"lon": 55.3045594,
+"tags": {
+"name": "محل شاحن متنقل ب ٣٠ درهم دبي",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4787925722,
+"lat": 25.2385519,
+"lon": 55.315185,
+"tags": {
+"name": "Pakistan Association Dubai",
+"name:en": "Pakistan Association Dubai",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4813684903,
+"lat": 25.2718232,
+"lon": 55.2987025,
+"tags": {
+"name": "Women's museum",
+"name:en": "Women's museum",
+"wikidata": "Q122643730",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4898274606,
+"lat": 25.2443257,
+"lon": 55.3115918,
+"tags": {
+"name": "International Art",
+"name:en": "International Art",
+"tourism": "gallery"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 4904113022,
+"lat": 25.1258356,
+"lon": 55.2073595,
+"tags": {
+"name": "جاليري همدان",
+"name:en": "Galerie Hamadan",
+"tourism": "gallery"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5109606422,
+"lat": 25.2641412,
+"lon": 55.296206,
+"tags": {
+"name": "سوق دبي للمنسوجات",
+"name:en": "Dubai Textile Souk",
+"wikidata": "Q21523365",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5154948426,
+"lat": 25.2132549,
+"lon": 55.2823829,
+"tags": {
+"name": "The Empty Quarter Gallery",
+"name:en": "The Empty Quarter Gallery",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5274807122,
+"lat": 25.2644078,
+"lon": 55.2994227,
+"tags": {
+"name": "Mawaheb Art Studio",
+"name:en": "Mawaheb Art Studio",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5277942022,
+"lat": 25.2789566,
+"lon": 55.3103144,
+"tags": {
+"name": "Old Souq",
+"name:en": "Old Souq",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5300594334,
+"lat": 25.1078893,
+"lon": 55.1978943,
+"tags": {
+"name": "Al saya dubai",
+"name:en": "Al saya dubai",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5334433325,
+"lat": 25.2637077,
+"lon": 55.3000982,
+"tags": {
+"name": "Coffee Museum",
+"name:en": "Coffee Museum",
+"wikidata": "Q117599013",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5400471722,
+"lat": 25.273459,
+"lon": 55.2995913,
+"tags": {
+"name": "Aerosoft by Sylvia & Jangjoo",
+"name:en": "Aerosoft by Sylvia & Jangjoo",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5400491721,
+"lat": 25.2713559,
+"lon": 55.2974462,
+"tags": {
+"name": "Gold centar",
+"name:en": "Gold centar",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5448804122,
+"lat": 25.2618749,
+"lon": 55.2962463,
+"tags": {
+"name": "madhu suparmarke bur dubai",
+"name:en": "madhu suparmarke bur dubai",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5677944524,
+"lat": 25.2646597,
+"lon": 55.3186551,
+"tags": {
+"name": "lotus hotel",
+"name:en": "lotus hotel",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5801706353,
+"lat": 24.4794378,
+"lon": 54.6165333,
+"tags": {
+"name": "barbecue place yas",
+"name:en": "barbecue place yas",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 5901889387,
+"lat": 25.268337,
+"lon": 55.3030493,
+"tags": {
+"name": "bank saderat iran",
+"name:en": "bank saderat iran",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5971795886,
+"lat": 25.2485903,
+"lon": 55.3022816,
+"tags": {
+"name": "bikanerwala karama",
+"name:en": "bikanerwal karama",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 5983186785,
+"lat": 25.2642435,
+"lon": 55.2999551,
+"tags": {
+"name": "Akaas Visual Arts",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 6001213914,
+"lat": 25.1968878,
+"lon": 55.2794137,
+"tags": {
+"name": "Diplodocus",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 6170296224,
+"lat": 25.2301586,
+"lon": 55.273021,
+"tags": {
+"name": "National Aquarium",
+"tourism": "aquarium"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 6193455617,
+"lat": 25.2644555,
+"lon": 55.303856,
+"tags": {
+"name": "متحف الغموض",
+"name:en": "Museum of Illusions",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 6254640408,
+"lat": 25.2288371,
+"lon": 55.2960199,
+"tags": {
+"name": "Dubai Garden Glow",
+"name:en": "Dubai Garden Glow",
+"tourism": "theme_park"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 6355366885,
+"lat": 25.2738434,
+"lon": 55.3065885,
+"tags": {
+"name": "باص نايف",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 6358621691,
+"lat": 25.0799056,
+"lon": 55.1219161,
+"tags": {
+"name": "Bluewaters Island",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 6513218485,
+"lat": 25.2676237,
+"lon": 55.2988688,
+"tags": {
+"name": "Creek view from top of parking garage",
+"name:en": "Creek view from top of parking garage",
+"tourism": "viewpoint"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 7150180585,
+"lat": 25.1951243,
+"lon": 55.2738428,
+"tags": {
+"name": "Fountain Watching Hill",
+"tourism": "viewpoint"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 7516655188,
+"lat": 25.2709503,
+"lon": 55.2981453,
+"tags": {
+"name": "سوق الذهب",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 7516655189,
+"lat": 25.2674082,
+"lon": 55.297351,
+"tags": {
+"name": "الخور",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 7516655294,
+"lat": 25.2703142,
+"lon": 55.3217272,
+"tags": {
+"name": "رمادا",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 7516655296,
+"lat": 24.4853752,
+"lon": 54.6076994,
+"tags": {
+"name": "فراري",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 8274015917,
+"lat": 24.5234968,
+"lon": 54.4336291,
+"tags": {
+"name": "New York University Abu Dhabi",
+"name:en": "New York University Abu Dhabi",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 9629445887,
+"lat": 24.401977,
+"lon": 54.495854,
+"tags": {
+"name": "ناشونال اكواريوم ابوظبي",
+"name:en": "The National Aquarium Abu Dhabi",
+"wikidata": "Q111464720",
+"tourism": "aquarium"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 9689612205,
+"lat": 25.2014702,
+"lon": 55.270658,
+"tags": {
+"name": "Sky Views Dubai",
+"tourism": "viewpoint"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 10692506305,
+"lat": 25.1917092,
+"lon": 55.2708558,
+"tags": {
+"name": "Mondoir Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 10744940654,
+"lat": 25.0788609,
+"lon": 55.1230359,
+"tags": {
+"name": "Madame Tussauds Dubai",
+"wikidata": "Q121359897",
+"tourism": "gallery"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 11070690207,
+"lat": 25.1987919,
+"lon": 55.2791455,
+"tags": {
+"name": "متاجر NFT",
+"name:en": "ftNFT",
+"tourism": "gallery"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 11228022236,
+"lat": 25.2424581,
+"lon": 55.3071058,
+"tags": {
+"name": "4 seasons Ramesh Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 11524967270,
+"lat": 25.0607936,
+"lon": 55.2444055,
+"tags": {
+"name": "Smurf Village",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 11526059454,
+"lat": 25.0590414,
+"lon": 55.2442342,
+"tags": {
+"name": "Balerinas",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 11526059455,
+"lat": 25.0588761,
+"lon": 55.2445725,
+"tags": {
+"name": "Horse head",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 11601532960,
+"lat": 25.2057091,
+"lon": 55.3408967,
+"tags": {
+"name": "The Viewing Point",
+"tourism": "viewpoint"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 11763476165,
+"lat": 25.2170493,
+"lon": 55.450086,
+"tags": {
+"name": "Happy Fun",
+"tourism": "theme_park"
+},
+"tbo_city": "Sharjah"
+},
+{
+"type": "node",
+"id": 11927748577,
+"lat": 25.2664737,
+"lon": 55.2889644,
+"tags": {
+"name": "Al Shindagha Museum",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 11927910263,
+"lat": 25.2672973,
+"lon": 55.2898116,
+"tags": {
+"name": "Traditional Crafts Museum",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 11927910264,
+"lat": 25.2673223,
+"lon": 55.2900634,
+"tags": {
+"name": "Perfume Museum",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 11928312466,
+"lat": 25.2664268,
+"lon": 55.2894519,
+"tags": {
+"name": "Al Shindagha Museum",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 12411888002,
+"lat": 25.0794844,
+"lon": 55.1227291,
+"tags": {
+"name": "illusion City Dubai",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 12485984535,
+"lat": 25.2645846,
+"lon": 55.2992909,
+"tags": {
+"name": "Mike Arnold Art",
+"tourism": "gallery"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 12486010908,
+"lat": 25.2645818,
+"lon": 55.2997931,
+"tags": {
+"name": "Coins Museum",
+"wikidata": "Q120357129",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 12486010926,
+"lat": 25.2642757,
+"lon": 55.30086,
+"tags": {
+"name": "Arabic Calligraphy House",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 12486010942,
+"lat": 25.2641218,
+"lon": 55.3000044,
+"tags": {
+"name": "Traditional Emirati House",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 12790190901,
+"lat": 25.077901,
+"lon": 55.135537,
+"tags": {
+"name": "3D Blacklight Minigolf Dubai",
+"tourism": "theme_park"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 13254135198,
+"lat": 25.21573,
+"lon": 55.2792042,
+"tags": {
+"name": "Dubai Fine Arts",
+"tourism": "gallery"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 13324185970,
+"lat": 25.2542041,
+"lon": 55.3030041,
+"tags": {
+"name": "Take Off VR Park",
+"tourism": "theme_park"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 13383845101,
+"lat": 25.2633245,
+"lon": 55.2955046,
+"tags": {
+"name": "The Souk Tower",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 13383845401,
+"lat": 25.2637334,
+"lon": 55.3053155,
+"tags": {
+"name": "Souk Al Seef",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 13616299901,
+"lat": 25.255276,
+"lon": 55.3018745,
+"tags": {
+"name": "Geat design",
+"tourism": "gallery"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 14019294801,
+"lat": 25.2235507,
+"lon": 55.2870242,
+"tags": {
+"name": "Modesh World",
+"name:en": "Modesh World",
+"tourism": "theme_park"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 14099209801,
+"lat": 25.3125772,
+"lon": 55.3402898,
+"tags": {
+"name": "Sandy Mamzar Beach",
+"tourism": "viewpoint"
+},
+"tbo_city": "Sharjah"
+},
+{
+"type": "node",
+"id": 14124528101,
+"lat": 25.1964785,
+"lon": 55.2763366,
+"tags": {
+"name": "Dubai Fountain Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 14491735268,
+"lat": 24.527526,
+"lon": 54.4051668,
+"tags": {
+"name": "teamLab Phenomena",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14491763336,
+"lat": 24.421228,
+"lon": 54.4886368,
+"tags": {
+"name": "Al Maqtaa Museum",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14491763740,
+"lat": 24.5336401,
+"lon": 54.4067644,
+"tags": {
+"name": "Zayed National Museum",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14491770406,
+"lat": 24.5329667,
+"lon": 54.3978863,
+"tags": {
+"name": "Louvre Activations/Parks",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14491778970,
+"lat": 24.5337913,
+"lon": 54.3982454,
+"tags": {
+"name": "Louvre Abu Dhabi",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14491786467,
+"lat": 24.5286044,
+"lon": 54.4035015,
+"tags": {
+"name": "Natural History Museum",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14492271751,
+"lat": 24.4006961,
+"lon": 54.5017803,
+"tags": {
+"name": "Adrenark Adventure",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14492275644,
+"lat": 24.4842375,
+"lon": 54.6079284,
+"tags": {
+"name": "Ferrari World Yas Island, Abu Dhabi",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14492275666,
+"lat": 24.485683,
+"lon": 54.6184976,
+"tags": {
+"name": "SeaWorld Yas Island, Abu Dhabi",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14492280741,
+"lat": 24.4880397,
+"lon": 54.5997493,
+"tags": {
+"name": "Yas Waterworld Yas Island, Abu Dhabi",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14492280742,
+"lat": 24.4859477,
+"lon": 54.6069836,
+"tags": {
+"name": "CLYMB Abu Dhabi",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14492299101,
+"lat": 24.4906919,
+"lon": 54.5993557,
+"tags": {
+"name": "Warner Bros. World Yas Island, Abu Dhabi",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14492302604,
+"lat": 24.4872417,
+"lon": 54.6104061,
+"tags": {
+"name": "KidZania Abu Dhabi",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14492304178,
+"lat": 24.4887102,
+"lon": 54.609874,
+"tags": {
+"name": "Leo & Loona",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14492462720,
+"lat": 24.4855243,
+"lon": 54.6188949,
+"tags": {
+"name": "SeaWorld Yas Island, Abu Dhabi",
+"tourism": "aquarium"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14494771688,
+"lat": 24.4129925,
+"lon": 54.4791518,
+"tags": {
+"name": "Wahat Al Karama Reflection Pool Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14494794722,
+"lat": 24.4017642,
+"lon": 54.4970348,
+"tags": {
+"name": "Al Qana Canal Promenade Viewing Spot",
+"tourism": "viewpoint"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14494813206,
+"lat": 24.5337693,
+"lon": 54.3982631,
+"tags": {
+"name": "Louvre Abu Dhabi Waterfront Viewing Spot",
+"tourism": "viewpoint"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14494909261,
+"lat": 24.5343534,
+"lon": 54.4189175,
+"tags": {
+"name": "Manarat Al Saadiyat Galleries",
+"tourism": "gallery"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14494933352,
+"lat": 24.533313,
+"lon": 54.416699,
+"tags": {
+"name": "Bassam Freiha Art Foundation",
+"tourism": "gallery"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495175278,
+"lat": 24.4121362,
+"lon": 54.4739685,
+"tags": {
+"name": "Sheikh Zayed Grand Mosque",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495196831,
+"lat": 24.533018,
+"lon": 54.3999761,
+"tags": {
+"name": "Louvre Abu Dhabi",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495219179,
+"lat": 24.4134662,
+"lon": 54.478784,
+"tags": {
+"name": "Wahat Al Karama",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495249501,
+"lat": 24.4088478,
+"lon": 54.4911765,
+"tags": {
+"name": "Souq Qaryat Al Beri",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495258629,
+"lat": 24.5308259,
+"lon": 54.4061307,
+"tags": {
+"name": "Abrahamic Family House",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495266322,
+"lat": 24.5275697,
+"lon": 54.4050233,
+"tags": {
+"name": "teamLab Phenomena Abu Dhabi",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495267102,
+"lat": 24.5345494,
+"lon": 54.418835,
+"tags": {
+"name": "Manarat Al Saadiyat",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495279382,
+"lat": 24.5337549,
+"lon": 54.406934,
+"tags": {
+"name": "Zayed National Museum",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495353860,
+"lat": 24.4853025,
+"lon": 54.6189764,
+"tags": {
+"name": "SeaWorld Yas Island, Abu Dhabi",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495369471,
+"lat": 24.5285709,
+"lon": 54.4036232,
+"tags": {
+"name": "Natural History Museum Abu Dhabi",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495384685,
+"lat": 24.4871924,
+"lon": 54.6002657,
+"tags": {
+"name": "Yas Waterworld Abu Dhabi",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495385895,
+"lat": 24.4835785,
+"lon": 54.6070483,
+"tags": {
+"name": "Ferrari World Abu Dhabi",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495390183,
+"lat": 24.4858248,
+"lon": 54.6069695,
+"tags": {
+"name": "CLYMB Abu Dhabi",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495400109,
+"lat": 24.4907859,
+"lon": 54.5991606,
+"tags": {
+"name": "Warner Bros. World Abu Dhabi",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495424442,
+"lat": 24.4021227,
+"lon": 54.4958711,
+"tags": {
+"name": "The National Aquarium Abu Dhabi",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495476712,
+"lat": 24.4248167,
+"lon": 54.4686399,
+"tags": {
+"name": "Khalifa Park",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14495491812,
+"lat": 24.4883959,
+"lon": 54.6089014,
+"tags": {
+"name": "Yas Mall",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "node",
+"id": 14503472101,
+"lat": 25.2750397,
+"lon": 55.294537,
+"tags": {
+"name": "Infinity Bridge Northbound",
+"tourism": "viewpoint"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "node",
+"id": 14503472201,
+"lat": 25.2752504,
+"lon": 55.2944545,
+"tags": {
+"name": "Infinity Bridge Southbound",
+"tourism": "viewpoint"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "relation",
+"id": 1635169,
+"lat": 24.4123439,
+"lon": 54.4746836,
+"tags": {
+"name": "جامع الشيخ زايد الكبير",
+"name:en": "Sheikh Zayed Grand Mosque",
+"wikidata": "Q695604",
+"tourism": "attraction"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "relation",
+"id": 5467412,
+"lat": 25.2685605,
+"lon": 55.2905456,
+"tags": {
+"name": "Sheikh Obaid bin Thani House",
+"name:en": "Sheikh Obaid bin Thani House",
+"wikidata": "Q7492956",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "relation",
+"id": 5746624,
+"lat": 25.2251798,
+"lon": 55.3017005,
+"tags": {
+"name": "قصر زعبيل",
+"name:en": "Zaabel palace",
+"historic": "castle"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "relation",
+"id": 5755009,
+"lat": 25.2679949,
+"lon": 55.2900899,
+"tags": {
+"name": "Saeed Al Maktoum House",
+"name:en": "Saeed Al Maktoum House",
+"wikidata": "Q4272517",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "relation",
+"id": 7214772,
+"lat": 25.2635629,
+"lon": 55.2972095,
+"tags": {
+"name": "حصن الفهيدي",
+"name:en": "Al Fahidi Fort",
+"wikidata": "Q292826",
+"historic": "fort"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "relation",
+"id": 15670582,
+"lat": 25.1954088,
+"lon": 55.2756455,
+"tags": {
+"name": "نافورة دبي",
+"name:en": "Dubai Fountain",
+"wikidata": "Q2384491",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "relation",
+"id": 16842105,
+"lat": 25.2700885,
+"lon": 55.2980497,
+"tags": {
+"name": "Deira Gold Souk",
+"name:en": "Deira Gold Souk",
+"wikidata": "Q5310547",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "relation",
+"id": 18195959,
+"lat": 25.1972178,
+"lon": 55.2788106,
+"tags": {
+"name": "دبي مول",
+"name:en": "The Dubai Mall",
+"wikidata": "Q1133309",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 23978061,
+"lat": 25.2645258,
+"lon": 55.3117283,
+"tags": {
+"name": "بلدية دبي",
+"name:en": "Dubai Municipality",
+"wikidata": "Q20011908",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 24504053,
+"lat": 25.321826,
+"lon": 55.3503072,
+"tags": {
+"name": "حديقة الممزر",
+"name:en": "Al Mamzar Park",
+"wikidata": "Q21737834",
+"tourism": "attraction"
+},
+"tbo_city": "Sharjah"
+},
+{
+"type": "way",
+"id": 28702957,
+"lat": 25.2699586,
+"lon": 55.2911561,
+"tags": {
+"name": "Heritage Village",
+"name:en": "Heritage Village",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 93632515,
+"lat": 25.1172371,
+"lon": 55.1985689,
+"tags": {
+"name": "سكي دبي",
+"name:en": "Ski Dubai",
+"wikidata": "Q1067672",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 139639892,
+"lat": 25.2662979,
+"lon": 55.3087326,
+"tags": {
+"name": "Deira Twin Towers",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 169532792,
+"lat": 24.5345715,
+"lon": 54.4188045,
+"tags": {
+"name": "Manarat al Saadiyat",
+"name:en": "Manarat al Saadiyat",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 173974591,
+"lat": 25.3314511,
+"lon": 55.359024,
+"tags": {
+"name": "متحف الشارقه البحري",
+"name:en": "Sharjah Maritime Museum",
+"tourism": "museum"
+},
+"tbo_city": "Sharjah"
+},
+{
+"type": "way",
+"id": 173974603,
+"lat": 25.3303576,
+"lon": 55.3583303,
+"tags": {
+"name": "مربى الشارقة للأحياء المائية",
+"name:en": "Sharjah Aquarium",
+"tourism": "aquarium"
+},
+"tbo_city": "Sharjah"
+},
+{
+"type": "way",
+"id": 299893024,
+"lat": 25.0906003,
+"lon": 55.1340071,
+"tags": {
+"name": "سكاي دايف دبي",
+"name:en": "Skydive Dubai",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 309488164,
+"lat": 25.0598964,
+"lon": 55.244606,
+"tags": {
+"name": "حديقة المعجزة دبي",
+"name:en": "Dubai Miracle Garden",
+"wikidata": "Q21036724",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 311254501,
+"lat": 25.218278,
+"lon": 55.4524517,
+"tags": {
+"name": "حديقة مشرف الوطنية",
+"name:en": "Mushrif National Park",
+"wikidata": "Q6630347",
+"tourism": "attraction"
+},
+"tbo_city": "Sharjah"
+},
+{
+"type": "way",
+"id": 359677333,
+"lat": 25.0622416,
+"lon": 55.2463273,
+"tags": {
+"name": "حديقة الفراشات بدبي",
+"name:en": "Dubai Butterfly Garden",
+"wikidata": "Q110471376",
+"tourism": "zoo"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 360213180,
+"lat": 25.0813954,
+"lon": 55.3183453,
+"tags": {
+"name": "آي إم جي عالم من المغامرات",
+"name:en": "IMG Worlds of Adventure",
+"wikidata": "Q18206594",
+"tourism": "theme_park"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 363048772,
+"lat": 24.5336198,
+"lon": 54.4068331,
+"tags": {
+"name": "مَتْحَف زَايِد ٱلْوَطَنِي",
+"name:en": "Zayed National Museum",
+"wikidata": "Q2349145",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 363048787,
+"lat": 24.5399429,
+"lon": 54.3991647,
+"tags": {
+"name": "Guggenheim Abu Dhabi",
+"name:en": "Guggenheim Abu Dhabi",
+"wikidata": "Q1321116",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 386216409,
+"lat": 25.2234278,
+"lon": 55.3041494,
+"tags": {
+"name": "The palace of Sheikh Hamdan bin Rashid Al Maktoum",
+"historic": "castle"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 386649647,
+"lat": 25.2354583,
+"lon": 55.3003681,
+"tags": {
+"name": "برواز دبي",
+"name:en": "Dubai Frame",
+"wikidata": "Q20386392",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 391231875,
+"lat": 24.4135953,
+"lon": 54.4791089,
+"tags": {
+"name": "Wahat Al Karama",
+"name:en": "Oasis of Dignity",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 418520759,
+"lat": 25.2290366,
+"lon": 55.2965269,
+"tags": {
+"name": "دبي جاردن جلو",
+"name:en": "Dubai Garden Glow",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 437617706,
+"lat": 25.2678973,
+"lon": 55.2978345,
+"tags": {
+"name": "Dubai Municipality Museum",
+"name:en": "Dubai Municipality Museum",
+"wikidata": "Q125496568",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 446646206,
+"lat": 25.1972079,
+"lon": 55.2741569,
+"tags": {
+"name": "برج خليفة",
+"name:en": "Burj Khalifa",
+"wikidata": "Q12495",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 495448048,
+"lat": 25.2060642,
+"lon": 55.2603999,
+"tags": {
+"name": "The Green Planet",
+"name:en": "The Green Planet",
+"wikidata": "Q115047510",
+"tourism": "zoo"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 498046180,
+"lat": 24.5336433,
+"lon": 54.3985951,
+"tags": {
+"name": "Louvre Museum Abu Dhabi",
+"name:en": "Louvre Museum Abu Dhabi",
+"wikidata": "Q3176133",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 516727362,
+"lat": 24.4919083,
+"lon": 54.6002771,
+"tags": {
+"name": "عالم وارنر براذرز أبو ظبي",
+"name:en": "Warner Bros World Abu Dhabi",
+"wikidata": "Q30590075",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 521224879,
+"lat": 24.4904279,
+"lon": 54.6081554,
+"tags": {
+"name": "فن وركس",
+"name:en": "Fun Works",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 542042595,
+"lat": 25.2642314,
+"lon": 55.3001143,
+"tags": {
+"name": "حي الفهيدي التاريخي",
+"name:en": "Al Fahidi Historical Neighbourhood",
+"wikidata": "Q2094764",
+"tourism": "attraction",
+"historic": "neighborhood"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 542042596,
+"lat": 25.2675483,
+"lon": 55.2971984,
+"tags": {
+"name": "سوق التوابل",
+"name:en": "Spice Souk",
+"wikidata": "Q5310610",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 561277691,
+"lat": 25.2232064,
+"lon": 55.4493752,
+"tags": {
+"name": "أفينتورا باركس",
+"name:en": "Aventura Parks",
+"tourism": "theme_park"
+},
+"tbo_city": "Sharjah"
+},
+{
+"type": "way",
+"id": 671677250,
+"lat": 25.2622496,
+"lon": 55.3065553,
+"tags": {
+"name": "Al Seef Dubai",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 855448338,
+"lat": 24.4843798,
+"lon": 54.6077661,
+"tags": {
+"name": "عالم فراري",
+"name:en": "Ferrari World",
+"wikidata": "Q673656",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 1022397246,
+"lat": 24.4854986,
+"lon": 54.6191192,
+"tags": {
+"name": "SeaWorld Abu Dhabi",
+"tourism": "theme_park"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 1047288986,
+"lat": 25.0800515,
+"lon": 55.1237896,
+"tags": {
+"name": "Ain Dubai",
+"wikidata": "Q40132250",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 1054289435,
+"lat": 25.2191116,
+"lon": 55.2818294,
+"tags": {
+"name": "متحف المستقبل",
+"name:en": "Museum Of The Future",
+"wikidata": "Q22948398",
+"tourism": "museum"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 1224482513,
+"lat": 25.1938357,
+"lon": 55.2738887,
+"tags": {
+"name": "تحية الثلاثة أصابع الإماراتية",
+"name:en": "The Emirati Three-Finger Salute Statue",
+"historic": "monument"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 1349719808,
+"lat": 25.2589076,
+"lon": 55.310636,
+"tags": {
+"name": "Al Seef Promenade",
+"tourism": "attraction"
+},
+"tbo_city": "Dubai"
+},
+{
+"type": "way",
+"id": 1389945173,
+"lat": 24.5274631,
+"lon": 54.4050189,
+"tags": {
+"name": "teamLab Phenomena Abu Dhabi",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 1389945174,
+"lat": 24.5285538,
+"lon": 54.4035592,
+"tags": {
+"name": "Natural History Museum Abu Dhabi",
+"tourism": "museum"
+},
+"tbo_city": "Abu Dhabi"
+},
+{
+"type": "way",
+"id": 1424999249,
+"lat": 25.329914,
+"lon": 55.3572534,
+"tags": {
+"name": "مربعة علي بن راشد",
+"name:en": "Ali Bin Rashid Square",
+"historic": "castle"
+},
+"tbo_city": "Sharjah"
+}
+]
+}

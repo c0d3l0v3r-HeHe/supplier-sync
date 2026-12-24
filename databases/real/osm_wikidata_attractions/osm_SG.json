@@ -1,0 +1,5147 @@
+{
+"source": "OpenStreetMap through https://qlever.dev/api/osm-planet, 2026-12-24. © OpenStreetMap contributors, ODbL 1.0",
+"elements": [
+{
+"type": "node",
+"id": 319830199,
+"lat": 1.3382963,
+"lon": 103.7300602,
+"tags": {
+"name": "Bonsai Garden",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 393739717,
+"lat": 1.2874478,
+"lon": 103.8522231,
+"tags": {
+"name": "Dalhousie Obelisk",
+"wikidata": "Q5210876",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 512071002,
+"lat": 1.288133,
+"lon": 103.8519231,
+"tags": {
+"name": "Sir Stamford Raffles Statue",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 512071256,
+"lat": 1.2898466,
+"lon": 103.8551102,
+"tags": {
+"name": "Esplanade",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 512090776,
+"lat": 1.247959,
+"lon": 103.8214277,
+"tags": {
+"name": "Southernmost Point of Continental Asia",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 595500624,
+"lat": 1.2885082,
+"lon": 103.8530828,
+"tags": {
+"name": "Lim Bo Seng Memorial",
+"name:en": "Lim Bo Seng Memorial",
+"wikidata": "Q54321624",
+"historic": "memorial",
+"memorial": "sculpture"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1110010020,
+"lat": 1.254664,
+"lon": 103.8136526,
+"tags": {
+"name": "Scentopia",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1315968963,
+"lat": 1.2849182,
+"lon": 103.8611569,
+"tags": {
+"name": "SkyPark Observation Deck",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1766486405,
+"lat": 1.2951307,
+"lon": 103.8534677,
+"tags": {
+"name": "Long Bar",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1857029103,
+"lat": 1.4045935,
+"lon": 103.7907295,
+"tags": {
+"name": "Singapore Zoo",
+"wikidata": "Q2709506",
+"tourism": "zoo"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1873233367,
+"lat": 1.2536728,
+"lon": 103.8228405,
+"tags": {
+"name": "Ancient Egypt",
+"name:en": "Ancient Egypt",
+"tourism": "theme_park"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1873233368,
+"lat": 1.2549639,
+"lon": 103.8236227,
+"tags": {
+"name": "Far Far Away",
+"name:en": "Far Far Away",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1873233370,
+"lat": 1.2559302,
+"lon": 103.8220744,
+"tags": {
+"name": "Hollywood",
+"name:en": "Hollywood",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1873233371,
+"lat": 1.2554985,
+"lon": 103.8228409,
+"tags": {
+"name": "Madagascar",
+"name:en": "Madagascar",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1873233373,
+"lat": 1.2545643,
+"lon": 103.8212738,
+"tags": {
+"name": "New York",
+"name:en": "New York",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1873233374,
+"lat": 1.2536772,
+"lon": 103.8219997,
+"tags": {
+"name": "Sci-Fi City",
+"name:en": "Sci-Fi City",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1873233383,
+"lat": 1.2539038,
+"lon": 103.8238527,
+"tags": {
+"name": "Jurassic World",
+"name:en": "Jurassic World",
+"tourism": "theme_park"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 1931861592,
+"lat": 1.2755812,
+"lon": 103.8413189,
+"tags": {
+"name": "The Pinnacle@Duxton",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 2005650593,
+"lat": 1.3397144,
+"lon": 103.728288,
+"tags": {
+"name": "Twin Pagoda",
+"wikidata": "Q140104008",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 2248167729,
+"lat": 1.2555711,
+"lon": 103.8177396,
+"tags": {
+"name": "Southern Ridges",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 2497047979,
+"lat": 1.283772,
+"lon": 103.8446512,
+"tags": {
+"name": "Utterly Art",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 2511049756,
+"lat": 1.2799695,
+"lon": 103.843688,
+"tags": {
+"name": "Chinatown",
+"name:en": "Chinatown",
+"wikidata": "Q1318670",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 2618440389,
+"lat": 1.2894156,
+"lon": 103.8538925,
+"tags": {
+"name": "Former Indian National Army Monument",
+"wikidata": "Q5470092",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 2738929707,
+"lat": 1.2963109,
+"lon": 103.85461,
+"tags": {
+"name": "Mint Museum of Toys",
+"wikidata": "Q6869564",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 3270110552,
+"lat": 1.338307,
+"lon": 103.7289297,
+"tags": {
+"name": "Confucius statue",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 3324020268,
+"lat": 1.284747,
+"lon": 103.8509933,
+"tags": {
+"name": "1-Altitude Viewing Gallery",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 3524204697,
+"lat": 1.3014295,
+"lon": 103.773624,
+"tags": {
+"name": "Lee Kong Chian Natural History Museum",
+"name:en": "Lee Kong Chian Natural History Museum",
+"wikidata": "Q19840336",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 3756799298,
+"lat": 1.2834963,
+"lon": 103.8443297,
+"tags": {
+"name": "Chinatown Heritage Centre",
+"name:en": "Chinatown Heritage Centre",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 3756800538,
+"lat": 1.2813051,
+"lon": 103.8444323,
+"tags": {
+"name": "新加坡佛牙寺龙华院",
+"name:en": "Buddha Tooth Relic Museum",
+"wikidata": "Q839965",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 3756807018,
+"lat": 1.2834032,
+"lon": 103.8444799,
+"tags": {
+"name": "Singapore Coin and Notes Museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 3856046951,
+"lat": 1.2807264,
+"lon": 103.8474662,
+"tags": {
+"name": "Musical Box Museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4047389534,
+"lat": 1.2920735,
+"lon": 103.8491423,
+"tags": {
+"name": "Civil Defense Heritage Gallery",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4289598390,
+"lat": 1.3004401,
+"lon": 103.8598027,
+"tags": {
+"name": "Arab street shops",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4294906889,
+"lat": 1.282841,
+"lon": 103.8664693,
+"tags": {
+"name": "Big Fish Aquarium",
+"tourism": "aquarium"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4362541394,
+"lat": 1.2961229,
+"lon": 103.8462344,
+"tags": {
+"name": "Battlebox Visitor Centre",
+"wikidata": "Q7715823",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4362541694,
+"lat": 1.2946093,
+"lon": 103.8475802,
+"tags": {
+"name": "The Archeological Dig and Exhibition Area",
+"name:en": "The Archeological Dig and Exhibition Area",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965576,
+"lat": 1.4024246,
+"lon": 103.788294,
+"tags": {
+"name": "African White Lion",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965580,
+"lat": 1.4023575,
+"lon": 103.7863756,
+"tags": {
+"name": "Asian Wild Dog",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965584,
+"lat": 1.4022087,
+"lon": 103.7861851,
+"tags": {
+"name": "Bearded Pig",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965586,
+"lat": 1.4007635,
+"lon": 103.7877542,
+"tags": {
+"name": "Buffalo",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965589,
+"lat": 1.4022397,
+"lon": 103.7845269,
+"tags": {
+"name": "Chawang the Elephant",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965593,
+"lat": 1.4008976,
+"lon": 103.789672,
+"tags": {
+"name": "Clouded Leopard",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965594,
+"lat": 1.4023119,
+"lon": 103.7852041,
+"tags": {
+"name": "Elephant",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965608,
+"lat": 1.4030038,
+"lon": 103.7838643,
+"tags": {
+"name": "Indian Wolves",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965610,
+"lat": 1.4030494,
+"lon": 103.786731,
+"tags": {
+"name": "Malayan Tapir",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965616,
+"lat": 1.4006334,
+"lon": 103.7879152,
+"tags": {
+"name": "Nyala",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965617,
+"lat": 1.3996426,
+"lon": 103.7891215,
+"tags": {
+"name": "Oryx",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965620,
+"lat": 1.4030648,
+"lon": 103.7878307,
+"tags": {
+"name": "Possum",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965623,
+"lat": 1.4018239,
+"lon": 103.7841265,
+"tags": {
+"name": "Sambar Deer",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965625,
+"lat": 1.4001481,
+"lon": 103.7889263,
+"tags": {
+"name": "Sloth Bear",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965627,
+"lat": 1.4027476,
+"lon": 103.7900274,
+"tags": {
+"name": "Slow Loris",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965629,
+"lat": 1.4005677,
+"lon": 103.7880566,
+"tags": {
+"name": "Spiral Horned Antelope",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965632,
+"lat": 1.4031084,
+"lon": 103.7878843,
+"tags": {
+"name": "Sugar Glider",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965633,
+"lat": 1.4029448,
+"lon": 103.787483,
+"tags": {
+"name": "Tawny Frogmouth Owl",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965635,
+"lat": 1.4036138,
+"lon": 103.7861442,
+"tags": {
+"name": "Tiger",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965638,
+"lat": 1.4027838,
+"lon": 103.7880801,
+"tags": {
+"name": "Wallaby",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965639,
+"lat": 1.4028599,
+"lon": 103.7875051,
+"tags": {
+"name": "White Lipped Python",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4400965640,
+"lat": 1.3996413,
+"lon": 103.7889619,
+"tags": {
+"name": "Zebra",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4402052494,
+"lat": 1.2568794,
+"lon": 103.8143051,
+"tags": {
+"name": "megazip adventure park",
+"name:en": "megazip adventure park",
+"wikidata": "Q6808067",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4523600291,
+"lat": 1.3200332,
+"lon": 103.7366182,
+"tags": {
+"name": "Paddle Lodge Pandan Reservoir",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4537990591,
+"lat": 1.3305704,
+"lon": 103.7385722,
+"tags": {
+"name": "Certis Cisco west hub",
+"name:en": "Certis Cisco west hub",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4560997465,
+"lat": 1.2906103,
+"lon": 103.8570796,
+"tags": {
+"name": "Pororo Park",
+"tourism": "theme_park"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4568833161,
+"lat": 1.2569012,
+"lon": 103.8147473,
+"tags": {
+"name": "Imbiah Bunkers",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4568844003,
+"lat": 1.2566738,
+"lon": 103.8147289,
+"tags": {
+"name": "Fort Imbiah",
+"historic": "fort"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4601396854,
+"lat": 1.2877192,
+"lon": 103.8507865,
+"tags": {
+"name": "Raffles' Landing Site",
+"wikidata": "Q7282563",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4671587876,
+"lat": 1.3059744,
+"lon": 103.8445889,
+"tags": {
+"name": "Historic Cannon",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4682910166,
+"lat": 1.2984704,
+"lon": 103.8472677,
+"tags": {
+"name": "Memorial for the Victims of the Konfrantasi",
+"wikidata": "Q134972341",
+"historic": "memorial",
+"memorial": "stele"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4692287495,
+"lat": 1.3148199,
+"lon": 103.8568969,
+"tags": {
+"name": "Sakya Muni Buddha Gaya Temple",
+"name:en": "Sakya Muni Buddha Gaya Temple",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4737053628,
+"lat": 1.2765043,
+"lon": 103.8358248,
+"tags": {
+"name": "Old Boys Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4749908922,
+"lat": 1.2479367,
+"lon": 103.8214109,
+"tags": {
+"name": "Southernmost Point of Continental Asia",
+"name:en": "Southernmost Point of Continental Asia",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4759240362,
+"lat": 1.2902558,
+"lon": 103.8514708,
+"tags": {
+"name": "National Gallery Singapore",
+"wikidata": "Q6970475",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 4791222171,
+"lat": 1.3100486,
+"lon": 103.8705051,
+"tags": {
+"name": "Sir Arthur's Bridge Plaque",
+"historic": "memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5003225021,
+"lat": 1.2795016,
+"lon": 103.8451897,
+"tags": {
+"name": "Singapore City Gallery",
+"wikidata": "Q16334460",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5037812522,
+"lat": 1.2843769,
+"lon": 103.8590996,
+"tags": {
+"name": "Marina Bay Laser show viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5140584427,
+"lat": 1.3021613,
+"lon": 103.8583262,
+"tags": {
+"name": "Arab Street",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5226194022,
+"lat": 1.2901855,
+"lon": 103.8548215,
+"tags": {
+"name": "Happy Family of Five",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5240833760,
+"lat": 1.3098351,
+"lon": 103.8721211,
+"tags": {
+"name": "Old Kallang Airport Gateway",
+"historic": "memorial",
+"memorial": "yes"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5283108421,
+"lat": 1.3049244,
+"lon": 103.8527465,
+"tags": {
+"name": "Lithe House",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5350977624,
+"lat": 1.2840842,
+"lon": 103.8584381,
+"tags": {
+"name": "Light Show Viewing Point",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452694,
+"lat": 1.4030561,
+"lon": 103.7893233,
+"tags": {
+"name": "Binturong",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452695,
+"lat": 1.4032651,
+"lon": 103.7890484,
+"tags": {
+"name": "Himilayan Tahr",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452696,
+"lat": 1.4034435,
+"lon": 103.7892254,
+"tags": {
+"name": "Mouse Deer",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452697,
+"lat": 1.4031417,
+"lon": 103.7895258,
+"tags": {
+"name": "Fishing Cat",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452698,
+"lat": 1.4030279,
+"lon": 103.7896586,
+"tags": {
+"name": "Fishing Cat",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452699,
+"lat": 1.4028938,
+"lon": 103.7896331,
+"tags": {
+"name": "Pangolin",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452700,
+"lat": 1.4028563,
+"lon": 103.7898235,
+"tags": {
+"name": "Mouse Deer",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452701,
+"lat": 1.4027315,
+"lon": 103.7897766,
+"tags": {
+"name": "Civit",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452702,
+"lat": 1.4025399,
+"lon": 103.7897578,
+"tags": {
+"name": "Flying Fox",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452703,
+"lat": 1.4026123,
+"lon": 103.7899335,
+"tags": {
+"name": "Indian Gharial",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452704,
+"lat": 1.4028683,
+"lon": 103.7899885,
+"tags": {
+"name": "Barking Deer",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452705,
+"lat": 1.4029957,
+"lon": 103.7899147,
+"tags": {
+"name": "Asian Otter",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452706,
+"lat": 1.4017649,
+"lon": 103.7903841,
+"tags": {
+"name": "Barasingha",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452707,
+"lat": 1.4023334,
+"lon": 103.7903694,
+"tags": {
+"name": "Storks",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452708,
+"lat": 1.4003222,
+"lon": 103.7909179,
+"tags": {
+"name": "Fruit Bat",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452709,
+"lat": 1.400537,
+"lon": 103.7907435,
+"tags": {
+"name": "Spectral Tarsier",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452710,
+"lat": 1.4006334,
+"lon": 103.7909098,
+"tags": {
+"name": "Civit",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452711,
+"lat": 1.4007728,
+"lon": 103.7906275,
+"tags": {
+"name": "Porcupine",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452712,
+"lat": 1.4006374,
+"lon": 103.7904445,
+"tags": {
+"name": "Leopard Cat",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452713,
+"lat": 1.4007071,
+"lon": 103.7901997,
+"tags": {
+"name": "Hog Badger",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452714,
+"lat": 1.4007407,
+"lon": 103.7900616,
+"tags": {
+"name": "Giant Flying Squirrel",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452715,
+"lat": 1.4008439,
+"lon": 103.7902279,
+"tags": {
+"name": "Asian Otter",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452716,
+"lat": 1.4010731,
+"lon": 103.7902098,
+"tags": {
+"name": "Golden Cat",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452717,
+"lat": 1.4013601,
+"lon": 103.7905491,
+"tags": {
+"name": "Slow Loris",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452718,
+"lat": 1.4034462,
+"lon": 103.7943196,
+"tags": {
+"name": "Sumatran Ourang Utan",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452719,
+"lat": 1.403308,
+"lon": 103.7944443,
+"tags": {
+"name": "Malayan Sun Bear",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423452720,
+"lat": 1.4030735,
+"lon": 103.7945415,
+"tags": {
+"name": "Spiny Hill Turtle",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423453421,
+"lat": 1.4031137,
+"lon": 103.7948004,
+"tags": {
+"name": "Komodo Dragon",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423453422,
+"lat": 1.4030172,
+"lon": 103.795019,
+"tags": {
+"name": "Monitor",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423453423,
+"lat": 1.402875,
+"lon": 103.7946354,
+"tags": {
+"name": "Giant Tortoise",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423453424,
+"lat": 1.4028482,
+"lon": 103.7948366,
+"tags": {
+"name": "Horned Lizard",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5423453425,
+"lat": 1.4025211,
+"lon": 103.7947642,
+"tags": {
+"name": "Snakes",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5647751955,
+"lat": 1.2821067,
+"lon": 103.8639782,
+"tags": {
+"name": "Light Show: Garden Rhapsody",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5717895585,
+"lat": 1.2540986,
+"lon": 103.8177655,
+"tags": {
+"name": "Madame Tussauds Singapore",
+"wikidata": "Q19840386",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5761606753,
+"lat": 1.2553343,
+"lon": 103.8165434,
+"tags": {
+"name": "4D Adventureland",
+"tourism": "theme_park"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 5829461647,
+"lat": 1.2794721,
+"lon": 103.7940836,
+"tags": {
+"name": "Reflections at Bukit Chandu",
+"wikidata": "Q7307287",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6024473086,
+"lat": 1.4020098,
+"lon": 103.7958293,
+"tags": {
+"name": "Proboscis Monkey",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6084050885,
+"lat": 1.3066831,
+"lon": 103.8663996,
+"tags": {
+"name": "Banyan Tree & Ruin",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6354392233,
+"lat": 1.2874043,
+"lon": 103.8508884,
+"tags": {
+"name": "Sang Nila Utama",
+"historic": "memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6354392234,
+"lat": 1.2882218,
+"lon": 103.8502973,
+"tags": {
+"name": "Munshi Abdullah",
+"historic": "memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6354392235,
+"lat": 1.2883645,
+"lon": 103.8502017,
+"tags": {
+"name": "Naraina Pillai",
+"historic": "memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6354392236,
+"lat": 1.288536,
+"lon": 103.8500743,
+"tags": {
+"name": "Tan Tock Seng",
+"historic": "memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6356165775,
+"lat": 1.2793566,
+"lon": 103.8466029,
+"tags": {
+"name": "Harmony in Diversity Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6435167605,
+"lat": 1.2870884,
+"lon": 103.8524685,
+"tags": {
+"name": "Jose Rizal Mercado",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6449379480,
+"lat": 1.2836881,
+"lon": 103.8667832,
+"tags": {
+"name": "The Huabiao, or Chinese totem,...",
+"historic": "memorial",
+"memorial": "obelisk"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6452422767,
+"lat": 1.294473,
+"lon": 103.8471266,
+"tags": {
+"name": "Pound Cannon",
+"historic": "memorial",
+"memorial": "cannon"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6456635891,
+"lat": 1.2950963,
+"lon": 103.8473656,
+"tags": {
+"name": "The Cupolas",
+"historic": "memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6461052304,
+"lat": 1.2890049,
+"lon": 103.8513219,
+"tags": {
+"name": "Somdech Phra Paramidr Maha Chulalonkorn",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6461052323,
+"lat": 1.2867642,
+"lon": 103.8520904,
+"tags": {
+"name": "Prime Minister Jawaharlal Nehru (1889-1964)",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6461052325,
+"lat": 1.2866636,
+"lon": 103.8519006,
+"tags": {
+"name": "President Ho Chi Minh (1890-1969)",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6461052326,
+"lat": 1.2866422,
+"lon": 103.8516521,
+"tags": {
+"name": "Deng Xiaoping (1904-1997)",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6712453286,
+"lat": 1.2998033,
+"lon": 103.8520186,
+"tags": {
+"name": "Objectifs - Centre for Photography and Film",
+"wikidata": "Q7075069",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6797999685,
+"lat": 1.308246,
+"lon": 103.761885,
+"tags": {
+"name": "rumah pekerja hortpark",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6807575789,
+"lat": 1.3014454,
+"lon": 103.7725632,
+"tags": {
+"name": "NUS Museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6837406386,
+"lat": 1.2846726,
+"lon": 103.8540477,
+"tags": {
+"name": "Marina Bay View",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6884053285,
+"lat": 1.2828763,
+"lon": 103.8487822,
+"tags": {
+"name": "Fuk Tak Chi",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6908365147,
+"lat": 1.2919602,
+"lon": 103.8547199,
+"tags": {
+"name": "Stamford Bridge",
+"historic": "ruins"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6912346185,
+"lat": 1.3015475,
+"lon": 103.858471,
+"tags": {
+"name": "Haji lane",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6929036779,
+"lat": 1.3118564,
+"lon": 103.8551816,
+"tags": {
+"name": "Hotel New World Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 6953424385,
+"lat": 1.3071451,
+"lon": 103.8510017,
+"tags": {
+"name": "Colourful house in little India",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7015806929,
+"lat": 1.2981296,
+"lon": 103.851285,
+"tags": {
+"name": "The Private Museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7053715520,
+"lat": 1.2957567,
+"lon": 103.853871,
+"tags": {
+"name": "Leica Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7053744370,
+"lat": 1.296918,
+"lon": 103.853867,
+"tags": {
+"name": "G Art",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7175058264,
+"lat": 1.2964336,
+"lon": 103.8526516,
+"tags": {
+"name": "Artcommune Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7215457385,
+"lat": 1.2972952,
+"lon": 103.8463119,
+"tags": {
+"name": "Fort Canning Tree Tunnel",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7832186141,
+"lat": 1.4053462,
+"lon": 103.794496,
+"tags": {
+"name": "Douc Langur",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7832186142,
+"lat": 1.405266,
+"lon": 103.7949821,
+"tags": {
+"name": "Colobus Monkey",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7832186143,
+"lat": 1.4060752,
+"lon": 103.7935964,
+"tags": {
+"name": "Cassowary",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7832186144,
+"lat": 1.405976,
+"lon": 103.7933101,
+"tags": {
+"name": "Tree Kangaroo",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7832186145,
+"lat": 1.4058372,
+"lon": 103.7930398,
+"tags": {
+"name": "Wallaby",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7832186146,
+"lat": 1.405231,
+"lon": 103.7933181,
+"tags": {
+"name": "Meerkat",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7832186147,
+"lat": 1.404113,
+"lon": 103.7931666,
+"tags": {
+"name": "Red-ruffed Lemur",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7836789018,
+"lat": 1.4021456,
+"lon": 103.7954988,
+"tags": {
+"name": "Butterfly Aviary",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7836789019,
+"lat": 1.4024351,
+"lon": 103.7954807,
+"tags": {
+"name": "Flying Fox",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7836789020,
+"lat": 1.4023989,
+"lon": 103.7952543,
+"tags": {
+"name": "Ring-tailed Lemur",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7836789021,
+"lat": 1.4022543,
+"lon": 103.7961365,
+"tags": {
+"name": "Pigmy Marmoset",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 7836789022,
+"lat": 1.4019104,
+"lon": 103.7948068,
+"tags": {
+"name": "Naked Mole Rat",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 8022188486,
+"lat": 1.2968849,
+"lon": 103.8540199,
+"tags": {
+"name": "San-Ee Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 8059361244,
+"lat": 1.2968326,
+"lon": 103.8538211,
+"tags": {
+"name": "Cape of Good Heart Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 8059370595,
+"lat": 1.2971066,
+"lon": 103.8534898,
+"tags": {
+"name": "Zen Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 8059375621,
+"lat": 1.2967667,
+"lon": 103.8539069,
+"tags": {
+"name": "Art plus Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 8132716617,
+"lat": 1.4026328,
+"lon": 103.7764541,
+"tags": {
+"name": "Former Mandai Hut (demolished)",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 8441932299,
+"lat": 1.2599632,
+"lon": 103.8097648,
+"tags": {
+"name": "Jetty Ruin",
+"historic": "ruins"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 8485491035,
+"lat": 1.2819416,
+"lon": 103.8639336,
+"tags": {
+"name": "Supertree Observatory",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 8588406245,
+"lat": 1.2834151,
+"lon": 103.8308369,
+"tags": {
+"name": "Tiong Bahru Air Raid Shelter",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 8821249366,
+"lat": 1.2798228,
+"lon": 103.8408053,
+"tags": {
+"name": "The Fluxus House",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288364791,
+"lat": 1.4027356,
+"lon": 103.7953868,
+"tags": {
+"name": "Estuarine Crocodile",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288364792,
+"lat": 1.4034623,
+"lon": 103.7947954,
+"tags": {
+"name": "Indian Gharial",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288364800,
+"lat": 1.4031996,
+"lon": 103.7949844,
+"tags": {
+"name": "Ploughshare Tortoise",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288364808,
+"lat": 1.4033432,
+"lon": 103.7951638,
+"tags": {
+"name": "Ah Meng Memorial",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368317,
+"lat": 1.4032443,
+"lon": 103.7967446,
+"tags": {
+"name": "Goat",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368318,
+"lat": 1.4032298,
+"lon": 103.7969398,
+"tags": {
+"name": "Rabbit",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368319,
+"lat": 1.4035722,
+"lon": 103.796465,
+"tags": {
+"name": "Animal Friends",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368358,
+"lat": 1.4020519,
+"lon": 103.7948168,
+"tags": {
+"name": "Fossa",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368359,
+"lat": 1.4016766,
+"lon": 103.7946411,
+"tags": {
+"name": "Leopard",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368360,
+"lat": 1.4016203,
+"lon": 103.7943488,
+"tags": {
+"name": "Lion",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368361,
+"lat": 1.4012555,
+"lon": 103.7941691,
+"tags": {
+"name": "Giraffe",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368362,
+"lat": 1.4016603,
+"lon": 103.7939142,
+"tags": {
+"name": "Zebra",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368363,
+"lat": 1.4020439,
+"lon": 103.79422,
+"tags": {
+"name": "Warthog",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368364,
+"lat": 1.4029367,
+"lon": 103.7939572,
+"tags": {
+"name": "African Painted Dog",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368365,
+"lat": 1.4024943,
+"lon": 103.7941181,
+"tags": {
+"name": "Cheetah",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368366,
+"lat": 1.4023066,
+"lon": 103.7937292,
+"tags": {
+"name": "White Tailed Gnu",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368367,
+"lat": 1.4026392,
+"lon": 103.7934663,
+"tags": {
+"name": "Eland",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368368,
+"lat": 1.4028697,
+"lon": 103.7933778,
+"tags": {
+"name": "White Rhinoceros",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368369,
+"lat": 1.4022569,
+"lon": 103.7959581,
+"tags": {
+"name": "Mandrill",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368373,
+"lat": 1.4027543,
+"lon": 103.79606,
+"tags": {
+"name": "Chimpanzee",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368378,
+"lat": 1.4035333,
+"lon": 103.7939786,
+"tags": {
+"name": "Bornean Orang Utan",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368379,
+"lat": 1.405885,
+"lon": 103.7935656,
+"tags": {
+"name": "Nubian Ibex",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368380,
+"lat": 1.4052079,
+"lon": 103.7942589,
+"tags": {
+"name": "Cotton-top Tamarin",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368381,
+"lat": 1.4048862,
+"lon": 103.794511,
+"tags": {
+"name": "Spider Monkey",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368382,
+"lat": 1.4044946,
+"lon": 103.7949456,
+"tags": {
+"name": "Splash Safari",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368398,
+"lat": 1.4039664,
+"lon": 103.7941275,
+"tags": {
+"name": "Africa Penguin",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368399,
+"lat": 1.4051583,
+"lon": 103.795258,
+"tags": {
+"name": "Black-and-white Ruffed Lemur",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368400,
+"lat": 1.4052213,
+"lon": 103.7952862,
+"tags": {
+"name": "Capuchin Monkey",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368401,
+"lat": 1.4049517,
+"lon": 103.794959,
+"tags": {
+"name": "Lion-Tailed Macaque",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368402,
+"lat": 1.4052897,
+"lon": 103.79582,
+"tags": {
+"name": "Asian Elephant",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368427,
+"lat": 1.4060218,
+"lon": 103.7949161,
+"tags": {
+"name": "Brickosaurs",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368439,
+"lat": 1.4045174,
+"lon": 103.79503,
+"tags": {
+"name": "Rainforest Fights Back",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368440,
+"lat": 1.4049707,
+"lon": 103.7937077,
+"tags": {
+"name": "Serval",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368441,
+"lat": 1.4055405,
+"lon": 103.7935803,
+"tags": {
+"name": "Hamadryas Baboon",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368443,
+"lat": 1.4060565,
+"lon": 103.7932356,
+"tags": {
+"name": "Grey Kangaroo",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368444,
+"lat": 1.4055148,
+"lon": 103.7930184,
+"tags": {
+"name": "Red River Hog",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368445,
+"lat": 1.4052213,
+"lon": 103.7930077,
+"tags": {
+"name": "Pygmy Hippo",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368446,
+"lat": 1.4041984,
+"lon": 103.7927884,
+"tags": {
+"name": "Pelican",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368447,
+"lat": 1.40413,
+"lon": 103.7930238,
+"tags": {
+"name": "Gibbon",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368454,
+"lat": 1.4035535,
+"lon": 103.7931029,
+"tags": {
+"name": "Polar Bear",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368461,
+"lat": 1.4047588,
+"lon": 103.7930506,
+"tags": {
+"name": "White Tiger",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368513,
+"lat": 1.4048057,
+"lon": 103.792256,
+"tags": {
+"name": "Anoa",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368517,
+"lat": 1.4046676,
+"lon": 103.79215,
+"tags": {
+"name": "Valley of Brickosaurs",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368522,
+"lat": 1.4046837,
+"lon": 103.7925141,
+"tags": {
+"name": "Babirusa",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368523,
+"lat": 1.4047226,
+"lon": 103.7920233,
+"tags": {
+"name": "Asian Small-Clawed Otter",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368524,
+"lat": 1.4046455,
+"lon": 103.7915083,
+"tags": {
+"name": "Proboscis Monkey",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368528,
+"lat": 1.4051247,
+"lon": 103.7917128,
+"tags": {
+"name": "Siamang",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368585,
+"lat": 1.4032691,
+"lon": 103.7903952,
+"tags": {
+"name": "Pacu",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368586,
+"lat": 1.4033349,
+"lon": 103.7903442,
+"tags": {
+"name": "Arapaima",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368587,
+"lat": 1.4033416,
+"lon": 103.7904555,
+"tags": {
+"name": "Manatee",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368588,
+"lat": 1.4034073,
+"lon": 103.7904166,
+"tags": {
+"name": "Red-tailed Catfish",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368589,
+"lat": 1.4033992,
+"lon": 103.7905253,
+"tags": {
+"name": "Red-bellied Piranha",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368590,
+"lat": 1.4030018,
+"lon": 103.7905239,
+"tags": {
+"name": "Electric Eel",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368591,
+"lat": 1.4031976,
+"lon": 103.7906098,
+"tags": {
+"name": "Giant River Otter",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368593,
+"lat": 1.40319,
+"lon": 103.7911905,
+"tags": {
+"name": "Cuvier's Dwarf Caiman",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368600,
+"lat": 1.402875,
+"lon": 103.7913051,
+"tags": {
+"name": "Yellow-footed Tortoise",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368603,
+"lat": 1.4027744,
+"lon": 103.7915921,
+"tags": {
+"name": "Bare-faced Curassow",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368604,
+"lat": 1.4027304,
+"lon": 103.7916169,
+"tags": {
+"name": "Golden Headed Lion Tamarin",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368605,
+"lat": 1.4026673,
+"lon": 103.7916525,
+"tags": {
+"name": "Green Anacondo",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368606,
+"lat": 1.4028522,
+"lon": 103.7910698,
+"tags": {
+"name": "Carribbean Flamingo",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368634,
+"lat": 1.4025882,
+"lon": 103.7914573,
+"tags": {
+"name": "Capybara",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368635,
+"lat": 1.4028335,
+"lon": 103.7915438,
+"tags": {
+"name": "Silver Arowana",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368639,
+"lat": 1.403192,
+"lon": 103.7908961,
+"tags": {
+"name": "White-faced Saki Monkey",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368640,
+"lat": 1.4029555,
+"lon": 103.7913018,
+"tags": {
+"name": "Squirrel Monkey",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368641,
+"lat": 1.4030306,
+"lon": 103.7910778,
+"tags": {
+"name": "Black Howler Monkey",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368656,
+"lat": 1.4028509,
+"lon": 103.7906862,
+"tags": {
+"name": "Brazilian Tapir",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368657,
+"lat": 1.4025104,
+"lon": 103.7908337,
+"tags": {
+"name": "Brazilian Tapir",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368658,
+"lat": 1.4021912,
+"lon": 103.7912119,
+"tags": {
+"name": "Guanaco",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368705,
+"lat": 1.4017535,
+"lon": 103.7914902,
+"tags": {
+"name": "Giant Anteater",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368714,
+"lat": 1.4016746,
+"lon": 103.7916377,
+"tags": {
+"name": "Red Howler Monkey",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368737,
+"lat": 1.4015586,
+"lon": 103.7915324,
+"tags": {
+"name": "Bearded Saki",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368738,
+"lat": 1.4015452,
+"lon": 103.7917524,
+"tags": {
+"name": "Tufted Capuchin",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368750,
+"lat": 1.401745,
+"lon": 103.7917973,
+"tags": {
+"name": "Collared Peccary",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368780,
+"lat": 1.4037638,
+"lon": 103.7924732,
+"tags": {
+"name": "Giant Panda",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368781,
+"lat": 1.403815,
+"lon": 103.7923304,
+"tags": {
+"name": "Red Panda",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368782,
+"lat": 1.4038854,
+"lon": 103.7922198,
+"tags": {
+"name": "Sturgeon",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368783,
+"lat": 1.4039368,
+"lon": 103.7922352,
+"tags": {
+"name": "Chinese Giant Salamander",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368784,
+"lat": 1.4039824,
+"lon": 103.7922486,
+"tags": {
+"name": "Yangtze Alligator",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368793,
+"lat": 1.4041675,
+"lon": 103.7918597,
+"tags": {
+"name": "Giant Freshwater Stingray",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368799,
+"lat": 1.4042218,
+"lon": 103.7918878,
+"tags": {
+"name": "Mekong Giant Catfish",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368800,
+"lat": 1.4041065,
+"lon": 103.7920649,
+"tags": {
+"name": "Storks",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368801,
+"lat": 1.4040596,
+"lon": 103.7920266,
+"tags": {
+"name": "Fire Eel",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368802,
+"lat": 1.4039496,
+"lon": 103.7919435,
+"tags": {
+"name": "Lion-Tailed Macaque",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368803,
+"lat": 1.4037288,
+"lon": 103.7918707,
+"tags": {
+"name": "Horseshoe Crab",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368804,
+"lat": 1.4037509,
+"lon": 103.7918369,
+"tags": {
+"name": "Mudskipper",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368805,
+"lat": 1.4037655,
+"lon": 103.7918144,
+"tags": {
+"name": "Archerfish",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368806,
+"lat": 1.4037922,
+"lon": 103.7917725,
+"tags": {
+"name": "Australian Lungfish",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368807,
+"lat": 1.4038151,
+"lon": 103.7916622,
+"tags": {
+"name": "Indian Gharial",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368808,
+"lat": 1.4039291,
+"lon": 103.7910429,
+"tags": {
+"name": "Tigerfish",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368809,
+"lat": 1.4039925,
+"lon": 103.7909611,
+"tags": {
+"name": "African Dwarf Crocodile",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368810,
+"lat": 1.4040736,
+"lon": 103.7911522,
+"tags": {
+"name": "Kribensis",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368811,
+"lat": 1.4040631,
+"lon": 103.7911526,
+"tags": {
+"name": "Reedfish",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368812,
+"lat": 1.4040559,
+"lon": 103.7910909,
+"tags": {
+"name": "Elephantnose Fish",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368813,
+"lat": 1.4040569,
+"lon": 103.7910758,
+"tags": {
+"name": "Eastern Battlenose",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368814,
+"lat": 1.4040579,
+"lon": 103.7910342,
+"tags": {
+"name": "Tigerfish",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368815,
+"lat": 1.4040592,
+"lon": 103.7909927,
+"tags": {
+"name": "Atlantic Tarpons",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9288368816,
+"lat": 1.4041809,
+"lon": 103.7910617,
+"tags": {
+"name": "Trumpeter Hornbill",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9451765608,
+"lat": 1.2718818,
+"lon": 103.8365547,
+"tags": {
+"name": "SAM at Tanjong Pagar Distripark",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9671017634,
+"lat": 1.275215,
+"lon": 103.8323795,
+"tags": {
+"name": "Railway corridor entry point",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9717823648,
+"lat": 1.2829441,
+"lon": 103.7868416,
+"tags": {
+"name": "blue birds",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9739031522,
+"lat": 1.3083298,
+"lon": 103.8621859,
+"tags": {
+"name": "XM Studios",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 9827708296,
+"lat": 1.2868971,
+"lon": 103.8450667,
+"tags": {
+"name": "Confluence",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 10013124461,
+"lat": 1.2500946,
+"lon": 103.833398,
+"tags": {
+"name": "Fort Serapong ruins",
+"historic": "fort"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 10052925640,
+"lat": 1.2839722,
+"lon": 103.8500287,
+"tags": {
+"name": "CapitaSpring Sky Garden",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 10280120309,
+"lat": 1.2815817,
+"lon": 103.8646615,
+"tags": {
+"name": "Vantage Point to view Supertree show",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 10310520680,
+"lat": 1.2844154,
+"lon": 103.8579352,
+"tags": {
+"name": "Spectra",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 10997766459,
+"lat": 1.2996303,
+"lon": 103.8512347,
+"tags": {
+"name": "The Ngee Ann Kongsi Gallery 1",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11361584770,
+"lat": 1.2861383,
+"lon": 103.8592297,
+"tags": {
+"name": "ArtScience Museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11395312837,
+"lat": 1.2585626,
+"lon": 103.8118073,
+"tags": {
+"name": "Trickeye",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11472827660,
+"lat": 1.3009021,
+"lon": 103.8550274,
+"tags": {
+"name": "Bugis Street Back Lane",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11508097286,
+"lat": 1.2719292,
+"lon": 103.8371022,
+"tags": {
+"name": "New Art Museum Singapore",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11563386261,
+"lat": 1.3084502,
+"lon": 103.8562042,
+"tags": {
+"name": "7879 Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11627229961,
+"lat": 1.2869171,
+"lon": 103.8472523,
+"tags": {
+"name": "Gallery Thirty Three",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11627229964,
+"lat": 1.286936,
+"lon": 103.8472107,
+"tags": {
+"name": "Eagle’s Eye Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11724980058,
+"lat": 1.3034834,
+"lon": 103.8646159,
+"tags": {
+"name": "Art Social",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11762038779,
+"lat": 1.2841796,
+"lon": 103.7813572,
+"tags": {
+"name": "Entrance portal",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11762038780,
+"lat": 1.2840465,
+"lon": 103.7815117,
+"tags": {
+"name": "Aw Hoe",
+"historic": "memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11762046209,
+"lat": 1.2840974,
+"lon": 103.7817826,
+"tags": {
+"name": "Tiger Car",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11762083641,
+"lat": 1.2848562,
+"lon": 103.7825497,
+"tags": {
+"name": "Haw Par Mansion",
+"historic": "ruins"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11802121100,
+"lat": 1.3121044,
+"lon": 103.862907,
+"tags": {
+"name": "Aesthetic Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11806482469,
+"lat": 1.304585,
+"lon": 103.8531227,
+"tags": {
+"name": "The Gem Museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11819634278,
+"lat": 1.2525766,
+"lon": 103.8182519,
+"tags": {
+"name": "Symphony Streams",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11819634279,
+"lat": 1.2530247,
+"lon": 103.8185644,
+"tags": {
+"name": "Scented Sphere",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11819634280,
+"lat": 1.2534745,
+"lon": 103.8188212,
+"tags": {
+"name": "Tactile Trellis",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11819634281,
+"lat": 1.2541665,
+"lon": 103.8189755,
+"tags": {
+"name": "Lookout Loop",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 11819634282,
+"lat": 1.2521277,
+"lon": 103.8180991,
+"tags": {
+"name": "Glow Garden",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12231175233,
+"lat": 1.2981438,
+"lon": 103.8504861,
+"tags": {
+"name": "Jews of Singapore Museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12389540382,
+"lat": 1.2860507,
+"lon": 103.8350761,
+"tags": {
+"name": "Grave of Tan Tock Seng",
+"tourism": "attraction",
+"historic": "tomb"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12464143608,
+"lat": 1.2758213,
+"lon": 103.8495815,
+"tags": {
+"name": "Roof Garden",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12517823617,
+"lat": 1.3998069,
+"lon": 103.791806,
+"tags": {
+"name": "Iora's Nest",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12541123301,
+"lat": 1.2513879,
+"lon": 103.8203675,
+"tags": {
+"name": "KidZania Singapore",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12558633461,
+"lat": 1.4037649,
+"lon": 103.7950374,
+"tags": {
+"name": "Eagle's Perch",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12558642087,
+"lat": 1.4057509,
+"lon": 103.7911442,
+"tags": {
+"name": "Kingfisher's cove",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12558655771,
+"lat": 1.4009919,
+"lon": 103.7940383,
+"tags": {
+"name": "Damselfly's Wing",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420019,
+"lat": 1.4081332,
+"lon": 103.7823191,
+"tags": {
+"name": "Wild Cavern Adventure",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420020,
+"lat": 1.4100241,
+"lon": 103.7797485,
+"tags": {
+"name": "Wild Apex Adventure",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420021,
+"lat": 1.409863,
+"lon": 103.7823814,
+"tags": {
+"name": "Canopy Jump",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420028,
+"lat": 1.4082451,
+"lon": 103.7818684,
+"tags": {
+"name": "Blind Cave Fish",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420050,
+"lat": 1.4085906,
+"lon": 103.7815151,
+"tags": {
+"name": "Estuarine Crocodile",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420051,
+"lat": 1.4104372,
+"lon": 103.783682,
+"tags": {
+"name": "Phillipine Spotted Deer",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420052,
+"lat": 1.4099773,
+"lon": 103.7833604,
+"tags": {
+"name": "Siamang",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420053,
+"lat": 1.4101145,
+"lon": 103.7835871,
+"tags": {
+"name": "Red-Shanked Douc Langur",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420054,
+"lat": 1.410239,
+"lon": 103.783338,
+"tags": {
+"name": "Javan Langur",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420055,
+"lat": 1.4098888,
+"lon": 103.7806625,
+"tags": {
+"name": "Asian Brown Tortoise",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420056,
+"lat": 1.409263,
+"lon": 103.7809421,
+"tags": {
+"name": "Southern River Terrapin",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420057,
+"lat": 1.4085985,
+"lon": 103.7812737,
+"tags": {
+"name": "Asian Black Scorpion",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420058,
+"lat": 1.4080778,
+"lon": 103.7822771,
+"tags": {
+"name": "Madagascar Hissing Cockroach",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420059,
+"lat": 1.408418,
+"lon": 103.7815288,
+"tags": {
+"name": "Cave Racer",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630420060,
+"lat": 1.4099604,
+"lon": 103.7808904,
+"tags": {
+"name": "Hog Deer",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630449339,
+"lat": 1.4098592,
+"lon": 103.7798055,
+"tags": {
+"name": "Francois' Langur",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630449340,
+"lat": 1.4102156,
+"lon": 103.7823355,
+"tags": {
+"name": "Malayan Tiger",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630449341,
+"lat": 1.4101758,
+"lon": 103.7814768,
+"tags": {
+"name": "Red Dhole",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 12630449431,
+"lat": 1.4097981,
+"lon": 103.7799513,
+"tags": {
+"name": "Karst Lookout",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 13042628603,
+"lat": 1.2812005,
+"lon": 103.8450868,
+"tags": {
+"name": "Mural: Samsui Lady with Cigarette",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 13042664601,
+"lat": 1.2805065,
+"lon": 103.8709322,
+"tags": {
+"name": "Skyline View",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 13049604601,
+"lat": 1.4055205,
+"lon": 103.7950277,
+"tags": {
+"name": "Ring-tailed Lemur",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 13049604701,
+"lat": 1.4054971,
+"lon": 103.7946887,
+"tags": {
+"name": "Giant Gourami",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 13049604801,
+"lat": 1.405289,
+"lon": 103.7942535,
+"tags": {
+"name": "Arapaima",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 13049610003,
+"lat": 1.4052567,
+"lon": 103.7942378,
+"tags": {
+"name": "Mini Monkeys",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 13049610901,
+"lat": 1.4056769,
+"lon": 103.793992,
+"tags": {
+"name": "Hamadryas Baboon",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 13296344401,
+"lat": 1.2892186,
+"lon": 103.8560315,
+"tags": {
+"name": "Roof Terrace",
+"tourism": "viewpoint"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 13495680401,
+"lat": 1.4036463,
+"lon": 103.7892599,
+"tags": {
+"name": "Amphitheater",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 14184494350,
+"lat": 1.2744939,
+"lon": 103.8466334,
+"tags": {
+"name": "MAS Gallery",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 14206478747,
+"lat": 1.2719214,
+"lon": 103.8368769,
+"tags": {
+"name": "Prestige Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "node",
+"id": 14262526961,
+"lat": 1.256248,
+"lon": 103.8194184,
+"tags": {
+"name": "Harry Potter: Visions of Magic",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "relation",
+"id": 9574726,
+"lat": 1.2562739,
+"lon": 103.8208121,
+"tags": {
+"name": "Resorts World Sentosa",
+"name:en": "Resorts World Sentosa",
+"wikidata": "Q5955134",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "relation",
+"id": 14314416,
+"lat": 1.2860861,
+"lon": 103.8592371,
+"tags": {
+"name": "ArtScience Museum",
+"name:en": "ArtScience Museum",
+"wikidata": "Q2744014",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "relation",
+"id": 18007977,
+"lat": 1.287448,
+"lon": 103.8605229,
+"tags": {
+"name": "Helix Bridge",
+"name:en": "The Helix Bridge",
+"wikidata": "Q2681107",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "relation",
+"id": 20505795,
+"lat": 1.3327089,
+"lon": 103.7359886,
+"tags": {
+"name": "Science Centre Singapore",
+"wikidata": "Q4210560",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 30527029,
+"lat": 1.302722,
+"lon": 103.859966,
+"tags": {
+"name": "Istana Kampong Glam",
+"wikidata": "Q1674820",
+"historic": "castle"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 32342169,
+"lat": 1.2965633,
+"lon": 103.8484218,
+"tags": {
+"name": "National Museum of Singapore",
+"wikidata": "Q632689",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 32489943,
+"lat": 1.3012267,
+"lon": 103.8587339,
+"tags": {
+"name": "Haji Lane",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 41662089,
+"lat": 1.3034063,
+"lon": 103.839318,
+"tags": {
+"name": "Emerald Hill",
+"wikidata": "Q5370441",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 41662548,
+"lat": 1.307439,
+"lon": 103.8537131,
+"tags": {
+"name": "Little India",
+"name:en": "Little India",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 41895536,
+"lat": 1.3071151,
+"lon": 103.8430014,
+"tags": {
+"name": "Istana",
+"wikidata": "Q843531",
+"historic": "castle"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 44414592,
+"lat": 1.2864765,
+"lon": 103.8458797,
+"tags": {
+"name": "Speakers' Corner",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 46595390,
+"lat": 1.2874105,
+"lon": 103.8514051,
+"tags": {
+"name": "Asian Civilisations Museum",
+"wikidata": "Q633033",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 54519182,
+"lat": 1.2843095,
+"lon": 103.7823932,
+"tags": {
+"name": "Haw Par Villa",
+"wikidata": "Q1018484",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 95600876,
+"lat": 1.258997,
+"lon": 103.8086409,
+"tags": {
+"name": "Fort Siloso",
+"wikidata": "Q4419293",
+"historic": "fort"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 95756945,
+"lat": 1.2542221,
+"lon": 103.8230276,
+"tags": {
+"name": "Universal Studios Singapore",
+"name:en": "Universal Studios Singapore",
+"wikidata": "Q1186714",
+"tourism": "theme_park"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 95756955,
+"lat": 1.2551549,
+"lon": 103.8239748,
+"tags": {
+"name": "Lord Farquaad's Castle",
+"historic": "castle"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 116801907,
+"lat": 1.2800852,
+"lon": 103.8562652,
+"tags": {
+"name": "Red Dot Design Museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 127348526,
+"lat": 1.2942823,
+"lon": 103.8490953,
+"tags": {
+"name": "Peranakan Museum",
+"wikidata": "Q3078303",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 150819013,
+"lat": 1.2806867,
+"lon": 103.8704665,
+"tags": {
+"name": "Marina Barrage Pump House",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 155990073,
+"lat": 1.3028878,
+"lon": 103.8598269,
+"tags": {
+"name": "Malay Heritage Centre",
+"wikidata": "Q6741538",
+"tourism": "museum",
+"historic": "castle"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 157966757,
+"lat": 1.2845918,
+"lon": 103.7820948,
+"tags": {
+"name": "Mr. & Mrs. Aw Chu Kin",
+"historic": "memorial",
+"memorial": "obelisk"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 159637727,
+"lat": 1.2558744,
+"lon": 103.8173236,
+"tags": {
+"name": "Sentosa Nature Discovery",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 166311288,
+"lat": 1.2928969,
+"lon": 103.8547119,
+"tags": {
+"name": "Civilian War Memorial",
+"wikidata": "Q5124736",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 171979082,
+"lat": 1.2826866,
+"lon": 103.8649442,
+"tags": {
+"name": "Secret Life of Trees",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 171979084,
+"lat": 1.2819235,
+"lon": 103.8639484,
+"tags": {
+"name": "Supertree Grove",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 171979098,
+"lat": 1.2813669,
+"lon": 103.8628477,
+"tags": {
+"name": "Colonial Garden",
+"name:en": "Colonial Garden",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 171981665,
+"lat": 1.2824132,
+"lon": 103.8658018,
+"tags": {
+"name": "Golden Garden",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 171984328,
+"lat": 1.2583501,
+"lon": 103.8204809,
+"tags": {
+"name": "Singapore Oceanarium",
+"name:en": "Singapore Oceanarium",
+"wikidata": "Q3082977",
+"tourism": "aquarium"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 172272609,
+"lat": 1.2814593,
+"lon": 103.8478699,
+"tags": {
+"name": "Nagore Durgha Indian Muslim Heritage Centre",
+"wikidata": "Q14179982",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 172288945,
+"lat": 1.2842887,
+"lon": 103.8635534,
+"tags": {
+"name": "Silver Garden",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 172413996,
+"lat": 1.3039248,
+"lon": 103.8430376,
+"tags": {
+"name": "Sri Temasek",
+"wikidata": "Q7586295",
+"historic": "castle"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 172814143,
+"lat": 1.2770643,
+"lon": 103.8373577,
+"tags": {
+"name": "Baba House",
+"wikidata": "Q4837312",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 176326997,
+"lat": 1.3056694,
+"lon": 103.8522885,
+"tags": {
+"name": "Indian Heritage Centre",
+"wikidata": "Q25551594",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 176839464,
+"lat": 1.2549572,
+"lon": 103.8176119,
+"tags": {
+"name": "SkyHelix Sentosa",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 178436852,
+"lat": 1.3070568,
+"lon": 103.8509377,
+"tags": {
+"name": "House of Tan Teng Niah",
+"wikidata": "Q120703742",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 178929272,
+"lat": 1.3037929,
+"lon": 103.8420207,
+"tags": {
+"name": "Villa",
+"historic": "castle"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 231917921,
+"lat": 1.2994492,
+"lon": 103.8433681,
+"tags": {
+"name": "Istana Heritage Gallery",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 238933756,
+"lat": 1.2854947,
+"lon": 103.7815194,
+"tags": {
+"name": "The Studio/Rise of Asia Museum (2024)",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 256153658,
+"lat": 1.2911258,
+"lon": 103.8541982,
+"tags": {
+"name": "Tan Kim Seng Fountain",
+"wikidata": "Q23073306",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 256153714,
+"lat": 1.2902811,
+"lon": 103.8538167,
+"tags": {
+"name": "The Cenotaph",
+"wikidata": "Q7721864",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262861253,
+"lat": 1.4060414,
+"lon": 103.793354,
+"tags": {
+"name": "Australasia",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262861264,
+"lat": 1.4052731,
+"lon": 103.7956791,
+"tags": {
+"name": "Elephants Of Asia",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885888,
+"lat": 1.4015869,
+"lon": 103.7877552,
+"tags": {
+"name": "Babirusa",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885891,
+"lat": 1.402382,
+"lon": 103.7877187,
+"tags": {
+"name": "Babirusa",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885894,
+"lat": 1.4019151,
+"lon": 103.7879219,
+"tags": {
+"name": "Bearded Pig",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885895,
+"lat": 1.4025666,
+"lon": 103.7889937,
+"tags": {
+"name": "Bharal",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885897,
+"lat": 1.4012644,
+"lon": 103.7879121,
+"tags": {
+"name": "Bongo",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885907,
+"lat": 1.399528,
+"lon": 103.7891195,
+"tags": {
+"name": "Giraffe",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885909,
+"lat": 1.4010722,
+"lon": 103.7872275,
+"tags": {
+"name": "Hippo",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885911,
+"lat": 1.4020192,
+"lon": 103.7874659,
+"tags": {
+"name": "Red River Hog",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885912,
+"lat": 1.4015333,
+"lon": 103.7900026,
+"tags": {
+"name": "Hyena",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885914,
+"lat": 1.4010644,
+"lon": 103.7906329,
+"tags": {
+"name": "Leopard",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885916,
+"lat": 1.4013525,
+"lon": 103.7895369,
+"tags": {
+"name": "Lions",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885917,
+"lat": 1.4023627,
+"lon": 103.7893253,
+"tags": {
+"name": "Markhor",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885919,
+"lat": 1.4019869,
+"lon": 103.789787,
+"tags": {
+"name": "Marsh Birds",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885920,
+"lat": 1.4022159,
+"lon": 103.7896355,
+"tags": {
+"name": "Mouflon",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885924,
+"lat": 1.4019113,
+"lon": 103.7879021,
+"tags": {
+"name": "Night Safari",
+"name:en": "Night Safari",
+"wikidata": "Q2234723",
+"tourism": "zoo"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885926,
+"lat": 1.4022613,
+"lon": 103.7900582,
+"tags": {
+"name": "Otter",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885929,
+"lat": 1.4022717,
+"lon": 103.7915794,
+"tags": {
+"name": "River Wonders",
+"name:en": "River Wonders",
+"wikidata": "Q7337785",
+"tourism": "zoo"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885931,
+"lat": 1.4038589,
+"lon": 103.7945171,
+"tags": {
+"name": "Singapore Zoo",
+"name:en": "Singapore Zoo",
+"wikidata": "Q2709506",
+"tourism": "zoo"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885933,
+"lat": 1.4009118,
+"lon": 103.7881807,
+"tags": {
+"name": "Spotted Hyena",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 262885937,
+"lat": 1.4021998,
+"lon": 103.7882672,
+"tags": {
+"name": "Tiger",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 269909056,
+"lat": 1.2821327,
+"lon": 103.8444776,
+"tags": {
+"name": "Smith Street",
+"name:en": "Smith Street",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 358462343,
+"lat": 1.3013605,
+"lon": 103.8734414,
+"tags": {
+"name": "Singapore Sports Museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 380599765,
+"lat": 1.40327,
+"lon": 103.7904468,
+"tags": {
+"name": "Amazon Flooded Forest",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 380599774,
+"lat": 1.4037275,
+"lon": 103.7925034,
+"tags": {
+"name": "Giant Panda Forest",
+"name:en": "Giant Panda Forest",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 380599776,
+"lat": 1.4035566,
+"lon": 103.7927827,
+"tags": {
+"name": "Giant Panda Forest",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 380599814,
+"lat": 1.403962,
+"lon": 103.7910004,
+"tags": {
+"name": "Congo River",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 380599822,
+"lat": 1.4010231,
+"lon": 103.7922077,
+"tags": {
+"name": "Boat Plaza",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 380599835,
+"lat": 1.4037434,
+"lon": 103.7918137,
+"tags": {
+"name": "Mary River",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 380599859,
+"lat": 1.4038264,
+"lon": 103.7921624,
+"tags": {
+"name": "Yangtze River",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 426110732,
+"lat": 1.3391571,
+"lon": 103.7309403,
+"tags": {
+"name": "Ru Yum T'a",
+"name:en": "Cloud Pagoda",
+"wikidata": "Q140103034",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 478355767,
+"lat": 1.2550504,
+"lon": 103.8173467,
+"tags": {
+"name": "Skyline Luge Sentosa",
+"wikidata": "Q15276097",
+"tourism": "theme_park"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 490287651,
+"lat": 1.3061683,
+"lon": 103.8670122,
+"tags": {
+"name": "Old Gasworks Tank Chassis",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 684985134,
+"lat": 1.2570844,
+"lon": 103.8179596,
+"tags": {
+"name": "Tidal Twister, Pipeline Plunge",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 684985135,
+"lat": 1.2571843,
+"lon": 103.8177477,
+"tags": {
+"name": "Riptide Rocket",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 684985136,
+"lat": 1.2572673,
+"lon": 103.8176531,
+"tags": {
+"name": "Dueling Racer",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 684985138,
+"lat": 1.2578488,
+"lon": 103.8182426,
+"tags": {
+"name": "Whirlpool & Spiral Washout",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 684985139,
+"lat": 1.2581834,
+"lon": 103.8188186,
+"tags": {
+"name": "Wet Maze",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 684985140,
+"lat": 1.2580032,
+"lon": 103.8180005,
+"tags": {
+"name": "Big Bucket Treehouse",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 687915906,
+"lat": 1.282045,
+"lon": 103.8638093,
+"tags": {
+"name": "OCBC Skyway",
+"name:en": "OCBC Skyway",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 688185418,
+"lat": 1.294974,
+"lon": 103.8458566,
+"tags": {
+"name": "Fort Canning Gate",
+"name:en": "Fort Canning Gate",
+"historic": "castle"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 688512240,
+"lat": 1.2948965,
+"lon": 103.8470371,
+"tags": {
+"name": "Memorial to James Brooke Napier",
+"historic": "monument"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 688890778,
+"lat": 1.3036786,
+"lon": 103.8590835,
+"tags": {
+"name": "Vintage cameras museum",
+"name:en": "Vintage cameras museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 722269842,
+"lat": 1.3403405,
+"lon": 103.7248785,
+"tags": {
+"name": "Clusia Cove",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 767316592,
+"lat": 1.4055867,
+"lon": 103.7811027,
+"tags": {
+"name": "Bird Paradise",
+"wikidata": "Q113800717",
+"tourism": "zoo"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 767316593,
+"lat": 1.4096515,
+"lon": 103.7818155,
+"tags": {
+"name": "Rainforest Wild Adventure West",
+"name:en": "Rainforest Wild Adventure West",
+"tourism": "zoo"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 839311222,
+"lat": 1.4052912,
+"lon": 103.7946783,
+"tags": {
+"name": "Primate Kingdom",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 880870252,
+"lat": 1.3017048,
+"lon": 103.8517591,
+"tags": {
+"name": "DECK",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 973019769,
+"lat": 1.342238,
+"lon": 103.7312394,
+"tags": {
+"name": "Singapore Science Centre",
+"name:en": "Singapore Science Centre",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761124,
+"lat": 1.4031577,
+"lon": 103.7950056,
+"tags": {
+"name": "Tortoise Shell-ter",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761125,
+"lat": 1.4031154,
+"lon": 103.7954706,
+"tags": {
+"name": "Houbii Spot Rope Course",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761154,
+"lat": 1.4035759,
+"lon": 103.7924571,
+"tags": {
+"name": "Panda Outdoor Viewing Gallery",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761157,
+"lat": 1.4038044,
+"lon": 103.7916867,
+"tags": {
+"name": "Ganges River",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761159,
+"lat": 1.4013019,
+"lon": 103.791924,
+"tags": {
+"name": "Once Upon A River",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761160,
+"lat": 1.4030479,
+"lon": 103.7911449,
+"tags": {
+"name": "Squirrel Monkey Forest",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761161,
+"lat": 1.4023161,
+"lon": 103.7913219,
+"tags": {
+"name": "Amazon River Quest",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761175,
+"lat": 1.4038235,
+"lon": 103.7913645,
+"tags": {
+"name": "River Nile",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761181,
+"lat": 1.4041829,
+"lon": 103.790991,
+"tags": {
+"name": "River Gems",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761185,
+"lat": 1.4037588,
+"lon": 103.7931445,
+"tags": {
+"name": "Animal Playground",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1006761197,
+"lat": 1.4040418,
+"lon": 103.7919556,
+"tags": {
+"name": "Mekong River",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1080516770,
+"lat": 1.2758287,
+"lon": 103.8495164,
+"tags": {
+"name": "Singapore Chinese Cultural Centre",
+"name:en": "Singapore Chinese Cultural Centre",
+"wikidata": "Q126400707",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1138196103,
+"lat": 1.2838983,
+"lon": 103.7816723,
+"tags": {
+"name": "Hell's Museum",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1159195824,
+"lat": 1.3352135,
+"lon": 103.727834,
+"tags": {
+"name": "Therapeutic Garden (Adult's Section)",
+"wikidata": "Q140252142",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1159195825,
+"lat": 1.3354403,
+"lon": 103.7277066,
+"tags": {
+"name": "Therapeutic Garden (Children's Discovery Area)",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1159195826,
+"lat": 1.3357055,
+"lon": 103.7275209,
+"tags": {
+"name": "Butterfly Maze",
+"wikidata": "Q140251710",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1165406854,
+"lat": 1.4065512,
+"lon": 103.782595,
+"tags": {
+"name": "Ocean Network Express Penguin Cove",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1166189242,
+"lat": 1.4061178,
+"lon": 103.7821065,
+"tags": {
+"name": "Australia Outback",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1166189243,
+"lat": 1.4057205,
+"lon": 103.7816673,
+"tags": {
+"name": "Mysterious Papua",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1166189244,
+"lat": 1.4067716,
+"lon": 103.7808448,
+"tags": {
+"name": "Heart of Africa",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1166189245,
+"lat": 1.4059195,
+"lon": 103.7804006,
+"tags": {
+"name": "Kuok Group Wings of Asia",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1166189246,
+"lat": 1.4068185,
+"lon": 103.7831308,
+"tags": {
+"name": "Winged Sanctuary",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1166189250,
+"lat": 1.4051442,
+"lon": 103.7815426,
+"tags": {
+"name": "Lory Loft",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1166189251,
+"lat": 1.404686,
+"lon": 103.781394,
+"tags": {
+"name": "Songs of the Forest",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1166189252,
+"lat": 1.4042425,
+"lon": 103.7814949,
+"tags": {
+"name": "Amazonian Jewels",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1166189253,
+"lat": 1.4039157,
+"lon": 103.7808673,
+"tags": {
+"name": "Hong Leong Foundation Crimson Wetlands",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1266262585,
+"lat": 1.2849016,
+"lon": 103.7820089,
+"tags": {
+"name": "Aw Boon Haw",
+"historic": "memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1266262586,
+"lat": 1.2848211,
+"lon": 103.781852,
+"tags": {
+"name": "Aw Boon Par",
+"historic": "memorial"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1319281976,
+"lat": 1.4043569,
+"lon": 103.7853496,
+"tags": {
+"name": "Rainforest Wild Adventure East",
+"tourism": "zoo"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1364036068,
+"lat": 1.4092037,
+"lon": 103.7807295,
+"tags": {
+"name": "Entrance Gorge",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1364036069,
+"lat": 1.4089796,
+"lon": 103.7819808,
+"tags": {
+"name": "Watering Hole",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1364036076,
+"lat": 1.4084894,
+"lon": 103.7816274,
+"tags": {
+"name": "The Cavern",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1364036078,
+"lat": 1.4101391,
+"lon": 103.7824552,
+"tags": {
+"name": "Rock Cascade",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1364036079,
+"lat": 1.4101869,
+"lon": 103.7835492,
+"tags": {
+"name": "The Canopy",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1364036080,
+"lat": 1.409863,
+"lon": 103.7798662,
+"tags": {
+"name": "The Karsts",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1364036081,
+"lat": 1.4099928,
+"lon": 103.7808425,
+"tags": {
+"name": "Forest Floor",
+"tourism": "attraction"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1467038016,
+"lat": 1.2832262,
+"lon": 103.8619119,
+"tags": {
+"name": "IMBA Theatre",
+"tourism": "gallery"
+},
+"tbo_city": "Singapore"
+},
+{
+"type": "way",
+"id": 1509682370,
+"lat": 1.28756,
+"lon": 103.8304805,
+"tags": {
+"name": "SEAB Heritage Gallery",
+"tourism": "museum"
+},
+"tbo_city": "Singapore"
+}
+]
+}

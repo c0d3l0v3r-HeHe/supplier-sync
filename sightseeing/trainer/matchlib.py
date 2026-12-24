@@ -17,6 +17,7 @@ import json
 import os
 import re
 import subprocess
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -208,3 +209,78 @@ def sim_scores(model_file):
 # ------------------------------------------------------------------------------------------------- real data
 def has_real():
     return any(REAL.glob("osm_*.json"))
+
+
+def real_attractions():
+    """OpenStreetMap attractions as TBO's catalogue (supplier "OSM"), the Wikidata items they link to as a new supplier ("W").
+    Each is a tour of its name only, at its location, in the TBO city it was downloaded for; tours are read against TBO's own
+    places, as the live matcher reads them. -> records, entity of each record (the answer key: OpenStreetMap's wikidata= tag)."""
+    recs, ent, linked = [], {}, set()
+    for f in sorted(REAL.glob("osm_*.json")):
+        for e in json.loads(f.read_text())["elements"]:
+            t, name = e.get("tags", {}), (e.get("tags", {}).get("name:en") or e.get("tags", {}).get("name") or "").strip()
+            lat, lon = e.get("lat", (e.get("center") or {}).get("lat")), e.get("lon", (e.get("center") or {}).get("lon"))
+            if not name or lat is None:
+                continue
+            rid = f"O-{e['type'][0]}{e['id']}"
+            q = t.get("wikidata", "").strip()
+            ent[rid] = q if re.fullmatch(r"Q\d+", q) else rid
+            linked.add(q)
+            recs.append(record(rid, "OSM", e["tbo_city"], dict(title=name, lat=lat, lon=lon, city=e["tbo_city"])))
+    city_of = defaultdict(set)                                       # a Wikidata item lies in the city of the OpenStreetMap elements linking to it
+    for r in recs:
+        city_of[ent[r["listing_id"]]].add(r["city"])
+    for b in json.loads((REAL / "wikidata.json").read_text()):
+        q, name = b["item"]["value"].rsplit("/", 1)[-1], (b.get("label") or {}).get("value", "").strip()
+        m = re.match(r"Point\(([-\d.eE]+) ([-\d.eE]+)\)", (b.get("coord") or {}).get("value", ""))
+        rid = f"W-{q}"
+        if not name or q not in linked or rid in ent:                 # one row per item (an item with two locations comes twice)
+            continue
+        ent[rid] = q
+        for city in sorted(city_of[q])[:1]:
+            recs.append(record(rid, "W", city, dict(title=name, lat=float(m.group(2)) if m else None, lon=float(m.group(1)) if m else None, city=city)))
+    return recs, ent
+
+
+def real_scores(model_file):
+    """The model on real attractions. For each Wikidata item, as the workers decide: link to the best OpenStreetMap attraction
+    (at least t_high, and not as close as CLOSE to the next one), send it to a person (at least t_low), or leave it alone (missed);
+    an OpenStreetMap attraction is linked once at most."""
+    t0 = time.time()
+    m = json.loads(Path(model_file).read_text())
+    recs, ent = real_attractions()
+    out = [o for o in features(model_file, recs) if (o[0][0] == "W") != (o[1][0] == "W")]      # Wikidata against OpenStreetMap only
+    score = defaultdict(list)
+    for a, b, _, p, _ in out:
+        w, o = (a, b) if a.startswith("W-") else (b, a)
+        score[w].append((p or 0.0, o))
+    items = [r["listing_id"] for r in recs if r["supplier"] == "W"]
+    n = dict(items=len(items), right=0, wrong=0, to_person=0, to_person_true_in_top3=0, missed=sum(1 for w in items if not score.get(w)))
+    known = {a["attraction_id"] for a in csv.DictReader(open(DATA / "attractions.csv"))}       # TBO's own places come from Wikidata
+    n.update(tbo_places=sum(1 for w in items if ent[w] in known), tbo_places_right=0)
+    taken = set()
+    for w in sorted(score, key=lambda w: (-max(s for s, _ in score[w]), w)):
+        q = ent[w]
+        open_ = sorted([(s, o) for s, o in score[w] if s >= m["t_low"] and o not in taken], reverse=True)
+        if not open_:
+            n["missed"] += 1
+        elif open_[0][0] >= m["t_high"] and not (len(open_) > 1 and open_[0][0] - open_[1][0] < CLOSE):
+            n["right" if ent[open_[0][1]] == q else "wrong"] += 1
+            n["tbo_places_right"] += ent[open_[0][1]] == q and q in known
+            taken.add(open_[0][1])
+        else:
+            n["to_person"] += 1
+            n["to_person_true_in_top3"] += any(ent[o] == q for _, o in open_[:3])
+    osm_of = Counter(ent[r["listing_id"]] for r in recs if r["supplier"] == "OSM")
+    true_pairs = sum(osm_of[ent[w]] for w in items)                  # every (Wikidata item, OpenStreetMap element tagged with it)
+    y = np.array([ent[a] == ent[b] for a, b, *_ in out], dtype=bool)
+    pr = np.array([(p or 0.0) >= m["t_high"] for *_, p, _ in out], dtype=bool)
+    tp = int((pr & y).sum())
+    P, R = tp / max(int(pr.sum()), 1), tp / max(true_pairs, 1)
+    k = max(n["items"], 1)
+    return dict(set="OpenStreetMap <-> Wikidata attractions", cities=len({r["city"] for r in recs}),
+                catalogue=sum(1 for r in recs if r["supplier"] == "OSM"), **n,
+                auto_right_pct=round(100 * n["right"] / k, 1), to_person_pct=round(100 * n["to_person"] / k, 1), missed_pct=round(100 * n["missed"] / k, 1),
+                auto_precision=round(n["right"] / max(n["right"] + n["wrong"], 1), 4), pairs=len(out), true_pairs=true_pairs,
+                true_pairs_found=int(y.sum()), pair_precision=round(float(P), 4), pair_recall=round(float(R), 4),
+                pair_f1=round(float(2 * P * R / max(P + R, 1e-9)), 4), t_high=m["t_high"], t_low=m["t_low"], seconds=round(time.time() - t0, 1))

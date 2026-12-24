@@ -20,5 +20,10 @@ test cities stays clean; they are kept aside too. The candidate is compared with
 cities, on the decisions kept aside (as the person decided, still asks a person, or the other way round), and on what it would
 change in TBO's tours now.
 
+**Test on real data** scores a version on real attractions (`databases/real/osm_wikidata_attractions/`, copied into the
+image): 1,511 Wikidata items, each a tour of its name and location only, against 4,435 OpenStreetMap attractions, decided as
+the workers decide (link, a person, or nothing). The answer key is OpenStreetMap's `wikidata=` tags; the matcher never sees them.
+The result is kept with the version.
+
 **Versions** live in the volume `sightseeing-models` (`tour_model_v<N>.json` and `.meta.json`) and in `sightseeing.model_version`;
 the active one is the last row of `sightseeing.model_activation`. Emptying the database does not lose them.

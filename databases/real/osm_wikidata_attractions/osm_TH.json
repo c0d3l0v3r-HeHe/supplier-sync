@@ -1,0 +1,9166 @@
+{
+"source": "OpenStreetMap through https://qlever.dev/api/osm-planet, 2026-12-24. © OpenStreetMap contributors, ODbL 1.0",
+"elements": [
+{
+"type": "node",
+"id": 373098282,
+"lat": 13.7374777,
+"lon": 100.5300846,
+"tags": {
+"name": "พิพิธภัณฑสถานธรรมชาติวิทยา",
+"name:en": "Museum of Natural History",
+"wikidata": "Q13018177",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 567014290,
+"lat": 13.7555116,
+"lon": 100.506445,
+"tags": {
+"name": "ผ่านฟ้าลีลาศ",
+"name:en": "Phanfa Leelard",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 800471999,
+"lat": 7.8938971,
+"lon": 98.379758,
+"tags": {
+"name": "อนุสาวรีย์พระยารัษฎาณุประดิษฐ์",
+"historic": "monument"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 894060393,
+"lat": 14.3512518,
+"lon": 100.570702,
+"tags": {
+"name": "วัดขุนเมืองใจ",
+"name:en": "Wat Khun Mueang Chai",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 935358254,
+"lat": 18.7529741,
+"lon": 98.9223816,
+"tags": {
+"name": "หอคำหลวง",
+"name:en": "Royal Pavilion",
+"historic": "castle"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 995956011,
+"lat": 12.8678802,
+"lon": 100.9048104,
+"tags": {
+"name": "ตลาดน้ำ 4 ภาค พัทยา",
+"name:en": "Pattaya Floating Market",
+"wikidata": "Q16306287",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1017379824,
+"lat": 18.7877625,
+"lon": 98.9932697,
+"tags": {
+"name": "ประตูท่าแพ",
+"name:en": "Tha Phae Gate",
+"wikidata": "Q13016585",
+"tourism": "attraction",
+"historic": "city_gate"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 1044028485,
+"lat": 12.9278472,
+"lon": 100.8632147,
+"tags": {
+"name": "จุดชมวิว เขาพระตำหนัก",
+"name:en": "Phra Tamnak Mountain Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1044049765,
+"lat": 12.9219482,
+"lon": 100.8661319,
+"tags": {
+"name": "อนุสาวรีย์กรมหลวงชุมพรเขตอุดมศักดิ์",
+"name:en": "Admiral Prince Klom Luang Chumphon Khet Udomsak Monument",
+"historic": "monument",
+"memorial": "war_memorial"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178930486,
+"lat": 13.2179062,
+"lon": 101.0577067,
+"tags": {
+"name": "Birds",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178930488,
+"lat": 13.2178395,
+"lon": 101.0571665,
+"tags": {
+"name": "Great Hornbill",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178938191,
+"lat": 13.208873,
+"lon": 101.0589723,
+"tags": {
+"name": "Siberian Tiger",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178940858,
+"lat": 13.2176182,
+"lon": 101.0545608,
+"tags": {
+"name": "White Rhinoceros",
+"name:en": "Pygmy hippopotamus",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178940860,
+"lat": 13.2180906,
+"lon": 101.0540612,
+"tags": {
+"name": "Flamingos",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178948609,
+"lat": 13.2158239,
+"lon": 101.059608,
+"tags": {
+"name": "Elephants",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178948616,
+"lat": 13.2164863,
+"lon": 101.0592255,
+"tags": {
+"name": "Malayan Tapir",
+"name:en": "Malayan tapir",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178948617,
+"lat": 13.2092743,
+"lon": 101.0577808,
+"tags": {
+"name": "Ocelot",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178948621,
+"lat": 13.2092609,
+"lon": 101.0580865,
+"tags": {
+"name": "Jungle Cat",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178959152,
+"lat": 13.2170826,
+"lon": 101.0562982,
+"tags": {
+"name": "Hippopotamus",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1178959158,
+"lat": 13.2178617,
+"lon": 101.0559592,
+"tags": {
+"name": "Giraffes",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1192303025,
+"lat": 12.6241851,
+"lon": 100.9134953,
+"tags": {
+"name": "จักรีนฤเบศร",
+"name:en": "HTMS Chakri Naruebet",
+"wikidata": "Q774057",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1289896144,
+"lat": 18.8163895,
+"lon": 98.8843191,
+"tags": {
+"name": "พิพิธภัณฑ์หมู่บ้านชาวเขา",
+"name:en": "Hill Tribes Village Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 1319907792,
+"lat": 18.814835,
+"lon": 98.8956346,
+"tags": {
+"name": "วัดสันกู่(เจดีย์ร้าง)",
+"name:en": "San Ku Ruins",
+"historic": "ruins"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 1550011245,
+"lat": 12.9552882,
+"lon": 100.9072076,
+"tags": {
+"name": "Bottle Art Museum",
+"tourism": "museum"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1555845109,
+"lat": 12.928761,
+"lon": 100.8785713,
+"tags": {
+"name": "Ripley's Believe it or not",
+"tourism": "museum"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1562239992,
+"lat": 7.7972523,
+"lon": 98.3021838,
+"tags": {
+"name": "จุดชมวิวกะรน",
+"name:en": "Karon View Point",
+"tourism": "viewpoint"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 1595548120,
+"lat": 18.8128277,
+"lon": 98.9461329,
+"tags": {
+"name": "อนุสาวรีย์ครูบาศรีวิชัย",
+"name:en": "Khru Ba Srivijaya Monument",
+"historic": "monument"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 1596767830,
+"lat": 18.8108726,
+"lon": 98.9422772,
+"tags": {
+"name": "กู่ลัวะ",
+"name:en": "Ku Lua",
+"historic": "ruins"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 1597373913,
+"lat": 12.8680682,
+"lon": 100.898013,
+"tags": {
+"name": "ATV Club",
+"tourism": "theme_park"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1597546862,
+"lat": 14.3518457,
+"lon": 100.5669637,
+"tags": {
+"name": "พระบรมราชานุสาวรีย์ พระบาทสมเด็จพระปรเมนทรมหาอานันทมหิดล",
+"name:en": "King Ananda Mahidol Monument",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 1603596577,
+"lat": 12.7643718,
+"lon": 100.9358874,
+"tags": {
+"name": "Palm View Point",
+"tourism": "viewpoint"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 1614993559,
+"lat": 18.7875903,
+"lon": 98.9868375,
+"tags": {
+"name": "หอธรรม และพิพิธภัณฑ์วัดเจดีย์หลวง",
+"name:en": "Buddhist Manuscript Library and Museum",
+"wikidata": "Q20446820",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 1696984912,
+"lat": 13.7464988,
+"lon": 100.5317245,
+"tags": {
+"name": "มาดามทุสโซ กรุงเทพฯ",
+"name:en": "Madame Tussaud's Bangkok",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 1696984984,
+"lat": 13.7459879,
+"lon": 100.5351201,
+"tags": {
+"name": "Sea Life Bangkok",
+"name:en": "Sea Life Bangkok",
+"wikidata": "Q6636970",
+"tourism": "aquarium"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 1697593671,
+"lat": 13.7331978,
+"lon": 100.5367436,
+"tags": {
+"name": "พระบรมราชานุสาวรีย์พระบาทสมเด็จพระเจ้าอยู่หัวอานันทมหิดล",
+"name:en": "King Ananda Mahidol statue",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 1873065953,
+"lat": 13.7629032,
+"lon": 100.5135166,
+"tags": {
+"name": "พระเจ้าบรมวงศ์เธอ กรมหลวงชุมพรเขตอุดมศักดิ์",
+"name:en": "Abhakara Kiartivongse",
+"tourism": "artwork",
+"historic": "memorial"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 1886961362,
+"lat": 13.758211,
+"lon": 100.4932546,
+"tags": {
+"name": "อนุสาวรีย์ทหารอาสา สงครามโลกครั้งที่ 1",
+"name:en": "Memorial of Expeditionary Force",
+"wikidata": "Q13023636",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 2014767621,
+"lat": 12.8685417,
+"lon": 100.9033355,
+"tags": {
+"name": "Pattaya Snake Show",
+"tourism": "zoo"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 2068589206,
+"lat": 14.3568769,
+"lon": 100.5727884,
+"tags": {
+"name": "วัดโคกม่วง",
+"name:en": "Wat Khok Muang",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 2077419755,
+"lat": 14.356123,
+"lon": 100.5668483,
+"tags": {
+"name": "วัดนก",
+"name:en": "Wat Nok",
+"wikidata": "Q106938054",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 2077509721,
+"lat": 14.3560724,
+"lon": 100.5606598,
+"tags": {
+"name": "พระบรมราชานุสาวรีย์สมเด็จพระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง)",
+"name:en": "King U Thong Momument",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 2129707192,
+"lat": 13.7683156,
+"lon": 100.4949809,
+"tags": {
+"name": "พระบรมราชานุสาวรีย์พระบาทสมเด็จพระเจ้าอยู่หัวอานันทมหิดล",
+"name:en": "Statue of King Ananda Mahidol (Rama VIII)",
+"tourism": "artwork",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 2337055730,
+"lat": 13.7568138,
+"lon": 100.4991195,
+"tags": {
+"name": "อนุสรณ์สถาน 14 ตุลา 16",
+"name:en": "14 October 73 Memorial",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 2367434259,
+"lat": 13.7406467,
+"lon": 100.4980403,
+"tags": {
+"name": "ปฐมบรมราชานุสรณ์",
+"name:en": "King Rama I (Phra Buddha Yodfa) Statue",
+"wikidata": "Q108821678",
+"tourism": "artwork",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 2411920280,
+"lat": 13.7371238,
+"lon": 100.529853,
+"tags": {
+"name": "พิพิธภัณฑ์เทคโนโลยีทางภาพ",
+"name:en": "Museum of Imaging Technology",
+"wikidata": "Q6583138",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 2420202264,
+"lat": 18.8003948,
+"lon": 98.9870259,
+"tags": {
+"name": "วัดปันสาท",
+"name:en": "Wat Pan Sat",
+"historic": "ruins"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 2420388160,
+"lat": 7.9809873,
+"lon": 98.3639216,
+"tags": {
+"name": "อนุสาวรีย์ท้าวเทพกระษัตรีและท้าวศรีสุนทร",
+"name:en": "Thao Thep Kasattri and Thao Sri Sunthon Monument",
+"historic": "monument"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 2447283108,
+"lat": 13.7587143,
+"lon": 100.4854996,
+"tags": {
+"name": "พิพิธภัณฑ์การแพทย์ศิริราช",
+"name:en": "Siriraj Medical Museum",
+"wikidata": "Q7530338",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 2504525674,
+"lat": 7.9809271,
+"lon": 98.3669401,
+"tags": {
+"name": "พิพิธภัณฑสถานแห่งชาติ ถลาง",
+"name:en": "Thalang National Museum",
+"wikidata": "Q13018175",
+"tourism": "museum"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 2595997637,
+"lat": 14.3476769,
+"lon": 100.5612667,
+"tags": {
+"name": "วัดบรมพุทธาราม",
+"name:en": "Wat Borom Phuttharam",
+"wikidata": "Q51710970",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 2638516614,
+"lat": 18.7891904,
+"lon": 99.0020382,
+"tags": {
+"name": "พิพิธภัณฑ์ตราไปรษณียากร เชียงใหม่",
+"name:en": "Chiang Mai Philatelic Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 2648427918,
+"lat": 18.7788245,
+"lon": 99.0073436,
+"tags": {
+"name": "อนุสาวรีย์พระเจ้ากาวิละ",
+"name:en": "King Kawila Monument",
+"historic": "monument"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 2649275573,
+"lat": 13.7305529,
+"lon": 100.5416557,
+"tags": {
+"name": "นาฬิกาแดด",
+"name:en": "Sundial",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 2835558850,
+"lat": 7.892383,
+"lon": 98.3801918,
+"tags": {
+"name": "จุดชมวิวเขารัง",
+"name:en": "Khao Rang Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 2962478192,
+"lat": 13.7435407,
+"lon": 100.5344221,
+"tags": {
+"name": "พิพิธภัณฑ์ร่างกายมนุษย์",
+"name:en": "Human Body Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 2962489061,
+"lat": 13.7530369,
+"lon": 100.549757,
+"tags": {
+"name": "พิพิธภัณฑ์แรงงานไทย",
+"name:en": "Thai Labour Museum",
+"wikidata": "Q7709126",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 3096836185,
+"lat": 13.7367161,
+"lon": 100.5110976,
+"tags": {
+"name": "พิพิธภัณฑ์ท้องถิ่นกรุงเทพมหานคร เขตสัมพันธวงศ์",
+"name:en": "Samphanthawong Museum",
+"wikidata": "Q7410108",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 3152261158,
+"lat": 18.7784907,
+"lon": 98.9846092,
+"tags": {
+"name": "วัดหมื่นสาร",
+"name:en": "Wat Muen San",
+"historic": "monument"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 3153981233,
+"lat": 18.7420809,
+"lon": 98.9238112,
+"tags": {
+"name": "Agro Tourism Bees",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 3189640961,
+"lat": 18.7592699,
+"lon": 98.9191573,
+"tags": {
+"name": "ลานชมวิววัดพระธาตดอยคำ",
+"name:en": "Doikham Panorama Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 3203070545,
+"lat": 8.0226463,
+"lon": 98.8852468,
+"tags": {
+"name": "สุสานหอย",
+"name:en": "Fossil Shell Beach",
+"wikidata": "Q136439312",
+"tourism": "attraction"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "node",
+"id": 3216591393,
+"lat": 18.7810781,
+"lon": 99.00506,
+"tags": {
+"name": "Mae Ping River Cruise",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 3279855331,
+"lat": 12.6222194,
+"lon": 100.9269895,
+"tags": {
+"name": "Jet Fighter",
+"historic": "memorial"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 3317920530,
+"lat": 18.7966346,
+"lon": 98.9830421,
+"tags": {
+"name": "ศาลาลายและสวนหย่อม",
+"historic": "memorial"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 3394773236,
+"lat": 18.7821443,
+"lon": 99.0013234,
+"tags": {
+"name": "Chiang Mai Cabaret Show",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 3542061032,
+"lat": 13.7682842,
+"lon": 100.4995366,
+"tags": {
+"name": "พิพิธภัณฑ์ธนาคารแห่งประเทศไทย",
+"name:en": "Bank of Thailand Museum",
+"wikidata": "Q4856189",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 3548636595,
+"lat": 13.7558423,
+"lon": 100.5192753,
+"tags": {
+"name": "หอเกียรติภูมินายกรัฐมนตรีไทย",
+"name:en": "Thailand Prime Ministers Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 3568027060,
+"lat": 13.753234,
+"lon": 100.4908389,
+"tags": {
+"name": "หอศิลป์คณะจิตรกรรมประติมากรรมและภาพพิมพ์",
+"name:en": "Faculty of Painting Sculpture and Graphic Arts Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 3568027498,
+"lat": 13.7526661,
+"lon": 100.4908979,
+"tags": {
+"name": "พิพิธภัณฑสถานแห่งชาติศิลป์พีระศรี",
+"name:en": "Silp Bhirasri National Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 3654352448,
+"lat": 13.2236124,
+"lon": 101.0659947,
+"tags": {
+"name": "Flight of the Gibbon",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 3955750130,
+"lat": 14.3580205,
+"lon": 100.5646824,
+"tags": {
+"name": "วัดชุมแสง",
+"name:en": "Wat Chum Saeng",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 3995523989,
+"lat": 13.7672729,
+"lon": 100.5030208,
+"tags": {
+"name": "พระพุทธศรีอริยเมตไตรย",
+"name:en": "Phra Phuttha Si Ariyamettrai",
+"tourism": "attraction",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 4074531969,
+"lat": 8.0239992,
+"lon": 98.8766339,
+"tags": {
+"name": "ศูนย์วิจัยและพัฒนาการเพาะเลี้ยงสัตว์น้ำชายฝั่งกระบี่",
+"name:en": "Krabi Coastal Aquaculture Research And Development Center",
+"tourism": "aquarium"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "node",
+"id": 4130721589,
+"lat": 13.7469748,
+"lon": 100.5351986,
+"tags": {
+"name": "Sea Life Bangkok Ocean World",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 4200510216,
+"lat": 13.7484049,
+"lon": 100.4953406,
+"tags": {
+"name": "อนุสาวรีย์สมเด็จพระนางเจ้าสุนันทากุมารีรัตน์",
+"name:en": "Queen Sunanda Kumariratana Memorial",
+"wikidata": "Q134084086",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 4203697890,
+"lat": 7.8422936,
+"lon": 98.3568459,
+"tags": {
+"name": "Dolphins Bay Phuket",
+"tourism": "aquarium"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 4205169392,
+"lat": 7.846383,
+"lon": 98.3361268,
+"tags": {
+"name": "Wat Chalong Temple",
+"name:en": "Wat Chalong Temple",
+"tourism": "viewpoint"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 4213613344,
+"lat": 12.775513,
+"lon": 100.9455746,
+"tags": {
+"name": "Swiss Sheep Farm",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 4252100590,
+"lat": 18.7809054,
+"lon": 98.9878862,
+"tags": {
+"name": "ถนนคนเดินวัวลาย",
+"name:en": "Wua Lai Saturday Night Walking Street Market",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 4255737089,
+"lat": 7.8833837,
+"lon": 98.3926065,
+"tags": {
+"name": "Phuket Trickeye Museum",
+"tourism": "museum"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 4257127190,
+"lat": 13.7274865,
+"lon": 100.4990793,
+"tags": {
+"name": "Thai Bamboo Tattoo",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 4283530491,
+"lat": 7.8964724,
+"lon": 98.3950872,
+"tags": {
+"name": "จุดชมวิวเขาโต๊ะแซะ",
+"name:en": "Khao To Sae view point",
+"tourism": "viewpoint"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 4294122090,
+"lat": 13.8033784,
+"lon": 100.5569664,
+"tags": {
+"name": "สนามมวยเวทีสถานีโทรทัศน์สีกองทัพบกช่อง 7",
+"name:en": "Channel 7 Boxing Stadium",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 4307452590,
+"lat": 18.7867043,
+"lon": 99.0007491,
+"tags": {
+"name": "Night Bazaar",
+"name:en": "Night Market",
+"wikidata": "Q5095199",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 4340850013,
+"lat": 18.7897492,
+"lon": 98.9886402,
+"tags": {
+"name": "Chiang Mai House of Photography",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 4345431737,
+"lat": 13.7325924,
+"lon": 100.5607872,
+"tags": {
+"name": "Took Lae Dee",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 4368984493,
+"lat": 13.1511525,
+"lon": 101.0116786,
+"tags": {
+"name": "Gia Tiger Museum",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 4395955589,
+"lat": 7.8847774,
+"lon": 98.3892205,
+"tags": {
+"name": "เมืองเก่าภูเก็ต",
+"name:en": "Phuket Old Town",
+"wikidata": "Q17063772",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 4458832744,
+"lat": 13.7370328,
+"lon": 100.5318633,
+"tags": {
+"name": "หอประวัติจุฬาลงกรณ์มหาวิทยาลัย",
+"name:en": "Memorial Hall of Chulalongkorn University",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 4467179689,
+"lat": 8.078329,
+"lon": 98.9210932,
+"tags": {
+"name": "ถ้ำเขาขนาบน้ำ",
+"name:en": "Khao Khanap Nam Cave",
+"wikidata": "Q13024492",
+"tourism": "attraction"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "node",
+"id": 4506413091,
+"lat": 18.7853061,
+"lon": 99.0010931,
+"tags": {
+"name": "Chiang Mai Night Bazaar",
+"name:en": "Chiang Mai Night Bazaar",
+"wikidata": "Q5095199",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 4537516062,
+"lat": 18.7991749,
+"lon": 98.9888018,
+"tags": {
+"name": "หมู่บ้าน นิมมานเหมินทร์ อนุสรณ์",
+"historic": "memorial"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 4590299089,
+"lat": 13.7391534,
+"lon": 100.5613203,
+"tags": {
+"name": "พิพิธภัณฑ์เรือนคำเที่ยง",
+"name:en": "Kamthieng House Museum",
+"wikidata": "Q6359759",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 4605868307,
+"lat": 13.7380888,
+"lon": 100.5076111,
+"tags": {
+"name": "ตึกเก่าบนถนนทรงวาด",
+"name:en": "Old building at Thanon Song Wat",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 4677275094,
+"lat": 12.9546033,
+"lon": 100.9095575,
+"tags": {
+"name": "Mini Siam",
+"name:en": "zone mini Europe",
+"tourism": "theme_park"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 4685447739,
+"lat": 7.8166602,
+"lon": 98.2996696,
+"tags": {
+"name": "Surfing",
+"tourism": "theme_park"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 4724061793,
+"lat": 18.8018005,
+"lon": 98.9825908,
+"tags": {
+"name": "สนามมวย เชียงใหม่",
+"name:en": "Chiang Mai Boxing Stadium",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 4764269638,
+"lat": 7.8028569,
+"lon": 98.306249,
+"tags": {
+"name": "Khok Chang Kata Safari",
+"tourism": "theme_park"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 4907678815,
+"lat": 13.2152789,
+"lon": 101.0553202,
+"tags": {
+"name": "Monkeys",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 4907678816,
+"lat": 13.2153574,
+"lon": 101.0555042,
+"tags": {
+"name": "Monkeys",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 4907678817,
+"lat": 13.215569,
+"lon": 101.0555445,
+"tags": {
+"name": "Monkeys",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 4907678818,
+"lat": 13.2158662,
+"lon": 101.0555143,
+"tags": {
+"name": "Monkeys",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 4907679121,
+"lat": 13.2167178,
+"lon": 101.0552826,
+"tags": {
+"name": "Hippopotamus",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5060965586,
+"lat": 7.883601,
+"lon": 98.3908499,
+"tags": {
+"name": "ทางแยกธนาคารชาร์เตอร์",
+"name:en": "Chartered Bank Intersection",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 5131326821,
+"lat": 12.6359127,
+"lon": 100.9271267,
+"tags": {
+"name": "ศูนย์อนุรักษ์พันธุ์เต่าทะเล กองทัพเรือ",
+"name:en": "Royal Thai Navy Sea Turtle Conservation Center",
+"tourism": "museum"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5282377300,
+"lat": 13.1511852,
+"lon": 101.0128243,
+"tags": {
+"name": "Elephant riding",
+"tourism": "viewpoint"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5282385568,
+"lat": 13.1510912,
+"lon": 101.0120045,
+"tags": {
+"name": "Crocodile feednig",
+"tourism": "viewpoint"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5321904521,
+"lat": 14.3552622,
+"lon": 100.5654449,
+"tags": {
+"name": "วัดสังขปัต",
+"name:en": "Wat Sangkhapat",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 5342565921,
+"lat": 13.7302643,
+"lon": 100.5150099,
+"tags": {
+"name": "1PROJECTS",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 5355658321,
+"lat": 12.8774373,
+"lon": 100.9111011,
+"tags": {
+"name": "Hill Tribe Village",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438761809,
+"lat": 13.2191283,
+"lon": 101.0542526,
+"tags": {
+"name": "Asiatic Black Bear",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438762798,
+"lat": 13.2189526,
+"lon": 101.0560504,
+"tags": {
+"name": "Spotted Hyena",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438764997,
+"lat": 13.2164573,
+"lon": 101.0584473,
+"tags": {
+"name": "Barbary sheep",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438765927,
+"lat": 13.2129712,
+"lon": 101.0639358,
+"tags": {
+"name": "Australian Zone",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438767161,
+"lat": 13.2187244,
+"lon": 101.0562204,
+"tags": {
+"name": "Giant Anteater",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438767558,
+"lat": 13.2085139,
+"lon": 101.0585278,
+"tags": {
+"name": "Cheetah",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438767915,
+"lat": 13.2089818,
+"lon": 101.0574804,
+"tags": {
+"name": "Indo-chinese Tiger",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438768971,
+"lat": 13.2087868,
+"lon": 101.0576681,
+"tags": {
+"name": "Black Jaguar",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438768982,
+"lat": 13.2091498,
+"lon": 101.0579578,
+"tags": {
+"name": "Leopard Cat",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438769324,
+"lat": 13.209359,
+"lon": 101.0584855,
+"tags": {
+"name": "Jaguar",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438769693,
+"lat": 13.2091618,
+"lon": 101.0590578,
+"tags": {
+"name": "Serval",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438770065,
+"lat": 13.2089669,
+"lon": 101.0584691,
+"tags": {
+"name": "White Bengal Tiger",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438770104,
+"lat": 13.2097167,
+"lon": 101.0589468,
+"tags": {
+"name": "Black Panther",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438770188,
+"lat": 13.2092324,
+"lon": 101.058852,
+"tags": {
+"name": "Fishing Cat",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438770497,
+"lat": 13.2091528,
+"lon": 101.0574032,
+"tags": {
+"name": "White Lion",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5438771855,
+"lat": 13.2086189,
+"lon": 101.0579608,
+"tags": {
+"name": "Leopard",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 5543990623,
+"lat": 18.8200301,
+"lon": 98.9733838,
+"tags": {
+"name": "Tribal village museum",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 5555757521,
+"lat": 14.3437772,
+"lon": 100.5511192,
+"tags": {
+"name": "พระราชานุสาวรีย์ สมเด็จพระศรีนครินทราบรมราชชนนี",
+"name:en": "Princess Srinagarindra Monument",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 5591475900,
+"lat": 18.8029679,
+"lon": 98.9546147,
+"tags": {
+"name": "รูปปั้นสิงห์ขาว",
+"name:en": "Singha Kao Statue",
+"historic": "monument"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 5606185823,
+"lat": 18.7909384,
+"lon": 99.000739,
+"tags": {
+"name": "ตลาดผลไม้ (กาดหลวง)",
+"name:en": "Fruit market",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 5764199061,
+"lat": 13.739048,
+"lon": 100.5444901,
+"tags": {
+"name": "100 tonson gallery",
+"name:en": "100 tonson gallery",
+"wikidata": "Q11185055",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 5820861955,
+"lat": 13.7498662,
+"lon": 100.49621,
+"tags": {
+"name": "อนุสาวรีย์หมู",
+"name:en": "Pig Memorial",
+"wikidata": "Q2211964",
+"historic": "memorial"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 5821963988,
+"lat": 8.2379225,
+"lon": 98.919633,
+"tags": {
+"name": "น้ำตกห้วยโต้",
+"name:en": "Huai To waterfall (Wang Tewada)",
+"wikidata": "Q137802807",
+"tourism": "attraction"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "node",
+"id": 5827279885,
+"lat": 14.343097,
+"lon": 100.5560139,
+"tags": {
+"name": "วัดอุโบสถ",
+"name:en": "Wat Ubosot",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 5827289928,
+"lat": 13.744425,
+"lon": 100.4989579,
+"tags": {
+"name": "อนุสาวรีย์สมเด็จเจ้าฟ้าจุฑาธุชธราดิลก",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 5887764787,
+"lat": 13.7306867,
+"lon": 100.5150237,
+"tags": {
+"name": "Speedy Grandma",
+"name:en": "Speedy Grandma",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 5893023914,
+"lat": 14.3685008,
+"lon": 100.5595236,
+"tags": {
+"name": "วัดเจ้าย่า",
+"name:en": "Wat Chao Ya",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 5893023917,
+"lat": 14.3572719,
+"lon": 100.5700881,
+"tags": {
+"name": "วัดชัยภูมิ",
+"name:en": "Wat Chaiyaphum",
+"wikidata": "Q106938111",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 5893023918,
+"lat": 14.3533883,
+"lon": 100.5635274,
+"tags": {
+"name": "วัดไตรตรึง",
+"name:en": "Wat Traitrueng",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 5933329550,
+"lat": 13.7459641,
+"lon": 100.5160342,
+"tags": {
+"name": "พระบรมราชานุสาวรีย์ รัชกาลที่ 8",
+"name:en": "King Rama VIII Monument",
+"tourism": "artwork",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 5938466356,
+"lat": 13.7460581,
+"lon": 100.5157003,
+"tags": {
+"name": "พระราชานุสาวรีย์ สมเด็จพระเทพศิรินทราบรมราชินี",
+"name:en": "Queen Debsirindra Monument",
+"tourism": "artwork",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 5938466357,
+"lat": 13.7474922,
+"lon": 100.5156782,
+"tags": {
+"name": "พิพิธภัณฑ์เพื่อการศึกษาโรงเรียนเทพศิรินทร์",
+"name:en": "Debsirin School Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 5983702350,
+"lat": 13.7572573,
+"lon": 100.5021615,
+"tags": {
+"name": "หลักกิโลเมตรที่ 0",
+"name:en": "Zero kilometer marker",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 6086165434,
+"lat": 13.7597111,
+"lon": 100.4958063,
+"tags": {
+"name": "ระฆัง สน.ชนะสงคราม",
+"name:en": "Chanasongkram Police Station Bell",
+"historic": "memorial",
+"memorial": "bell"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 6165028947,
+"lat": 13.7428455,
+"lon": 100.4904366,
+"tags": {
+"name": "พระบรมราชานุสาวรีย์ สมเด็จพระเจ้าตากสินมหาราช​",
+"name:en": "Statues of King Taksin",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 6232721188,
+"lat": 13.7444952,
+"lon": 100.4912432,
+"tags": {
+"name": "จุดชมวิวท่าวัดโพธิ์",
+"name:en": "Wat Arun Viewpoint (Wat Pho Pier)",
+"tourism": "viewpoint"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 6248312385,
+"lat": 8.2434843,
+"lon": 98.9172864,
+"tags": {
+"name": "Huai Sakae Waterfall",
+"name:en": "Huai Sakae Waterfall",
+"wikidata": "Q137802878",
+"tourism": "attraction"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "node",
+"id": 6253270085,
+"lat": 7.885829,
+"lon": 98.3839959,
+"tags": {
+"name": "บ้านชินประชา",
+"name:en": "Chinpracha House",
+"tourism": "museum"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 6276438086,
+"lat": 13.8025221,
+"lon": 100.5526605,
+"tags": {
+"name": "หอนาฬิกาไลออนส์",
+"name:en": "Clock tower",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 6285636993,
+"lat": 13.7278474,
+"lon": 100.5145644,
+"tags": {
+"name": "พีที แกลเลอรี่",
+"name:en": "PT Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 6311098287,
+"lat": 12.9536223,
+"lon": 100.9103733,
+"tags": {
+"name": "Mini Siam",
+"tourism": "theme_park"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 6353363985,
+"lat": 18.8218416,
+"lon": 98.971576,
+"tags": {
+"name": "พิพิธภัณฑ์ ประวัติศาสตร์และวีรกรรมของบรรพชนไทย",
+"name:en": "Museum of history and heroic deeds of Thai ancestors",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 6475599885,
+"lat": 13.764246,
+"lon": 100.4878321,
+"tags": {
+"name": "วัดภุมรินทร์ราชปักษี",
+"name:en": "Wat Phummarin Ratchapaksi",
+"wikidata": "Q100234697",
+"historic": "archaeological_site"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 6534722485,
+"lat": 18.8028732,
+"lon": 98.8964306,
+"tags": {
+"name": "จุดชมวิวม่อนผาดำ",
+"name:en": "Mon Pha Dam Lookout",
+"tourism": "viewpoint"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 6545128122,
+"lat": 8.2416643,
+"lon": 98.9146907,
+"tags": {
+"name": "Giant Tree",
+"tourism": "attraction"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "node",
+"id": 6652994819,
+"lat": 13.7574045,
+"lon": 100.4983625,
+"tags": {
+"name": "ซุ้มเฉลิมพระเกียรติพระบาทสมเด็จพระวชิรเกล้าเจ้าอยู่หัว",
+"historic": "memorial"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 6796657639,
+"lat": 14.3543836,
+"lon": 100.5480189,
+"tags": {
+"name": "อนุสาวรีย์ทหารอาสา",
+"name:en": "World War I Volunteer Monument",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6812552013,
+"lat": 14.3607291,
+"lon": 100.5614179,
+"tags": {
+"name": "หลักศิลาระดับน้ำ ครั้งรัชกาลที่ 3",
+"name:en": "Water Level Mark in the Reign of King Rama III",
+"historic": "memorial",
+"memorial": "stele"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6817205186,
+"lat": 18.7947632,
+"lon": 98.9958641,
+"tags": {
+"name": "พงษ์เดชขนส่ง",
+"tourism": "viewpoint"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 6908355785,
+"lat": 14.360425,
+"lon": 100.5575313,
+"tags": {
+"name": "วัดใหม่ไชยวิชิต",
+"name:en": "Wat Mai Chaiwichit",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6908355818,
+"lat": 14.3460009,
+"lon": 100.5624827,
+"tags": {
+"name": "วัดสวนหลวงค้างคาว",
+"name:en": "Wat Suan Luang Khangkhao",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6908355819,
+"lat": 14.3473961,
+"lon": 100.5619624,
+"tags": {
+"name": "วัดสิงหาราม",
+"name:en": "Wat Singharam",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6908357251,
+"lat": 14.3463217,
+"lon": 100.5943862,
+"tags": {
+"name": "วัดร้างหมายเลข 2",
+"name:en": "Wat Rang No. 2",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6918541286,
+"lat": 14.3581161,
+"lon": 100.5687175,
+"tags": {
+"name": "เจดีย์เจ้าอ้าย–เจ้ายี่",
+"name:en": "Chedi Chao Ai–Chao Yi",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6918541307,
+"lat": 14.355953,
+"lon": 100.5648672,
+"tags": {
+"name": "วัดหลังคาดำ",
+"name:en": "Wat Langkha Dam",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6918541308,
+"lat": 14.3571329,
+"lon": 100.5646526,
+"tags": {
+"name": "วัดหลังคาขาว",
+"name:en": "Wat Langkha Khao",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6920219702,
+"lat": 14.3631476,
+"lon": 100.5690608,
+"tags": {
+"name": "วัดท่าทราย",
+"name:en": "Wat Tha Sai",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6937395185,
+"lat": 12.768782,
+"lon": 100.933974,
+"tags": {
+"name": "สวนนงนุช",
+"name:en": "Nong nooch",
+"wikidata": "Q2444945",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 6945182889,
+"lat": 14.3441636,
+"lon": 100.5540686,
+"tags": {
+"name": "วัดเจดีย์ใหญ่",
+"name:en": "Wat Chedi Yai",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6945187290,
+"lat": 14.3454244,
+"lon": 100.5569547,
+"tags": {
+"name": "วัดส้ม",
+"name:en": "Wat Som",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290244,
+"lat": 14.3508248,
+"lon": 100.5662194,
+"tags": {
+"name": "วัดป่าสัก",
+"name:en": "Wat Pa Sak",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290245,
+"lat": 14.3513515,
+"lon": 100.5687229,
+"tags": {
+"name": "วัดแม่นางมุก",
+"name:en": "Wat Mae Nang Muk",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290248,
+"lat": 14.3519405,
+"lon": 100.5649973,
+"tags": {
+"name": "วัดสะพานนาค",
+"name:en": "Wat Saphan Nak",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290251,
+"lat": 14.3497657,
+"lon": 100.5728337,
+"tags": {
+"name": "วัดถนนจีน",
+"name:en": "Wat Thanon Chin",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290253,
+"lat": 14.3523875,
+"lon": 100.5750116,
+"tags": {
+"name": "วัดหอระฆัง",
+"name:en": "Wat Ho Rakhang",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290254,
+"lat": 14.3539749,
+"lon": 100.5723241,
+"tags": {
+"name": "วัดกระจี",
+"name:en": "Wat Krachi",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290256,
+"lat": 14.360692,
+"lon": 100.5783111,
+"tags": {
+"name": "วัดคอกม้า",
+"name:en": "Wat Khok Ma",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290258,
+"lat": 14.3581566,
+"lon": 100.5751085,
+"tags": {
+"name": "วัดลังกา",
+"name:en": "Wat Langka",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290260,
+"lat": 14.3645846,
+"lon": 100.570068,
+"tags": {
+"name": "วัดเขียน",
+"name:en": "Wat Khian",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290261,
+"lat": 14.3629798,
+"lon": 100.5685204,
+"tags": {
+"name": "ป้อมประตูข้าวเปลือก",
+"name:en": "Pratu Khao Plueak Fort",
+"tourism": "attraction",
+"historic": "fort"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290262,
+"lat": 14.34711,
+"lon": 100.5974993,
+"tags": {
+"name": "วัดเขียน",
+"name:en": "Wat Khian",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290264,
+"lat": 14.3620485,
+"lon": 100.5678991,
+"tags": {
+"name": "วัดสุวรรณาวาส",
+"name:en": "Wat Suwannawat",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290265,
+"lat": 14.3486353,
+"lon": 100.5990278,
+"tags": {
+"name": "วัดมหาทลาย",
+"name:en": "Wat Maha Thalai",
+"wikidata": "Q106977527",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290266,
+"lat": 14.3507239,
+"lon": 100.5951731,
+"tags": {
+"name": "วัดโคกพระนอน",
+"name:en": "Wat Khok Phra Non",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290267,
+"lat": 14.3498975,
+"lon": 100.5986855,
+"tags": {
+"name": "วัดเสมา",
+"name:en": "Wat Sema",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290268,
+"lat": 14.3570807,
+"lon": 100.591519,
+"tags": {
+"name": "วัดท่าทราย",
+"name:en": "Wat Tha Sai",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290271,
+"lat": 14.3510077,
+"lon": 100.5972636,
+"tags": {
+"name": "วัดโพธิ์เผือก",
+"name:en": "Wat Pho Phueak",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290274,
+"lat": 14.3469864,
+"lon": 100.5964318,
+"tags": {
+"name": "วัดวิหารศัตรู",
+"name:en": "Wat Wihan Sattru",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290275,
+"lat": 14.348731,
+"lon": 100.5963966,
+"tags": {
+"name": "วัดมะกล่ำ",
+"name:en": "Wat Maklam",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964290277,
+"lat": 14.353896,
+"lon": 100.5942501,
+"tags": {
+"name": "วัดสี่เหลี่ยม",
+"name:en": "Wat Si Liam",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397187,
+"lat": 14.3399111,
+"lon": 100.5932507,
+"tags": {
+"name": "วัดโคกสำโรง",
+"name:en": "Wat Khok Samrong",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397188,
+"lat": 14.3405895,
+"lon": 100.5888532,
+"tags": {
+"name": "วัดพระนอน",
+"name:en": "Wat Phra Non",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397189,
+"lat": 14.3406676,
+"lon": 100.5877897,
+"tags": {
+"name": "วัดชุมพล",
+"name:en": "Wat Chumphon",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397190,
+"lat": 14.3406975,
+"lon": 100.5905014,
+"tags": {
+"name": "วัดประโดก",
+"name:en": "Wat Pradok",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397191,
+"lat": 14.3462636,
+"lon": 100.5844684,
+"tags": {
+"name": "วัดปราสาท",
+"name:en": "Wat Prasat",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397192,
+"lat": 14.3511138,
+"lon": 100.591641,
+"tags": {
+"name": "วัดดุสิต",
+"name:en": "Wat Dusit",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397193,
+"lat": 14.3568947,
+"lon": 100.5901577,
+"tags": {
+"name": "วัดโคกมะเกลือ",
+"name:en": "Wat Khok Makluea",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397195,
+"lat": 14.3567554,
+"lon": 100.5613283,
+"tags": {
+"name": "โรงม้า",
+"name:en": "Horse Stable",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397196,
+"lat": 14.3450251,
+"lon": 100.5978396,
+"tags": {
+"name": "วัดสาริกา",
+"name:en": "Wat Sarika",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397197,
+"lat": 14.342837,
+"lon": 100.5586411,
+"tags": {
+"name": "วัดโคกยายมา",
+"name:en": "Wat Khok Yai Ma",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397198,
+"lat": 14.3426484,
+"lon": 100.5476487,
+"tags": {
+"name": "วัดโพธิ์เผือก",
+"name:en": "Wat Pho Phueak",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397203,
+"lat": 14.3459766,
+"lon": 100.5455573,
+"tags": {
+"name": "วัดพระงาม",
+"name:en": "Wat Phra Ngam",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397208,
+"lat": 14.3421132,
+"lon": 100.5491692,
+"tags": {
+"name": "วัดวังชัย",
+"name:en": "Wat Wang Chai",
+"wikidata": "Q59602352",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397209,
+"lat": 14.3449136,
+"lon": 100.5532693,
+"tags": {
+"name": "วัดสังขแท้–สังขทา",
+"name:en": "Wat Sangkhathae–Sangkhatha",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397219,
+"lat": 14.3508954,
+"lon": 100.5562952,
+"tags": {
+"name": "วัดจันทร์",
+"name:en": "Wat Chan",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397231,
+"lat": 14.3531607,
+"lon": 100.5578435,
+"tags": {
+"name": "วัดแค",
+"name:en": "Wat Khae",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397236,
+"lat": 14.3558582,
+"lon": 100.568567,
+"tags": {
+"name": "วัดจันทร์",
+"name:en": "Wat Chan",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397238,
+"lat": 14.3594059,
+"lon": 100.5657922,
+"tags": {
+"name": "วัดสุวรรณเจดีย์",
+"name:en": "Wat Suwannachedi",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397239,
+"lat": 14.3604037,
+"lon": 100.5681137,
+"tags": {
+"name": "วัดพลับพลาไชย",
+"name:en": "Wat Phlapphla Chai",
+"wikidata": "Q106951327",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397240,
+"lat": 14.3662415,
+"lon": 100.5777425,
+"tags": {
+"name": "วัดสะพานเกลือ",
+"name:en": "Wat Saphan Kluea",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397246,
+"lat": 14.3502498,
+"lon": 100.5746495,
+"tags": {
+"name": "วัดจีน",
+"name:en": "Wat Chin",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397249,
+"lat": 14.3535957,
+"lon": 100.5697877,
+"tags": {
+"name": "เทวสถาน",
+"name:en": "Brahmin Shrines",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6964397264,
+"lat": 14.3437922,
+"lon": 100.5609062,
+"tags": {
+"name": "วัดปราสาท",
+"name:en": "Wat Prasat",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041799,
+"lat": 14.3661458,
+"lon": 100.5685804,
+"tags": {
+"name": "วัดวิหารทอง",
+"name:en": "Wat Wihan Thong",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041800,
+"lat": 14.3699275,
+"lon": 100.5600701,
+"tags": {
+"name": "วัดใบลอ",
+"name:en": "Wat Bai Lo",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041801,
+"lat": 14.3651746,
+"lon": 100.5613951,
+"tags": {
+"name": "วัดขวิด",
+"name:en": "Wat Khwit",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041802,
+"lat": 14.3647334,
+"lon": 100.5615094,
+"tags": {
+"name": "วัดป่าแตง",
+"name:en": "Wat Pa Taeng",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041803,
+"lat": 14.3669768,
+"lon": 100.5581623,
+"tags": {
+"name": "วัดกำแพง",
+"name:en": "Wat Kamphaeng",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041813,
+"lat": 14.3590057,
+"lon": 100.5471556,
+"tags": {
+"name": "วัดป่าพลู",
+"name:en": "Wat Pa Phlu",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041825,
+"lat": 14.3643529,
+"lon": 100.5548267,
+"tags": {
+"name": "วัดสุรินทราชา",
+"name:en": "Wat Surintharacha",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041827,
+"lat": 14.364094,
+"lon": 100.554187,
+"tags": {
+"name": "วัดครุฑ",
+"name:en": "Wat Khrut",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041830,
+"lat": 14.3682352,
+"lon": 100.5566851,
+"tags": {
+"name": "วัดเขาวัว",
+"name:en": "Wat Khao Wua",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041831,
+"lat": 14.3639303,
+"lon": 100.5488963,
+"tags": {
+"name": "วัดลานโพธิ์",
+"name:en": "Wat Lan Pho",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041843,
+"lat": 14.3716471,
+"lon": 100.5677227,
+"tags": {
+"name": "วัดมงกุฎ",
+"name:en": "Wat Mongkut",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041844,
+"lat": 14.3672052,
+"lon": 100.5606809,
+"tags": {
+"name": "วัดลายสอ",
+"name:en": "Wat Lai So",
+"wikidata": "Q106962802",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041846,
+"lat": 14.366564,
+"lon": 100.5621213,
+"tags": {
+"name": "วัดเสลี่ยง",
+"name:en": "Wat Saliang",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041854,
+"lat": 14.3637765,
+"lon": 100.5644441,
+"tags": {
+"name": "วัดโพธิ์",
+"name:en": "Wat Pho",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6967041855,
+"lat": 14.3678242,
+"lon": 100.560528,
+"tags": {
+"name": "วัดแร้ง",
+"name:en": "Wat Raeng",
+"wikidata": "Q106962843",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174196,
+"lat": 14.344095,
+"lon": 100.5732843,
+"tags": {
+"name": "วัดกุฏิ",
+"name:en": "Wat Kut",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174197,
+"lat": 14.3464984,
+"lon": 100.5288599,
+"tags": {
+"name": "วัดสุเรนทร์",
+"name:en": "Wat Suren",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174199,
+"lat": 14.3529039,
+"lon": 100.5448163,
+"tags": {
+"name": "วัดป่าเสา",
+"name:en": "Wat Pa Sao",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174200,
+"lat": 14.3328066,
+"lon": 100.5375247,
+"tags": {
+"name": "วัดร้าง",
+"name:en": "Wat Rang",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174202,
+"lat": 14.3416202,
+"lon": 100.5340617,
+"tags": {
+"name": "วัดเต่า",
+"name:en": "Wat Tao",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174203,
+"lat": 14.3397279,
+"lon": 100.5336268,
+"tags": {
+"name": "วัดตามุก",
+"name:en": "Wat Ta Muk",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174206,
+"lat": 14.3447013,
+"lon": 100.5668426,
+"tags": {
+"name": "วัดชีธรรโม",
+"name:en": "Wat Chi Thammo",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174207,
+"lat": 14.3390102,
+"lon": 100.5464863,
+"tags": {
+"name": "วัดโคกพลู",
+"name:en": "Wat Khok Phlu",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174208,
+"lat": 14.3493297,
+"lon": 100.5432915,
+"tags": {
+"name": "วัดราชพลี",
+"name:en": "Wat Ratchaphli",
+"wikidata": "Q125421412",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174209,
+"lat": 14.3362145,
+"lon": 100.5458979,
+"tags": {
+"name": "วัดนาค",
+"name:en": "Wat Nak",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174211,
+"lat": 14.3376258,
+"lon": 100.5462081,
+"tags": {
+"name": "วัดกลาง",
+"name:en": "Wat Klang",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174212,
+"lat": 14.3426013,
+"lon": 100.5658918,
+"tags": {
+"name": "วัดโคกสูง",
+"name:en": "Wat Khok Sung",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174214,
+"lat": 14.3382734,
+"lon": 100.5537058,
+"tags": {
+"name": "วัดนางกราย",
+"name:en": "Wat Nang Krai",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174215,
+"lat": 14.3342727,
+"lon": 100.5545095,
+"tags": {
+"name": "วัดโคกขมิ้น",
+"name:en": "Wat Khok Khamin",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174216,
+"lat": 14.3404733,
+"lon": 100.5439788,
+"tags": {
+"name": "วัดกุฏิ",
+"name:en": "Wat Kut",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174217,
+"lat": 14.3373514,
+"lon": 100.5537364,
+"tags": {
+"name": "วัดแดง",
+"name:en": "Wat Daeng",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974174218,
+"lat": 14.3450264,
+"lon": 100.568118,
+"tags": {
+"name": "วัดท่าสัก",
+"name:en": "Wat Tha Sak",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974187422,
+"lat": 14.345702,
+"lon": 100.5970939,
+"tags": {
+"name": "วัดโคกตาถ้วย",
+"name:en": "Wat Khok Ta Thuai",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974187423,
+"lat": 14.3646291,
+"lon": 100.5555411,
+"tags": {
+"name": "วัดไผ่ล้อม",
+"name:en": "Wat Phai Lom",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974187424,
+"lat": 14.3649644,
+"lon": 100.5530923,
+"tags": {
+"name": "วัดสารารี",
+"name:en": "Wat Sarari",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974187430,
+"lat": 14.3602846,
+"lon": 100.5459093,
+"tags": {
+"name": "วัดกงจักร",
+"name:en": "Wat Kong Chak",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974187486,
+"lat": 14.351741,
+"lon": 100.5996984,
+"tags": {
+"name": "วัดไฟไหม้",
+"name:en": "Wat Fai Mai",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974187488,
+"lat": 14.345251,
+"lon": 100.5944218,
+"tags": {
+"name": "วัดร้างหมายเลข 1",
+"name:en": "Wat Rang No. 1",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974187497,
+"lat": 14.3545291,
+"lon": 100.5769693,
+"tags": {
+"name": "วัดป่าโทน",
+"name:en": "Wat Pa Thon",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974187502,
+"lat": 14.3563116,
+"lon": 100.5622923,
+"tags": {
+"name": "วัดจันทร์",
+"name:en": "Wat Chan",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 6974187503,
+"lat": 14.3529403,
+"lon": 100.5650174,
+"tags": {
+"name": "วัดสองคน",
+"name:en": "Wa Song Khon",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 7011825939,
+"lat": 14.3446314,
+"lon": 100.5411524,
+"tags": {
+"name": "ตำหนักเจ้าพระยากลาโหม",
+"name:en": "Tamnak Chao Phraya Kalahom",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 7046130526,
+"lat": 12.9248244,
+"lon": 100.864717,
+"tags": {
+"name": "จุดชมวิว เขาพระตำหนัก",
+"name:en": "Phra Tamnak Mountain Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 7058244860,
+"lat": 13.7396154,
+"lon": 100.5282138,
+"tags": {
+"name": "อนุสรณ์สถานนักเรียนสารวัตรทหาร 2488",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 7103521086,
+"lat": 7.793095,
+"lon": 98.3050253,
+"tags": {
+"name": "Elephant Village",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 7161046614,
+"lat": 8.3624054,
+"lon": 98.7460354,
+"tags": {
+"name": "Tham Sra Yuan Thong",
+"name:en": "Yuan Thong cave",
+"wikidata": "Q138348423",
+"tourism": "attraction"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "node",
+"id": 7161046616,
+"lat": 8.3379284,
+"lon": 98.7455986,
+"tags": {
+"name": "Tham Klang",
+"name:en": "Klang cave",
+"wikidata": "Q136768099",
+"tourism": "attraction"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "node",
+"id": 7327888314,
+"lat": 13.7488065,
+"lon": 100.4970673,
+"tags": {
+"name": "อนุสาวรีย์กรมหลวงชินวรสิริวัฒน์ วัดราชบพิธ",
+"name:en": "Jinavara Sirivaddhana Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 7501338057,
+"lat": 18.7855673,
+"lon": 99.0030303,
+"tags": {
+"name": "Mai Space",
+"tourism": "gallery"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 7559408917,
+"lat": 14.3493055,
+"lon": 100.5925814,
+"tags": {
+"name": "วัดยักษ์",
+"name:en": "Wat Yak",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 7559408918,
+"lat": 14.3418924,
+"lon": 100.5928352,
+"tags": {
+"name": "วัดโบสถ์แดง",
+"name:en": "Wat Bot Daeng",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 7559408987,
+"lat": 14.3440492,
+"lon": 100.5975633,
+"tags": {
+"name": "วัดร้าง",
+"name:en": "Wat Rang",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 7737340673,
+"lat": 13.7390974,
+"lon": 100.4985928,
+"tags": {
+"name": "สวนลอยฟ้าเจ้าพระยา",
+"tourism": "viewpoint"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 7925178248,
+"lat": 14.3445397,
+"lon": 100.548557,
+"tags": {
+"name": "วัดสะแก",
+"name:en": "Wat Sakae",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 7925178249,
+"lat": 14.3470235,
+"lon": 100.549818,
+"tags": {
+"name": "วัดป่าทราย",
+"name:en": "Wat Pa Sai",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 7925178250,
+"lat": 14.3470608,
+"lon": 100.5461169,
+"tags": {
+"name": "วัดช้าง",
+"name:en": "Wat Chang",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 7925178251,
+"lat": 14.3712498,
+"lon": 100.5576272,
+"tags": {
+"name": "วัดพรหมกัลยาราม",
+"name:en": "Wat Phrom Kanlayaram",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 8797708205,
+"lat": 13.754561,
+"lon": 100.5403984,
+"tags": {
+"name": "ตึกใบหยก 2",
+"name:en": "Baiyoke Tower II",
+"tourism": "viewpoint"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 9312223817,
+"lat": 18.7987278,
+"lon": 98.937223,
+"tags": {
+"name": "เถาวัลย์ใหญ่ ซุ้มไผ่",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 9320435618,
+"lat": 13.7339503,
+"lon": 100.5121011,
+"tags": {
+"name": "รถเก่า",
+"name:en": "Old Car",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 9321020617,
+"lat": 13.7336205,
+"lon": 100.5121101,
+"tags": {
+"name": "บ้านโซวเฮงไถ่",
+"name:en": "The So Heng Tai Mansion",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 9975734706,
+"lat": 12.9222627,
+"lon": 100.8660816,
+"tags": {
+"name": "จุดชมวิวเมืองพัทยา",
+"name:en": "Pattaya view point",
+"tourism": "viewpoint"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 10072839713,
+"lat": 13.7351853,
+"lon": 100.5295837,
+"tags": {
+"name": "พิพิธภัณฑ์ธรณีวิทยา",
+"name:en": "Museum of Geology",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 10072839714,
+"lat": 13.7350419,
+"lon": 100.5305627,
+"tags": {
+"name": "พิพิธภัณฑ์พืช ศาสตราจารย์กสิน สุวตะพันธ์ุ",
+"name:en": "Kasin Suvatabundhu Herbarium",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 10075332440,
+"lat": 13.7370201,
+"lon": 100.5302576,
+"tags": {
+"name": "ศ พิเศษ.ดร.สุรเกียรติ์ - เสถียรไทย",
+"historic": "memorial",
+"memorial": "tree"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 10075332441,
+"lat": 13.7370249,
+"lon": 100.5302295,
+"tags": {
+"name": "ศ.ดร.วิเลิศ ภูริวัชร - รวงผึ้ง",
+"historic": "memorial",
+"memorial": "tree"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 10220128017,
+"lat": 18.7770896,
+"lon": 98.9955992,
+"tags": {
+"name": "สะพานระแกง โอตารุเชียงใหม่",
+"name:en": "Ragang bridge (Otaru Chiang Mai)",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 10264793968,
+"lat": 13.7422085,
+"lon": 100.5536334,
+"tags": {
+"name": "CreativBKK Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 10300088659,
+"lat": 7.8383623,
+"lon": 98.3265862,
+"tags": {
+"name": "Amazing villa",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 10693793825,
+"lat": 13.7336619,
+"lon": 100.5272063,
+"tags": {
+"name": "Art4C",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 10792898504,
+"lat": 13.7517945,
+"lon": 100.5045966,
+"tags": {
+"name": "จอยแมน แกลลอรี่",
+"name:en": "Joyman Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 10891486510,
+"lat": 13.7688787,
+"lon": 100.4994766,
+"tags": {
+"name": "ตำหนักสมเด็จ",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 10973826441,
+"lat": 7.8321443,
+"lon": 98.321949,
+"tags": {
+"name": "Elephant bathing",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11007987481,
+"lat": 7.79379,
+"lon": 98.3073001,
+"tags": {
+"name": "Elephant",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11021489081,
+"lat": 7.8317475,
+"lon": 98.3340381,
+"tags": {
+"name": "Elephant",
+"tourism": "zoo"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11031718523,
+"lat": 7.8310449,
+"lon": 98.3175978,
+"tags": {
+"name": "Elephant Feeding",
+"tourism": "zoo"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11037598105,
+"lat": 7.8349423,
+"lon": 98.3149102,
+"tags": {
+"name": "Elephant farm",
+"name:en": "Elephant farm",
+"tourism": "zoo"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11041935068,
+"lat": 7.8938054,
+"lon": 98.3795086,
+"tags": {
+"name": "จุดให้อาหารลิง",
+"name:en": "Monkey feeding",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11059228750,
+"lat": 13.7521967,
+"lon": 100.4894089,
+"tags": {
+"name": "ป้อมอินทรรังสรร",
+"name:en": "Inthararangsarn Fort",
+"historic": "ruins"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 11063201970,
+"lat": 13.7371704,
+"lon": 100.5126895,
+"tags": {
+"name": "โอเวอร์ ดิอินฟลูเอนซ์",
+"name:en": "Over the Influence",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 11096744592,
+"lat": 7.8221963,
+"lon": 98.3408157,
+"tags": {
+"name": "Chalong roundabout Clock Tower",
+"historic": "monument"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11144118899,
+"lat": 13.7357381,
+"lon": 100.5307662,
+"tags": {
+"name": "สมเด็จพระเทพฯ - จำปีศิริธร",
+"historic": "memorial",
+"memorial": "tree"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 11173408926,
+"lat": 7.8581052,
+"lon": 98.3417028,
+"tags": {
+"name": "Crocodile Farm",
+"tourism": "zoo"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11210117797,
+"lat": 12.9256582,
+"lon": 100.8644455,
+"tags": {
+"name": "ป้าย Pattaya City",
+"name:en": "Pattaya City Sign",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11218053617,
+"lat": 7.8429858,
+"lon": 98.3565586,
+"tags": {
+"name": "Phuket Crocodile Show",
+"tourism": "zoo"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11232775668,
+"lat": 12.9296581,
+"lon": 100.862361,
+"tags": {
+"name": "จุดชมวิว แหลมบาลีฮาย",
+"name:en": "Khao Phra Tamnak Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11301593402,
+"lat": 13.7355387,
+"lon": 100.5305238,
+"tags": {
+"name": "พิพิธภัณฑ์พืชมีชีวิต",
+"name:en": "Living Plant Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 11346563469,
+"lat": 18.7867028,
+"lon": 98.9879412,
+"tags": {
+"name": "Chiang Mai Landmark",
+"name:en": "Chiang Mai Landmark (rubber tree)",
+"historic": "memorial"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 11347630470,
+"lat": 18.7869493,
+"lon": 98.9861025,
+"tags": {
+"name": "พระพุทธไสยาสน์",
+"name:en": "Lying Buddha",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 11365882185,
+"lat": 13.7417503,
+"lon": 100.5249733,
+"tags": {
+"name": "JWD Art Space",
+"name:en": "JWD Art Space",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 11374875770,
+"lat": 12.7661444,
+"lon": 100.9301458,
+"tags": {
+"name": "Ceramic Garden - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374877872,
+"lat": 12.7658509,
+"lon": 100.9307648,
+"tags": {
+"name": "Strebluses - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374878171,
+"lat": 12.7641864,
+"lon": 100.9351106,
+"tags": {
+"name": "Cactus - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374882669,
+"lat": 12.7616366,
+"lon": 100.9362475,
+"tags": {
+"name": "Botanical Garden - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374882670,
+"lat": 12.7611164,
+"lon": 100.9354207,
+"tags": {
+"name": "Climbing plants - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374882672,
+"lat": 12.7675867,
+"lon": 100.9353352,
+"tags": {
+"name": "Bonsai - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374883169,
+"lat": 12.7640741,
+"lon": 100.9380526,
+"tags": {
+"name": "Palm Garden - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374883869,
+"lat": 12.7665154,
+"lon": 100.9312999,
+"tags": {
+"name": "Palm trees - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374885769,
+"lat": 12.7683031,
+"lon": 100.933566,
+"tags": {
+"name": "Garden of Miniatures - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374885969,
+"lat": 12.767664,
+"lon": 100.9337078,
+"tags": {
+"name": "Elephants - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374885970,
+"lat": 12.767796,
+"lon": 100.9338138,
+"tags": {
+"name": "Birds - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374886069,
+"lat": 12.7678769,
+"lon": 100.9334392,
+"tags": {
+"name": "Show - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374886070,
+"lat": 12.7675323,
+"lon": 100.9341309,
+"tags": {
+"name": "Zoo - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374887569,
+"lat": 12.7663791,
+"lon": 100.9345772,
+"tags": {
+"name": "Flower garden - Nong nooch",
+"historic": "memorial"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374897369,
+"lat": 12.7659488,
+"lon": 100.9318108,
+"tags": {
+"name": "Ant Tower - Nong nooch",
+"historic": "memorial"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11374898970,
+"lat": 12.7645937,
+"lon": 100.9332092,
+"tags": {
+"name": "Bridge - Nong nooch",
+"tourism": "viewpoint"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11463141290,
+"lat": 13.731511,
+"lon": 100.5148195,
+"tags": {
+"name": "Supples",
+"name:en": "Supples",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 11575643103,
+"lat": 18.7995647,
+"lon": 98.9394874,
+"tags": {
+"name": "โบราณ​สถานวัดสามยอบ",
+"name:en": "Wat Samyob Archaeological Site",
+"historic": "archaeological_site"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 11692222367,
+"lat": 14.3550498,
+"lon": 100.5650345,
+"tags": {
+"name": "Buddha",
+"historic": "memorial"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 11715785908,
+"lat": 7.8302299,
+"lon": 98.2944493,
+"tags": {
+"name": "Fire show in a Tann restaurant after sunset, view from the beach",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11727670105,
+"lat": 18.7958284,
+"lon": 98.9859379,
+"tags": {
+"name": "Chang Phuak Gate Night Market Food Stalls",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 11766693118,
+"lat": 18.782933,
+"lon": 99.0002223,
+"tags": {
+"name": "New Regional Art Gallery Ltd.",
+"tourism": "gallery"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 11794956978,
+"lat": 7.8276793,
+"lon": 98.3132426,
+"tags": {
+"name": "Phuket Big Buddha",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 11806216522,
+"lat": 13.7457964,
+"lon": 100.4902957,
+"tags": {
+"name": "จุดชมวิวท่าเตียน",
+"name:en": "Tha Tien Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 11879562021,
+"lat": 12.8765414,
+"lon": 100.9078805,
+"tags": {
+"name": "Pumin Fruit Garden",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11891807718,
+"lat": 12.7681151,
+"lon": 100.93414,
+"tags": {
+"name": "Cactus garden - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11891807720,
+"lat": 12.7674919,
+"lon": 100.9342795,
+"tags": {
+"name": "Sky garden - Nong nooch",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 11896705609,
+"lat": 13.7282868,
+"lon": 100.5574472,
+"tags": {
+"name": "พระพุทธวิสุทธิมงคล",
+"historic": "memorial"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12011861808,
+"lat": 13.7633704,
+"lon": 100.4948588,
+"tags": {
+"name": "หอศิลป์ ณ บ้านเจ้าพระยา",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12182702230,
+"lat": 13.7582031,
+"lon": 100.4862081,
+"tags": {
+"name": "พิพิธภัณฑ์กายวิภาคศาสตร์คองดอน",
+"name:en": "Congdon Anatomical Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12182702231,
+"lat": 13.7582291,
+"lon": 100.486085,
+"tags": {
+"name": "พิพิธภัณฑ์ก่อนประวัติศาสตร์ สุด แสงวิเชียร",
+"name:en": "Sood Sangvichien Prehistorie Museum & Labovatory",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12182702232,
+"lat": 13.7587713,
+"lon": 100.4851083,
+"tags": {
+"name": "พิพิธภัณฑ์พยาธิวิทยาเอลลิส",
+"name:en": "Ellis Pathological Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12182702233,
+"lat": 13.7588636,
+"lon": 100.4853072,
+"tags": {
+"name": "พิพิธภัณฑ์นิติเวชศาสตร์ สงกรานต์ นิยมเสน",
+"name:en": "Songkran Niyomsane Forensic Medical Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12182702234,
+"lat": 13.7587684,
+"lon": 100.4849182,
+"tags": {
+"name": "พิพิธภัณฑ์การแพทย์แผนไทย อวย เกตุสิงห์",
+"name:en": "Ouay Katusingh Museum of History of Thai Medicine",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12182702235,
+"lat": 13.7589153,
+"lon": 100.4847727,
+"tags": {
+"name": "พิพิธภัณฑ์ปรสิตวิทยา",
+"name:en": "Parasitology Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12311704646,
+"lat": 13.7628581,
+"lon": 100.5175031,
+"tags": {
+"name": "พระบรมราชานุสาวรีย์ ร.9",
+"name:en": "King Rama IX Memorial Statue",
+"tourism": "artwork",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12378563831,
+"lat": 7.8227965,
+"lon": 98.2986534,
+"tags": {
+"name": "PASHTOSH ART GALLERY",
+"tourism": "gallery"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 12404838923,
+"lat": 13.7462586,
+"lon": 100.5307696,
+"tags": {
+"name": "ป้ายกรุงเทพ • Bangkok",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12422070001,
+"lat": 8.0669911,
+"lon": 98.9147367,
+"tags": {
+"name": "Smilodon Intersection",
+"tourism": "attraction"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "node",
+"id": 12428810504,
+"lat": 13.7495974,
+"lon": 100.5147997,
+"tags": {
+"name": "Abandond building",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12428813819,
+"lat": 13.8072177,
+"lon": 100.5494824,
+"tags": {
+"name": "Nature information pathway",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12428813832,
+"lat": 13.8117861,
+"lon": 100.5556528,
+"tags": {
+"name": "Boule playground",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12465250476,
+"lat": 18.7975825,
+"lon": 98.981069,
+"tags": {
+"name": "Chiang Mai see View tower",
+"tourism": "viewpoint"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 12468600835,
+"lat": 13.7492702,
+"lon": 100.4793865,
+"tags": {
+"name": "พระอนุสาวรีย์ กรมหลวงชุมพร",
+"name:en": "Abhakara Kiartivongse monument",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12491858102,
+"lat": 7.8421551,
+"lon": 98.3555048,
+"tags": {
+"name": "Lion Land",
+"tourism": "zoo"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 12543414801,
+"lat": 7.8422611,
+"lon": 98.3551491,
+"tags": {
+"name": "Lion Land Phuket",
+"tourism": "zoo"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 12583750488,
+"lat": 14.2324963,
+"lon": 100.5805936,
+"tags": {
+"name": "อนุสาวรีย์ราชานุสรณ์",
+"name:en": "Rachanuson Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 12606497102,
+"lat": 18.7829638,
+"lon": 98.9808477,
+"tags": {
+"name": "Old Buddhist Tower",
+"historic": "monument"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 12619471943,
+"lat": 13.7350409,
+"lon": 100.5112538,
+"tags": {
+"name": "พิพิธตลาดน้อย",
+"name:en": "Talad Noi Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12691410977,
+"lat": 13.767977,
+"lon": 100.4982931,
+"tags": {
+"name": "พิพิธภัณฑ์ธนาคารแห่งประเทศไทย",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12712706791,
+"lat": 13.7376953,
+"lon": 100.513757,
+"tags": {
+"name": "ศูนย์ประวัติศาสตร์เยาวราช",
+"name:en": "Yaowarat Chinatown Heritage Center",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12712708926,
+"lat": 13.737669,
+"lon": 100.5136742,
+"tags": {
+"name": "พิพิธภัณฑ์วัดไตรมิตร",
+"name:en": "Wat Traimit Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12774884232,
+"lat": 18.7732837,
+"lon": 99.0009831,
+"tags": {
+"name": "อนุสาวรีย์นักบุญหลุยส์",
+"name:en": "Saint Louis Monument",
+"historic": "monument"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 12788180347,
+"lat": 13.7487908,
+"lon": 100.4975116,
+"tags": {
+"name": "แนุสาวรีย์พระองค์เจ้าอรุณนิภาคุณากร",
+"name:en": "Arunnibhagunakorn Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12841518298,
+"lat": 13.7680314,
+"lon": 100.5106852,
+"tags": {
+"name": "พิพิธภ้ณฑ์ตำรวจ",
+"name:en": "Police Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 12948667418,
+"lat": 7.9790288,
+"lon": 98.3691244,
+"tags": {
+"name": "ศาลหลักเมืองภูเก็ต (ศาลหลักเมืองแม่ดวง)",
+"name:en": "Phuket City Pillar Shrine",
+"historic": "monument"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 12993543458,
+"lat": 13.2190178,
+"lon": 101.0556927,
+"tags": {
+"name": "Lions",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 12993633756,
+"lat": 13.2165746,
+"lon": 101.0588101,
+"tags": {
+"name": "Mainland serow",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 12993911101,
+"lat": 13.2104884,
+"lon": 101.0669724,
+"tags": {
+"name": "Malayan Tapir",
+"name:en": "Malayan tapir",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 13074433605,
+"lat": 13.7636866,
+"lon": 100.4888862,
+"tags": {
+"name": "วัดน้อยทองอยู่",
+"name:en": "Wat Noi Thongyu",
+"wikidata": "Q100234696",
+"historic": "ruins"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 13076284527,
+"lat": 13.7439142,
+"lon": 100.5306781,
+"tags": {
+"name": "พิพิธภัณฑ์สมุนไพร",
+"name:en": "Herbs Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 13081424492,
+"lat": 13.7653331,
+"lon": 100.5247065,
+"tags": {
+"name": "พิพิธภัณฑ์สตางค์ มงคลสุข",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 13081957326,
+"lat": 13.7631704,
+"lon": 100.5265347,
+"tags": {
+"name": "พิพิธภัณฑ์แร่-หิน",
+"name:en": "Rock and mineral museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 13149207491,
+"lat": 13.7452169,
+"lon": 100.5032827,
+"tags": {
+"name": "Legacy art gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 13363769952,
+"lat": 18.8014137,
+"lon": 98.9786772,
+"tags": {
+"name": "Congee-Noodles-Chinese soup",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 13366309177,
+"lat": 18.797927,
+"lon": 98.9843567,
+"tags": {
+"name": "Canal settlement",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 13366315852,
+"lat": 18.800069,
+"lon": 98.9802355,
+"tags": {
+"name": "Vintage Café & Restaurant",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 13367010944,
+"lat": 18.8164982,
+"lon": 98.8890528,
+"tags": {
+"name": "Sunset Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 13437127062,
+"lat": 18.7986863,
+"lon": 98.9415376,
+"tags": {
+"name": "ม่อนภาวนา",
+"name:en": "Mindfullness Hill",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 13440409558,
+"lat": 7.9288532,
+"lon": 99.1482159,
+"tags": {
+"name": "พิพิธภัณฑ์วัดคลองท่อม",
+"name:en": "Wat Khlong Thom Museum",
+"wikidata": "Q137733701",
+"tourism": "museum"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "node",
+"id": 13586620702,
+"lat": 18.7905181,
+"lon": 98.9913734,
+"tags": {
+"name": "Friday Night Market",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 13586620703,
+"lat": 18.7921452,
+"lon": 98.9915142,
+"tags": {
+"name": "Friday Night Market",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "node",
+"id": 13613567717,
+"lat": 13.7289126,
+"lon": 100.5425961,
+"tags": {
+"name": "นาฬิกาแดด",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 13626552880,
+"lat": 13.7461225,
+"lon": 100.5473192,
+"tags": {
+"name": "รถนายเลิศ",
+"name:en": "Nai Lert's Car",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 13638804897,
+"lat": 13.7596856,
+"lon": 100.4866218,
+"tags": {
+"name": "โบราณสถานฐานป้อมพระราชวังหลัง",
+"name:en": "Fort Foundation",
+"historic": "archaeological_site"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 13722441600,
+"lat": 7.8829188,
+"lon": 98.3902478,
+"tags": {
+"name": "Thavorn Phuket Museum",
+"tourism": "museum"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 13955697790,
+"lat": 13.7402997,
+"lon": 100.514675,
+"tags": {
+"name": "บางกอก คุนส์ฮาเลอ",
+"name:en": "Bangkok Kunsthalle",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 14069978050,
+"lat": 13.8049427,
+"lon": 100.5431728,
+"tags": {
+"name": "ชุมทางบางซื่อ ณ วันวาน",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 14082206857,
+"lat": 14.3590274,
+"lon": 100.558276,
+"tags": {
+"name": "พระราชวังโบราณ",
+"name:en": "Ayutthaya Royal Palace",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 14172655521,
+"lat": 12.7729106,
+"lon": 100.9286904,
+"tags": {
+"name": "ไทธานี หมู่บ้านวัฒนธรรมและศิลปะ",
+"name:en": "Thaithani Art And Culture Village",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "node",
+"id": 14238085965,
+"lat": 13.7362682,
+"lon": 100.5301788,
+"tags": {
+"name": "ศ.ดร.วิเลิศ ภูริวัชร - ลูกปืนใหญ่",
+"historic": "memorial",
+"memorial": "tree"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 14257969134,
+"lat": 13.7527474,
+"lon": 100.4891927,
+"tags": {
+"name": "ท่าพิพิธภัณฑ์",
+"name:en": "Museum Pier",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 14280476436,
+"lat": 14.3527223,
+"lon": 100.5599091,
+"tags": {
+"name": "วัดเกศ",
+"name:en": "Wat Ket",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "node",
+"id": 14382745664,
+"lat": 7.8835741,
+"lon": 98.3907715,
+"tags": {
+"name": "เมืองเก่าท่องเที่ยวภูเก็ต",
+"name:en": "Phuket Old Town",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 14382745665,
+"lat": 7.8864324,
+"lon": 98.3874761,
+"tags": {
+"name": "ตึกโบราณสถาปัตยกรรมแบบชิโน-ยูโรเปียน",
+"name:en": "Ancient buildings in Sino-European style",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "node",
+"id": 14455955159,
+"lat": 13.7419359,
+"lon": 100.5008073,
+"tags": {
+"name": "พิพิธภัณฑ์ศาลรัฐธรรมนูญ",
+"name:en": "The Constitutional Court Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "node",
+"id": 14507235688,
+"lat": 18.8027877,
+"lon": 98.9500644,
+"tags": {
+"name": "Stargazing Deck",
+"tourism": "viewpoint"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "relation",
+"id": 3082213,
+"lat": 13.7494493,
+"lon": 100.4913022,
+"tags": {
+"name": "พระที่นั่งบรมราชสถิตยมโหฬาร",
+"name:en": "Borom Ratchasathit Mahoran Hall",
+"wikidata": "Q16141297",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "relation",
+"id": 4051990,
+"lat": 13.7550103,
+"lon": 100.485619,
+"tags": {
+"name": "ตลาดวังหลัง",
+"name:en": "Wang lang market",
+"wikidata": "Q55637381",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "relation",
+"id": 4235946,
+"lat": 7.8061993,
+"lon": 98.2987466,
+"tags": {
+"name": "หาดกะตะน้อย",
+"name:en": "Kata Noi Beach",
+"wikidata": "Q13424403",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "relation",
+"id": 4235947,
+"lat": 7.8195855,
+"lon": 98.2972771,
+"tags": {
+"name": "หาดกะตะ",
+"name:en": "Kata Beach",
+"wikidata": "Q14220372",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "relation",
+"id": 11106322,
+"lat": 14.3701059,
+"lon": 100.5747012,
+"tags": {
+"name": "วัดมหาโลก",
+"name:en": "Wat Maha Lok",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "relation",
+"id": 11106323,
+"lat": 14.3680914,
+"lon": 100.5702671,
+"tags": {
+"name": "วัดแม่นางปลื้ม",
+"name:en": "Wat Mae Nang Pluem",
+"wikidata": "Q107549116",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "relation",
+"id": 11106324,
+"lat": 14.3635983,
+"lon": 100.5668802,
+"tags": {
+"name": "วัดวงษ์ฆ้อง",
+"name:en": "Wat Wong Khong",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "relation",
+"id": 11106325,
+"lat": 14.3619557,
+"lon": 100.5616355,
+"tags": {
+"name": "วัดกุฎีทอง",
+"name:en": "Wat Kudi Thong",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "relation",
+"id": 11117964,
+"lat": 14.3436028,
+"lon": 100.5784502,
+"tags": {
+"name": "วัดพนัญเชิงวรวิหาร",
+"name:en": "Wat Phananchoeng Worawihan",
+"wikidata": "Q2552345",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "relation",
+"id": 11169995,
+"lat": 13.7459666,
+"lon": 100.492991,
+"tags": {
+"name": "วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร",
+"name:en": "Wat Phra Chettuphon Wimon Mangkhalaram Ratchaworamahawihan",
+"wikidata": "Q1059910",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "relation",
+"id": 12822616,
+"lat": 13.7725935,
+"lon": 100.5120397,
+"tags": {
+"name": "พระราชวังดุสิต",
+"name:en": "Dusit Palace",
+"wikidata": "Q2089016",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "relation",
+"id": 13082747,
+"lat": 14.3559232,
+"lon": 100.5583658,
+"tags": {
+"name": "พระเจดีย์ประธาน",
+"name:en": "Main Chedi",
+"historic": "monument"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "relation",
+"id": 16017576,
+"lat": 13.7503176,
+"lon": 100.4946976,
+"tags": {
+"name": "พระราชวังสราญรมย์",
+"name:en": "Saranrom Palace",
+"wikidata": "Q1489076",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "relation",
+"id": 16862793,
+"lat": 7.8932775,
+"lon": 98.3799967,
+"tags": {
+"name": "สวนสาธารณะเขารัง",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "relation",
+"id": 17241231,
+"lat": 18.7745757,
+"lon": 98.9930702,
+"tags": {
+"name": "Khlong Mae Kha",
+"name:en": "Mae Kha Canal",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "relation",
+"id": 17998804,
+"lat": 18.7902293,
+"lon": 98.9868951,
+"tags": {
+"name": "หอศิลปวัฒนธรรมเมืองเชียงใหม่",
+"name:en": "Chiang Mai City Art & Cultural Center",
+"wikidata": "Q18808485",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "relation",
+"id": 18593471,
+"lat": 13.7500519,
+"lon": 100.4912781,
+"tags": {
+"name": "พระที่นั่งจักรีมหาปราสาท",
+"name:en": "Chakri Maha Prasat Hall",
+"wikidata": "Q16304974",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "relation",
+"id": 20440796,
+"lat": 13.7412794,
+"lon": 100.5062214,
+"tags": {
+"name": "ตลาดสำเพ็ง",
+"name:en": "Sampeng Lane Market",
+"wikidata": "Q139293171",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "relation",
+"id": 20505832,
+"lat": 13.7581614,
+"lon": 100.4915788,
+"tags": {
+"name": "พิพิธภัณฑสถานแห่งชาติ พระนคร",
+"name:en": "Bangkok National Museum",
+"wikidata": "Q1255815",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "relation",
+"id": 20710624,
+"lat": 13.759187,
+"lon": 100.494072,
+"tags": {
+"name": "พิพิธภัณฑสถานแห่งชาติ หอศิลป",
+"name:en": "The National Gallery",
+"wikidata": "Q1968373",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 21991714,
+"lat": 18.784022,
+"lon": 99.0046125,
+"tags": {
+"name": "ถนนลอยเคราะห์",
+"name:en": "Loi Kroh Road",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 22981272,
+"lat": 18.784688,
+"lon": 99.0004319,
+"tags": {
+"name": "Chiang Mai Night Bazaar",
+"name:en": "Chiang Mai Night Bazaar",
+"wikidata": "Q5095199",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 23481741,
+"lat": 13.7438736,
+"lon": 100.4884524,
+"tags": {
+"name": "วัดอรุณ",
+"name:en": "Wat Arun",
+"wikidata": "Q724970",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23482754,
+"lat": 13.7497646,
+"lon": 100.491775,
+"tags": {
+"name": "พระบรมมหาราชวัง",
+"name:en": "Grand Palace",
+"wikidata": "Q873769",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23482988,
+"lat": 13.7516185,
+"lon": 100.4922876,
+"tags": {
+"name": "พระศรีรัตนเจดีย์",
+"name:en": "Phra Si Rattana Chedi",
+"wikidata": "Q16004232",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23482991,
+"lat": 13.7521043,
+"lon": 100.4930581,
+"tags": {
+"name": "พระสัมมาสัมพุทธมหาเจดีย์",
+"name:en": "Phra Sammasamphuttha Maha Chedi",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23482992,
+"lat": 13.751928,
+"lon": 100.4930839,
+"tags": {
+"name": "พระสัทธรรมปริยัติวรมหาเจดีย์",
+"name:en": "Phra Sattham Pariyat Wora Maha Chedi",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23482993,
+"lat": 13.7517655,
+"lon": 100.4930919,
+"tags": {
+"name": "พระอริยสงฆ์สาวกมหาเจดีย์",
+"name:en": "Phra Ariyasong Sawaka Maha Chedi",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23482994,
+"lat": 13.751592,
+"lon": 100.4931214,
+"tags": {
+"name": "พระอริยสาวิกาภิกษุสังฆมหาเจดีย์",
+"name:en": "Phra Ariyasawika Phiksu Sangkha Maha Chedi",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23482995,
+"lat": 13.751439,
+"lon": 100.4931577,
+"tags": {
+"name": "พระปัจเจกโพธิสัมพุทธมหาเจดีย์",
+"name:en": "Phra Patchekkaphothi Samphuttha Maha Chedi",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23482996,
+"lat": 13.7512768,
+"lon": 100.4931825,
+"tags": {
+"name": "พระบรมจักรวรรดิราชามหาเจดีย์",
+"name:en": "Phra Borom Chakkrawatdiracha Maha Chedi",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23482997,
+"lat": 13.7511501,
+"lon": 100.493213,
+"tags": {
+"name": "พระโพธิสัตว์กฤษฎามหาเจดีย์",
+"name:en": "Phra Phothisat Kritsada Maha Chedi",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23482998,
+"lat": 13.7509833,
+"lon": 100.4932391,
+"tags": {
+"name": "พระศรีอริยเมตตะมหาเจดีย์",
+"name:en": "Phra Si Ariyametta Maha Chedi",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23486019,
+"lat": 13.7483603,
+"lon": 100.4952846,
+"tags": {
+"name": "สวนสราญรมย์",
+"name:en": "Saranrom Park",
+"wikidata": "Q16304388",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23610119,
+"lat": 13.7588936,
+"lon": 100.4973154,
+"tags": {
+"name": "ถนนข้าวสาร",
+"name:en": "Khao San Road",
+"wikidata": "Q1203550",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 23630366,
+"lat": 13.7683565,
+"lon": 100.520777,
+"tags": {
+"name": "พระตำหนักจิตรลดารโหฐาน",
+"name:en": "Chitralada Royal Villa",
+"wikidata": "Q61053357",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 31981734,
+"lat": 12.9257561,
+"lon": 100.8715714,
+"tags": {
+"name": "ถนนพัทยาสายหนึ่ง",
+"name:en": "Pattaya Sai Nueng Road",
+"wikidata": "Q2495649",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 31987148,
+"lat": 13.7717039,
+"lon": 100.5130704,
+"tags": {
+"name": "พระที่นั่งอนันตสมาคม",
+"name:en": "Ananta Samakhom Throne Hall",
+"wikidata": "Q485954",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 31987718,
+"lat": 13.7660808,
+"lon": 100.5136243,
+"tags": {
+"name": "วัดเบญจมบพิตรดุสิตวนารามราชวรวิหาร",
+"name:en": "Wat Benchamabophit Dusit Wanaram Ratchaworawihan",
+"wikidata": "Q2165719",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 31987914,
+"lat": 13.7742035,
+"lon": 100.5124655,
+"tags": {
+"name": "พระที่นั่งวิมานเมฆ",
+"name:en": "Vimanmek Mansion",
+"wikidata": "Q1479428",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 32011053,
+"lat": 13.7501652,
+"lon": 100.5009347,
+"tags": {
+"name": "วัดสุทัศนเทพวรารามราชวรมหาวิหาร",
+"name:en": "Wat Suthat Thep Wararam Ratchaworamahawihan",
+"wikidata": "Q2166761",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 37447698,
+"lat": 14.3559244,
+"lon": 100.5585103,
+"tags": {
+"name": "วัดพระศรีสรรเพชญ์",
+"name:en": "Wat Phra Si Sanphet",
+"wikidata": "Q781931",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 37910308,
+"lat": 13.7480508,
+"lon": 100.5327836,
+"tags": {
+"name": "วังสระปทุม",
+"name:en": "Sa Pathum Palace",
+"wikidata": "Q2315094",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 37911198,
+"lat": 13.7998595,
+"lon": 100.5505036,
+"tags": {
+"name": "ตลาดนัดจตุจักร",
+"name:en": "Chatuchak Market",
+"wikidata": "Q1068311",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 40152529,
+"lat": 14.3429961,
+"lon": 100.541827,
+"tags": {
+"name": "วัดไชยวัฒนาราม",
+"name:en": "Wat Chai Watthanaram",
+"wikidata": "Q2063779",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 40262304,
+"lat": 8.0769591,
+"lon": 98.9186262,
+"tags": {
+"name": "ทางเดินป่าชายเลน",
+"name:en": "Mangrove Boardwalk",
+"tourism": "attraction"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "way",
+"id": 48966995,
+"lat": 13.7467664,
+"lon": 100.5302228,
+"tags": {
+"name": "หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร",
+"name:en": "Bangkok Art and Culture Centre",
+"wikidata": "Q1130188",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 55083246,
+"lat": 13.1513435,
+"lon": 101.0114325,
+"tags": {
+"name": "ไทเกอร์ โทเปีย ศรีราชา ซู",
+"name:en": "Tiger Topia Zoo",
+"wikidata": "Q4923810",
+"tourism": "zoo"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 79265224,
+"lat": 14.3587375,
+"lon": 100.5672939,
+"tags": {
+"name": "วัดราชบูรณะ",
+"name:en": "Wat Ratchaburana",
+"wikidata": "Q2552379",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 82078207,
+"lat": 13.751008,
+"lon": 100.4917347,
+"tags": {
+"name": "ศาลาเครื่องราชอิสริยยศ เครื่องราชอิสริยาภรณ์ และเหรียญกษาปณ์",
+"name:en": "Pavilion of Regalia, Royal Decorations and Coins",
+"wikidata": "Q7155885",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 82538505,
+"lat": 13.75015,
+"lon": 100.4920204,
+"tags": {
+"name": "พระที่นั่งไพศาลทักษิณ",
+"name:en": "Paisal Taksin Hall",
+"wikidata": "Q13017399",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 82541999,
+"lat": 13.7501585,
+"lon": 100.4905107,
+"tags": {
+"name": "พระที่นั่งดุสิตมหาปราสาท",
+"name:en": "Dusit Maha Prasat Hall",
+"wikidata": "Q13017372",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 82542154,
+"lat": 13.7509979,
+"lon": 100.4901335,
+"tags": {
+"name": "พิพิธภัณฑ์วัดพระศรีรัตนศาสดาราม",
+"name:en": "Museum of the Emerald Buddha Temple",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 82542417,
+"lat": 13.7520671,
+"lon": 100.4907222,
+"tags": {
+"name": "พิพิธภัณฑ์ผ้าในสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ",
+"name:en": "Queen Sirikit Museum of Textiles",
+"wikidata": "Q110517188",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 82543520,
+"lat": 13.7504244,
+"lon": 100.4930376,
+"tags": {
+"name": "พระที่นั่งบรมพิมาน",
+"name:en": "Boromphiman Hall",
+"wikidata": "Q13017373",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 83519055,
+"lat": 13.8034166,
+"lon": 100.5507142,
+"tags": {
+"name": "พิพิธภัณฑ์เด็กกรุงเทพมหานคร",
+"name:en": "Children's Discovery Museum",
+"wikidata": "Q5098070",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 87995463,
+"lat": 13.7487945,
+"lon": 100.5035348,
+"tags": {
+"name": "พิพิธภัณฑ์ราชทัณฑ์",
+"name:en": "Corrections Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 93413945,
+"lat": 18.7869548,
+"lon": 98.9865702,
+"tags": {
+"name": "เจดีย์หลวง",
+"name:en": "Wat Chedi Luang Stupa",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 98070869,
+"lat": 18.7937691,
+"lon": 98.9893671,
+"tags": {
+"name": "วัดเชียงมั่น",
+"name:en": "Wat Chiang Man",
+"wikidata": "Q1515582",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 103022352,
+"lat": 13.7556175,
+"lon": 100.5055247,
+"tags": {
+"name": "ป้อมมหากาฬ",
+"name:en": "Mahakan Fort",
+"wikidata": "Q13017020",
+"historic": "fort"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 103022363,
+"lat": 13.7548091,
+"lon": 100.5042486,
+"tags": {
+"name": "วัดราชนัดดารามวรวิหาร",
+"name:en": "Wat Ratchanatdaram Worawihan",
+"wikidata": "Q1554856",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 103097698,
+"lat": 13.7548378,
+"lon": 100.5042074,
+"tags": {
+"name": "โลหะปราสาท",
+"name:en": "Loha Prasat",
+"wikidata": "Q13027520",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 103286175,
+"lat": 18.8217784,
+"lon": 98.9813999,
+"tags": {
+"name": "พิพิธภัณฑ์ ธนาคารแห่งประเทศไทย",
+"name:en": "Bank of Thailand Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 105591056,
+"lat": 18.8045389,
+"lon": 98.9439245,
+"tags": {
+"name": "สวนสัตว์เชียงใหม่",
+"name:en": "Chiang Mai Zoo",
+"wikidata": "Q3034913",
+"tourism": "zoo"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 107936513,
+"lat": 13.7639937,
+"lon": 100.4957537,
+"tags": {
+"name": "ป้อมพระสุเมรุ",
+"name:en": "Phra Sumen Fort",
+"wikidata": "Q13017018",
+"tourism": "attraction",
+"historic": "fort"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 118171998,
+"lat": 13.7547027,
+"lon": 100.4993656,
+"tags": {
+"name": "วัดมหรรณพารามวรวิหาร",
+"name:en": "Wat Mahannapharam Worawihan",
+"wikidata": "Q48729769",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 121239921,
+"lat": 13.8008104,
+"lon": 100.549312,
+"tags": {
+"name": "จตุจักรพลาซ่า",
+"name:en": "JatuJak Plaza",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 123950254,
+"lat": 13.7535086,
+"lon": 100.4984574,
+"tags": {
+"name": "ถนนตะนาว",
+"name:en": "Tanao Road",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 132599367,
+"lat": 13.2136708,
+"lon": 101.0589187,
+"tags": {
+"name": "สวนสัตว์เปิดเขาเขียว",
+"name:en": "Khao Kheow Open Zoo",
+"wikidata": "Q3576017",
+"tourism": "zoo"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 134103785,
+"lat": 13.7590395,
+"lon": 100.4946778,
+"tags": {
+"name": "พิพิธภัณฑ์เหรียญกษาปณานุรักษ์",
+"name:en": "The Coin Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 135966212,
+"lat": 7.8840308,
+"lon": 98.3925454,
+"tags": {
+"name": "Philatelic museum",
+"tourism": "museum"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 138947464,
+"lat": 13.749063,
+"lon": 100.497179,
+"tags": {
+"name": "วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร",
+"name:en": "Wat Ratchabophit Sathit Maha Simaram Ratchaworawihan",
+"wikidata": "Q1513232",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 138948425,
+"lat": 13.7454923,
+"lon": 100.4992399,
+"tags": {
+"name": "ห้างไนติงเกล",
+"name:en": "Nightingale Mall",
+"wikidata": "Q13023494",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 141604635,
+"lat": 12.9540383,
+"lon": 100.910041,
+"tags": {
+"name": "มินิสยาม",
+"name:en": "Mini Siam",
+"tourism": "theme_park"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 173133183,
+"lat": 12.8678006,
+"lon": 100.9033117,
+"tags": {
+"name": "Jurassic Garden",
+"tourism": "theme_park"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 173152255,
+"lat": 12.8621909,
+"lon": 100.9060063,
+"tags": {
+"name": "Pattaya Elephant Village",
+"tourism": "theme_park"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 176359247,
+"lat": 13.7776076,
+"lon": 100.5140464,
+"tags": {
+"name": "เขตพระราชฐานในพระองค์ ฯ ราชวิถี",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 178329973,
+"lat": 13.7566867,
+"lon": 100.5018413,
+"tags": {
+"name": "อนุสาวรีย์ประชาธิปไตย",
+"name:en": "Democracy Monument",
+"wikidata": "Q1186076",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 178329986,
+"lat": 13.7542811,
+"lon": 100.4916037,
+"tags": {
+"name": "ตึกถาวรวัตถุ",
+"name:en": "Thavornwathu Building",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 178329987,
+"lat": 13.7547483,
+"lon": 100.4906236,
+"tags": {
+"name": "วัดมหาธาตุยุวราชรังสฤษฎิ์ราชวรมหาวิหาร",
+"name:en": "Wat Maha That Yuwarat Rangsarit Ratchaworamahawihan",
+"wikidata": "Q1477677",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 178353988,
+"lat": 13.7518084,
+"lon": 100.501278,
+"tags": {
+"name": "เสาชิงช้า",
+"name:en": "Giant Swing",
+"wikidata": "Q1279344",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 178354005,
+"lat": 13.7497024,
+"lon": 100.4963458,
+"tags": {
+"name": "สะพานปีกุน",
+"name:en": "Pi Kun Bridge",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 186782433,
+"lat": 18.7508286,
+"lon": 98.9232091,
+"tags": {
+"name": "มหกรรมพืชสวน โลกเฉลิมพระเกียรติฯ",
+"name:en": "Royal Flora Ratchaphruek Park",
+"wikidata": "Q3272101",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 197512482,
+"lat": 14.3570061,
+"lon": 100.5674941,
+"tags": {
+"name": "วัดมหาธาตุ",
+"name:en": "Wat Maha That",
+"wikidata": "Q660585",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 200414775,
+"lat": 18.8116023,
+"lon": 98.9764295,
+"tags": {
+"name": "พิพิธภัณฑ์แห่งชาติ จังหวัดเชียงใหม่",
+"name:en": "Chiang Mai National Museum",
+"wikidata": "Q1642767",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 200670984,
+"lat": 13.7396097,
+"lon": 100.5323655,
+"tags": {
+"name": "พิพิธภัณฑ์มหาวิทยาลัย",
+"name:en": "Chulalongkorn University Museum",
+"wikidata": "Q29343840",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 202235947,
+"lat": 13.7619747,
+"lon": 100.4845675,
+"tags": {
+"name": "พิพิธภัณฑสถานแห่งชาติ เรือพระราชพิธี",
+"name:en": "National Museum of Royal Barges",
+"wikidata": "Q4924562",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 205631558,
+"lat": 13.7503942,
+"lon": 100.4920134,
+"tags": {
+"name": "พระที่นั่งอมรินทรวินิจฉัย",
+"name:en": "Amarin Winitchai Throne Hall",
+"wikidata": "Q13017386",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 205637198,
+"lat": 13.7565447,
+"lon": 100.505132,
+"tags": {
+"name": "หอศิลป์สมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ",
+"name:en": "The Queen's Gallery",
+"wikidata": "Q4921882",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 205707903,
+"lat": 13.773386,
+"lon": 100.5132357,
+"tags": {
+"name": "พระที่นั่งอภิเศกดุสิต",
+"name:en": "Abhisek Dusit Throne Hall",
+"wikidata": "Q7475804",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 207322366,
+"lat": 13.768581,
+"lon": 100.4995819,
+"tags": {
+"name": "วังบางขุนพรหม",
+"name:en": "Bang Khun Prom Palace",
+"wikidata": "Q16140705",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 208058784,
+"lat": 13.7698079,
+"lon": 100.5002464,
+"tags": {
+"name": "วังเทวะเวสม์",
+"name:en": "Devavesm Palace",
+"wikidata": "Q16438847",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 210284648,
+"lat": 13.7693477,
+"lon": 100.5207448,
+"tags": {
+"name": "พระตำหนักจิตรลดารโหฐาน",
+"wikidata": "Q61053357",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 210284649,
+"lat": 13.7693407,
+"lon": 100.5224541,
+"tags": {
+"name": "ศาลาดุสิดาลัย",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 210306786,
+"lat": 13.7280823,
+"lon": 100.5181092,
+"tags": {
+"name": "พิพิธภัณฑ์ชาวบางกอก",
+"name:en": "Bangkokian Museum",
+"wikidata": "Q4855203",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 210310633,
+"lat": 13.7392139,
+"lon": 100.5612351,
+"tags": {
+"name": "สยามสมาคม",
+"name:en": "The Siam Society",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 218136534,
+"lat": 14.232417,
+"lon": 100.5794061,
+"tags": {
+"name": "พระราชวังบางปะอิน",
+"name:en": "Bang Pa-In Palace",
+"wikidata": "Q2522114",
+"tourism": "museum"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 219079790,
+"lat": 12.8619038,
+"lon": 100.9058226,
+"tags": {
+"name": "Monkey School/Show",
+"tourism": "zoo"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 221705670,
+"lat": 14.3524673,
+"lon": 100.531927,
+"tags": {
+"name": "วัดวรเชษฐ์",
+"name:en": "Wat Worachet",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 223698118,
+"lat": 12.9727845,
+"lon": 100.8891345,
+"tags": {
+"name": "ปราสาทสัจธรรม",
+"name:en": "Sanctuary of Truth",
+"wikidata": "Q262459",
+"tourism": "museum"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 229771456,
+"lat": 13.7515177,
+"lon": 100.4929337,
+"tags": {
+"name": "พระสุวรรณเจดีย์",
+"name:en": "Phra Suwannachedi",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 229771457,
+"lat": 13.7518136,
+"lon": 100.4929052,
+"tags": {
+"name": "พระสุวรรณเจดีย์",
+"name:en": "Phra Suwannachedi",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 229772447,
+"lat": 13.7498254,
+"lon": 100.4920217,
+"tags": {
+"name": "พระที่นั่งจักรพรรดิพิมาน",
+"name:en": "Chakrapat Phiman Hall",
+"wikidata": "Q16141235",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 229891966,
+"lat": 13.7498627,
+"lon": 100.4915309,
+"tags": {
+"name": "พระที่นั่งมูลสถานบรมอาสน์",
+"name:en": "Moon Satharn Borom Ard Hall",
+"wikidata": "Q16141357",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 229891967,
+"lat": 13.7497448,
+"lon": 100.490566,
+"tags": {
+"name": "พระที่นั่งพิมานรัตยา",
+"name:en": "Phiman Rattaya Hall",
+"wikidata": "Q16141348",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 229891969,
+"lat": 13.749834,
+"lon": 100.4910417,
+"tags": {
+"name": "พระที่นั่งสมมติเทวราชอุปบัติ",
+"name:en": "Sommuthi Thevaraj Uppabat Hall",
+"wikidata": "Q16141376",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 229966092,
+"lat": 13.7560943,
+"lon": 100.5064755,
+"tags": {
+"name": "พิพิธภัณฑ์พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว",
+"name:en": "King Prajadhipok Museum",
+"wikidata": "Q6411961",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 230010054,
+"lat": 13.7515162,
+"lon": 100.4926829,
+"tags": {
+"name": "วัดพระศรีรัตนศาสดาราม",
+"name:en": "Wat Phra Kaew",
+"wikidata": "Q1045876",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 230891857,
+"lat": 13.7566822,
+"lon": 100.5371787,
+"tags": {
+"name": "สวนผักกาด",
+"name:en": "Wang Suan Phakkat",
+"wikidata": "Q493505",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 231293478,
+"lat": 13.7270902,
+"lon": 100.5154133,
+"tags": {
+"name": "ไปรษณีย์กลาง",
+"wikidata": "Q29927930",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 235838574,
+"lat": 7.8847729,
+"lon": 98.389139,
+"tags": {
+"name": "ถนนถลาง",
+"name:en": "Thalang Road",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 242169831,
+"lat": 14.3570563,
+"lon": 100.5681016,
+"tags": {
+"name": "พระวิหารหลวง",
+"name:en": "Royal Sermon Hall (Royal Vihara)",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 242169832,
+"lat": 14.3569279,
+"lon": 100.566847,
+"tags": {
+"name": "พระอุโบสถ",
+"name:en": "Ordination hall (Ubosot)",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 242169838,
+"lat": 14.3588088,
+"lon": 100.5678327,
+"tags": {
+"name": "พระวิหารหลวง",
+"name:en": "Grand Wihan",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 242169849,
+"lat": 14.3587474,
+"lon": 100.5672818,
+"tags": {
+"name": "พระปรางค์ประธาน",
+"name:en": "Main Prang",
+"historic": "monument"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 242227119,
+"lat": 14.3556273,
+"lon": 100.553035,
+"tags": {
+"name": "วัดโลกยสุธา",
+"name:en": "Wat Lokkayasutha",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 242227122,
+"lat": 14.3569627,
+"lon": 100.5531882,
+"tags": {
+"name": "วัดวรเชษฐาราม",
+"name:en": "Wat Worachettharam",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 242227127,
+"lat": 14.3554582,
+"lon": 100.552344,
+"tags": {
+"name": "วิหารพระพุทธไสยาสน์",
+"name:en": "Wihan Phra Phutthasaiyat",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 242230322,
+"lat": 14.3653168,
+"lon": 100.5710094,
+"tags": {
+"name": "วัดขุนแสน",
+"name:en": "Wat Khun Saen",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 242673270,
+"lat": 7.8277297,
+"lon": 98.3128111,
+"tags": {
+"name": "พระพุทธมิ่งมงคลเอกเนาคคีรี",
+"name:en": "Phuket Big Buddha",
+"wikidata": "Q1548655",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 242673271,
+"lat": 7.84633,
+"lon": 98.3371417,
+"tags": {
+"name": "Wat Chalong",
+"name:en": "Wat Chalong",
+"wikidata": "Q461025",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 243766515,
+"lat": 18.8214403,
+"lon": 98.9747152,
+"tags": {
+"name": "พิพิธภัณฑ์เรียนรู้ราษฎรบนพื้นที่สูง",
+"name:en": "Highland People Discovery Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 243936903,
+"lat": 13.7538524,
+"lon": 100.5066974,
+"tags": {
+"name": "บรมบรรพต",
+"name:en": "Golden Mount",
+"wikidata": "Q13017449",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 250585255,
+"lat": 18.7389158,
+"lon": 98.9169579,
+"tags": {
+"name": "เชีงใหม่ไนท์ซาฟารี",
+"name:en": "Chiang Mai Night Safari",
+"wikidata": "Q4036104",
+"tourism": "zoo"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 255987532,
+"lat": 18.7927415,
+"lon": 99.0026518,
+"tags": {
+"name": "พิพิธภัณฑ์วัดเกตการาม",
+"name:en": "Wat Ket karam museum",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 259502248,
+"lat": 14.2350396,
+"lon": 100.5810647,
+"tags": {
+"name": "ตำหนักเก้าห้อง",
+"name:en": "Nine-chamber Mansion",
+"wikidata": "Q132277938",
+"historic": "castle"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 259502249,
+"lat": 14.2316201,
+"lon": 100.5775658,
+"tags": {
+"name": "สภาคารราชประยูร",
+"name:en": "Saphakhan Ratchaprayun",
+"wikidata": "Q13022006",
+"tourism": "museum"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 259502250,
+"lat": 14.2340971,
+"lon": 100.5806175,
+"tags": {
+"name": "พระที่นั่งเวหาศน์จำรูญ",
+"name:en": "Wehat Chamrun Hall",
+"wikidata": "Q13017385",
+"historic": "castle"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 261338789,
+"lat": 18.7902303,
+"lon": 98.9884146,
+"tags": {
+"name": "พิพิธภัณฑ์พื้นถิ่นล้านนา",
+"name:en": "Lanna Folklife Museum",
+"wikidata": "Q109237442",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 263459882,
+"lat": 18.7951223,
+"lon": 98.9935534,
+"tags": {
+"name": "แจ่งศรีภูมิ",
+"name:en": "Chaeng Siphum",
+"historic": "ruins"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 271051391,
+"lat": 14.3650891,
+"lon": 100.5746257,
+"tags": {
+"name": "พิพิธภัณฑสถานแห่งชาติ จันทรเกษม",
+"name:en": "Chantharakasem National Museum",
+"tourism": "museum",
+"historic": "castle"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 304838059,
+"lat": 13.7627029,
+"lon": 100.4948253,
+"tags": {
+"name": "บ้านพระอาทิตย์",
+"name:en": "Ban Phra Athit",
+"tourism": "attraction",
+"historic": "manor"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 310805872,
+"lat": 18.7840555,
+"lon": 99.0050892,
+"tags": {
+"name": "ถนนลอยเคราะห์",
+"name:en": "Loi Kroh Road",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 311268149,
+"lat": 14.3462865,
+"lon": 100.5762743,
+"tags": {
+"name": "ป้อมเพชร",
+"name:en": "Phet Fort",
+"wikidata": "Q55096367",
+"tourism": "attraction",
+"historic": "fort"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 314697472,
+"lat": 18.8094515,
+"lon": 98.9721902,
+"tags": {
+"name": "พระสธูปเจดีย์ วัดเจ็ดยอด",
+"name:en": "Phra Sathup Chedi in Wat Chedi Yot",
+"historic": "ruins"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 315724781,
+"lat": 14.3522741,
+"lon": 100.5588382,
+"tags": {
+"name": "วังช้างอยุธยา แล เพนียด",
+"name:en": "Ayutthaya Elephant Palace & Royal Kraal",
+"tourism": "zoo"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 317516852,
+"lat": 18.7955675,
+"lon": 98.9794325,
+"tags": {
+"name": "แจ่งหัวลิน",
+"name:en": "Chaeng Hua Lin",
+"historic": "ruins"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 320273828,
+"lat": 13.7597897,
+"lon": 100.4868256,
+"tags": {
+"name": "พิพิธภัณฑ์ศิริราชพิมุขสถาน",
+"name:en": "Siriraj Bimuksthan Museum",
+"wikidata": "Q130198",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 333227704,
+"lat": 13.7525073,
+"lon": 100.4855767,
+"tags": {
+"name": "วัดระฆังโฆสิตารามวรมหาวิหาร",
+"name:en": "Wat Rakhang Kositaram Woramahawihan",
+"wikidata": "Q1395072",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 333235243,
+"lat": 13.7680085,
+"lon": 100.5106725,
+"tags": {
+"name": "ตำหนักจิตรลดา",
+"wikidata": "Q14845126",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 338278323,
+"lat": 12.9449359,
+"lon": 100.8970319,
+"tags": {
+"name": "Amazing Art",
+"tourism": "museum"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 341577338,
+"lat": 13.7492258,
+"lon": 100.5282815,
+"tags": {
+"name": "พิพิธภัณฑ์บ้านจิม ทอมป์สัน",
+"name:en": "Jim Thompson House",
+"wikidata": "Q2916351",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 341577340,
+"lat": 13.7493274,
+"lon": 100.5281866,
+"tags": {
+"name": "Jim Thompson House Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 342337807,
+"lat": 13.7495497,
+"lon": 100.4956199,
+"tags": {
+"name": "วัดราชประดิษฐสถิตมหาสีมารามราชวรวิหาร",
+"name:en": "Wat Ratchapradit Sathit Maha Simaram Ratchaworawihan",
+"wikidata": "Q2552382",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 342352012,
+"lat": 13.7534977,
+"lon": 100.5039247,
+"tags": {
+"name": "วัดเทพธิดารามวรวิหาร",
+"name:en": "Wat Thep Thidaram Worawihan",
+"wikidata": "Q2552410",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 347586838,
+"lat": 13.7725092,
+"lon": 100.5111945,
+"tags": {
+"name": "พระที่นั่งอัมพรสถาน",
+"name:en": "Amphorn Sathan Residential Hall",
+"wikidata": "Q13017389",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 349609932,
+"lat": 13.7439546,
+"lon": 100.4939177,
+"tags": {
+"name": "มิวเซียมสยาม",
+"name:en": "Museum of Siam",
+"wikidata": "Q6584164",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 349650555,
+"lat": 13.755646,
+"lon": 100.5132957,
+"tags": {
+"name": "พิพิธภัณฑ์วังวรดิศ",
+"name:en": "Varadis Palace Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 351091872,
+"lat": 13.7529219,
+"lon": 100.4899672,
+"tags": {
+"name": "หอศิลป์มหาวิทยาลัยศิลปากร",
+"name:en": "Silpakorn University Art Gallery",
+"wikidata": "Q1792381",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 380375188,
+"lat": 14.3586369,
+"lon": 100.556377,
+"tags": {
+"name": "พระที่นั่งบรรยงก์รัตนาสน์",
+"name:en": "Banyong Rattanat Throne Hall",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 388939012,
+"lat": 7.8230999,
+"lon": 98.3337957,
+"tags": {
+"name": "Carting",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 389358682,
+"lat": 13.7938837,
+"lon": 100.5487639,
+"tags": {
+"name": "Philatelic Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 392335241,
+"lat": 14.3542421,
+"lon": 100.5616931,
+"tags": {
+"name": "วัดพระราม",
+"name:en": "Wat Phra Ram",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 393467787,
+"lat": 7.880414,
+"lon": 98.3921847,
+"tags": {
+"name": "วงเวียนสุรินทร์",
+"name:en": "Surin Roundabout",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 441418807,
+"lat": 18.7867806,
+"lon": 98.9878175,
+"tags": {
+"name": "หออินทขีล เสาหลักเมืองเชียงใหม่",
+"name:en": "Ho Inthakhin City Pillar Shrine Chiang Mai",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 462532630,
+"lat": 13.7386954,
+"lon": 100.5122473,
+"tags": {
+"name": "ถนนเยาวราช",
+"name:en": "Yaowarat Road",
+"wikidata": "Q1518029",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 465339123,
+"lat": 12.8709004,
+"lon": 100.90176,
+"tags": {
+"name": "Tiger Park Pattaya",
+"tourism": "zoo"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 470067655,
+"lat": 18.8028464,
+"lon": 98.96646,
+"tags": {
+"name": "กาดรินคำ",
+"name:en": "Kad Rin Come Night Market",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 478856704,
+"lat": 7.8477772,
+"lon": 98.3457794,
+"tags": {
+"name": "Phuket Botanic Garden",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 481787812,
+"lat": 18.7961286,
+"lon": 98.9706443,
+"tags": {
+"name": "พิพิธภัณฑ์แมลงโลกและสิ่งมหัศจรรย์ธรรมชาติ",
+"name:en": "Museum of World Insects and Natural Wonders",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 491005386,
+"lat": 13.743172,
+"lon": 100.4855623,
+"tags": {
+"name": "ซอยอรุณอมรินทร์ 11",
+"name:en": "Soi Arun Ammarin 11",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 499498489,
+"lat": 13.218733,
+"lon": 101.0578515,
+"tags": {
+"name": "Aviary enclosure",
+"tourism": "zoo"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 539017238,
+"lat": 13.7462511,
+"lon": 100.5471539,
+"tags": {
+"name": "บ้านปาร์คนายเลิศ",
+"name:en": "Nai Lert Park Heritage Home",
+"wikidata": "Q129811661",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 539240363,
+"lat": 13.7379934,
+"lon": 100.5478432,
+"tags": {
+"name": "วังวิทยุ",
+"name:en": "Withayu Palace",
+"wikidata": "Q13020608",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 539268957,
+"lat": 13.7462643,
+"lon": 100.5374097,
+"tags": {
+"name": "พิพิธภัณฑ์พระอาจารย์มั่น ภูริทตฺโต วัดปทุมวนาราม",
+"name:en": "The Venerable Phra Achan Man Bhuridatto Museum at Wat Pathum Wanaram",
+"wikidata": "Q137947024",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 539977676,
+"lat": 13.7341414,
+"lon": 100.5080101,
+"tags": {
+"name": "ล้ง 1919",
+"name:en": "Lhong 1919",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 544534276,
+"lat": 13.7677629,
+"lon": 100.506613,
+"tags": {
+"name": "วังลดาวัลย์",
+"name:en": "Ladawan Palace",
+"wikidata": "Q16305803",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 553699623,
+"lat": 7.875244,
+"lon": 98.3753873,
+"tags": {
+"name": "สวนสาธารณะเฉลิมพระเกียรติ",
+"name:en": "Chaloem Phrakiat Park",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 562209094,
+"lat": 13.74901,
+"lon": 100.5297252,
+"tags": {
+"name": "บ้านแสนแสบ",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 566023223,
+"lat": 14.3569911,
+"lon": 100.560123,
+"tags": {
+"name": "พระที่นั่งจักรวรรดิไพชยนต์",
+"name:en": "Chakkrawat Phichayon Throne Hall",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 566024231,
+"lat": 14.3559963,
+"lon": 100.5592714,
+"tags": {
+"name": "พระวิหารหลวง",
+"name:en": "Grand Wihan (royal Vihara)",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 589130835,
+"lat": 7.8529391,
+"lon": 98.3263757,
+"tags": {
+"name": "Jungle Xtrem Adventures Park",
+"tourism": "theme_park"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 627049525,
+"lat": 13.7555878,
+"lon": 100.498732,
+"tags": {
+"name": "ถนนตะนาว",
+"name:en": "Tanao Road",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 627049526,
+"lat": 13.7564081,
+"lon": 100.4988242,
+"tags": {
+"name": "ถนนตะนาว",
+"name:en": "Tanao Road",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 628951391,
+"lat": 13.7469243,
+"lon": 100.5144812,
+"tags": {
+"name": "พิพิธภัณฑ์พระพุทธศาสนาวัดเทพศิรินทร์",
+"name:en": "Buddhism Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 658030183,
+"lat": 14.3329063,
+"lon": 100.5346846,
+"tags": {
+"name": "Stupa",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 658030206,
+"lat": 14.3329226,
+"lon": 100.5347684,
+"tags": {
+"name": "วัดกะชาย",
+"name:en": "Wat Kachai",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 672589291,
+"lat": 18.7946928,
+"lon": 98.9990512,
+"tags": {
+"name": "เจดีย์ขาว",
+"name:en": "White Chedi",
+"historic": "memorial",
+"memorial": "sculpture"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 678560028,
+"lat": 13.7751664,
+"lon": 100.5079061,
+"tags": {
+"name": "ตำหนักสายสุทธานภดล",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 686092687,
+"lat": 13.7453398,
+"lon": 100.5318388,
+"tags": {
+"name": "สยาม บี.",
+"name:en": "Siam B.",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 694527312,
+"lat": 14.3650477,
+"lon": 100.57312,
+"tags": {
+"name": "วัดขมิ้น",
+"name:en": "Wat Khamin",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 722877841,
+"lat": 14.3506939,
+"lon": 100.5577104,
+"tags": {
+"name": "ศูนย์ข้อมูลการอนุรักษ์นครประวัติศาสตร์พระนครศรีอยุธยา",
+"name:en": "Ayutthaya Historic City Conservation Information Center",
+"tourism": "museum"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 722877883,
+"lat": 14.349584,
+"lon": 100.5595303,
+"tags": {
+"name": "ศูนย์ท่องเที่ยวอยุธยา",
+"name:en": "Ayutthaya Tourist Center",
+"tourism": "museum",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 722877919,
+"lat": 14.3587028,
+"lon": 100.5616573,
+"tags": {
+"name": "วัดธรรมิกราช",
+"name:en": "Wat Thammikarat",
+"wikidata": "Q16004183",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 722877932,
+"lat": 14.3511824,
+"lon": 100.5618038,
+"tags": {
+"name": "พิพิธภัณฑสถานแห่งชาติ เจ้าสามพระยา",
+"name:en": "Chao Sam Phraya National Museum",
+"wikidata": "Q1062477",
+"tourism": "museum"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 722877934,
+"lat": 14.3510054,
+"lon": 100.5618195,
+"tags": {
+"name": "พิพิธภัณฑสถานแห่งชาติ เจ้าสามพระยา",
+"name:en": "Chao Sam Phraya National Museum",
+"tourism": "museum"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 723827716,
+"lat": 14.3493981,
+"lon": 100.5655019,
+"tags": {
+"name": "ศูนย์ศึกษาประวัติศาสตร์อยุธยา",
+"name:en": "Ayutthaya Historical Study Centre",
+"tourism": "museum"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 723827723,
+"lat": 14.3494271,
+"lon": 100.559722,
+"tags": {
+"name": "หอศิลป์แห่งชาติ จังหวัดพระนครศรีอยุธยา",
+"name:en": "Ayutthaya National Art Museum",
+"tourism": "gallery"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 724389318,
+"lat": 14.3595906,
+"lon": 100.5638999,
+"tags": {
+"name": "วัดญาณเสน",
+"name:en": "Wat Yannasen",
+"wikidata": "Q67157120",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 724591701,
+"lat": 14.3495199,
+"lon": 100.5573617,
+"tags": {
+"name": "ตลาดกรุงศรี",
+"name:en": "Krungsri Market",
+"tourism": "attraction"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 724591770,
+"lat": 14.3487651,
+"lon": 100.5783097,
+"tags": {
+"name": "พระเจดีย์ประธาน",
+"name:en": "Main Chedi",
+"historic": "monument"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 724591830,
+"lat": 14.3482108,
+"lon": 100.5784351,
+"tags": {
+"name": "วัดสุวรรณดารารามราชวรวิหาร",
+"name:en": "Wat Suwan Dararam Ratchaworawihan",
+"wikidata": "Q2552401",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 724700787,
+"lat": 14.3536532,
+"lon": 100.557415,
+"tags": {
+"name": "ศูนย์จำหน่ายสินค้าของที่ระลึก วิหารพระมงคลบพิตร",
+"name:en": "Wihan Phra Mongkhon Bophit Souvenir Center",
+"tourism": "attraction"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 724700837,
+"lat": 14.3518714,
+"lon": 100.5598984,
+"tags": {
+"name": "ศาลหลักเมืองพระนครศรีอยุธยา",
+"name:en": "Phra Nakhon Si Ayutthaya City Pillar Shrine",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 725133413,
+"lat": 14.3519509,
+"lon": 100.5474627,
+"tags": {
+"name": "พิพิธภัณฑ์สมเด็จพระสุริโยทัย",
+"name:en": "Queen Suriyothai Museum",
+"tourism": "museum",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 725133417,
+"lat": 14.3605413,
+"lon": 100.5635294,
+"tags": {
+"name": "กำแพงเมืองพระนครศรีอยุธยา",
+"name:en": "Ayutthaya City Wall",
+"historic": "fort"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 725133418,
+"lat": 14.3519782,
+"lon": 100.5808062,
+"tags": {
+"name": "กำแพงเมืองพระนครศรีอยุธยา",
+"name:en": "Ayutthaya City Wall",
+"historic": "fort"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 725133422,
+"lat": 14.352643,
+"lon": 100.5474506,
+"tags": {
+"name": "พระเจดีย์ศรีสุริโยทัย",
+"name:en": "Phra Chedi Si Suriyothai",
+"historic": "monument"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 727049352,
+"lat": 14.3542762,
+"lon": 100.5454892,
+"tags": {
+"name": "วัดธรรมาราม",
+"name:en": "Wat Thammaram",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 727049431,
+"lat": 14.351861,
+"lon": 100.5445525,
+"tags": {
+"name": "วัดกษัตราธิราชวรวิหาร",
+"name:en": "Wat Kasattrathirat Worawihan",
+"wikidata": "Q13020628",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 727049468,
+"lat": 14.3630696,
+"lon": 100.5731602,
+"tags": {
+"name": "วัดเสนาสนารามราชวรวิหาร",
+"name:en": "Wat Senatsanaram Ratchaworawihan",
+"wikidata": "Q16004416",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 727049518,
+"lat": 14.3634667,
+"lon": 100.573407,
+"tags": {
+"name": "พระเจดีย์ประธาน",
+"name:en": "Main Chedi",
+"historic": "monument"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 727049571,
+"lat": 14.3527921,
+"lon": 100.5690625,
+"tags": {
+"name": "สะพานชีกุน",
+"name:en": "Chikun Bridge",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 727049573,
+"lat": 14.3580344,
+"lon": 100.5689529,
+"tags": {
+"name": "สะพานป่าถ่าน",
+"name:en": "Pa Than Bridge",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 729123487,
+"lat": 14.3537184,
+"lon": 100.591521,
+"tags": {
+"name": "เจดีย์วัดสามปลื้ม",
+"name:en": "Chedi Wat Sam Pluem",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 730807191,
+"lat": 14.3605286,
+"lon": 100.5491401,
+"tags": {
+"name": "วัดศาลาปูนวรวิหาร",
+"name:en": "Wat Sala Pun Worawihan",
+"wikidata": "Q29881742",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 734477307,
+"lat": 14.3619521,
+"lon": 100.5556618,
+"tags": {
+"name": "วัดเชิงท่า",
+"name:en": "Wat Choeng Tha",
+"wikidata": "Q59684937",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 734477377,
+"lat": 14.3631566,
+"lon": 100.5587685,
+"tags": {
+"name": "วัดหน้าพระเมรุราชิการาม",
+"name:en": "Wat Na Phra Men Rachikaram",
+"wikidata": "Q2552311",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 734477437,
+"lat": 14.3595102,
+"lon": 100.5483884,
+"tags": {
+"name": "วัดพรหมนิวาสวรวิหาร",
+"name:en": "Wat Phrom Niwat Worawihan",
+"wikidata": "Q106775460",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737819950,
+"lat": 14.3419816,
+"lon": 100.5556266,
+"tags": {
+"name": "วัดเจ้าปราบ",
+"name:en": "Wat Chao Prap",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737819953,
+"lat": 14.3477498,
+"lon": 100.5613129,
+"tags": {
+"name": "เจดีย์ทรงปรางค์",
+"name:en": "Prang (Pagoda)",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737819954,
+"lat": 14.3475016,
+"lon": 100.5613485,
+"tags": {
+"name": "อุโบสถ",
+"name:en": "Ubosot (Ordination Hall)",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737820090,
+"lat": 14.3619815,
+"lon": 100.5518306,
+"tags": {
+"name": "วัดพนมยงค์",
+"name:en": "Wat Phanom Yong",
+"wikidata": "Q19668619",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737820113,
+"lat": 14.3572931,
+"lon": 100.5541746,
+"tags": {
+"name": "วัดวรโพธิ์",
+"name:en": "Wat Worapho",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737820133,
+"lat": 14.3582063,
+"lon": 100.5509881,
+"tags": {
+"name": "วัดตึก",
+"name:en": "Wat Tuek",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737820270,
+"lat": 14.3454656,
+"lon": 100.591981,
+"tags": {
+"name": "พระวิหารหลวง",
+"name:en": "Grand Wihan",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737820276,
+"lat": 14.3455248,
+"lon": 100.5924852,
+"tags": {
+"name": "พระระเบียง",
+"name:en": "Phra Rabiang",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737820303,
+"lat": 14.3460533,
+"lon": 100.593137,
+"tags": {
+"name": "วิหารพระพุทธไสยาสน์",
+"name:en": "Wihan Phra Phutthasaiyat",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737820372,
+"lat": 14.344462,
+"lon": 100.5935363,
+"tags": {
+"name": "วัดใหญ่ชัยมงคลวรวิหาร",
+"name:en": "Wat Yai Chai Mongkhon Worawihan",
+"wikidata": "Q2552414",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 737820393,
+"lat": 14.3455152,
+"lon": 100.5924081,
+"tags": {
+"name": "พระเจดีย์ประธาน",
+"name:en": "Main Chedi",
+"historic": "monument"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 738897240,
+"lat": 14.3551859,
+"lon": 100.5663451,
+"tags": {
+"name": "วัดโพง",
+"name:en": "Wat Phong",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 738897272,
+"lat": 14.3549026,
+"lon": 100.5594324,
+"tags": {
+"name": "วิหารแกลบ",
+"name:en": "Wihan Klaep",
+"wikidata": "Q106952158",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 738897331,
+"lat": 14.3577474,
+"lon": 100.5582495,
+"tags": {
+"name": "พระราชวังหลวง",
+"name:en": "Grand Palace",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 739092853,
+"lat": 14.3700388,
+"lon": 100.5727499,
+"tags": {
+"name": "วัดสามวิหาร",
+"name:en": "Wat Sam Wihan",
+"wikidata": "Q50801656",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 739092902,
+"lat": 14.3623308,
+"lon": 100.5688754,
+"tags": {
+"name": "วัดราชประดิษฐาน",
+"name:en": "Wat Ratchapraditsathan",
+"wikidata": "Q16004362",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 739583636,
+"lat": 14.3556236,
+"lon": 100.563688,
+"tags": {
+"name": "อยุธยามหาปราสาท",
+"name:en": "Ayutthaya Maha Prasat",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 739583666,
+"lat": 14.3462996,
+"lon": 100.5706299,
+"tags": {
+"name": "วัดขุนพรหม",
+"name:en": "Wat Khun Phrom",
+"wikidata": "Q107862831",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 739583793,
+"lat": 14.356259,
+"lon": 100.6051506,
+"tags": {
+"name": "วัดกะสังข์",
+"name:en": "Wat Kasang",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 739583831,
+"lat": 14.3714482,
+"lon": 100.560001,
+"tags": {
+"name": "วัดกลางคลองสระบัว",
+"name:en": "Wat Klang Khlong Sa Bua",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 740390190,
+"lat": 14.3446388,
+"lon": 100.574958,
+"tags": {
+"name": "วัดบางกะจะ",
+"name:en": "Wat Bang Kacha",
+"wikidata": "Q107549092",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 740390229,
+"lat": 14.3466637,
+"lon": 100.5734975,
+"tags": {
+"name": "วัดนางกุย",
+"name:en": "Wat Nang Kui",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 743359243,
+"lat": 14.3471881,
+"lon": 100.5807703,
+"tags": {
+"name": "วัดรัตนชัย",
+"name:en": "Wat Rattanachai",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 743634589,
+"lat": 14.3408445,
+"lon": 100.5430357,
+"tags": {
+"name": "วัดสนามไชย",
+"name:en": "Wat Sanam Chai",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115887,
+"lat": 14.3674671,
+"lon": 100.5752571,
+"tags": {
+"name": "วัดมณฑป",
+"name:en": "Wat Mondop",
+"wikidata": "Q50802074",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115889,
+"lat": 14.3413811,
+"lon": 100.5505777,
+"tags": {
+"name": "วัดหลวงชีกรุด",
+"name:en": "Wat Luang Chi Krut",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115890,
+"lat": 14.3572963,
+"lon": 100.59268,
+"tags": {
+"name": "วัดนางคำ",
+"name:en": "Wat Nang Kham",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115891,
+"lat": 14.3490358,
+"lon": 100.5698152,
+"tags": {
+"name": "สะพานประตูจีน",
+"name:en": "Pratu Chin Bridge",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115892,
+"lat": 14.3444573,
+"lon": 100.5559612,
+"tags": {
+"name": "วัดเจ้าพราหมณ์",
+"name:en": "Wat Chao Phram",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115894,
+"lat": 14.3605265,
+"lon": 100.556089,
+"tags": {
+"name": "ระหัดน้ำ",
+"name:en": "Turbine Baler",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115895,
+"lat": 14.3526237,
+"lon": 100.5599698,
+"tags": {
+"name": "วัดเกษ",
+"name:en": "Wat Ket",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115897,
+"lat": 14.3516245,
+"lon": 100.5599916,
+"tags": {
+"name": "ศาลพระกาฬ",
+"name:en": "Phra Kan Shrine",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115898,
+"lat": 14.3465442,
+"lon": 100.5799442,
+"tags": {
+"name": "ประตูช่องกุด",
+"name:en": "Chong Kut Gate",
+"tourism": "attraction",
+"historic": "city_gate"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115899,
+"lat": 14.3543293,
+"lon": 100.5581918,
+"tags": {
+"name": "ถังน้ำประปา",
+"name:en": "Water Tank",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115900,
+"lat": 14.3445949,
+"lon": 100.5458611,
+"tags": {
+"name": "วัดมหาสมัน",
+"name:en": "Wat Maha Saman",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115906,
+"lat": 14.3562508,
+"lon": 100.6017543,
+"tags": {
+"name": "วัดพระญาติการาม",
+"name:en": "Wat Phra Yattikaram",
+"wikidata": "Q13020750",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115924,
+"lat": 14.3486261,
+"lon": 100.5660423,
+"tags": {
+"name": "สะพานเทพหมี",
+"name:en": "Thepphami Bridge",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115925,
+"lat": 14.3480771,
+"lon": 100.56155,
+"tags": {
+"name": "สะพานบ้านดินสอ",
+"name:en": "Ban Dinso Bridge",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115928,
+"lat": 14.3545958,
+"lon": 100.5630634,
+"tags": {
+"name": "ตึกดิน (พระที่นั่งเย็น)",
+"name:en": "Tuek Din (Phra Thi Nang Yen)",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744115954,
+"lat": 14.3685747,
+"lon": 100.576913,
+"tags": {
+"name": "วัดแค",
+"name:en": "Wat Khae",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744116030,
+"lat": 14.3374089,
+"lon": 100.547687,
+"tags": {
+"name": "วัดกลางปากกราน",
+"name:en": "Wat Klang Pak Kran",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744402564,
+"lat": 14.3654414,
+"lon": 100.5571478,
+"tags": {
+"name": "วัดตะไกร",
+"name:en": "Wat Takrai",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744402565,
+"lat": 14.3628658,
+"lon": 100.5575498,
+"tags": {
+"name": "วัดหัสดาวาส",
+"name:en": "Wat Hatsadawat",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744402567,
+"lat": 14.363677,
+"lon": 100.5569369,
+"tags": {
+"name": "วัดโคกพระยา",
+"name:en": "Wat Khok Phraya",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744402568,
+"lat": 14.3710507,
+"lon": 100.555451,
+"tags": {
+"name": "วัดพระงาม",
+"name:en": "Wat Phra Ngam",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744402593,
+"lat": 14.3705315,
+"lon": 100.5577563,
+"tags": {
+"name": "วัดศรีโพธิ์",
+"name:en": "Wat Si Pho",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744402595,
+"lat": 14.3617493,
+"lon": 100.5603695,
+"tags": {
+"name": "วัดใหม่คลองสระบัว",
+"name:en": "Wat Mai Khlong Sa Bua",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 744402597,
+"lat": 14.3663585,
+"lon": 100.5714919,
+"tags": {
+"name": "กำแพงเมืองพระนครศรีอยุธยา",
+"name:en": "Ayutthaya City Wall",
+"historic": "fort"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 747790565,
+"lat": 18.8207243,
+"lon": 98.9712143,
+"tags": {
+"name": "Weekend Flea Market",
+"name:en": "Kad Nong Haw Market",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 749840285,
+"lat": 14.3603646,
+"lon": 100.5521988,
+"tags": {
+"name": "อนุสรณ์สถาน ปรีดี พนมยงค์",
+"name:en": "Pridi Banomyong Memorial",
+"tourism": "museum"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 749840289,
+"lat": 14.3604571,
+"lon": 100.5528884,
+"tags": {
+"name": "พิพิธภัณฑ์ล้านของเล่นเกริกยุ้นพันธ์",
+"name:en": "Million Toy Museum Krirk Yoonpun",
+"tourism": "museum"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 751017309,
+"lat": 14.3564979,
+"lon": 100.5719566,
+"tags": {
+"name": "พิพิธภัณฑ์เรือไทย",
+"name:en": "Thai Boat Museum",
+"tourism": "museum"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 751017311,
+"lat": 14.3484883,
+"lon": 100.5642452,
+"tags": {
+"name": "สถานฝังศพปฐมจุฬาราชมนตรี",
+"name:en": "First Chula Ratchamontri Mausoleum",
+"tourism": "attraction",
+"historic": "tomb"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 751017312,
+"lat": 14.3485696,
+"lon": 100.5594575,
+"tags": {
+"name": "อยุธยาไนท์มาร์เก็ต",
+"name:en": "Ayutthaya Night Market",
+"tourism": "attraction"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 752933715,
+"lat": 14.3554039,
+"lon": 100.5564273,
+"tags": {
+"name": "พระตำหนักสวนกระต่าย",
+"name:en": "Phra Tamnak Suan Kratai",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 752933716,
+"lat": 14.3578598,
+"lon": 100.5566509,
+"tags": {
+"name": "พระตำหนักโคหาสวรรค์",
+"name:en": "Phra Tamnak Khoha Sawan",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 752933717,
+"lat": 14.3572826,
+"lon": 100.5579595,
+"tags": {
+"name": "พระตำหนักสระแก้ว",
+"name:en": "Phra Tamnak Sa Kaeo",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 752933721,
+"lat": 14.3600979,
+"lon": 100.5583632,
+"tags": {
+"name": "พระที่นั่งสุริยาสน์อมรินทร์",
+"name:en": "Suriyat Amarin Throne Hall",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 752933726,
+"lat": 14.3595479,
+"lon": 100.5583521,
+"tags": {
+"name": "พระที่นั่งสรรเพชญ์ปราสาท",
+"name:en": "Samphet Prasat Throne Hall",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 752933727,
+"lat": 14.3595407,
+"lon": 100.5569785,
+"tags": {
+"name": "ถังน้ำประปา",
+"name:en": "Water Tank",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 752933729,
+"lat": 14.3586275,
+"lon": 100.558447,
+"tags": {
+"name": "พระที่นั่งวิหารสมเด็จ",
+"name:en": "Wihan Somdet Throne Hall",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 754824716,
+"lat": 13.7400298,
+"lon": 100.5104576,
+"tags": {
+"name": "ถนนเยาวราช",
+"name:en": "Yaowarat Road",
+"wikidata": "Q1518029",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 755390948,
+"lat": 14.3541692,
+"lon": 100.5617538,
+"tags": {
+"name": "พระปรางค์ประธาน",
+"name:en": "Main Prang",
+"historic": "monument"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 755449991,
+"lat": 14.3499461,
+"lon": 100.5664105,
+"tags": {
+"name": "สถาบันอยุธยาศึกษา",
+"name:en": "Ayutthaya Studies Institute",
+"tourism": "museum"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 761226249,
+"lat": 14.2330239,
+"lon": 100.5783517,
+"tags": {
+"name": "พระที่นั่งวโรภาษพิมาน",
+"name:en": "Warophat Phiman Hall",
+"wikidata": "Q13017379",
+"historic": "castle"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 761226252,
+"lat": 14.2349013,
+"lon": 100.5798855,
+"tags": {
+"name": "ตำหนักพระราชชายา เจ้าดารารัศมี",
+"name:en": "Residence of Dara Rasmi",
+"historic": "castle"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 761226254,
+"lat": 14.2343236,
+"lon": 100.5814375,
+"tags": {
+"name": "พระตำหนักพระวิมาดาเธอฯ",
+"name:en": "Residence of Saisavali Bhiromya",
+"historic": "castle"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 761226255,
+"lat": 14.2339513,
+"lon": 100.581397,
+"tags": {
+"name": "พระตำหนักสมเด็จพระปิตุถาเจ้าฯ",
+"name:en": "Residence of Sukhumala Marasri",
+"historic": "castle"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 761226258,
+"lat": 14.2326621,
+"lon": 100.5809145,
+"tags": {
+"name": "ตำหนักพระพันวัสสาฯ",
+"name:en": "Residence of Savang Vadhana",
+"wikidata": "Q132339409",
+"historic": "castle"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 761226261,
+"lat": 14.2329365,
+"lon": 100.5796572,
+"tags": {
+"name": "พระที่นั่งอุทยานภูมิเสถียร",
+"name:en": "Uthayan Phumisathian Hall",
+"wikidata": "Q16141433",
+"historic": "castle"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 765578335,
+"lat": 12.9713403,
+"lon": 100.8893223,
+"tags": {
+"name": "ปราสาทสัจธรรม",
+"name:en": "Sanctuary of Truth",
+"tourism": "theme_park"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 783034613,
+"lat": 13.7461756,
+"lon": 100.5461873,
+"tags": {
+"name": "รถเมล์นายเลิศ",
+"name:en": "Nai Lert Bus",
+"wikidata": "Q16307439",
+"historic": "memorial",
+"memorial": "vehicle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 783589706,
+"lat": 13.7464128,
+"lon": 100.4923493,
+"tags": {
+"name": "พระมหาเจดีย์ดิลกธรรมกรกนิทาน",
+"name:en": "Phra Maha Chedi Dilokthama Kornkanithan",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 783589707,
+"lat": 13.7461812,
+"lon": 100.4922212,
+"tags": {
+"name": "พระมหาเจดีย์ทรงพระศรีสุริโยทัย",
+"name:en": "Phra Maha Chedi Songphrasrisuriyothai",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 783589708,
+"lat": 13.7462366,
+"lon": 100.4924103,
+"tags": {
+"name": "พระมหาเจดีย์ศรีสรรเพชดาญาณ",
+"name:en": "Phra Maha Chedi Srisanpethchadayan",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 783589709,
+"lat": 13.7460593,
+"lon": 100.492476,
+"tags": {
+"name": "พระมหาเจดีย์มุนีบัตบริขาร",
+"name:en": "Phra Maha Chedi Munibutborikarn",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 784424308,
+"lat": 13.7490858,
+"lon": 100.4967294,
+"tags": {
+"name": "สุสานหลวง วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร",
+"name:en": "Wat Ratchabophit Royal Cemetery",
+"wikidata": "Q6640527",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 791602197,
+"lat": 18.7813649,
+"lon": 98.9927061,
+"tags": {
+"name": "แจ่งก๊ะต๊ำ",
+"name:en": "Chaeng Katam",
+"historic": "ruins"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 794268459,
+"lat": 18.7966138,
+"lon": 99.0048508,
+"tags": {
+"name": "อนุสาวรีย์หินหัวมุม",
+"name:en": "Cornerstone Monument",
+"historic": "monument"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 799767094,
+"lat": 14.3533396,
+"lon": 100.5593968,
+"tags": {
+"name": "คุ้มขุนแผน",
+"name:en": "Khum Khun Phaen's Residence",
+"tourism": "museum",
+"historic": "yes"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 803322797,
+"lat": 14.3431634,
+"lon": 100.5424332,
+"tags": {
+"name": "พระอุโบสถ วัดไชยวัฒนาราม",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 803322818,
+"lat": 14.3429547,
+"lon": 100.5418454,
+"tags": {
+"name": "พระปรางค์ประธาน",
+"name:en": "Main Prang",
+"historic": "monument"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 809958601,
+"lat": 14.3590889,
+"lon": 100.562013,
+"tags": {
+"name": "Chedi Singha Lom",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 814846418,
+"lat": 13.7740743,
+"lon": 100.5085921,
+"tags": {
+"name": "พระที่นั่งนงคราญสโมสร",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 832948770,
+"lat": 13.7411976,
+"lon": 100.5083393,
+"tags": {
+"name": "ถนนเยาวราช",
+"name:en": "Yaowarat Road",
+"wikidata": "Q1518029",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 842608238,
+"lat": 18.7974835,
+"lon": 99.0126866,
+"tags": {
+"name": "Dara Academy's Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 849456742,
+"lat": 14.3518201,
+"lon": 100.5559941,
+"tags": {
+"name": "สะพานลำเหย",
+"name:en": "Lam Hoei Bridge",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 854663911,
+"lat": 13.7435095,
+"lon": 100.5273317,
+"tags": {
+"name": "สวนหินอ่อน วังวินด์เซอร์",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 872380813,
+"lat": 13.7406127,
+"lon": 100.5094182,
+"tags": {
+"name": "ถนนเยาวราช",
+"name:en": "Yaowarat Road",
+"wikidata": "Q1518029",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 897441588,
+"lat": 13.7498432,
+"lon": 100.5284518,
+"tags": {
+"name": "ผ้าไหมบ้านครัว",
+"name:en": "Ban Krua Silk Factory",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 897909009,
+"lat": 13.7493135,
+"lon": 100.5284844,
+"tags": {
+"name": "Jim Thompson House",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 962535135,
+"lat": 12.8685617,
+"lon": 100.9067221,
+"tags": {
+"name": "ตลาดน้ำ 4 ภาค พัทยา",
+"name:en": "Pattaya Floating Market",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 993621177,
+"lat": 13.7290987,
+"lon": 100.5151534,
+"tags": {
+"name": "เล็กแกลเลอรี่อาร์ต",
+"name:en": "Lek Gallery Art",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1004865076,
+"lat": 13.751447,
+"lon": 100.4998923,
+"tags": {
+"name": "บำรุงชาติสาสนายาไทย",
+"name:en": "Bamrungchat Satsana Yathai Pharmacy",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1020885012,
+"lat": 7.8856047,
+"lon": 98.3868675,
+"tags": {
+"name": "พิพิธภัณฑ์ภูเก็ตไทยหัว",
+"name:en": "Phuket Thai Hua Museum",
+"wikidata": "Q64555724",
+"tourism": "museum"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 1147659014,
+"lat": 13.7487373,
+"lon": 100.5284237,
+"tags": {
+"name": "หอศิลป์บ้านจิมทอมป์สัน",
+"name:en": "Jim Thompson Art Center",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1156196151,
+"lat": 13.7291959,
+"lon": 100.5103013,
+"tags": {
+"name": "เดอะแจมแฟคทอรี่แกลเลอรี่",
+"name:en": "The Jam Factory Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1156218683,
+"lat": 13.730905,
+"lon": 100.5094591,
+"tags": {
+"name": "ป้อมป้องปัจจามิตร",
+"name:en": "Patchamit Fort",
+"wikidata": "Q13017016",
+"historic": "fort"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1190810492,
+"lat": 13.7268755,
+"lon": 100.5156057,
+"tags": {
+"name": "Public Rooftop Garden",
+"name:en": "Public Rooftop Garden",
+"tourism": "viewpoint"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1194737958,
+"lat": 13.7667684,
+"lon": 100.5083896,
+"tags": {
+"name": "ศูนย์การเรียนรู้กระทรวงศึกษาธิการ",
+"name:en": "Ministry of Education Learning Center",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1194923894,
+"lat": 13.7514579,
+"lon": 100.5007932,
+"tags": {
+"name": "พระบรมราชานุสาวรีย์ รัชกาลที่ 8",
+"name:en": "Rama VIII Monument",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1204519132,
+"lat": 13.7421828,
+"lon": 100.4907802,
+"tags": {
+"name": "ป้อมวิไชยประสิทธิ์",
+"name:en": "Wichai Prasit Fort",
+"wikidata": "Q13017019",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1207751537,
+"lat": 12.9274167,
+"lon": 100.8746456,
+"tags": {
+"name": "Walking Street",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 1220585394,
+"lat": 13.736986,
+"lon": 100.5621632,
+"tags": {
+"name": "ซอยคาวบอย",
+"name:en": "Soi Cowboy",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1220700329,
+"lat": 13.7339902,
+"lon": 100.5265032,
+"tags": {
+"name": "Rawroom",
+"name:en": "Rawroom",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1230045506,
+"lat": 8.0707615,
+"lon": 98.913867,
+"tags": {
+"name": "หอศิลป์อันดามัน",
+"name:en": "Andaman Art Museum",
+"tourism": "museum"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "way",
+"id": 1230045507,
+"lat": 8.0708862,
+"lon": 98.9136339,
+"tags": {
+"name": "พิพิธภัณฑ์ลูกปัดอันดามัน",
+"name:en": "Andaman Beads Museum",
+"tourism": "museum"
+},
+"tbo_city": "Krabi"
+},
+{
+"type": "way",
+"id": 1232616670,
+"lat": 13.749233,
+"lon": 100.5312316,
+"tags": {
+"name": "สะพานเฉลิมหล้า 56",
+"name:en": "Chaloem La 56 Bridge",
+"wikidata": "Q13022464",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1233476539,
+"lat": 7.883748,
+"lon": 98.3906903,
+"tags": {
+"name": "พิพิธภัณฑ์เพอรานากัน",
+"name:en": "Peranakan Museum",
+"tourism": "museum"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 1233476540,
+"lat": 7.8834739,
+"lon": 98.3907437,
+"tags": {
+"name": "มิวเซียมภูเก็ต",
+"name:en": "Museum Phuket",
+"tourism": "museum"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 1235102218,
+"lat": 13.7298039,
+"lon": 100.5155541,
+"tags": {
+"name": "เจ้าพระยา",
+"name:en": "Chaopraya",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1238480297,
+"lat": 13.7533101,
+"lon": 100.4983615,
+"tags": {
+"name": "ซุ้มประตูแพร่งสรรพศาสตร์",
+"name:en": "The gate of Phraeng Sapphasat",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1255671352,
+"lat": 13.7445956,
+"lon": 100.4956541,
+"tags": {
+"name": "พิพิธภัณฑ์กรมที่ดิน",
+"name:en": "Department of Lands Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1263652598,
+"lat": 13.7773605,
+"lon": 100.5114966,
+"tags": {
+"name": "พิพิธภัณฑ์หนังสือพิมพ์ไทย",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1294703709,
+"lat": 13.7637533,
+"lon": 100.4963857,
+"tags": {
+"name": "พิพิธบางลำพู",
+"name:en": "Pipit Banglamphu History Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1296288398,
+"lat": 13.7634534,
+"lon": 100.4948984,
+"tags": {
+"name": "บ้านเจ้าพระยา",
+"name:en": "Ban Chao Phraya",
+"wikidata": "Q13016502",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1305800722,
+"lat": 13.7392522,
+"lon": 100.5117159,
+"tags": {
+"name": "ถนนเยาวราช",
+"name:en": "Yaowarat Road",
+"wikidata": "Q1518029",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1333746826,
+"lat": 13.7366508,
+"lon": 100.5509167,
+"tags": {
+"name": "คาฬวิท",
+"name:en": "Kalwit",
+"tourism": "gallery"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1343480426,
+"lat": 13.8057906,
+"lon": 100.5515078,
+"tags": {
+"name": "หอชมนก",
+"name:en": "Birdwatching tower",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1348245391,
+"lat": 13.7424497,
+"lon": 100.4897083,
+"tags": {
+"name": "พระราชวังเดิม",
+"name:en": "Wang Derm Palace",
+"wikidata": "Q3890749",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1354861346,
+"lat": 7.8847692,
+"lon": 98.3892185,
+"tags": {
+"name": "ถนนคนเดิน หลาดใหญ่",
+"name:en": "Lard Yai Sunday Night Market",
+"tourism": "attraction"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 1371677911,
+"lat": 13.7667651,
+"lon": 100.5131793,
+"tags": {
+"name": "พิพิธภัณฑ์พระอนุสรณ์ อ.ป.ก.",
+"name:en": "A.P.K. Memorial Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1387178428,
+"lat": 13.7669983,
+"lon": 100.5101096,
+"tags": {
+"name": "ตำหนักปารุสก์",
+"wikidata": "Q14845126",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1391353976,
+"lat": 13.7583257,
+"lon": 100.4951965,
+"tags": {
+"name": "อนุสรณ์สถานพฤษภาประชาธรรม",
+"name:en": "Phruksapa Prachatham Memorial",
+"historic": "memorial",
+"memorial": "obelisk"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1409110964,
+"lat": 7.9778643,
+"lon": 98.3687003,
+"tags": {
+"name": "บ้านพระยาวิชัยสงคราม",
+"historic": "ruins"
+},
+"tbo_city": "Phuket"
+},
+{
+"type": "way",
+"id": 1410385850,
+"lat": 13.7568309,
+"lon": 100.5370959,
+"tags": {
+"name": "วังสวนผักกาด",
+"name:en": "Suan Pakkad Palace",
+"wikidata": "Q493505",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1410388402,
+"lat": 13.7712154,
+"lon": 100.5095315,
+"tags": {
+"name": "วังสวนกุหลาบ",
+"name:en": "Suan Kulap Palace",
+"wikidata": "Q13020612",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1418582227,
+"lat": 13.72847,
+"lon": 100.5010846,
+"tags": {
+"name": "ซุ้มประตูไทยซิกข์",
+"historic": "monument"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1420100394,
+"lat": 13.7484816,
+"lon": 100.5318888,
+"tags": {
+"name": "พระตำหนักเขียว",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1420100399,
+"lat": 13.7480342,
+"lon": 100.5337291,
+"tags": {
+"name": "พระตำหนักใหญ่",
+"historic": "castle"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1434802191,
+"lat": 13.7558864,
+"lon": 100.503801,
+"tags": {
+"name": "นิทรรศน์รัตนโกสินทร์",
+"name:en": "Rattanakosin Exhibition Hall",
+"wikidata": "Q16433881",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1465790527,
+"lat": 18.8090212,
+"lon": 98.9717346,
+"tags": {
+"name": "พระเจดีย์เจ็ดยอด",
+"name:en": "Phra Chedi Chet Yo Dak",
+"tourism": "yes",
+"historic": "ruins"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 1466799252,
+"lat": 13.7536147,
+"lon": 100.5038878,
+"tags": {
+"name": "พิพิธภัณฑ์สุนทรภู่",
+"wikidata": "Q123290809",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1467232352,
+"lat": 13.7394064,
+"lon": 100.4930524,
+"tags": {
+"name": "พิพิธภัณฑ์บ้านกุฎีจีน",
+"name:en": "Baan Kudichin Museum",
+"wikidata": "Q73545513",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1476707797,
+"lat": 12.9248009,
+"lon": 100.8674653,
+"tags": {
+"name": "ถนนพัทยาสายหนึ่ง",
+"name:en": "Pattaya Sai Nueng Road",
+"wikidata": "Q2495649",
+"tourism": "attraction"
+},
+"tbo_city": "Pattaya"
+},
+{
+"type": "way",
+"id": 1485366495,
+"lat": 13.7415,
+"lon": 100.4996419,
+"tags": {
+"name": "พิพิธภัณฑ์การไฟฟ้าไทย",
+"name:en": "MEA Spark",
+"tourism": "museum"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1498869503,
+"lat": 13.7442116,
+"lon": 100.5001378,
+"tags": {
+"name": "ตลาดพาหุรัด",
+"name:en": "Pahurat Market",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1510812671,
+"lat": 13.7426592,
+"lon": 100.5099241,
+"tags": {
+"name": "Talat Kao",
+"name:en": "Talat Kao",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1516377328,
+"lat": 13.7589009,
+"lon": 100.497304,
+"tags": {
+"name": "ถนนข้าวสาร",
+"name:en": "Khao San Road",
+"wikidata": "Q1203550",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1517486093,
+"lat": 13.7553868,
+"lon": 100.4962137,
+"tags": {
+"name": "สถูปบรรจุอัฐิคนในสกุลบุรณศิริ",
+"historic": "memorial"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1524815706,
+"lat": 13.7418395,
+"lon": 100.5089585,
+"tags": {
+"name": "ตลาดอาหารจีน",
+"name:en": "Chinese food market",
+"tourism": "attraction"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1530853974,
+"lat": 13.7576731,
+"lon": 100.4950117,
+"tags": {
+"name": "ซุ้มเฉลิมพระเกียรติกาญจนาภิเษก",
+"name:en": "Golden Jubilee Monument",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bangkok"
+},
+{
+"type": "way",
+"id": 1537949051,
+"lat": 18.7835464,
+"lon": 98.986468,
+"tags": {
+"name": "Kalm​ Village​ Chiang Mai",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+},
+{
+"type": "way",
+"id": 1548336917,
+"lat": 14.3600971,
+"lon": 100.5555693,
+"tags": {
+"name": "ป้อมท้ายสนม",
+"name:en": "Pom Thai Sanom",
+"historic": "fort"
+},
+"tbo_city": "Ayutthaya"
+},
+{
+"type": "way",
+"id": 1561708867,
+"lat": 18.8091523,
+"lon": 98.9721473,
+"tags": {
+"name": "วัดเจ็ดยอด",
+"name:en": "Wat Jed Yod",
+"wikidata": "Q2552284",
+"tourism": "attraction"
+},
+"tbo_city": "Chiang Mai"
+}
+]
+}

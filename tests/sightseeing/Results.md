@@ -64,7 +64,24 @@ integrity checks passed afterwards.
 
 ## The console (`console.py --decide`)
 
-All 37 checks passed in about 5 s, while P, Q and R kept changing: every page's numbers equal to the database (936 tours, 718
+All 36 checks passed in about 5 s, while P, Q and R kept changing: every page's numbers equal to the database (936 tours, 718
 sold by more than one supplier, 1,597 linked by the model, 5 waiting), the filters, one tour with its 2 supplier tours and 4
 rate plans, all 7 feeds of P, Q and R answering, place names on every unsure match, a write in the SQL console refused, and
 one unsure match decided through the console (it left the queue).
+
+## Real attractions (`real.py`)
+
+1,511 Wikidata items, each a tour that has only a name and a location, against 4,435 OpenStreetMap attractions in TBO's 38
+cities (`databases/real/osm_wikidata_attractions/`); 1,560 true pairs, from OpenStreetMap's `wikidata=` tags. Both models were
+trained on simulated tours only. About 5.5 s per version.
+
+| | Linked right without a person | Wrong links | Its own links right | Sent to a person (right one in the top 3) | Missed | Pairs: precision / recall / F1 |
+|---|---|---|---|---|---|---|
+| v1 (shipped) | 72.5% (1,095) | 25 | 97.8% | 25.8% (354 of 390) | 0.1% | 0.634 / 0.876 / 0.736 |
+| v2 (retrained) | 72.4% (1,094) | 27 | 97.6% | 25.7% (354 of 389) | 0.1% | 0.652 / 0.877 / 0.748 |
+
+310 of the 1,511 Wikidata items are among TBO's own 318 places (TBO's place list comes from Wikidata and OpenStreetMap), so the
+matcher can recognize the place on both sides; v1 linked 222 of those right without a person, and 873 of the other 1,201
+(72.7%). The pairwise precision is low because OpenStreetMap often has the same place twice (a node and a building, or the
+site and its museum): the pairs score high, but each Wikidata item is linked once at most, and two close candidates go to a
+person. Each result was kept with its version and was the same when run again.

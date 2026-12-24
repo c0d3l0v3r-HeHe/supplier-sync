@@ -19,6 +19,7 @@ COPY sightseeing/worker/model ./model
 COPY databases/sightseeing_suppliers/data ./data/suppliers
 COPY tests/sightseeing/truth/listings_truth.csv ./data/listings_truth.csv
 COPY databases/tbo/catalogue/attractions.csv ./data/attractions.csv
+COPY databases/real/osm_wikidata_attractions/*.json ./real/
 COPY sightseeing/db/schema.sql ./schema.sql
 COPY sightseeing/trainer/matchlib.py sightseeing/trainer/trainer.py sightseeing/trainer/build_model.py ./
 ENV PYTHONUNBUFFERED=1 TRAIN_DATA=/app/data REAL_DATA=/app/real

@@ -177,7 +177,8 @@ pre.json{background:var(--soft);border-radius:12px;padding:10px;font-size:11px;m
 .sh{font-family:var(--display);font-size:34px;color:#fff;font-weight:500;letter-spacing:-.03em;margin-top:6px} .sm2{color:#E4E7E6;font-size:15px;margin-top:8px;line-height:1.5}
 .chks{display:flex;flex-direction:column;gap:10px;margin-top:26px;position:relative;z-index:1}
 .chk{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;font-size:15px;font-weight:500;color:#fff}
-.sysck{display:flex;gap:12px;align-items:flex-start;margin:4px 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--accent-l);cursor:pointer}
+.sysck{display:flex;gap:12px;align-items:flex-start;margin:4px 0 14px;padding:14px 16px;border:1px solid rgba(var(--accent-rgb),.35);border-radius:16px;background:rgba(var(--accent-rgb),.10);cursor:pointer}
+.form .sysck{display:flex;flex-direction:row;align-items:flex-start} .form .sysck>span{flex:1;min-width:0}
 .sysck input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
 .sysck b{display:block;font-weight:600;color:var(--text)} .sysck small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--muted)}
 .chk .i{width:20px;height:20px;color:var(--ok);flex:none} .chk.no .i{color:#FFA3A5} .chk span{word-break:break-word}
@@ -1603,7 +1604,7 @@ function settings(result) {
   };
   const sysRow = () => !sys.switchable || !sys.host ? "" : sys.same
     ? `<div class="chk">${ico("check")}The whole system uses this database</div>`
-    : `<div class="chk no">${ico("alert")}<span>The services use ${esc(sys.host)}:${sys.port}/${esc(sys.database || "")}. Save with “Use for the whole system” to move them here.</span></div>`;
+    : `<div class="chk no">${ico("alert")}<span>The services use ${esc(sys.host)}:${sys.port}/${esc(sys.database || "")}.${conn.connected ? " Save with “Use for the whole system” to move them here." : ""}</span></div>`;
   status(result ? "ok" : null, result);
   if (!result && c.connected)                         // show live checks for the saved connection
     post("/api/connection/test", {url: "", schema: c.schema}).then(d => status(null, d)).catch(e => status("bad", {error: e.message}));

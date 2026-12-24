@@ -55,6 +55,19 @@ number of travellers.
 All wrappers share one caller: 8 s for an answer, 2 s to connect, and a supplier that failed 3 times in a row is not asked for 20 s
 (state `resting`). The same question asked twice at the same time is sent once.
 
+## Tours by date and travellers
+
+Tour suppliers price from rate plans, so the same tour has a different answer for each date and each mix of travellers:
+
+```bash
+curl -s "localhost:8870/offers?kind=tour&city=Goa&date=2026-12-28&adults=2&children=2"   # high season, children's prices
+curl -s "localhost:8870/offers/tour/STUB-T03?date=2027-01-26&adults=4"                      # one product on a day it may not run
+```
+
+Every option and start time is a row, also when it cannot be booked: `availability.reason` then says why (`does not run on Tuesdays`,
+`closed on this date`, `only 2 seats left`, `adults only`). Each date and mix of travellers is its own cache entry. A booking drops the
+entries of that product and day, so the next search shows the seats that are left. A `rateplan` event drops only the dates it names.
+
 ## The query planner
 
 A question is: kind, a city or product ids, date, nights, adults, children ([planner.py](planner.py)).

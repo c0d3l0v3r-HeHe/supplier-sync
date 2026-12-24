@@ -203,3 +203,8 @@ def sim_scores(model_file):
                 precision=round(float(P), 4), recall=round(float(R), 4), f1=round(float(2 * P * R / max(P + R, 1e-9)), 4),
                 merge_precision=round(mp, 4), merge_recall=round(mr, 4), merge_f1=round(mf, 4), merge_to_person=reviews, merge_unlinked=held,
                 merge_products=len({o["product"] for o in merged.values() if o["product"]}), true_products=len({truth[r["listing_id"]] for r in te}))
+
+
+# ------------------------------------------------------------------------------------------------- real data
+def has_real():
+    return any(REAL.glob("osm_*.json"))

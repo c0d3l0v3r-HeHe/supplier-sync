@@ -43,3 +43,21 @@ The three whole databases were merged in 3.0 s (P), 0.2 s (Q) and 0.7 s (R), and
 The ingestor and one worker were killed with 1,120 of 1,818 tours saved, then the other worker. After the restarts: the same
 1,818 tours and versions, the same 905 products, the same 53 tours waiting for a person, the same 2,162 rate plans, all
 integrity checks passed, and TBO equal to each supplier.
+
+## Retrain (`retrain.py --fresh`)
+
+The answer key played the person and decided every unsure match: 55 decisions in 3 rounds (47 Same tour, 8 Different tours),
+after which no tour waited. Precision 0.9991 before and after, recall 0.9344 -> 0.9914, F1 0.9657 -> 0.9952.
+
+Retrain made candidate v2 in 3.2 s from 28 decisions about tours of the training cities; 27 were kept aside (the 20% of those,
+and all 22 about tours of the test cities, which are never trained on):
+
+| | v1 (shipped) | v2 (candidate) |
+|---|---|---|
+| Test cities, pairs linked without a person: precision / recall / F1 | 0.997 / 0.925 / 0.960 | 0.997 / 0.933 / 0.964 |
+| Test cities, the whole merge: precision / recall / F1 | 1.000 / 0.925 / 0.961 (20 to a person) | 1.000 / 0.944 / 0.971 (14 to a person) |
+| The 27 decisions kept aside: as the person / asks a person / the other way round | 0 / 27 / 0 | 5 / 22 / 0 |
+| Tours linked by the model now that it would no longer link | | 7 of 1,496 |
+
+Activated: both workers switched to v2 between batches 2.3 s later. Rolled back: both were on v1 again 2.3 s later. All
+integrity checks passed afterwards.

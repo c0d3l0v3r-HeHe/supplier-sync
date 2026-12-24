@@ -250,6 +250,19 @@ services:
     deploy: { replicas: "${SIGHTSEEING_WORKERS:-2}" }
     depends_on: { sightseeing-ingestor: { condition: service_healthy } }
 
+  # tour model versions: retrain from the unsure matches, test on real attractions, activate, roll back
+  sightseeing-trainer:
+    build: { context: ., dockerfile: sightseeing/trainer/Dockerfile }
+    image: hackvoyage/sightseeing-trainer
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dsightseeing"
+      MODELS_DIR: /models
+      TRAIN_JOBS: "4"                      # cores a retrain may use
+    ports: ["127.0.0.1:${SIGHTSEEING_TRAINER_PORT:-8862}:8860"]
+    volumes: ["sightseeing-models:/models"]
+    depends_on: { tbo-db: { condition: service_healthy } }
+
 volumes:
   supplier1:
   supplier2:

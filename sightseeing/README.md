@@ -12,7 +12,7 @@ What a seller of tours needs (quotes, booking, TBO's tables) is in [CONTRACT.md]
 | `ingestor/` | Supplier feeds -> Kafka topics `tour.db`, `tour.batch`, `tour.stream` (16 partitions, key = city). Runs the merges. Creates the schema at start. Port 8822 |
 | `worker/` | Rust. Reads each tour (places, inclusions, private, access, duration, times, price, operator), applies the hard rules, scores pairs with a random forest, links, sends unsure ones to a person, saves tours, products and rate plans with the Kafka offsets in one transaction |
 | `db/` | `schema.sql`: the schema `sightseeing` |
-| `trainer/` | `matchlib.py` and `build_model.py`: training and testing the tour model (the model is made from the Rust worker's own features) |
+| `trainer/` | Tour model versions: Retrain from the unsure matches people decided (at least 25), a candidate with its scores, Activate, Roll back; `build_model.py` makes version 1. Port 8862 |
 
 ## How it works
 
@@ -34,6 +34,10 @@ so the result does not depend on which supplier came first.
 **Exactly once**, as for hotels: tours, products, rate plans and the Kafka offsets are saved in one PostgreSQL transaction,
 guarded by the partition's epoch. `tests/sightseeing/crash.py` kills the ingestor and the workers in the middle of a merge and
 gets exactly the same result.
+
+**Model versions**, as for hotels: version 1 is baked into the worker image. Retrain makes a candidate from the simulated
+training cities and the decisions people made under Unsure matches; nothing changes until a person activates it. The workers
+check the active version between batches and switch there (about 2 s); Roll back returns to the previous one.
 
 **Rate plans** are kept as the suppliers send them, one row per plan and date range (`sightseeing.rate_plan`), never per date.
 

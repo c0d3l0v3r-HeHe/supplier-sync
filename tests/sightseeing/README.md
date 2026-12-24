@@ -9,7 +9,8 @@ Tests of the sightseeing pipeline (`sightseeing/`) and its suppliers (`databases
 | `parity.py` | The Rust worker reads all 2,017 tours (places, inclusions, private, access, duration) exactly as `tours/matching.py` does |
 | `evaluate.py [--compare]` | Accuracy against the answer key (pairwise, as `tests/evaluate.py`), 10 integrity checks; with `--compare`, P, Q and R are paused and TBO must equal each supplier, tour by tour and rate plan by rate plan |
 | `crash.py` | Kills the ingestor and both workers in the middle of a merge of P, Q and R: the same products, waiting tours, versions and rate plans as without the crash |
-| `fresh.sh [--merge]` | Not a test: empties the sightseeing side only (schema, topics, consumer group, the suppliers' databases) and starts it again |
+| `retrain.py [--fresh]` | The model loop: the answer key plays a person and decides every unsure match through the ingestor; then Retrain (at least 25 decisions), the candidate's scores, Activate (both workers must switch between batches), Roll back, and the integrity checks |
+| `fresh.sh [--merge] [--models]` | Not a test: empties the sightseeing side only (schema, topics, consumer group, the suppliers' databases) and starts it again |
 
 `truth/listings_truth.csv` is the answer key: which real tour every listing is. The system never reads it; the trainer uses it as
 the labels of the training cities.
@@ -17,4 +18,5 @@ the labels of the training cities.
 ```bash
 sh tests/sightseeing/fresh.sh --merge && python3 tests/sightseeing/evaluate.py --compare
 python3 tests/sightseeing/crash.py       # about 2 minutes; empties the sightseeing side first
+python3 tests/sightseeing/retrain.py --fresh   # about 1 minute
 ```

@@ -126,6 +126,30 @@ nav.main a.on::after { content: ""; position: absolute; left: 14px; right: 14px;
 
 /* sticky tool bar */
 .tools { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 18px; height: 64px; margin: 0 calc(50% - 50vw); padding: 0 calc(50vw - 50%); background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: saturate(1.2) blur(12px); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+/* the search over every city, at the top of the hotel list */
+.gsearch { position: relative; z-index: 40; margin: 0 0 44px; }
+.gfind { display: flex; align-items: center; gap: 16px; height: 72px; padding: 0 22px 0 26px; border: 1px solid var(--rule-2); border-radius: 999px; background: var(--raise);
+  box-shadow: 0 18px 40px -30px rgba(21, 23, 28, .45); transition: border-color var(--t1), box-shadow var(--t1); }
+.gfind:focus-within { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal), 0 18px 40px -30px rgba(21, 23, 28, .45); }
+.gfind svg { width: 24px; height: 24px; color: var(--ink-2); flex: none; }
+.gfind input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; font: 400 21px/1.2 var(--sans); }
+.gfind input::placeholder { color: var(--ink-3); }
+.gfind kbd { font: 500 12px/1 var(--mono); color: var(--ink-3); border: 1px solid var(--rule-2); border-radius: 6px; padding: 5px 8px; }
+.gres { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 10px); padding: 10px; background: var(--raise); border: 1px solid var(--rule-2); border-radius: 22px;
+  box-shadow: 0 34px 70px -34px rgba(12, 13, 17, .5); max-height: min(70vh, 640px); overflow: auto; }
+.gres h4 { margin: 10px 14px 6px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.gi { display: flex; align-items: center; gap: 16px; padding: 10px 14px; border-radius: 14px; color: var(--ink); text-decoration: none; }
+.gi.on { background: var(--signal-soft); }
+.gi .th { width: 64px; height: 46px; border-radius: 9px; overflow: hidden; flex: none; background: var(--paper-2); }
+.gi .th img { width: 100%; height: 100%; object-fit: cover; }
+.gi .th .nopic span { font-size: 17px; } .gi .th .nopic small { display: none; }
+.gi .cic { width: 64px; height: 46px; border-radius: 9px; flex: none; display: grid; place-items: center; background: var(--signal-soft); color: var(--signal); font: 500 22px/1 var(--serif); }
+.gi b { display: block; font: 500 18px/1.25 var(--serif); }
+.gi .meta { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-3); }
+.gi mark { background: none; color: var(--signal); font-weight: 600; }
+.gi .sp { margin-left: auto; padding-left: 16px; font: 500 12px var(--mono); color: var(--ink-3); white-space: nowrap; }
+.gfoot { margin: 8px 14px 4px; font-size: 12.5px; color: var(--ink-3); }
+.gnone { margin: 0; padding: 18px 14px; color: var(--ink-2); }
 .find { display: flex; align-items: center; gap: 9px; width: 300px; height: 40px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: 999px; background: var(--raise); transition: border-color var(--t1); }
 .find:focus-within { border-color: var(--signal); outline: 1px solid var(--signal); }
 .find svg { width: 16px; height: 16px; color: var(--ink-3); flex: none; }

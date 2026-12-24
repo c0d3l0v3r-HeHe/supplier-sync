@@ -377,11 +377,29 @@ async def start(app):
     app["bg"] = asyncio.create_task(CONTENT.refresh(SUPPLIERS.update))
 
 
+async def find(req):
+    """Hotels in every city whose name, area, address or chain has all the words typed; cities whose name has them. From memory, no prices."""
+    words = req.query.get("q", "").lower().split()
+    if not words or len("".join(words)) < 2:
+        return web.json_response(dict(cities=[], hotels=[], total=0))
+    q, hits = " ".join(words), []
+    for c in CONTENT.cities:
+        for h in (await CONTENT.city(c["city"])).values():
+            name = h["name"].lower()
+            if all(w in " ".join(filter(None, (name, h["locality"], h["address"], h["chain"], h["city"]))).lower() for w in words):
+                rank_ = 0 if name.startswith(q) else 1 if q in name else 2
+                hits.append((rank_, h["name"], dict(id=h["id"], name=h["name"], city=h["city"], locality=h["locality"], stars=h["stars"],
+                                                    photo=h["photos"][0]["url"] if h["photos"] else None, suppliers=len(h["listings"]))))
+    hits.sort(key=lambda x: x[:2])
+    cities = [dict(city=c["city"], hotels=c["hotels"]) for c in CONTENT.cities if all(w in c["city"].lower() for w in words)]
+    return web.json_response(dict(cities=cities, hotels=[x[2] for x in hits[:12]], total=len(hits)))
+
+
 def main():
     app = web.Application(middlewares=[unavailable])
     app.on_startup.append(start)
     app.router.add_routes([web.get("/api/search", search), web.get("/api/hotel/{id}", hotel), web.post("/api/check", check), web.post("/api/book", book), web.get("/api/tours", tours),
-                           web.get("/api/compare", compare), web.get("/api/compare/{id}", compare_one), web.get("/api/status", status), web.get("/img/{file}", image),
+                           web.get("/api/compare", compare), web.get("/api/compare/{id}", compare_one), web.get("/api/status", status), web.get("/api/find", find), web.get("/img/{file}", image),
                            web.get("/photo/{code}/{file}", supplier_photo), web.get("/", lambda _: web.FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})), web.static("/", WEB)])
     web.run_app(app, port=8840, print=None)
 

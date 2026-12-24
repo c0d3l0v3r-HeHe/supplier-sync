@@ -46,6 +46,47 @@ const live = s => Object.entries(s || {}).sort().map(([c, x]) => {
 }).join("");
 const scoreBar = p => `<span class="sbar" role="img" aria-label="${esc(PARTS.map(([k, l, w]) => `${l} ${Math.round(p[k] * w)} of ${w}`).join(", "))}">${PARTS.filter(([k]) => p[k] > 0).map(([k, , w]) => `<i style="flex:0 0 calc(${p[k] * w}% - 2px)"></i>`).join("")}<s></s></span>`;
 
+// ------------------------------------------------------------------ search every city (GET /api/find: from TBO's catalogue, no prices)
+let gRun = 0;
+function gsearch() {
+  const inp = $("gq"), box = $("gres");
+  let items = [], at = -1, t;
+  const hl = s => { const q = inp.value.trim().toLowerCase(), i = q ? (s || "").toLowerCase().indexOf(q) : -1;
+    return i < 0 ? esc(s) : esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + q.length)) + "</mark>" + esc(s.slice(i + q.length)); };
+  const open = on => { box.hidden = !on; inp.setAttribute("aria-expanded", on); if (!on) { at = -1; inp.removeAttribute("aria-activedescendant"); } };
+  const mark = i => { items.forEach((x, k) => { x.classList.toggle("on", k === i); x.setAttribute("aria-selected", k === i); }); at = i;
+    if (items[i]) { items[i].scrollIntoView({block: "nearest"}); inp.setAttribute("aria-activedescendant", items[i].id); } };
+  const go = it => { open(false);
+    if (it.dataset.city) { F.city = it.dataset.city; F.q = ""; F.amenity.clear(); hotels(); scrollTo(0, 0); }
+    else location.hash = "#/hotel/" + encodeURIComponent(it.dataset.id); };
+  const draw = (d, q) => {
+    const cs = d.cities.map((c, i) => `<a class="gi" role="option" id="g-c${i}" href="#" data-city="${esc(c.city)}"><span class="cic">${esc(c.city[0])}</span>
+      <span><b>${hl(c.city)}</b><span class="meta">${num(c.hotels)} hotels · show the city</span></span><span class="sp">City</span></a>`).join("");
+    const hs = d.hotels.map((h, i) => `<a class="gi" role="option" id="g-h${i}" href="#/hotel/${encodeURIComponent(h.id)}" data-id="${esc(h.id)}"><span class="th">${img(h.photo, h.name)}</span>
+      <span><b>${hl(h.name)}</b><span class="meta">${[h.stars ? starTxt(h.stars) : "", h.locality, h.city].filter(Boolean).map(esc).join(" · ")}</span></span>
+      <span class="sp">${h.suppliers ? h.suppliers + (h.suppliers > 1 ? " suppliers" : " supplier") : "TBO only"}</span></a>`).join("");
+    box.innerHTML = (cs ? `<h4>Cities</h4>${cs}` : "") + (hs ? `<h4>Hotels in every city</h4>${hs}` : "") +
+      (!cs && !hs ? `<p class="gnone">No hotel, area or city called “${esc(q)}”.</p>`
+        : d.total > d.hotels.length ? `<p class="gfoot">${d.hotels.length} of ${num(d.total)} hotels. Type more to narrow it down.</p>` : "");
+    items = [...box.querySelectorAll(".gi")]; at = -1; open(true);
+  };
+  inp.oninput = () => { clearTimeout(t); const q = inp.value.trim();
+    if (q.length < 2) { open(false); items = []; return; }
+    t = setTimeout(async () => { const me = ++gRun;
+      try { const d = await api("/api/find?q=" + encodeURIComponent(q)); if (me === gRun && inp.value.trim() === q) draw(d, q); } catch (e) { /* search service busy: try on the next key */ } }, 120); };
+  inp.onkeydown = e => {
+    if (e.key === "ArrowDown" && items.length) { e.preventDefault(); open(true); mark((at + 1) % items.length); }
+    else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); open(true); mark((at - 1 + items.length) % items.length); }
+    else if (e.key === "Enter" && !box.hidden && items.length) { e.preventDefault(); go(items[Math.max(at, 0)]); }
+    else if (e.key === "Escape") open(false);
+  };
+  inp.onfocus = () => { if (items.length && inp.value.trim().length >= 2) open(true); };
+  box.onclick = e => { const it = e.target.closest(".gi"); if (it) { e.preventDefault(); go(it); } };
+  box.onmousemove = e => { const it = e.target.closest(".gi"); if (it && items.indexOf(it) !== at) mark(items.indexOf(it)); };
+}
+addEventListener("pointerdown", e => { const b = $("gres"); if (b && !b.hidden && !e.target.closest("#gs")) { b.hidden = true; $("gq").setAttribute("aria-expanded", false); } });
+addEventListener("keydown", e => { if (e.key === "/" && $("gq") && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); $("gq").focus(); } });
+
 // ------------------------------------------------------------------ hotels in a city
 const F = {city: "Mumbai", stars: new Set(), amenity: new Set(), cancel: false, later: false, breakfast: false, max: 0, sort: "", q: ""};
 let shownN = 20, backY = null, amOpen = false, lastD = null;
@@ -62,12 +103,15 @@ async function hotels() {
   document.title = `Hotels in ${F.city} · TBO Voyage`;
   const total = st.cities.reduce((a, c) => a + c.hotels, 0);
   V.innerHTML = `<section class="lhead">
+      <div class="gsearch" id="gs"><label class="gfind">${ICON_FIND}<input id="gq" type="search" placeholder="Search every city: a hotel, an area or a city" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list" aria-label="Search hotels in every city"><kbd aria-hidden="true">/</kbd></label>
+        <div class="gres" id="gres" role="listbox" aria-label="Hotels and cities found" hidden></div></div>
       <p class="eyebrow">Hotels · ${st.cities.length} cities · ${num(total)} in TBO's catalogue</p>
       <div class="lhead-row"><h1 class="big" id="cityname">${esc(F.city)}</h1><p class="lede" id="lede">Asking the suppliers for prices…</p></div>
       <div class="cities" role="group" aria-label="City">${st.cities.map(c => `<button class="cx" type="button" data-city="${esc(c.city)}" aria-pressed="${c.city === F.city}">${esc(c.city)}<sup>${c.hotels}</sup></button>`).join("")}</div>
     </section>
     <div class="tools">
-      <label class="find">${ICON_FIND}<input id="q" type="search" placeholder="Find a hotel or area" autocomplete="off" value="${esc(F.q)}" aria-label="Find a hotel by name or area"></label>
+      <label class="find">${ICON_FIND}<input id="q" type="search" placeholder="Filter this city" autocomplete="off" value="${esc(F.q)}" aria-label="Filter this city by hotel name or area"></label>
       <div class="seg" role="group" aria-label="Sort by">${[["", "Recommended"], ["price", "Lowest price"], ["stars", "Most stars"]].map(([k, l]) => `<button type="button" data-sort="${k}" aria-pressed="${F.sort === k}">${l}</button>`).join("")}</div>
       <span class="count" id="n" aria-live="polite"></span>
       <div class="live" id="sups" aria-label="Supplier answers"></div>
@@ -102,6 +146,7 @@ async function hotels() {
   V.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => { F.sort = b.dataset.sort; V.querySelectorAll("[data-sort]").forEach(x => x.setAttribute("aria-pressed", x === b)); reload(); });
   $("am").onchange = e => { const a = e.target.dataset.a; if (!a) return; e.target.checked ? F.amenity.add(a) : F.amenity.delete(a); reload(); };
   $("am").onclick = e => { if (e.target.id === "am-more") { amOpen = !amOpen; amKey = ""; if (lastD) amen(lastD.amenities); } };
+  gsearch();
   let qt; $("q").oninput = e => { clearTimeout(qt); qt = setTimeout(() => { F.q = e.target.value; $("clear").hidden = !filtered(); shownN = 20; if (lastD) paint(lastD); }, 110); };
   const list = $("list"), dot = id => $("plot").querySelector(`[data-id="${CSS.escape(id)}"]`);
   let hot = null;

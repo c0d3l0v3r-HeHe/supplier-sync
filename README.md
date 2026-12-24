@@ -6,7 +6,7 @@ Hotels from several suppliers become one clean list in TBO's database, and a tra
 
 ![Search and booking](docs/search.png)
 
-The same system as C4 diagrams, from the whole system down to the code inside the Rust worker: [docs/c4](docs/c4/README.md).
+How it is built, level by level, as C4 diagrams: [Architecture (C4)](#architecture-c4).
 
 ## What it looks like
 
@@ -73,6 +73,110 @@ Other computers on the same local network can run workers too. Kafka stays on th
 Tried with a Windows laptop on home Wi-Fi: it paired, downloaded the image and its 4 workers shared the cities with the 4 here, with identical results. On Wi-Fi it saved changes more slowly than the workers here; [tests/two_computers/](tests/two_computers/Analysis.md) has the numbers and the estimates for a wired network.
 
 The other computer's owner sets, on its own page, how many cores, which cores, threads per worker, memory and workers the main computer may use, and can pause. Kafka moves cities (partitions) to and from its workers within seconds; at most 16 workers in all have work. Details, Windows notes and limits: [node-agent/README.md](node-agent/README.md). `sh node-agent/remote.sh off` closes it again.
+
+## Architecture (C4)
+
+The system from the outside in, in the four C4 levels: who uses it, the services it runs, the parts of the Rust worker, and the code path of one batch and one hotel. The diagrams are drawn by [docs/make_c4.py](docs/make_c4.py); all of them, with the views that cut across the levels, are in [docs/c4](docs/c4/README.md).
+
+### Level 1 · System context
+
+![C4 level 1: system context](docs/c4/1-context.png)
+
+- **People.** A traveller searches hotels and tours and sees live prices. TBO operations merges suppliers, decides unsure matches and changes settings in the console. A seller of tours asks for offers and books through the mediator.
+- **Outside systems**, all simulated here. Hotel suppliers A, B and C send feeds, quote rates and take bookings. Tour suppliers X, Y and Z send tour lists. Sightseeing suppliers P, Q and R send feeds, quote and take bookings.
+- **PostgreSQL** holds TBO's catalogue: the bundled one, or your own, given as a URL.
+
+### Level 2 · Containers
+
+![C4 level 2: containers](docs/c4/2-containers.png)
+
+Every box is a service in `docker-compose.yml`.
+
+| Container | Technology | Job |
+|---|---|---|
+| Console | Python | The operator's pages: merges, unsure matches, schema mapping, model versions, other computers, settings. Starts merges through the ingestor |
+| Ingestor | Python | The only producer. Reads every hotel supplier's database dump, batch API and stream, finds the TBO city, and puts each change on Kafka, keyed by city |
+| Kafka | one broker | 3 topics × 16 partitions; port 29092 for workers on other computers |
+| Sync workers (×N) | Rust, rdkafka | Read Kafka, match and merge hotels, and save them to PostgreSQL together with their Kafka offsets |
+| Photo enricher | Rust, the workers' image | Downloads hotel photos and drops copies |
+| Trainer | Python, scikit-learn | Retrains the hotel model from review decisions; serves the model versions, and the install for other computers |
+| Models volume | files | `hotel_model_v<N>.json`, read by the workers |
+| Search | Python | The traveller site and its API: live prices, ranking, booking |
+| Redis | | Live prices, kept current from Kafka by the search service |
+| Mediator | Python, :8870 | One virtual schema of prices and availability for hotels and tours; asks the suppliers live |
+| Tours | Python | Tour suppliers X, Y and Z: whole lists, matched without Kafka |
+| Sightseeing | Python and Rust | Its own ingestor, Rust tour workers, trainer and console (:8831) for P, Q and R (diagram 8) |
+| DB setup | tbo-init | Gives an empty database TBO's schema and catalogue |
+| Database URL | file | `/config/database.url`, written by the console; every service restarts on it (diagram 9) |
+| PostgreSQL | | Schemas `tbo`, `sightseeing` and `mediator` |
+
+On another computer of the same network, a node agent (Python) calls the main computer on port 8880, downloads the worker image from the trainer and starts remote workers. They read Kafka on 29092 and write PostgreSQL on 5434. Every connection starts on the other computer, and its owner sets the limits.
+
+### Level 2, zoomed in · Feeds → Kafka → workers
+
+![C4 level 2, zoomed in: feeds, Kafka and workers](docs/c4/2b-kafka-pipeline.png)
+
+- Supplier A sends a database dump and a batch API, B a dump and a stream, C all three.
+- Inside the ingestor, feed readers read the batch APIs and the streams, and dump jobs check each dump before anything is sent. The router finds the city (the city the hotel names comes first) and its partition. The saver sends each feed's changes to Kafka in order and saves the feed's position only after Kafka has them; it reads 4 groups ahead by default (1 to 8 in Settings).
+- Kafka has `supplier.db` (dumps), `supplier.batch` (pulled) and `supplier.stream` (live), 16 partitions each. The key is the city, and a city has the same partition number in all three topics, so one worker owns a city everywhere.
+- The `sync-workers` group shares the partitions: with 4 workers, each has 4 partitions and runs 4 threads. Workers on other computers join the same group. The search service reads the price changes in its own group, `price-cache`.
+
+### Level 3 · Components of the Rust worker
+
+![C4 level 3: components of the Rust worker](docs/c4/3-worker-components.png)
+
+| Component | File | Job |
+|---|---|---|
+| Consumer loop | `main.rs` | Polls Kafka, up to 4,000 messages or 50 ms per batch; every 2 s, checks whether another model version is active |
+| Thread pool | `main.rs` | 4 threads, one partition each at a time |
+| Partition runner | `main.rs` | Skips offsets already saved; retries |
+| Partition state | `state.rs` | The partition's cities, in memory |
+| Matcher | `matching.rs` | Blocking, 12 similarity features, random forest |
+| Converter | `convert.rs` | Rooms, prices and amenities into TBO's form |
+| Store | `store.rs` | One transaction for the data and the Kafka offsets |
+| Photo enricher | `photos.rs` | Runs in its own container |
+
+The model is version 1, built in (300 trees), or a file from `/models` or `MODELS_URL`; a new version is swapped in between batches. In PostgreSQL the worker writes TBO's tables and `partition_state` (each partition's saved offsets and its owner's epoch), and reads `model_activation`.
+
+### Level 4 · Code
+
+**One batch through a worker** (`main.rs`, `store.rs`):
+
+![C4 level 4: one batch through a worker](docs/c4/4a-worker-batch.png)
+
+1. **Poll** up to 4,000 messages or 50 ms.
+2. **Group** them by partition: stream before batch before dumps.
+3. **Share out** the partitions over 4 threads, the biggest batch first.
+4. **Load** a partition the worker has just been given from PostgreSQL. Taking it raises its epoch, so the previous owner can no longer save.
+5. **Apply** each message, skipping offsets below the saved one.
+6. **Save** the data and the offsets in one transaction.
+7. **Commit** to Kafka, asynchronously; Kafka's own offsets only feed the lag figures.
+
+When something fails: a rebalance drops the memory and polls again; a message that cannot be read goes to `dead_event` and the batch goes on; if the epoch moved, the worker reloads and retries; a database error waits 1 s and retries. A crash before the commit writes nothing, and Kafka sends the messages again. After the commit, the saved offsets make the worker skip them. A stale owner's save is refused by the epoch check.
+
+**One hotel listing** (`state.rs`, `matching.rs`, `convert.rs`), in memory on one thread and saved at the end:
+
+![C4 level 4: one hotel listing](docs/c4/4b-worker-matching.png)
+
+1. **Apply** the event: upsert, delete, rate, dump_end, decision or move_out.
+2. **Version check**: skip it if it is not newer than what the worker has.
+3. **Prepare**: normalise the name and address, and build trigrams.
+4. **Block**: candidates from a 2 km grid and from shared words and keys. A word or key that more than min(2% of the city, 50) hotels share is no hint.
+5. **Score** each candidate: 12 features, a random forest of 300 trees.
+6. **Decide**: below `t_low` is no match. The best candidate is linked if it is at or above `t_high` and more than 0.05 ahead of the second. Otherwise a person decides it under Unsure matches. With no candidate, the listing becomes a new hotel.
+7. **Map rooms** onto the hotel's room types, **enrich** TBO's gaps (never its own details), and **save**.
+
+At the end of a dump (`dump_end`), **settle** regroups the city, the best pairs first.
+
+### Views across the levels
+
+| View | Diagram | Shows |
+|---|---|---|
+| Dependencies | [5-dependencies.png](docs/c4/5-dependencies.png) | Which service depends on which (HTTP, Kafka, SQL), start-up order, and what nothing depends on |
+| Model versions | [6-model-loop.png](docs/c4/6-model-loop.png) | Review decisions → retrain → candidate → a person activates → workers switch between batches; roll back |
+| Other computers | [7-remote-workers.png](docs/c4/7-remote-workers.png) | Install the agent, it calls the main computer, pair with a code, it downloads the image, the owner's limits |
+| Sightseeing and mediator | [8-sightseeing-mediator.png](docs/c4/8-sightseeing-mediator.png) | Tour suppliers P, Q, R → sightseeing ingestor → `tour.*` topics → Rust tour workers → schema `sightseeing`; the mediator asking hotel and tour suppliers live, cached in Redis database 1 and invalidated from Kafka |
+| Your own database | [9-own-database.png](docs/c4/9-own-database.png) | The PostgreSQL URL from the console's Settings or `TBO_DATABASE_URL` in `.env`; tbo-init sets an empty database up; every service moves to it within seconds |
 
 ## Parts
 

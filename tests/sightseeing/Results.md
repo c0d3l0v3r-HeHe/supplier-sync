@@ -61,3 +61,10 @@ and all 22 about tours of the test cities, which are never trained on):
 
 Activated: both workers switched to v2 between batches 2.3 s later. Rolled back: both were on v1 again 2.3 s later. All
 integrity checks passed afterwards.
+
+## The console (`console.py --decide`)
+
+All 37 checks passed in about 5 s, while P, Q and R kept changing: every page's numbers equal to the database (936 tours, 718
+sold by more than one supplier, 1,597 linked by the model, 5 waiting), the filters, one tour with its 2 supplier tours and 4
+rate plans, all 7 feeds of P, Q and R answering, place names on every unsure match, a write in the SQL console refused, and
+one unsure match decided through the console (it left the queue).

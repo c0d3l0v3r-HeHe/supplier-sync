@@ -12,6 +12,7 @@ What a seller of tours needs (quotes, booking, TBO's tables) is in [CONTRACT.md]
 | `ingestor/` | Supplier feeds -> Kafka topics `tour.db`, `tour.batch`, `tour.stream` (16 partitions, key = city). Runs the merges. Creates the schema at start. Port 8822 |
 | `worker/` | Rust. Reads each tour (places, inclusions, private, access, duration, times, price, operator), applies the hard rules, scores pairs with a random forest, links, sends unsure ones to a person, saves tours, products and rate plans with the Kafka offsets in one transaction |
 | `db/` | `schema.sql`: the schema `sightseeing` |
+| `console/` | The pages a person needs: Overview, Tours, Suppliers, Unsure matches (Same tour / Different tours, Retrain), Tables, SQL console, Settings (model versions, Activate, Roll back). Port 8831 |
 | `trainer/` | Tour model versions: Retrain from the unsure matches people decided (at least 25), a candidate with its scores, Activate, Roll back; `build_model.py` makes version 1. Port 8862 |
 
 ## How it works
@@ -45,9 +46,11 @@ check the active version between batches and switch there (about 2 s); Roll back
 
 ```bash
 docker compose up -d --build
-curl -X POST localhost:8822/merge/P; curl -X POST localhost:8822/merge/Q; curl -X POST localhost:8822/merge/R
+curl -X POST localhost:8822/merge/P; curl -X POST localhost:8822/merge/Q; curl -X POST localhost:8822/merge/R   # or Merge in the console
 python3 tests/sightseeing/evaluate.py --compare     # accuracy, 10 integrity checks, TBO equal to each supplier
 ```
+
+The console is at http://localhost:8831.
 
 The tests are described in [tests/sightseeing/README.md](../tests/sightseeing/README.md), the results in
 [tests/sightseeing/Results.md](../tests/sightseeing/Results.md).

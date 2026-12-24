@@ -263,6 +263,19 @@ services:
     volumes: ["sightseeing-models:/models"]
     depends_on: { tbo-db: { condition: service_healthy } }
 
+  # the sightseeing console: tours, suppliers and their feeds, unsure matches, tables, SQL, model versions. Creates the schema too
+  sightseeing-console:
+    build: { context: sightseeing, dockerfile: console/Dockerfile }
+    image: hackvoyage/sightseeing-console
+    restart: unless-stopped
+    environment:
+      TBO_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      INGESTOR: http://sightseeing-ingestor:8820
+      TRAINER: http://sightseeing-trainer:8860
+    ports: ["127.0.0.1:${SIGHTSEEING_CONSOLE_PORT:-8831}:8800"]
+    volumes: ["sightseeing-console:/var/lib/console"]
+    depends_on: { tbo-db: { condition: service_healthy } }
+
 volumes:
   supplier1:
   supplier2:
@@ -277,3 +290,4 @@ volumes:
   sightseeing-supplier-r:
   sightseeing-stage:
   sightseeing-models:
+  sightseeing-console:

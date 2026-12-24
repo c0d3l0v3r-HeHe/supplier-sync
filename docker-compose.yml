@@ -3,6 +3,7 @@
 #   docker compose up -d --scale worker=8            more workers (at most one per partition is useful)
 #   docker compose down                              stop (data kept);  add -v to reset everything to its starting data
 # Settings: none needed. To change ports or the password, copy .env.example to .env
+# Your own PostgreSQL instead of the bundled one: Settings > Database in the console, or TBO_DATABASE_URL in .env (databases/tbo/README.md)
 # Workers on other computers: sh node-agent/remote.sh on   (adds docker-compose.remote.yml; see node-agent/README.md)
 name: supplier-sync
 
@@ -47,6 +48,22 @@ services:
       timeout: 3s
       retries: 30
 
+  # sets up the database the services use, at start and whenever the console chooses another (config/tbo-init.sh): creates TBO's
+  # schema and loads its catalogue where they are missing, and leaves a database that has them as it is. Your own PostgreSQL:
+  # databases/tbo/README.md
+  tbo-init:
+    image: postgres:16
+    restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/tbo-init.sh"]
+    environment:
+      DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}"
+      TBO_SCHEMA: tbo
+      CATALOGUE_DIR: /catalogue
+    volumes: ["./config/tbo-init.sh:/opt/tbo/tbo-init.sh:ro", "./databases/tbo/db:/tbo-db:ro", "./databases/tbo/catalogue:/catalogue:ro", "tbo-config:/config"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: { tbo-db: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "test", "-f", "/tmp/ready"], interval: 1s, timeout: 3s, retries: 600 }
+
   kafka:
     image: apache/kafka:3.9.0
     restart: unless-stopped
@@ -80,13 +97,16 @@ services:
   ingestor:
     build: { context: ., dockerfile: ingestor/Dockerfile }
     restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "DATABASE_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["python", "ingestor.py"]
     environment: &env
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}"
       KAFKA: kafka:9092
       PARTITIONS: "16"                     # one per TBO city today; fixed once the topics exist
     ports: ["127.0.0.1:${INGESTOR_PORT:-8820}:8820"]
-    volumes: [stage:/data/stage]
-    depends_on: { kafka: { condition: service_healthy }, tbo-db: { condition: service_healthy } }
+    volumes: [stage:/data/stage, "./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
+    depends_on: { kafka: { condition: service_healthy }, tbo-init: { condition: service_healthy } }
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8820/status', timeout=3)"]
       interval: 5s
@@ -98,13 +118,16 @@ services:
     build: worker
     image: hackvoyage/sync-worker
     restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "DATABASE_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["/app/worker", "match"]
     environment:
       <<: *env
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
+      DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}?options=-csearch_path%3Dtbo"
       THREADS: "4"
       MODELS_DIR: /models                  # model versions made by the trainer; version 1 is baked into the image
-    volumes: ["models:/models:ro"]
+    volumes: ["models:/models:ro", "./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]
     deploy: { replicas: "${WORKERS:-4}" }
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
     depends_on: { ingestor: { condition: service_healthy } }
 
   # live prices kept by the feeds and by searches; nothing is lost when it is emptied
@@ -118,12 +141,15 @@ services:
   search:
     build: { context: ., dockerfile: search/Dockerfile }
     restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "DATABASE_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["python", "server.py"]
     environment:
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}"
       KAFKA: kafka:9092
       REDIS_URL: redis://redis:6379
     ports: ["127.0.0.1:${SEARCH_PORT:-8840}:8840"]
-    volumes: ["./databases/tbo/catalogue:/catalogue:ro"]
+    volumes: ["./databases/tbo/catalogue:/catalogue:ro", "./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
     depends_on: { redis: { condition: service_healthy }, ingestor: { condition: service_healthy } }
 
   # suppliers, merges, reviews, schema mapping, tables
@@ -131,7 +157,7 @@ services:
     build: console
     restart: unless-stopped
     environment:
-      TBO_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      TBO_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}"
       INGESTOR: http://ingestor:8820
       TOURS: http://tours:8850
       TRAINER: http://trainer:8860
@@ -140,8 +166,10 @@ services:
       TBO_DB_PORT: "${TBO_DB_PORT:-5434}"
       TRAINER_PORT: "${TRAINER_PORT:-8860}"
       PHOTOS_DIR: /catalogue/images
+      CONFIG_DIR: /config                         # Settings > Database writes the database every service uses here (database.url)
     ports: ["127.0.0.1:${CONSOLE_PORT:-8830}:8800"]
-    volumes: ["./databases/tbo/catalogue:/catalogue:ro", "console:/var/lib/dashboard"]
+    volumes: ["./databases/tbo/catalogue:/catalogue:ro", "console:/var/lib/dashboard", "tbo-config:/config"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
     depends_on: { ingestor: { condition: service_healthy } }
 
   # sightseeing: three tour suppliers, and the service that matches their tours
@@ -159,33 +187,42 @@ services:
   tours:
     build: tours
     restart: unless-stopped
-    environment: { DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo" }
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "DATABASE_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["python", "service.py"]
+    environment: { DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}" }
     ports: ["127.0.0.1:${TOURS_PORT:-8850}:8850"]
-    depends_on: { tbo-db: { condition: service_healthy } }
+    volumes: ["./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
+    depends_on: { tbo-init: { condition: service_healthy } }
 
   # hotel model versions: retrain from the review queue, test on real hotels, activate, roll back
   trainer:
     build: { context: ., dockerfile: trainer/Dockerfile }
     restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "DATABASE_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["python", "trainer.py"]
     environment:
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
+      DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}?options=-csearch_path%3Dtbo"
       MODELS_DIR: /models
       MAIN_HOST: "${MAIN_HOST:-}"                 # for the install commands of other computers' node agents
       TRAINER_PORT: "${TRAINER_PORT:-8860}"
       SHARE_DIR: /share
     ports: ["127.0.0.1:${TRAINER_PORT:-8860}:8860"]
-    volumes: ["models:/models", "./node-agent/share:/share:ro"]   # images for other computers: sh node-agent/remote.sh export
-    depends_on: { tbo-db: { condition: service_healthy } }
+    volumes: ["models:/models", "./node-agent/share:/share:ro", "./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]   # images for other computers: sh node-agent/remote.sh export
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
+    depends_on: { tbo-init: { condition: service_healthy } }
 
   # adds suppliers' photos to TBO's hotels, without the copies of the same picture
   enricher:
     image: hackvoyage/sync-worker
-    command: ["photos"]
     restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "DATABASE_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["/app/worker", "photos"]
     environment:
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dtbo"
+      DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}?options=-csearch_path%3Dtbo"
       THREADS: "4"
-    volumes: ["./databases/tbo/catalogue:/catalogue:ro"]
+    volumes: ["./databases/tbo/catalogue:/catalogue:ro", "./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
     depends_on: { worker: { condition: service_started } }
 
   # ---------------------------------------------------------------- sightseeing: its own pipeline beside the hotels' (sightseeing/README.md)
@@ -222,13 +259,16 @@ services:
     build: { context: sightseeing, dockerfile: ingestor/Dockerfile }
     image: hackvoyage/sightseeing-ingestor
     restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "DATABASE_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["python", "ingestor.py"]
     environment:
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}"
       KAFKA: kafka:9092
       PARTITIONS: "16"
     ports: ["127.0.0.1:${SIGHTSEEING_INGESTOR_PORT:-8822}:8820"]
-    volumes: [sightseeing-stage:/data/stage]
-    depends_on: { kafka: { condition: service_healthy }, tbo-db: { condition: service_healthy } }
+    volumes: [sightseeing-stage:/data/stage, "./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
+    depends_on: { kafka: { condition: service_healthy }, tbo-init: { condition: service_healthy } }
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8820/status', timeout=3)"]
       interval: 5s
@@ -240,14 +280,17 @@ services:
     build: sightseeing/worker
     image: hackvoyage/sightseeing-worker
     restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "DATABASE_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["/app/tour-worker", "match"]
     environment:
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dsightseeing"
+      DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}?options=-csearch_path%3Dsightseeing"
       KAFKA: kafka:9092
       PARTITIONS: "16"
       THREADS: "2"
       MODELS_DIR: /models                  # tour model versions made by the sightseeing trainer; version 1 is baked into the image
-    volumes: ["sightseeing-models:/models:ro"]
+    volumes: ["sightseeing-models:/models:ro", "./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]
     deploy: { replicas: "${SIGHTSEEING_WORKERS:-2}" }
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
     depends_on: { sightseeing-ingestor: { condition: service_healthy } }
 
   # tour model versions: retrain from the unsure matches, test on real attractions, activate, roll back
@@ -255,40 +298,51 @@ services:
     build: { context: ., dockerfile: sightseeing/trainer/Dockerfile }
     image: hackvoyage/sightseeing-trainer
     restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "DATABASE_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["python", "trainer.py"]
     environment:
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dsightseeing"
+      DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}?options=-csearch_path%3Dsightseeing"
       MODELS_DIR: /models
       TRAIN_JOBS: "4"                      # cores a retrain may use
     ports: ["127.0.0.1:${SIGHTSEEING_TRAINER_PORT:-8862}:8860"]
-    volumes: ["sightseeing-models:/models"]
-    depends_on: { tbo-db: { condition: service_healthy } }
+    volumes: ["sightseeing-models:/models", "./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
+    depends_on: { tbo-init: { condition: service_healthy } }
 
   # the sightseeing console: tours, suppliers and their feeds, unsure matches, tables, SQL, model versions. Creates the schema too
   sightseeing-console:
     build: { context: sightseeing, dockerfile: console/Dockerfile }
     image: hackvoyage/sightseeing-console
     restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "TBO_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["python", "server.py", "--host", "0.0.0.0", "--port", "8800"]
     environment:
-      TBO_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      TBO_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}"
       INGESTOR: http://sightseeing-ingestor:8820
       TRAINER: http://sightseeing-trainer:8860
     ports: ["127.0.0.1:${SIGHTSEEING_CONSOLE_PORT:-8831}:8800"]
-    volumes: ["sightseeing-console:/var/lib/console"]
-    depends_on: { tbo-db: { condition: service_healthy } }
+    volumes: ["sightseeing-console:/var/lib/console", "./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
+    depends_on: { tbo-init: { condition: service_healthy } }
 
   # one virtual schema for hotel and tour prices: asks the suppliers through a wrapper each, fuses the answers (mediator/README.md)
   mediator:
     build: { context: ., dockerfile: mediator/Dockerfile }
     image: hackvoyage/mediator
     restart: unless-stopped
+    entrypoint: ["sh", "/opt/tbo/with-db.sh", "DATABASE_URL"]   # the database chosen in the console, else .env (config/with-db.sh)
+    command: ["python", "server.py"]
     environment:
-      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      DATABASE_URL: "${TBO_DATABASE_URL:-postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo}"
       KAFKA: kafka:9092
       REDIS_URL: redis://redis:6379/1      # its own Redis database: the search service's keys are never touched
     ports: ["127.0.0.1:${MEDIATOR_PORT:-8870}:8870"]
-    depends_on: { redis: { condition: service_healthy }, tbo-db: { condition: service_healthy }, kafka: { condition: service_healthy } }
+    volumes: ["./config/with-db.sh:/opt/tbo/with-db.sh:ro", "tbo-config:/config:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for TBO_DATABASE_URL on this computer
+    depends_on: { redis: { condition: service_healthy }, tbo-init: { condition: service_healthy }, kafka: { condition: service_healthy } }
 
 volumes:
+  tbo-config:                # the database the console chose (database.url), and which one tbo-init has set up (ready)
   supplier1:
   supplier2:
   supplier3:

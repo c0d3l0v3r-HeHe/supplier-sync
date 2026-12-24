@@ -14,7 +14,32 @@ Connection string, for the dashboard's Settings page or any client:
 postgresql://tbo:<TBO_DB_PASSWORD from .env>@localhost:5434/tbo
 ```
 
-## Another Postgres (Supabase, a server, …)
+## Your own PostgreSQL for the whole system
+
+Every service (the ingestor, the workers, search, the trainers, both consoles, the mediator) can use another PostgreSQL instead of
+the bundled one:
+
+- **In the console**: Settings → Database. Enter the URL (`postgresql://USER:PASSWORD@HOST:5432/DATABASE`), keep **Use for the
+  whole system** ticked, and press **Save & connect**. The services start again on that database within seconds. The panel says
+  whether the console and the services use the same database.
+- **Or in `.env`**: `TBO_DATABASE_URL=postgresql://...`. The console's choice comes first; with neither, the bundled database is used.
+
+An empty database is set up first: `tbo-init` (`config/tbo-init.sh`) runs `db/setup.sh` against it, which creates the `tbo` schema
+and loads TBO's catalogue. A database that already has them is left as it is. The sightseeing and mediator schemas are created by
+their services. Then press **Merge** for each supplier. Every service starts through `config/with-db.sh`, which reads the chosen
+database and starts the service again when it changes. The bundled database is not written after the switch, and switching back
+finds its data as it was.
+
+- A PostgreSQL on this computer is `host.docker.internal`, not `localhost` (inside Docker, localhost is the container itself).
+- The services connect without TLS: a PostgreSQL on this computer or the local network. A cloud database (Supabase, RDS, Cloud SQL)
+  needs an encrypted connection; that would be a connection gateway such as PgBouncer in front of it. It is not built or tested.
+- The URL has no `?options`, and the schema is `tbo`: some services add their own options to it.
+- The crash and outage tests stop and start the bundled `tbo-db` container, so they test the bundled setup.
+- Workers on other computers (`node-agent/`) use the main computer's bundled database.
+
+Measured: [tests/integration/Results.md](../../tests/integration/Results.md).
+
+## Loading the schema by hand into another Postgres
 
 The same schema and catalogue can go into any Postgres. This needs no local psql: it uses the `postgres:16` image.
 

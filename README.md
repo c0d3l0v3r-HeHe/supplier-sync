@@ -8,6 +8,17 @@ Hotels from several suppliers become one clean list in TBO's database, and a tra
 
 The same system as C4 diagrams, from the whole system down to the code inside the Rust worker: [docs/c4](docs/c4/README.md).
 
+## What it looks like
+
+| | |
+|---|---|
+| ![One hotel before and after merging](docs/screenshots/one-hotel.png) | ![Hotel search](docs/screenshots/hotel-search.png) |
+| **One hotel, before and after.** Four listings of the same hotel became one. TBO had no photo, phone, stars or amenities; they came from supplier A, labelled with their source. | **Hotel search.** Each hotel once, the best offer among the suppliers, and why it ranks where it does. |
+| ![Before and after for the whole catalogue](docs/screenshots/before-and-after.png) | ![Unsure matches in the console](docs/screenshots/unsure-matches.png) |
+| **The whole catalogue.** After merging A, B and C: hotels with prices 49 → 1,490, with a photo 64% → 97%, with a phone number 67% → 90%. | **Unsure matches.** What the matcher was not sure about waits for a person: Same hotel or Different hotels. After 25 decisions, Retrain learns from them. |
+
+To try it yourself in five minutes, follow [DEMO.md](DEMO.md).
+
 ## Start
 
 Needs Docker with Compose, about 2 GB of memory and 4 GB of disk.
@@ -139,7 +150,7 @@ Hotels TBO already had were linked to the right one for 100.0% (supplier A), 99.
 
 The previous model scored an empty address as "completely different", and real suppliers often send none. Model C treats it as unknown and was trained with gaps. It was trained on simulated data only; the real hotels are only used to test it.
 
-**Filled gaps** (measured with the previous model). We took details out of TBO's catalogue on purpose (`databases/tbo/make_gaps.py`). Of those at hotels a supplier sells, the merge filled 292 of 351 phone numbers (285 correct) and 205 of 206 star ratings (201 correct), and brought back 4,180 of 5,031 amenities. 372 of 375 hotels without a photo now have one.
+**Filled gaps.** We took details out of TBO's catalogue on purpose (`databases/tbo/make_gaps.py`). Of those at hotels a supplier sells, the merge filled 285 of 347 phone numbers (277 correct) and 197 of 199 star ratings (193 correct), and brought back 4,052 of 4,955 amenities (4,052 of the 4,061 it added are correct). 371 of 373 hotels without a photo now have one.
 
 **Tours are easier than they look here.** The rules were written knowing how the dataset words things. Real suppliers will use words the rules do not know.
 
@@ -152,11 +163,11 @@ Measured on one laptop (Intel i7-12650H, 16 threads, 30 GB), everything in Docke
 | Whole-database merge ([whole_db_merge](tests/whole_db_merge/Results.md)) | 6 suppliers: 16.9 s with 1 worker, 5.6 s with 4. Each worker runs 4 threads, so more than 4 workers do not help on one laptop. Merge order, merging twice and 100 changed hotels give exactly the expected catalogue |
 | One large city | 10,000 hotels per supplier in one city: 56 s (estimated 3.4 hours before the fix), same matches. 1,000: 4.0 s (was 40 s) |
 | Pipeline vs one program | A single program with the same Rust code is about 2× faster on a one-off full merge, with identical matches. The pipeline pays that for live changes during merges, crash safety and more than one computer |
-| Batch API ([batch_api](tests/batch_api/Results.md)) | 100,000 waiting changes cleared in 3.9 s (26,000 changes/s) with 4 workers. Correct value by value after every test. The single ingestor (36,000-42,000 changes/s) is the limit for larger backlogs |
-| Stream ([stream](tests/stream/Results.md)) | Median 39 ms from a change at the supplier to TBO at normal rates; keeps up with 16,000 changes/s from one supplier (median 106 ms). Dropped connections and an ingestor restart: nothing lost or doubled. A change sent by batch and stream is saved once |
+| Batch API ([batch_api](tests/batch_api/Results.md)) | 100,000 waiting changes cleared in 3.4 s (29,400 changes/s) with 4 workers; 16 workers keep up with 16,000 changes/s arriving all the time. Correct value by value after every measurement (15 of 15). The single ingestor (47,500 changes/s on one core, while the workers can save 58,000) is the limit for larger backlogs |
+| Stream ([stream](tests/stream/Results.md)) | Median 37 to 47 ms from a change at the supplier to TBO, from 50 to 1,000 changes/s. Keeps up with 8,000 changes/s from one supplier (median 107 ms); at 16,000/s it falls behind. Dropped connections and an ingestor restart: nothing lost or doubled. A change sent by batch and stream is saved once. TBO equal to the supplier after all 36 measurements |
 | Two computers ([two_computers](tests/two_computers/Results.md)) | Identical results with workers on two laptops. On home Wi-Fi the second laptop takes load off the first (10 to 4.5 busy cores) but is not faster: the Wi-Fi carries about 6,600-9,400 changes/s. Expected on a wired network: [Analysis.md](tests/two_computers/Analysis.md) |
 
-The batch and stream suites ran before the large-city fix; their own Results.md show those earlier numbers, which are slower for hotel changes. The figures above for 100,000 changes and 16,000 changes/s were measured after it.
+The large-city, batch API and stream rows were measured with the current worker, after the large-city fix. The whole-database scaling row was measured just before it; with the fix, the same suppliers give identical matches, and its times have not been measured again. The two-computer row comes from its own run, on home Wi-Fi.
 
 ## Tests
 
@@ -192,4 +203,8 @@ sh tests/fresh.sh --empty            # empties everything and starts; TBO's own 
 
 ## Data
 
-Attractions: Wikidata (CC0) and © OpenStreetMap contributors, under the [Open Database License](https://www.openstreetmap.org/copyright). Hotels, tours, prices and photos are synthetic; hotel photos are drawings made by our own script.
+Attractions, and the real hotels used for testing (`databases/real/`): Wikidata (CC0) and © OpenStreetMap contributors, under the [Open Database License](https://www.openstreetmap.org/copyright). Hotels, tours, prices and photos are synthetic; hotel photos are drawings made by our own script.
+
+## Licence
+
+The code is under the MIT licence ([LICENSE](LICENSE)). The OpenStreetMap and Wikidata data keeps its own licences, above.

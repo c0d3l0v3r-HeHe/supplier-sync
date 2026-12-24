@@ -1,0 +1,13 @@
+# Only what the sightseeing trainer image needs (BuildKit reads this file instead of the root .dockerignore for this Dockerfile)
+*
+!sightseeing/worker/Cargo.toml
+!sightseeing/worker/Cargo.lock
+!sightseeing/worker/src
+!sightseeing/worker/model
+!sightseeing/trainer
+!sightseeing/db
+!databases/sightseeing_suppliers/data
+!databases/tbo/catalogue/attractions.csv
+!databases/real/osm_wikidata_attractions
+!tests/sightseeing/truth
+**/__pycache__

@@ -1,0 +1,9742 @@
+{
+"source": "OpenStreetMap through https://qlever.dev/api/osm-planet, 2026-12-24. © OpenStreetMap contributors, ODbL 1.0",
+"elements": [
+{
+"type": "node",
+"id": 266809614,
+"lat": 28.6100877,
+"lon": 77.1916452,
+"tags": {
+"name": "Dandi March Statue (11 Murthi)",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 304918810,
+"lat": 13.0800561,
+"lon": 80.2628412,
+"tags": {
+"name": "Annai Maniammai Statue",
+"historic": "monument"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 308887236,
+"lat": 28.6047117,
+"lon": 77.1988882,
+"tags": {
+"name": "Teen Murti Haifa War Memorial",
+"name:en": "Teen Murti Haifa War Memorial",
+"tourism": "attraction",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 310981680,
+"lat": 13.0433301,
+"lon": 80.2800154,
+"tags": {
+"name": "Gandhi",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 312011839,
+"lat": 13.0064804,
+"lon": 80.2391664,
+"tags": {
+"name": "Rajaji Memorial",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 312011926,
+"lat": 13.0067142,
+"lon": 80.2362341,
+"tags": {
+"name": "Bakthavachalam Memorial",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 312011930,
+"lat": 13.0069219,
+"lon": 80.2355846,
+"tags": {
+"name": "Kamaraj Memorial",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 320647357,
+"lat": 12.9680027,
+"lon": 77.578642,
+"tags": {
+"name": "Chickpet Cross",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 335983002,
+"lat": 13.0032701,
+"lon": 80.2384928,
+"tags": {
+"name": "Snake Park",
+"wikidata": "Q5091461",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 347241683,
+"lat": 12.9498004,
+"lon": 77.5865609,
+"tags": {
+"name": "Lalbagh Glasshouse",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 356480185,
+"lat": 24.5690255,
+"lon": 73.6838529,
+"tags": {
+"name": "Sunset Point",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 366498874,
+"lat": 13.0491047,
+"lon": 80.2474893,
+"tags": {
+"name": "GK Moopanar Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 366795457,
+"lat": 13.0474637,
+"lon": 80.2395456,
+"tags": {
+"name": "காமராஜ் நினைவு வீடு",
+"name:en": "Kamaraj Memorial House",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 410718772,
+"lat": 13.0119591,
+"lon": 80.2440161,
+"tags": {
+"name": "Birla Planetarium",
+"wikidata": "Q4916535",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 429899977,
+"lat": 12.9773497,
+"lon": 77.5997423,
+"tags": {
+"name": "Mahatma Gandhi Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 537762970,
+"lat": 19.0509899,
+"lon": 72.8601653,
+"tags": {
+"name": "Kala Qila",
+"name:en": "Riwa Fort",
+"wikidata": "Q7338999",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 537766323,
+"lat": 19.0420112,
+"lon": 72.8381266,
+"tags": {
+"name": "माहीम किल्ला",
+"name:en": "Mahim Fort",
+"wikidata": "Q3633207",
+"tourism": "attraction",
+"historic": "fort"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 542886858,
+"lat": 26.9239321,
+"lon": 75.8268652,
+"tags": {
+"name": "Hawa Mahal",
+"name:en": "Hawa Mahal",
+"wikidata": "Q836531",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 542960968,
+"lat": 26.9846903,
+"lon": 75.8453996,
+"tags": {
+"name": "Jaighar Fort",
+"wikidata": "Q2722759",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 574314073,
+"lat": 13.0067587,
+"lon": 77.5785937,
+"tags": {
+"name": "Shivaji Statue",
+"tourism": "artwork",
+"historic": "monument"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 600348684,
+"lat": 9.9623143,
+"lon": 76.2402724,
+"tags": {
+"name": "Indo-Portuguese Museum",
+"name:en": "Indo-Portuguese Museum",
+"wikidata": "Q6025543",
+"tourism": "museum"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 600348698,
+"lat": 9.966316,
+"lon": 76.2390124,
+"tags": {
+"name": "Fort Immanuel, Fort Kochi",
+"name:en": "Fort Immanuel,Fort Kochi",
+"wikidata": "Q18355920",
+"historic": "ruins"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 600348744,
+"lat": 9.9678143,
+"lon": 76.2412212,
+"tags": {
+"name": "Dredger Anchor",
+"name:en": "Dredger Anchor",
+"historic": "memorial",
+"memorial": "sculpture"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 600348746,
+"lat": 9.9673946,
+"lon": 76.2404785,
+"tags": {
+"name": "Steam Boilers",
+"name:en": "Steam Boilers",
+"historic": "memorial",
+"memorial": "sculpture"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 600348749,
+"lat": 9.9679555,
+"lon": 76.2424325,
+"tags": {
+"name": "Vasco da Gama Square",
+"name:en": "Vasco da Gama Square",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 600348761,
+"lat": 9.9681913,
+"lon": 76.2421677,
+"tags": {
+"name": "Chinese Fishing Nets",
+"name:en": "Chinese Fishing Nets",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 626896827,
+"lat": 17.3618204,
+"lon": 78.4864269,
+"tags": {
+"name": "shaik faiz kaman",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 626897221,
+"lat": 17.365647,
+"lon": 78.4858885,
+"tags": {
+"name": "alawa bibi",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 626897250,
+"lat": 17.365044,
+"lon": 78.48327,
+"tags": {
+"name": "The Nizam's Museum",
+"tourism": "museum"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 626897420,
+"lat": 17.3741567,
+"lon": 78.4782197,
+"tags": {
+"name": "State Library",
+"wikidata": "Q3764208",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 626897472,
+"lat": 17.3691653,
+"lon": 78.4721324,
+"tags": {
+"name": "High Court of Telangana",
+"wikidata": "Q3276107",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 626901359,
+"lat": 17.3679221,
+"lon": 78.485169,
+"tags": {
+"name": "Dabeerpura darwaza",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 626910659,
+"lat": 17.3684763,
+"lon": 78.475739,
+"tags": {
+"name": "madina building;Ajfan",
+"name:en": "Ajfan",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 626926304,
+"lat": 17.3618794,
+"lon": 78.4709134,
+"tags": {
+"name": "Mehboob Chowk Clock Tower",
+"wikidata": "Q24906388",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 626940816,
+"lat": 17.3845613,
+"lon": 78.4750497,
+"tags": {
+"name": "Mozam Jahi Market Clock Tower",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 648837255,
+"lat": 18.9319813,
+"lon": 72.8377568,
+"tags": {
+"name": "Main Portuguese gate to Bombay Castle",
+"historic": "ruins"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 655321807,
+"lat": 27.0943123,
+"lon": 77.662794,
+"tags": {
+"name": "Buland Darwaza",
+"wikidata": "Q3535264",
+"historic": "monument"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "node",
+"id": 663561820,
+"lat": 12.9768621,
+"lon": 77.5987911,
+"tags": {
+"name": "Queen Victoria",
+"wikidata": "Q22116770",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 663561823,
+"lat": 12.9803463,
+"lon": 77.5971835,
+"tags": {
+"name": "Statue of Edward VII",
+"wikidata": "Q22330294",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 663564845,
+"lat": 12.9735236,
+"lon": 77.5903613,
+"tags": {
+"name": "Seshadri Iyer Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 663941105,
+"lat": 12.9752578,
+"lon": 77.5932698,
+"tags": {
+"name": "Chamarajendra Wodeyar Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 665062581,
+"lat": 12.9662052,
+"lon": 77.5871517,
+"tags": {
+"name": "Kempe Gowda Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 665062640,
+"lat": 12.9677758,
+"lon": 77.5889306,
+"tags": {
+"name": "Kempe Gowda Tower",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 665067315,
+"lat": 12.9782426,
+"lon": 77.5825222,
+"tags": {
+"name": "Freedom Park",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 665072890,
+"lat": 12.9763164,
+"lon": 77.5942806,
+"tags": {
+"name": "Mark Cubbon Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 666041428,
+"lat": 18.9355978,
+"lon": 72.8371375,
+"tags": {
+"name": "Ruttonsee Mujee Fountain",
+"historic": "memorial"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 666041566,
+"lat": 18.9345311,
+"lon": 72.8357562,
+"tags": {
+"name": "Bomanjee Hormasjee Wadia Memorial Clock Tower",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 666068463,
+"lat": 18.9340662,
+"lon": 72.8401439,
+"tags": {
+"name": "Port Trust WWI Memorial",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 674906629,
+"lat": 18.9791636,
+"lon": 72.8348013,
+"tags": {
+"name": "भाऊ दाजी लाड संग्रहालय",
+"name:en": "Bhau Daji Lad Museum (Victoria & Albert Museum)",
+"wikidata": "Q5303985",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 718385423,
+"lat": 12.9716076,
+"lon": 77.60689,
+"tags": {
+"name": "World War I Memorial",
+"tourism": "attraction",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 726751707,
+"lat": 17.4143801,
+"lon": 78.4808322,
+"tags": {
+"name": "Snow world",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 728852369,
+"lat": 17.3994472,
+"lon": 78.4689611,
+"tags": {
+"name": "Horticulture Dept and Museum",
+"tourism": "museum"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 936651777,
+"lat": 24.5764662,
+"lon": 73.6835837,
+"tags": {
+"name": "City Palace",
+"tourism": "museum"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 938523891,
+"lat": 28.6557818,
+"lon": 77.2423118,
+"tags": {
+"name": "Diwan-e-Aam",
+"wikidata": "Q16829863",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 956223020,
+"lat": 26.9232015,
+"lon": 75.8243928,
+"tags": {
+"name": "गुलाबी नगरी (पिंक सिटी)",
+"name:en": "Pink City",
+"tourism": "attraction"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 1004684767,
+"lat": 31.6271121,
+"lon": 74.8604079,
+"tags": {
+"name": "ਗੋਬਿੰਦਗੜ ਕਿਲ੍ਹਾ",
+"name:en": "Gobindgarh Fort",
+"wikidata": "Q19891598",
+"tourism": "attraction",
+"historic": "fort"
+},
+"tbo_city": "Amritsar"
+},
+{
+"type": "node",
+"id": 1030664626,
+"lat": 24.5664091,
+"lon": 73.6891483,
+"tags": {
+"name": "Sunset Point",
+"tourism": "viewpoint"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 1038392833,
+"lat": 28.5210118,
+"lon": 77.1832837,
+"tags": {
+"name": "Tombs",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1038392872,
+"lat": 28.5205192,
+"lon": 77.1825491,
+"tags": {
+"name": "Tomb",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1038392885,
+"lat": 28.5230419,
+"lon": 77.1863119,
+"tags": {
+"name": "Gateway Guest House (Metcalfe's Retreat)",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1038392955,
+"lat": 28.5187217,
+"lon": 77.1879421,
+"tags": {
+"name": "Gumti",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1038393170,
+"lat": 28.5198644,
+"lon": 77.187176,
+"tags": {
+"name": "Jamali Kamali Tomb",
+"wikidata": "Q4292384",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1153369645,
+"lat": 12.3082787,
+"lon": 76.6558257,
+"tags": {
+"name": "Narasimharaja Wodeyar",
+"historic": "monument"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "node",
+"id": 1171065436,
+"lat": 22.5821228,
+"lon": 88.3601707,
+"tags": {
+"name": "Marble Palace",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 1186823713,
+"lat": 28.5111648,
+"lon": 77.2637953,
+"tags": {
+"name": "Vijaymandal",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1186823717,
+"lat": 28.5107702,
+"lon": 77.2635056,
+"tags": {
+"name": "Secret Passage",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1186823729,
+"lat": 28.5118397,
+"lon": 77.2632746,
+"tags": {
+"name": "Tughlakabad Mosque",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1191657127,
+"lat": 25.2705842,
+"lon": 83.0248778,
+"tags": {
+"name": "Ramnagar Fort",
+"tourism": "museum"
+},
+"tbo_city": "Varanasi"
+},
+{
+"type": "node",
+"id": 1195165037,
+"lat": 28.5914282,
+"lon": 77.2430128,
+"tags": {
+"name": "Mirza Ghalib's Tomb",
+"wikidata": "Q41654346",
+"historic": "memorial"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1195357167,
+"lat": 31.6206274,
+"lon": 74.8771664,
+"tags": {
+"name": "ਕੇਂਦਰੀ ਸਿੱਖ ਅਜਾਇਬ ਘਰ",
+"name:en": "Central Sikh Museum",
+"wikidata": "Q59601028",
+"tourism": "museum"
+},
+"tbo_city": "Amritsar"
+},
+{
+"type": "node",
+"id": 1203395725,
+"lat": 19.3304709,
+"lon": 72.8157576,
+"tags": {
+"name": "Church",
+"historic": "ruins"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 1203395728,
+"lat": 19.3292198,
+"lon": 72.8145892,
+"tags": {
+"name": "Fort Bassein",
+"historic": "ruins"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 1248264731,
+"lat": 24.5943479,
+"lon": 73.6917088,
+"tags": {
+"name": "Bharatiya Lok Kala Museum",
+"tourism": "museum"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 1248317767,
+"lat": 24.5674698,
+"lon": 73.6918006,
+"tags": {
+"name": "Kishan Pol",
+"historic": "ruins"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 1248564074,
+"lat": 24.5867389,
+"lon": 73.6875336,
+"tags": {
+"name": "Hathi Pol (Elephant Gate)",
+"historic": "ruins"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 1268700265,
+"lat": 24.5826417,
+"lon": 73.6819529,
+"tags": {
+"name": "Chand Pol",
+"historic": "ruins"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 1268700268,
+"lat": 24.5811636,
+"lon": 73.6816686,
+"tags": {
+"name": "Daiji Bridge Pol",
+"historic": "ruins"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 1282389460,
+"lat": 19.051094,
+"lon": 72.8257009,
+"tags": {
+"name": "Statue of Saint Sebastian",
+"historic": "memorial"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 1328303577,
+"lat": 15.4828904,
+"lon": 73.8067246,
+"tags": {
+"name": "Miramar Beach",
+"tourism": "viewpoint"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "node",
+"id": 1437217763,
+"lat": 12.987884,
+"lon": 77.5802024,
+"tags": {
+"name": "Gandhi Bhavan",
+"historic": "memorial"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 1468368074,
+"lat": 27.1901207,
+"lon": 78.0325616,
+"tags": {
+"name": "Chauburji",
+"historic": "monument"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "node",
+"id": 1473972559,
+"lat": 12.9478785,
+"lon": 77.5679115,
+"tags": {
+"name": "Swami Vivekananda Statue",
+"historic": "monument"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 1486895412,
+"lat": 28.5247493,
+"lon": 77.1849651,
+"tags": {
+"name": "Iron Pillar",
+"wikidata": "Q543419",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1496872519,
+"lat": 26.9117054,
+"lon": 75.8194975,
+"tags": {
+"name": "एल्बर्ट हॉल",
+"name:en": "Albert Hall",
+"wikidata": "Q4710411",
+"tourism": "museum"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 1545893678,
+"lat": 25.2757315,
+"lon": 83.0131539,
+"tags": {
+"name": "Aghoreshwar Bhagwam Ram Ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Varanasi"
+},
+{
+"type": "node",
+"id": 1589076219,
+"lat": 12.9491363,
+"lon": 77.5893863,
+"tags": {
+"name": "Peninsular Gneiss National Monument",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 1646526516,
+"lat": 19.0279945,
+"lon": 72.8365823,
+"tags": {
+"name": "Samyukta Maharashtra Daalan",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 1652805643,
+"lat": 12.9666952,
+"lon": 77.5949971,
+"tags": {
+"name": "Raja Ram Mohan Roy",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 1652805654,
+"lat": 12.9515553,
+"lon": 77.5905195,
+"tags": {
+"name": "Kengal Hanumanthaiah",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 1668506230,
+"lat": 9.95596,
+"lon": 76.26,
+"tags": {
+"name": "Police Museum",
+"tourism": "museum"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 1686911337,
+"lat": 9.957496,
+"lon": 76.244641,
+"tags": {
+"name": "Kovil Homestay",
+"historic": "monument"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 1709866479,
+"lat": 12.8800709,
+"lon": 80.0823453,
+"tags": {
+"name": "Vandalur Zoo",
+"wikidata": "Q647587",
+"tourism": "zoo"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 1754574641,
+"lat": 28.5880612,
+"lon": 77.2480222,
+"tags": {
+"name": "Tomb of Abdul Rahim Khan-i-Khanan",
+"wikidata": "Q317364",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1754574702,
+"lat": 28.5922299,
+"lon": 77.2461835,
+"tags": {
+"name": "Isa Khan's Tomb",
+"wikidata": "Q65041035",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 1765918198,
+"lat": 22.7483753,
+"lon": 88.1334037,
+"tags": {
+"name": "Furfura Sharif",
+"wikidata": "Q5509524",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 1962285673,
+"lat": 13.0090831,
+"lon": 80.2341704,
+"tags": {
+"name": "Thiruvalluvar Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 1973436453,
+"lat": 18.9258376,
+"lon": 72.8313855,
+"tags": {
+"name": "नॅशनल गॅलरी ऑफ मॉडर्न आर्ट",
+"name:en": "National Gallery of Modern Art",
+"wikidata": "Q15261119",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 2067977325,
+"lat": 12.9516703,
+"lon": 77.5847849,
+"tags": {
+"name": "Chamarajendra Wodeyar Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 2081486313,
+"lat": 18.4972668,
+"lon": 73.846829,
+"tags": {
+"name": "Parvati Museum",
+"tourism": "museum"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 2081486315,
+"lat": 18.4977734,
+"lon": 73.8471143,
+"tags": {
+"name": "Parvati",
+"tourism": "viewpoint"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 2127352565,
+"lat": 18.9630479,
+"lon": 72.931902,
+"tags": {
+"name": "Elephanta Caves",
+"name:en": "Elephanta Caves",
+"wikidata": "Q649384",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 2127352566,
+"lat": 18.9627231,
+"lon": 72.9316981,
+"tags": {
+"name": "Cave 3",
+"wikidata": "Q649384",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 2176684917,
+"lat": 18.9283598,
+"lon": 72.8249693,
+"tags": {
+"name": "Mahatma Gandhi",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 2178056768,
+"lat": 18.9262387,
+"lon": 72.8296521,
+"tags": {
+"name": "Bhimrao Ramji Ambedkar memorial",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 2273608806,
+"lat": 18.5019805,
+"lon": 73.8150555,
+"tags": {
+"name": "Maharshi Dhondo Keshav Karve",
+"tourism": "artwork",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 2274691955,
+"lat": 12.9712739,
+"lon": 77.5979268,
+"tags": {
+"name": "Dr. Vittal Mallya",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 2295396747,
+"lat": 28.5829372,
+"lon": 77.2657489,
+"tags": {
+"name": "Commonwealth Games Sundial",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 2296727259,
+"lat": 18.5119368,
+"lon": 73.8537135,
+"tags": {
+"name": "Sarvajanik Kaka",
+"historic": "memorial"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 2323525225,
+"lat": 28.6247721,
+"lon": 77.2163926,
+"tags": {
+"name": "Misra Yantra",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 2405825779,
+"lat": 12.9480567,
+"lon": 77.5879714,
+"tags": {
+"name": "Pigeon Hole",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 2455119457,
+"lat": 18.5014117,
+"lon": 73.8223639,
+"tags": {
+"name": "Joshi's Museum of Miniature Railways",
+"name:en": "Joshi's Museum of Miniature Railways",
+"wikidata": "Q15229762",
+"tourism": "museum"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 2592595804,
+"lat": 31.6211648,
+"lon": 74.8804705,
+"tags": {
+"name": "The Martyr's Gallery",
+"tourism": "attraction"
+},
+"tbo_city": "Amritsar"
+},
+{
+"type": "node",
+"id": 2618478633,
+"lat": 18.5013632,
+"lon": 73.8541742,
+"tags": {
+"name": "Jamnalal Bajaj",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 2618478634,
+"lat": 18.5016196,
+"lon": 73.8542013,
+"tags": {
+"name": "Lokashahir Annabhau Sathe",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 2694748954,
+"lat": 18.5225267,
+"lon": 73.8482224,
+"tags": {
+"name": "Rani Laxmibai",
+"wikidata": "Q659396",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 2702748543,
+"lat": 28.6568411,
+"lon": 77.218534,
+"tags": {
+"name": "Lahori Gate",
+"wikidata": "Q16931856",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 2710956962,
+"lat": 17.4004707,
+"lon": 78.4736734,
+"tags": {
+"name": "Telangana Martyrs Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 2710964363,
+"lat": 17.4147982,
+"lon": 78.465846,
+"tags": {
+"name": "Indira Gandhi Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 2710973709,
+"lat": 17.4135806,
+"lon": 78.4602275,
+"tags": {
+"name": "pjr statue",
+"name:en": "PJR Statue",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 2710974397,
+"lat": 17.4132259,
+"lon": 78.4604212,
+"tags": {
+"name": "Visweswarayya Statue",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 2710977507,
+"lat": 17.4127359,
+"lon": 78.462214,
+"tags": {
+"name": "pjr statue",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 2710980065,
+"lat": 17.4110582,
+"lon": 78.4610143,
+"tags": {
+"name": "Rajiv Gandhi Statue",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 2710981546,
+"lat": 17.4107048,
+"lon": 78.4638498,
+"tags": {
+"name": "PJR Statue",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 2710987499,
+"lat": 17.4077763,
+"lon": 78.4655218,
+"tags": {
+"name": "Sarvepalli Radhakrishnan Statue",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 2714430425,
+"lat": 28.6622923,
+"lon": 77.2342467,
+"tags": {
+"name": "Telegraph Memorial",
+"tourism": "attraction",
+"historic": "memorial",
+"memorial": "obelisk"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 2714497362,
+"lat": 28.6454238,
+"lon": 77.2315548,
+"tags": {
+"name": "Raziya Begum's Tomb",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 2722906932,
+"lat": 28.6464247,
+"lon": 77.245005,
+"tags": {
+"name": "Ghata Masjid",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 2777043242,
+"lat": 26.9244425,
+"lon": 75.8208168,
+"tags": {
+"name": "Iswari Minar Swarga Sali",
+"name:en": "Iswari Minar Swarga Sali (Isarlat)",
+"tourism": "viewpoint"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 2786019781,
+"lat": 12.9857828,
+"lon": 77.5905554,
+"tags": {
+"name": "War Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 2841826659,
+"lat": 18.9620891,
+"lon": 72.9285928,
+"tags": {
+"name": "Cannon 1",
+"tourism": "attraction",
+"historic": "cannon"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 2841826660,
+"lat": 18.9602159,
+"lon": 72.9288298,
+"tags": {
+"name": "Cannon 2",
+"tourism": "attraction",
+"historic": "cannon"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 2841826661,
+"lat": 18.960798,
+"lon": 72.9288872,
+"tags": {
+"name": "Bombay Skyline viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 2851477517,
+"lat": 19.0481951,
+"lon": 72.8258974,
+"tags": {
+"name": "St John The Baptist Shrine/Oratory",
+"tourism": "attraction",
+"historic": "wayside_shrine"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 2934412982,
+"lat": 22.546181,
+"lon": 88.3475168,
+"tags": {
+"name": "Indira Gandhi Statue",
+"name:en": "Indira Gandhi",
+"historic": "monument"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 2940513804,
+"lat": 18.5053539,
+"lon": 73.853572,
+"tags": {
+"name": "Vasantdada Patil",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 2981346454,
+"lat": 28.592771,
+"lon": 77.2478391,
+"tags": {
+"name": "Afsarwala's Mosque",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 2981351407,
+"lat": 28.5919006,
+"lon": 77.2531372,
+"tags": {
+"name": "Nila Gumbad",
+"wikidata": "Q65041244",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 3170082731,
+"lat": 17.4025822,
+"lon": 78.4681655,
+"tags": {
+"name": "Statue",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 3234257854,
+"lat": 24.5799939,
+"lon": 73.6819465,
+"tags": {
+"name": "Gangaur Ghat",
+"wikidata": "Q28154058",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 3249939381,
+"lat": 17.4018423,
+"lon": 78.4683103,
+"tags": {
+"name": "Mahatma Gandhi Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 3268564739,
+"lat": 28.6559835,
+"lon": 77.2321938,
+"tags": {
+"name": "Chandni Chowk",
+"wikidata": "Q3236763",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 3268564741,
+"lat": 28.6590122,
+"lon": 77.2275911,
+"tags": {
+"name": "Gandhi Statue",
+"name:en": "Gandhi Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 3269254388,
+"lat": 24.5775361,
+"lon": 73.6795583,
+"tags": {
+"name": "Sunset viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 3276157874,
+"lat": 12.2950285,
+"lon": 76.6820188,
+"tags": {
+"name": "Sand museum",
+"tourism": "museum"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "node",
+"id": 3276157977,
+"lat": 12.3023963,
+"lon": 76.6777199,
+"tags": {
+"name": "Melody World Wax Museum",
+"tourism": "museum"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "node",
+"id": 3415666918,
+"lat": 17.4031529,
+"lon": 78.4698925,
+"tags": {
+"name": "Dinosaurium",
+"tourism": "museum"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 3415677039,
+"lat": 17.4033125,
+"lon": 78.4695283,
+"tags": {
+"name": "B M Birla Science Museum",
+"wikidata": "Q3764957",
+"tourism": "museum"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 3495323618,
+"lat": 18.4993132,
+"lon": 73.8520975,
+"tags": {
+"name": "Vedacharya Phatak Guruji",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 3710903429,
+"lat": 12.9633961,
+"lon": 77.5855101,
+"tags": {
+"name": "Kittur Rani Chennama Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 3765310520,
+"lat": 12.9787582,
+"lon": 77.5826868,
+"tags": {
+"name": "Rastra Kavi Kuvempu",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 3776199882,
+"lat": 24.6001998,
+"lon": 73.6805132,
+"tags": {
+"name": "Moti Magri Memorial",
+"historic": "monument"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 3808139771,
+"lat": 12.9741023,
+"lon": 77.6115551,
+"tags": {
+"name": "Reverend Ferdinand Kittel",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 3898009271,
+"lat": 24.576052,
+"lon": 73.6945318,
+"tags": {
+"name": "Vintage and Classic Car Collection",
+"wikidata": "Q24952067",
+"tourism": "museum"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 3936307622,
+"lat": 12.9229059,
+"lon": 80.2517282,
+"tags": {
+"name": "Cholamandal Artists' Village",
+"wikidata": "Q5104278",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 3980403402,
+"lat": 12.9843074,
+"lon": 77.5913805,
+"tags": {
+"name": "Muscle Power Exhibit",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 3991743216,
+"lat": 28.6565108,
+"lon": 77.2324067,
+"tags": {
+"name": "Bahi Mati Dass museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 4048579847,
+"lat": 18.914299,
+"lon": 72.8261445,
+"tags": {
+"name": "Go Bonkers",
+"tourism": "theme_park"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 4119416792,
+"lat": 18.9491882,
+"lon": 72.8199218,
+"tags": {
+"name": "Taraporewala Aquarium",
+"name:en": "Taraporewala Aquarium",
+"wikidata": "Q31509",
+"tourism": "aquarium"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 4178815700,
+"lat": 22.5593913,
+"lon": 88.3526824,
+"tags": {
+"name": "Night Market",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 4187284199,
+"lat": 17.4148974,
+"lon": 78.4790512,
+"tags": {
+"name": "Sunset Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 4187311990,
+"lat": 17.4224031,
+"lon": 78.4850376,
+"tags": {
+"name": "tank",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 4230836350,
+"lat": 18.9660502,
+"lon": 72.8467717,
+"tags": {
+"name": "Kwan Tai Shek Temple",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 4270037210,
+"lat": 15.2648206,
+"lon": 73.9413443,
+"tags": {
+"name": "Goa Chitra Museum",
+"wikidata": "Q5575071",
+"tourism": "museum"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "node",
+"id": 4288424613,
+"lat": 15.5256419,
+"lon": 73.7953061,
+"tags": {
+"name": "Museum of Goa",
+"wikidata": "Q24942720",
+"tourism": "museum"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "node",
+"id": 4294272999,
+"lat": 12.9808556,
+"lon": 77.6022434,
+"tags": {
+"name": "Sree Balaji Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 4302253089,
+"lat": 18.9715813,
+"lon": 72.8324483,
+"tags": {
+"name": "Khada Parsi",
+"wikidata": "Q139501815",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 4306071195,
+"lat": 27.1702958,
+"lon": 78.0485764,
+"tags": {
+"name": "Taj Nature Walk",
+"tourism": "zoo"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "node",
+"id": 4313322315,
+"lat": 17.3634508,
+"lon": 78.4749991,
+"tags": {
+"name": "Gulzar houz (fountain)",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 4332238490,
+"lat": 13.0684993,
+"lon": 80.2605801,
+"tags": {
+"name": "DUGAR GROUP OF COMPANY",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 4335719689,
+"lat": 13.0662112,
+"lon": 80.2311828,
+"tags": {
+"name": "Sangeetha hostel",
+"tourism": "viewpoint"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 4343426454,
+"lat": 18.9670371,
+"lon": 72.8428999,
+"tags": {
+"name": "Mazagaon Fort",
+"wikidata": "Q6798200",
+"historic": "ruins"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 4362564704,
+"lat": 18.9255095,
+"lon": 72.8199422,
+"tags": {
+"name": "art gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 4430094389,
+"lat": 27.1731379,
+"lon": 78.0406324,
+"tags": {
+"name": "ताज महल संग्रहालय",
+"name:en": "Taj Mahal Museum",
+"tourism": "museum"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "node",
+"id": 4532503789,
+"lat": 15.5030859,
+"lon": 73.9108979,
+"tags": {
+"name": "Archeological Museum",
+"name:en": "Archeological Museum",
+"tourism": "museum"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "node",
+"id": 4583583497,
+"lat": 18.9253434,
+"lon": 72.8180281,
+"tags": {
+"name": "Nariman Point",
+"name:en": "Nariman Point",
+"wikidata": "Q3632268",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 4585165992,
+"lat": 12.3037314,
+"lon": 76.6762061,
+"tags": {
+"name": "Birds Watch Tower",
+"name:en": "Birds Watch Tower",
+"tourism": "attraction"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "node",
+"id": 4585237547,
+"lat": 12.2952848,
+"lon": 76.6830994,
+"tags": {
+"name": "Funway",
+"name:en": "Funway",
+"tourism": "attraction"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "node",
+"id": 4636434310,
+"lat": 17.4181258,
+"lon": 78.4822357,
+"tags": {
+"name": "aq",
+"tourism": "aquarium"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 4639391595,
+"lat": 9.9622261,
+"lon": 76.2575327,
+"tags": {
+"name": "Forlay Society",
+"name:en": "BC Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 4684735889,
+"lat": 17.3700459,
+"lon": 78.4747727,
+"tags": {
+"name": "Muslim Graveyard",
+"name:en": "Muslim Graveyard",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 4691598844,
+"lat": 12.9603762,
+"lon": 77.6015417,
+"tags": {
+"name": "Dr. BR Ambedkar, Constitution of India",
+"historic": "monument"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 4707865291,
+"lat": 26.9448268,
+"lon": 75.8407406,
+"tags": {
+"name": "Maharaniyon , Jaipur",
+"name:en": "Maharaniyon",
+"tourism": "attraction"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 4715340490,
+"lat": 12.9844199,
+"lon": 77.5885602,
+"tags": {
+"name": "Basavanna Monument",
+"name:en": "Basavanna Monument",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 4738184821,
+"lat": 22.5315809,
+"lon": 88.364694,
+"tags": {
+"name": "Centre for International Modern Art",
+"name:en": "Centre for International Modern Art",
+"wikidata": "Q107208118",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 4742846622,
+"lat": 22.5472838,
+"lon": 88.3522495,
+"tags": {
+"name": "Harrington Street Arts Centre",
+"name:en": "Harrington Street Arts Centre",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 4742888721,
+"lat": 22.5380907,
+"lon": 88.349234,
+"tags": {
+"name": "Ahuja Museum for Arts",
+"name:en": "Ahuja Museum for Arts",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 4784715022,
+"lat": 26.9255317,
+"lon": 75.8272702,
+"tags": {
+"name": "Sawai Mansingh Townhall",
+"name:en": "Sawai Mansingh Townhall",
+"tourism": "attraction"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 4794732210,
+"lat": 13.0426976,
+"lon": 80.2358746,
+"tags": {
+"name": "Kannadasan",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 4808923123,
+"lat": 9.9622072,
+"lon": 76.2579779,
+"tags": {
+"name": "OED gallery",
+"name:en": "OED gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 4828690973,
+"lat": 12.9365741,
+"lon": 77.5798876,
+"tags": {
+"name": "Doctor Rajkumar",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 4830776726,
+"lat": 22.5694457,
+"lon": 88.3429563,
+"tags": {
+"name": "Banking Museum",
+"name:en": "Banking Museum",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 4830850421,
+"lat": 24.5676448,
+"lon": 73.6785388,
+"tags": {
+"name": "Jagmandir Palace",
+"historic": "castle"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 4849618950,
+"lat": 12.9433516,
+"lon": 77.5947091,
+"tags": {
+"name": "Tropical Sea Angels",
+"tourism": "aquarium"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 4907289135,
+"lat": 26.9854678,
+"lon": 75.8500934,
+"tags": {
+"name": "Sheesh Mahal",
+"historic": "monument"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 4974850621,
+"lat": 22.5848714,
+"lon": 88.3582412,
+"tags": {
+"name": "Tagore's House",
+"name:en": "Tagore's House",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 4978736822,
+"lat": 18.92824,
+"lon": 72.8325781,
+"tags": {
+"name": "Artisans' Center for Art, Craft & Design",
+"name:en": "Artisans' Center for Art, Craft & Design",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 5079237889,
+"lat": 26.9867232,
+"lon": 75.8513567,
+"tags": {
+"name": "Suraj Pol",
+"name:en": "Sun Gate",
+"tourism": "attraction",
+"historic": "city_gate"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 5079243358,
+"lat": 26.987223,
+"lon": 75.8508635,
+"tags": {
+"name": "Chand Pol",
+"name:en": "Moon Gate",
+"tourism": "attraction",
+"historic": "city_gate"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 5079249026,
+"lat": 26.9862904,
+"lon": 75.8509195,
+"tags": {
+"name": "Diwān-i-Aam (Hall of Public Audience)",
+"name:en": "Diwan-i-Am",
+"tourism": "attraction"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 5083177569,
+"lat": 28.5335951,
+"lon": 77.1805164,
+"tags": {
+"name": "Mayur Pahari",
+"name:en": "Peacock Hill",
+"tourism": "viewpoint"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 5093950623,
+"lat": 31.6238514,
+"lon": 74.8795653,
+"tags": {
+"name": "Maharaja Ranjit Singh",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Amritsar"
+},
+{
+"type": "node",
+"id": 5137961092,
+"lat": 28.6035907,
+"lon": 77.1957178,
+"tags": {
+"name": "Progressive Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 5141071423,
+"lat": 12.9776542,
+"lon": 77.5973699,
+"tags": {
+"name": "Peninsular Gneiss",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 5177853521,
+"lat": 17.4155839,
+"lon": 78.4749605,
+"tags": {
+"name": "Lord Buddha",
+"wikidata": "Q4984164",
+"tourism": "artwork",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 5205802423,
+"lat": 28.5143722,
+"lon": 77.1785584,
+"tags": {
+"name": "Jahaz Mahal",
+"name:en": "Jahaz Mahal",
+"wikidata": "Q6123216",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 5228552134,
+"lat": 24.5789237,
+"lon": 73.6822603,
+"tags": {
+"name": "Lal Ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 5237321921,
+"lat": 12.9520485,
+"lon": 77.5774243,
+"tags": {
+"name": "Kota Venkataramana Swamy Temple",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 5250142957,
+"lat": 12.9479474,
+"lon": 77.5634014,
+"tags": {
+"name": "Kempegowda Tower",
+"historic": "monument"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 5250142964,
+"lat": 12.9491052,
+"lon": 77.5629078,
+"tags": {
+"name": "Kempegowda Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 5295747622,
+"lat": 22.5755026,
+"lon": 88.3525942,
+"tags": {
+"name": "Old Jewish Girls’ School",
+"name:en": "Old Jewish Girls’ School",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 5295758423,
+"lat": 22.5734827,
+"lon": 88.3565139,
+"tags": {
+"name": "Chinese Alms House",
+"name:en": "Chinese Alms House",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 5295797621,
+"lat": 22.5709564,
+"lon": 88.3457894,
+"tags": {
+"name": "Job Charnock’s Mausoleum",
+"name:en": "Job Charnock’s Mausoleum",
+"wikidata": "Q44143387",
+"historic": "memorial"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 5295797721,
+"lat": 22.5710617,
+"lon": 88.345548,
+"tags": {
+"name": "Frances Johnson’s Mausoleum",
+"name:en": "Frances Johnson’s Mausoleum",
+"historic": "memorial"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 5295797821,
+"lat": 22.5706565,
+"lon": 88.3453418,
+"tags": {
+"name": "The Black Hole Monument",
+"name:en": "The Black Hole Monument",
+"historic": "memorial"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 5297343926,
+"lat": 22.5685766,
+"lon": 88.3443849,
+"tags": {
+"name": "Bank of Bengal Historic Building",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 5380297057,
+"lat": 18.9637177,
+"lon": 72.8038865,
+"tags": {
+"name": "Mount Blanc View Gallery",
+"tourism": "viewpoint"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 5419504322,
+"lat": 31.6257025,
+"lon": 74.8790499,
+"tags": {
+"name": "Partition Museum",
+"tourism": "museum"
+},
+"tbo_city": "Amritsar"
+},
+{
+"type": "node",
+"id": 5656398300,
+"lat": 28.6329141,
+"lon": 77.217898,
+"tags": {
+"name": "Dhoomimal Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 5658411221,
+"lat": 28.630885,
+"lon": 77.2169465,
+"tags": {
+"name": "Madame Tussaud’s Museum",
+"wikidata": "Q48782907",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 5692527621,
+"lat": 12.9530509,
+"lon": 77.5851199,
+"tags": {
+"name": "Dr M H Mari Gowda Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 5695396229,
+"lat": 17.4201002,
+"lon": 78.483853,
+"tags": {
+"name": "Gurajada Apparao",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 5695396230,
+"lat": 17.4220965,
+"lon": 78.4851948,
+"tags": {
+"name": "C.R Reddy",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 5695396231,
+"lat": 17.4225571,
+"lon": 78.4855049,
+"tags": {
+"name": "Sarvepalli Radhakrishna",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 5695396232,
+"lat": 17.423078,
+"lon": 78.4858637,
+"tags": {
+"name": "Mahboob Ali Khan",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 5695396234,
+"lat": 17.4235487,
+"lon": 78.4860645,
+"tags": {
+"name": "Rudramadevi",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 5695396236,
+"lat": 17.4237895,
+"lon": 78.4860977,
+"tags": {
+"name": "Kumarambheem",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 5795521366,
+"lat": 18.4919918,
+"lon": 73.8236523,
+"tags": {
+"name": "Yash Laxmi Numismatic Museum",
+"tourism": "museum"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 5808896366,
+"lat": 22.5827944,
+"lon": 88.3423934,
+"tags": {
+"name": "Howrah Junction Railway Station",
+"name:en": "Howrah Junction Railway Station",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 5832837286,
+"lat": 28.61897,
+"lon": 77.1962713,
+"tags": {
+"name": "राष्ट्रपति भवन संग्रहालय",
+"name:en": "Rashtrapati Bhavan Museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 5839835585,
+"lat": 28.6508128,
+"lon": 77.2360502,
+"tags": {
+"name": "goats market",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 5839943689,
+"lat": 28.6085405,
+"lon": 77.2188502,
+"tags": {
+"name": "Lal Bahadur Shastri Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 5967867552,
+"lat": 17.4110469,
+"lon": 78.4681484,
+"tags": {
+"name": "B R Ambedkar Statue",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 5982424388,
+"lat": 22.5594773,
+"lon": 88.2907525,
+"tags": {
+"name": "Giant lilly garden",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 5982424389,
+"lat": 22.5591861,
+"lon": 88.290557,
+"tags": {
+"name": "Large palm houss",
+"name:en": "Large palm house",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 5982424585,
+"lat": 22.5574044,
+"lon": 88.287338,
+"tags": {
+"name": "Guard house",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 6052636216,
+"lat": 18.9340051,
+"lon": 72.836183,
+"tags": {
+"name": "RBI Monetary Museum",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 6069938985,
+"lat": 31.625512,
+"lon": 74.8788297,
+"tags": {
+"name": "ਸ਼ਹਿਰ ਭਵਨ, ਅੰਮ੍ਰਿਤਸਰ",
+"name:en": "Town Hall",
+"historic": "monument"
+},
+"tbo_city": "Amritsar"
+},
+{
+"type": "node",
+"id": 6081535814,
+"lat": 26.9162485,
+"lon": 75.8098573,
+"tags": {
+"name": "Paanch Batti",
+"historic": "monument"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 6153087587,
+"lat": 28.5205656,
+"lon": 77.1903178,
+"tags": {
+"name": "Ahinsa Sthal",
+"historic": "memorial"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 6164092287,
+"lat": 25.2637785,
+"lon": 83.0185994,
+"tags": {
+"name": "Mandakini Meditation Center",
+"tourism": "attraction"
+},
+"tbo_city": "Varanasi"
+},
+{
+"type": "node",
+"id": 6250078444,
+"lat": 18.5356145,
+"lon": 73.8379984,
+"tags": {
+"name": "Hutatma Chaphekar Bandhu Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 6292979383,
+"lat": 18.9635239,
+"lon": 72.9313162,
+"tags": {
+"name": "Elephanta Caves",
+"wikidata": "Q649384",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 6356480609,
+"lat": 13.0490326,
+"lon": 80.2496347,
+"tags": {
+"name": "Kamaraj Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 6373360518,
+"lat": 17.4214921,
+"lon": 78.4847019,
+"tags": {
+"name": "Ballari Raghav",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 6375289885,
+"lat": 22.5450797,
+"lon": 88.3426428,
+"tags": {
+"name": "Victoria Memorial Hall",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 6419051485,
+"lat": 12.969018,
+"lon": 77.5779835,
+"tags": {
+"name": "Kannada Flag",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 6608966496,
+"lat": 18.9624511,
+"lon": 72.8106671,
+"tags": {
+"name": "Gandhi Memorial Column",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 6622442147,
+"lat": 31.6202573,
+"lon": 74.8801976,
+"tags": {
+"name": "Jallianwala Bagh",
+"historic": "memorial"
+},
+"tbo_city": "Amritsar"
+},
+{
+"type": "node",
+"id": 6687057486,
+"lat": 24.5777259,
+"lon": 73.6799322,
+"tags": {
+"name": "Ambrai Ghat",
+"wikidata": "Q29467437",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 6794993737,
+"lat": 28.5483543,
+"lon": 77.2520106,
+"tags": {
+"name": "Nehru Enclave Clothes Market",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 6796761498,
+"lat": 28.6065176,
+"lon": 77.2293611,
+"tags": {
+"name": "Pandara Market",
+"name:en": "Pandara Market",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 6799103996,
+"lat": 28.6576364,
+"lon": 77.2294834,
+"tags": {
+"name": "Cannon",
+"name:en": "Cannon",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 6808260893,
+"lat": 17.3897401,
+"lon": 78.3950618,
+"tags": {
+"name": "18 Steps",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 6808260911,
+"lat": 17.3896604,
+"lon": 78.396405,
+"tags": {
+"name": "Golconda Jail",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 6869946311,
+"lat": 18.9228447,
+"lon": 72.8338592,
+"tags": {
+"name": "Shivaji Maharaj Statue",
+"tourism": "artwork",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 7016742491,
+"lat": 13.039631,
+"lon": 80.2794169,
+"tags": {
+"name": "சென்னை மெரினா கலங்கரை விளக்கம்",
+"name:en": "Chennai Marina Lighthouse",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 7017923087,
+"lat": 18.9549022,
+"lon": 72.8048873,
+"tags": {
+"name": "कमला नेहरू पार्क",
+"name:en": "Kamala Nehru Park",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 7019038585,
+"lat": 19.2093238,
+"lon": 72.9163267,
+"tags": {
+"name": "संजय गांधी राष्ट्रीय उद्यान",
+"name:en": "Sanjay Gandhi National Park",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 7029035888,
+"lat": 22.5863421,
+"lon": 88.3673316,
+"tags": {
+"name": "Datta Ancestral Home - Birthplace of Vivekananda",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 7029094685,
+"lat": 22.5827228,
+"lon": 88.3738363,
+"tags": {
+"name": "Kolkata Police Museum",
+"wikidata": "Q68007872",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 7029094686,
+"lat": 22.5850027,
+"lon": 88.3590492,
+"tags": {
+"name": "Jorasanko Thakur Bari",
+"wikidata": "Q3347163",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 7029094688,
+"lat": 22.5832126,
+"lon": 88.3712476,
+"tags": {
+"name": "Raja Rammohun Roy Memorial Museum",
+"wikidata": "Q56682483",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 7029122185,
+"lat": 22.5817327,
+"lon": 88.371842,
+"tags": {
+"name": "House of Pandit Ishwar Chandra Vidyasagar",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 7030319493,
+"lat": 26.9556145,
+"lon": 75.8432692,
+"tags": {
+"name": "Lake Palace Viewpoint , JAIPUR",
+"tourism": "viewpoint"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 7040083886,
+"lat": 28.5933084,
+"lon": 77.25254,
+"tags": {
+"name": "East Pavilion",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 7040397189,
+"lat": 28.5915395,
+"lon": 77.2422105,
+"tags": {
+"name": "Ataga Khan's Tomb",
+"wikidata": "Q41650747",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 7040422488,
+"lat": 22.5566723,
+"lon": 88.3311979,
+"tags": {
+"name": "Princep Ghat-I",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 7043098989,
+"lat": 28.6242641,
+"lon": 77.2312359,
+"tags": {
+"name": "Museum of Musical Instruments",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 7043400785,
+"lat": 28.6074935,
+"lon": 77.2395555,
+"tags": {
+"name": "Khair-U’l-Manazil Masjid",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 7053793928,
+"lat": 22.554119,
+"lon": 88.3556516,
+"tags": {
+"name": "Kolkata Police Museum",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 7113998288,
+"lat": 17.4310473,
+"lon": 78.4074614,
+"tags": {
+"name": "Rolex",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 7329285561,
+"lat": 26.9828329,
+"lon": 75.8529003,
+"tags": {
+"name": "Amber Fort",
+"tourism": "viewpoint"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 7332544542,
+"lat": 24.5797365,
+"lon": 73.6823965,
+"tags": {
+"name": "Bagore-ki-Haveli",
+"historic": "castle"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 7344156917,
+"lat": 27.0975375,
+"lon": 77.6668944,
+"tags": {
+"name": "Diwan Khana-i Am",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "node",
+"id": 7363359218,
+"lat": 24.5931575,
+"lon": 73.6391747,
+"tags": {
+"name": "Sunset View",
+"tourism": "viewpoint"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 7511711057,
+"lat": 28.6558327,
+"lon": 77.2409945,
+"tags": {
+"name": "Indian War Memorial Museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 7514577467,
+"lat": 28.6562309,
+"lon": 77.2401503,
+"tags": {
+"name": "Freedom-Struggle Museum",
+"name:en": "Freedom-Struggle Museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 7515256508,
+"lat": 27.1803739,
+"lon": 78.018646,
+"tags": {
+"name": "Hathi Pol",
+"tourism": "attraction"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "node",
+"id": 7707961947,
+"lat": 17.4347164,
+"lon": 78.4751311,
+"tags": {
+"name": "Wonder Fun Park and Party Zone",
+"tourism": "theme_park"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 8084252882,
+"lat": 18.9282504,
+"lon": 72.8322606,
+"tags": {
+"name": "Delhi Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 8090710336,
+"lat": 25.270179,
+"lon": 83.0251105,
+"tags": {
+"name": "Ramnagar fort",
+"tourism": "attraction"
+},
+"tbo_city": "Varanasi"
+},
+{
+"type": "node",
+"id": 8171738003,
+"lat": 26.8039662,
+"lon": 75.6811565,
+"tags": {
+"name": "Neota Dam",
+"wikidata": "Q108439897",
+"tourism": "attraction"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 8409209722,
+"lat": 15.4930466,
+"lon": 73.7777711,
+"tags": {
+"name": "Onyx Beach",
+"tourism": "viewpoint"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "node",
+"id": 8410669097,
+"lat": 15.4975941,
+"lon": 73.7649039,
+"tags": {
+"name": "Sinquerim Fort view Point",
+"tourism": "viewpoint"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "node",
+"id": 8651547296,
+"lat": 17.3898461,
+"lon": 78.3948925,
+"tags": {
+"name": "Victory Cannon - Fateh Rahbar",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 8661045107,
+"lat": 9.972072,
+"lon": 76.2420711,
+"tags": {
+"name": "Chinese Fishing Net, Vypeen",
+"name:en": "Chinese Fishing Net, Vypeen",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 9202287940,
+"lat": 28.6334185,
+"lon": 77.2180867,
+"tags": {
+"name": "Museum of Illusions",
+"tourism": "theme_park"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 9443637634,
+"lat": 28.6150157,
+"lon": 77.2312215,
+"tags": {
+"name": "Param Yodha Sthal",
+"name:en": "Ultimate Warrior Site",
+"wikidata": "Q61940895",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 9446475916,
+"lat": 28.6035012,
+"lon": 77.1940179,
+"tags": {
+"name": "National Police Memorial Museum",
+"wikidata": "Q110677719",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 9446654596,
+"lat": 28.6036663,
+"lon": 77.1939901,
+"tags": {
+"name": "Wall of Valour",
+"historic": "memorial"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 9447540847,
+"lat": 18.9353782,
+"lon": 72.8321868,
+"tags": {
+"name": "Chemould Prescott Road",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 9536777477,
+"lat": 12.9728316,
+"lon": 77.6037109,
+"tags": {
+"name": "Sandesha Museum of Communication",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9628392199,
+"lat": 26.9859367,
+"lon": 75.8537141,
+"tags": {
+"name": "Amer Palace",
+"tourism": "attraction"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 9688218540,
+"lat": 12.9840885,
+"lon": 77.5972643,
+"tags": {
+"name": "Balekundri Statue",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9759746780,
+"lat": 13.0068001,
+"lon": 77.5825497,
+"tags": {
+"name": "Peepletree",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9759746799,
+"lat": 13.0055691,
+"lon": 77.5816659,
+"tags": {
+"name": "Mahua - The Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9779742235,
+"lat": 12.9851198,
+"lon": 77.5912615,
+"tags": {
+"name": "Railway Locomotive",
+"tourism": "attraction",
+"historic": "locomotive"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9789561219,
+"lat": 13.0666054,
+"lon": 80.2838024,
+"tags": {
+"name": "75th Anniversary of Independence Monument",
+"historic": "monument"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 9796460458,
+"lat": 12.970713,
+"lon": 77.5978208,
+"tags": {
+"name": "MKF Museum of Art",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9819170927,
+"lat": 22.5428756,
+"lon": 88.3421691,
+"tags": {
+"name": "Emperor Edward VII Memorial Arch",
+"historic": "monument"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 9839297921,
+"lat": 12.9795676,
+"lon": 77.5920675,
+"tags": {
+"name": "Dr B R Ambedkar",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9839297922,
+"lat": 12.9789737,
+"lon": 77.589573,
+"tags": {
+"name": "Mahatma Gandhi",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9885108778,
+"lat": 17.3507098,
+"lon": 78.4729016,
+"tags": {
+"name": "Nehru statue",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 9910066818,
+"lat": 12.9818667,
+"lon": 77.5944952,
+"tags": {
+"name": "Thimmayya Bust",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9922802696,
+"lat": 12.9499723,
+"lon": 77.5828678,
+"tags": {
+"name": "Big White Silk Tree",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9930197200,
+"lat": 12.9638048,
+"lon": 77.6107242,
+"tags": {
+"name": "Tank Model",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 9982798055,
+"lat": 13.0889989,
+"lon": 80.2899842,
+"tags": {
+"name": "Esplanade Boundary Marker",
+"historic": "monument"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 9982814778,
+"lat": 13.043153,
+"lon": 80.2796808,
+"tags": {
+"name": "State Emblem Monument",
+"historic": "monument"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 9984551450,
+"lat": 12.9741606,
+"lon": 77.6107367,
+"tags": {
+"name": "Kempegowda Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 10015163287,
+"lat": 12.9743644,
+"lon": 77.5988132,
+"tags": {
+"name": "Gallery G",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 10102996131,
+"lat": 18.979434,
+"lon": 72.8382815,
+"tags": {
+"name": "Frere Temple",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 10108039535,
+"lat": 18.9787477,
+"lon": 72.8352915,
+"tags": {
+"name": "Kala Ghoda",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 10130887522,
+"lat": 13.0469821,
+"lon": 80.2501705,
+"tags": {
+"name": "JEeva Illam",
+"historic": "memorial"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 10134807817,
+"lat": 22.5595772,
+"lon": 88.3481984,
+"tags": {
+"name": "Statue of Mahatma Gandhi",
+"historic": "monument"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 10178890717,
+"lat": 28.6485821,
+"lon": 77.22205,
+"tags": {
+"name": "Red lights district of Deli",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10228570996,
+"lat": 12.9882524,
+"lon": 77.5766314,
+"tags": {
+"name": "Jawaharlal Nehru",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 10238264069,
+"lat": 12.9406685,
+"lon": 77.5987086,
+"tags": {
+"name": "NIMHANS Brain Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 10262123109,
+"lat": 27.1785057,
+"lon": 78.0405627,
+"tags": {
+"name": "View Point Taj Mahal 50 INR",
+"tourism": "attraction"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "node",
+"id": 10262566439,
+"lat": 28.6581876,
+"lon": 77.2420737,
+"tags": {
+"name": "Museum on Netaji Subhas Chandra Bose and Indian National Army",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10262578319,
+"lat": 28.6570924,
+"lon": 77.2400047,
+"tags": {
+"name": "Archeological Survey of India",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10262580128,
+"lat": 28.6561623,
+"lon": 77.2401402,
+"tags": {
+"name": "Red fort center",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10264335409,
+"lat": 24.6070548,
+"lon": 73.6997473,
+"tags": {
+"name": "आर के सर्किल",
+"name:en": "RK circle",
+"historic": "monument"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 10285613144,
+"lat": 22.5595671,
+"lon": 88.345775,
+"tags": {
+"name": "Pritalata Waddedar Statue",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 10285627429,
+"lat": 22.5594172,
+"lon": 88.3461763,
+"tags": {
+"name": "Michael Madhusudan Das Statue",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 10313205137,
+"lat": 13.0734541,
+"lon": 80.273218,
+"tags": {
+"name": "May Day Monument",
+"historic": "monument"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 10316607574,
+"lat": 18.50149,
+"lon": 73.813757,
+"tags": {
+"name": "Sujit Aquariums",
+"tourism": "aquarium"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "node",
+"id": 10538425194,
+"lat": 13.0672252,
+"lon": 80.2696675,
+"tags": {
+"name": "India Post Philatelic Bureau",
+"name:en": "India Post Philatelic Bureau",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 10587459006,
+"lat": 9.9582916,
+"lon": 76.2605234,
+"tags": {
+"name": "Kochi Tourist Boating Centre",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 10604028542,
+"lat": 13.080425,
+"lon": 80.2807379,
+"tags": {
+"name": "Chennai Zero Mile",
+"historic": "monument"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 10607998822,
+"lat": 28.6087534,
+"lon": 77.2424546,
+"tags": {
+"name": "Archaeological museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10608005578,
+"lat": 28.6071307,
+"lon": 77.2438919,
+"tags": {
+"name": "Gallery of confiscated and retrieved antiquities",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10747713654,
+"lat": 26.985793,
+"lon": 75.8506392,
+"tags": {
+"name": "Diwan-i-Khas",
+"tourism": "attraction"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 10748448111,
+"lat": 26.9242036,
+"lon": 75.8186174,
+"tags": {
+"name": "Chhoti roundabout view",
+"tourism": "viewpoint"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 10833870880,
+"lat": 12.9676526,
+"lon": 77.59354,
+"tags": {
+"name": "Ambedkar Statue",
+"tourism": "artwork",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 10867382606,
+"lat": 28.659013,
+"lon": 77.242057,
+"tags": {
+"name": "Portrait gallery",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10867382705,
+"lat": 28.6566334,
+"lon": 77.2419027,
+"tags": {
+"name": "War of 1857 museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10867382805,
+"lat": 28.6573874,
+"lon": 77.2419631,
+"tags": {
+"name": "World War I museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10867382905,
+"lat": 28.6582072,
+"lon": 77.2420127,
+"tags": {
+"name": "Bose museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10867382906,
+"lat": 28.6590174,
+"lon": 77.2408674,
+"tags": {
+"name": "Baoli (step well)",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10872788112,
+"lat": 28.5985096,
+"lon": 77.2446215,
+"tags": {
+"name": "Azim Bagh",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10872788113,
+"lat": 28.5973616,
+"lon": 77.2477178,
+"tags": {
+"name": "Mughal pavillion",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10872790207,
+"lat": 28.5979435,
+"lon": 77.2439221,
+"tags": {
+"name": "Lakkarwala Burj",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10872790305,
+"lat": 28.5973358,
+"lon": 77.2473604,
+"tags": {
+"name": "Decorative colorful wood carving",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10872790306,
+"lat": 28.5979651,
+"lon": 77.2465973,
+"tags": {
+"name": "Mughal arched structure",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10872790405,
+"lat": 28.5979899,
+"lon": 77.2477513,
+"tags": {
+"name": "Two old stone tombs each with multiple headstones",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10873301706,
+"lat": 28.5244706,
+"lon": 77.187756,
+"tags": {
+"name": "Spiral building",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10873301707,
+"lat": 28.5223908,
+"lon": 77.1863753,
+"tags": {
+"name": "Rotunda",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10873308805,
+"lat": 28.5248326,
+"lon": 77.187069,
+"tags": {
+"name": "Step pyramid",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10873416506,
+"lat": 28.5183221,
+"lon": 77.186387,
+"tags": {
+"name": "Lodi gate, wall",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10873417005,
+"lat": 28.5189199,
+"lon": 77.1843774,
+"tags": {
+"name": "Lodi era tombs",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10873417105,
+"lat": 28.5187402,
+"lon": 77.1862999,
+"tags": {
+"name": "Ancient horse stable",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 10881001119,
+"lat": 24.5801917,
+"lon": 73.6822074,
+"tags": {
+"name": "Govindam art gallery & handicraft",
+"tourism": "gallery"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 10899252562,
+"lat": 24.5753203,
+"lon": 73.6828524,
+"tags": {
+"name": "Bansi Ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 10931590329,
+"lat": 12.9684341,
+"lon": 77.5963617,
+"tags": {
+"name": "Gallery Time & Space",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 10936818279,
+"lat": 26.9321606,
+"lon": 75.8313233,
+"tags": {
+"name": "Turban museum",
+"tourism": "museum"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 10936819194,
+"lat": 17.4132697,
+"lon": 78.4673983,
+"tags": {
+"name": "B.R.Ambedkar Statue",
+"tourism": "museum",
+"memorial": "statue"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 10946336212,
+"lat": 9.9674678,
+"lon": 76.241067,
+"tags": {
+"name": "Ernakulam District Heritage Museum",
+"name:en": "Ernakulam District Heritage Museum",
+"tourism": "museum"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 10968476710,
+"lat": 13.0908999,
+"lon": 80.2876054,
+"tags": {
+"name": "Former site of Binny Mills Building",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 11007213869,
+"lat": 28.6178986,
+"lon": 77.2090021,
+"tags": {
+"name": "Mahatma Gandhi",
+"wikidata": "Q113540779",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 11022219695,
+"lat": 19.0524841,
+"lon": 72.8626504,
+"tags": {
+"name": "Nature Education Centre",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 11059182605,
+"lat": 9.9686056,
+"lon": 76.2438933,
+"tags": {
+"name": "Sunset View",
+"name:en": "Sunset View",
+"tourism": "viewpoint"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 11086634348,
+"lat": 12.989044,
+"lon": 77.5806802,
+"tags": {
+"name": "Karnataka Chitrakala Parishath",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11124976971,
+"lat": 9.9652538,
+"lon": 76.239527,
+"tags": {
+"name": "David Hall",
+"name:en": "David Hall",
+"tourism": "gallery"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 11127999741,
+"lat": 22.5994556,
+"lon": 88.4722455,
+"tags": {
+"name": "Mother's Wax Museum",
+"wikidata": "Q22079942",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 11214889006,
+"lat": 12.9721333,
+"lon": 77.6071502,
+"tags": {
+"name": "Dr BR Ambedkar",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11281329857,
+"lat": 12.9787383,
+"lon": 77.5913044,
+"tags": {
+"name": "Nadaprabhu Sri Kempegowda",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11281329858,
+"lat": 12.9791458,
+"lon": 77.5916933,
+"tags": {
+"name": "Sri Basaveshwara",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11281329863,
+"lat": 12.9784614,
+"lon": 77.5910228,
+"tags": {
+"name": "Jawaharlal Nehru",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11295254832,
+"lat": 12.9399468,
+"lon": 77.5951104,
+"tags": {
+"name": "NIMHANS Heritage Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11508687652,
+"lat": 12.980304,
+"lon": 77.5890339,
+"tags": {
+"name": "Netaji Subhash Chandra Bose",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11533709370,
+"lat": 26.9238157,
+"lon": 75.8206609,
+"tags": {
+"name": "rooftop view metal staircase",
+"name:en": "Rooftop view stairs",
+"tourism": "attraction"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 11535054673,
+"lat": 24.5760448,
+"lon": 73.6826543,
+"tags": {
+"name": "Akhada Ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 11558700131,
+"lat": 12.9756868,
+"lon": 77.602692,
+"tags": {
+"name": "BLR Design Centre",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11561153364,
+"lat": 24.5775034,
+"lon": 73.6823857,
+"tags": {
+"name": "Pipli Ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 11561153365,
+"lat": 24.5772297,
+"lon": 73.6823945,
+"tags": {
+"name": "Roop Ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 11561214192,
+"lat": 24.5780375,
+"lon": 73.6824058,
+"tags": {
+"name": "Nav Ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 11566356796,
+"lat": 12.9774879,
+"lon": 77.6073906,
+"tags": {
+"name": "Field Marshal Sam Manekshaw",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11623115969,
+"lat": 15.5012472,
+"lon": 73.9069533,
+"tags": {
+"name": "Museum of Christian Art",
+"wikidata": "Q6940795",
+"tourism": "museum"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "node",
+"id": 11644774613,
+"lat": 12.9690604,
+"lon": 77.6024708,
+"tags": {
+"name": "Dwija Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11659633762,
+"lat": 12.9939514,
+"lon": 77.5932057,
+"tags": {
+"name": "Sir Mokshagundam Visvesvaraya",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11693024715,
+"lat": 26.9226505,
+"lon": 75.8277838,
+"tags": {
+"name": "jewels gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 11708776949,
+"lat": 12.951344,
+"lon": 77.5774196,
+"tags": {
+"name": "V. V. Puram Food Street",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 11920861769,
+"lat": 28.6279011,
+"lon": 77.2066689,
+"tags": {
+"name": "Pope John-Paul II.",
+"historic": "memorial"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 11950780368,
+"lat": 18.922749,
+"lon": 72.8346883,
+"tags": {
+"name": "Swami Vivekananda Statue",
+"tourism": "artwork",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12000106440,
+"lat": 12.9497654,
+"lon": 77.5840135,
+"tags": {
+"name": "Monument Inside Lalbagh",
+"historic": "monument"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12059144982,
+"lat": 12.960174,
+"lon": 77.5756993,
+"tags": {
+"name": "J's La Quill Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12102879362,
+"lat": 12.972382,
+"lon": 77.6033837,
+"tags": {
+"name": "Museum of Memories",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12118846718,
+"lat": 12.9730616,
+"lon": 77.6035862,
+"tags": {
+"name": "The Evening Post Office",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12134185316,
+"lat": 12.9659458,
+"lon": 77.5874152,
+"tags": {
+"name": "Lakshmi Devi",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12137671689,
+"lat": 12.966414,
+"lon": 77.5880579,
+"tags": {
+"name": "IRD Salappa",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12137671796,
+"lat": 12.964255,
+"lon": 77.5854562,
+"tags": {
+"name": "Sri Ammebal Subbarao Pai",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12138994444,
+"lat": 12.9840221,
+"lon": 77.5875775,
+"tags": {
+"name": "Ramnarayan Chellaram",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12138994445,
+"lat": 12.982719,
+"lon": 77.5891184,
+"tags": {
+"name": "Valmiki",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12138994446,
+"lat": 12.9823009,
+"lon": 77.5896602,
+"tags": {
+"name": "Kanakadasa",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12147208911,
+"lat": 12.9834266,
+"lon": 77.5958169,
+"tags": {
+"name": "Bharat Ratna Sir. M. Visvesvaraya",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12147454694,
+"lat": 12.9843419,
+"lon": 77.5871382,
+"tags": {
+"name": "Statue Of Samskriti",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12182162224,
+"lat": 24.5790972,
+"lon": 73.6710269,
+"tags": {
+"name": "Jagdish Arts and Crafts",
+"tourism": "gallery"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 12182162226,
+"lat": 24.579321,
+"lon": 73.6712298,
+"tags": {
+"name": "Artist Art",
+"tourism": "gallery"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 12270307201,
+"lat": 24.5828241,
+"lon": 73.677425,
+"tags": {
+"name": "Brahmpole Public parking",
+"tourism": "theme_park"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 12285034807,
+"lat": 28.5272342,
+"lon": 77.1832683,
+"tags": {
+"name": "Anangtal",
+"historic": "ruins"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 12285038430,
+"lat": 28.5276528,
+"lon": 77.1813592,
+"tags": {
+"name": "Lal Kot",
+"historic": "castle"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 12285047834,
+"lat": 28.5234721,
+"lon": 77.1874418,
+"tags": {
+"name": "Chaumukha Darwaza",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 12285090581,
+"lat": 28.5290612,
+"lon": 77.1790046,
+"tags": {
+"name": "Ranjit Gate",
+"historic": "ruins"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 12307248579,
+"lat": 19.0603027,
+"lon": 72.8549072,
+"tags": {
+"name": "Mumbai Metro Photo Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12367918008,
+"lat": 26.9240911,
+"lon": 75.8207688,
+"tags": {
+"name": "rooftop view",
+"tourism": "viewpoint"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 12409604217,
+"lat": 28.6166998,
+"lon": 77.240566,
+"tags": {
+"name": "Laser Cut Steel Structure",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 12409628331,
+"lat": 28.6192692,
+"lon": 77.2406035,
+"tags": {
+"name": "Angels Wing Steel Structure",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 12409668801,
+"lat": 24.5816498,
+"lon": 73.6799188,
+"tags": {
+"name": "Locky Art School and Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 12422506902,
+"lat": 24.5809566,
+"lon": 73.6817008,
+"tags": {
+"name": "ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 12422996905,
+"lat": 24.5806704,
+"lon": 73.6818285,
+"tags": {
+"name": "ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 12424701805,
+"lat": 24.5836978,
+"lon": 73.6826369,
+"tags": {
+"name": "Bari Ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 12424703312,
+"lat": 24.5710088,
+"lon": 73.6910801,
+"tags": {
+"name": "Gulab Bagh Bird Park",
+"tourism": "zoo"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "node",
+"id": 12461052142,
+"lat": 12.9717231,
+"lon": 77.5960988,
+"tags": {
+"name": "Sublime Galleria",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12481087740,
+"lat": 15.5018725,
+"lon": 73.9045075,
+"tags": {
+"name": "Mandovi River Viewpoint",
+"tourism": "viewpoint"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "node",
+"id": 12495362003,
+"lat": 12.9517631,
+"lon": 77.5769901,
+"tags": {
+"name": "Sir M. Visvesvaraya",
+"historic": "memorial",
+"memorial": "bust"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12532233223,
+"lat": 13.0064028,
+"lon": 77.5920742,
+"tags": {
+"name": "Snow City",
+"tourism": "theme_park"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12532233224,
+"lat": 13.0068079,
+"lon": 77.5901832,
+"tags": {
+"name": "Star City",
+"tourism": "theme_park"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12532233225,
+"lat": 13.0072104,
+"lon": 77.5914519,
+"tags": {
+"name": "Water World",
+"tourism": "theme_park"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12538079626,
+"lat": 12.9801793,
+"lon": 77.5886644,
+"tags": {
+"name": "Nadadevi Bhuvaneshwari",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12542058913,
+"lat": 12.9725437,
+"lon": 77.5859866,
+"tags": {
+"name": "Dr. NG Pavanje Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12543983033,
+"lat": 12.9830719,
+"lon": 77.5969132,
+"tags": {
+"name": "Traffic Police Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12550935030,
+"lat": 9.9653219,
+"lon": 76.2419021,
+"tags": {
+"name": "Idha",
+"tourism": "gallery"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "node",
+"id": 12749085301,
+"lat": 22.5632602,
+"lon": 88.3604396,
+"tags": {
+"name": "House of Raja Subodh Chandra Basu Mallik",
+"historic": "castle"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 12756638545,
+"lat": 12.3073525,
+"lon": 76.6557224,
+"tags": {
+"name": "North Gate Palace View",
+"tourism": "viewpoint"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "node",
+"id": 12780123936,
+"lat": 28.6006552,
+"lon": 77.2062126,
+"tags": {
+"name": "Indira Gandhi Assassination Point",
+"wikidata": "Q3347903",
+"historic": "memorial"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 12793696103,
+"lat": 19.0468432,
+"lon": 72.8539198,
+"tags": {
+"name": "Mangalyan Chawl",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12806085001,
+"lat": 12.9506727,
+"lon": 77.5830858,
+"tags": {
+"name": "Topiary Garden",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12811636774,
+"lat": 19.0463645,
+"lon": 72.85401,
+"tags": {
+"name": "Jamat Chawl",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12811636776,
+"lat": 19.046482,
+"lon": 72.8543892,
+"tags": {
+"name": "New Jamat Hall",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12811670438,
+"lat": 19.0471713,
+"lon": 72.853953,
+"tags": {
+"name": "Vithal Bhaskar Chawl",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12811681069,
+"lat": 19.0475805,
+"lon": 72.8539446,
+"tags": {
+"name": "Jairam Sheth Chawl",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12811682578,
+"lat": 19.0477079,
+"lon": 72.8549836,
+"tags": {
+"name": "Patil Wada",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12811692499,
+"lat": 19.046349,
+"lon": 72.8542007,
+"tags": {
+"name": "Old Jamat Hall",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12811698532,
+"lat": 19.0477746,
+"lon": 72.8546396,
+"tags": {
+"name": "Lagdu Pedru Chawl",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12811701117,
+"lat": 19.0474773,
+"lon": 72.8541524,
+"tags": {
+"name": "Custom House",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12896633910,
+"lat": 28.6332626,
+"lon": 77.2073861,
+"tags": {
+"name": "Tanu Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 12896633911,
+"lat": 28.6332155,
+"lon": 77.2073944,
+"tags": {
+"name": "Gaurav Arts",
+"tourism": "gallery"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 12896633913,
+"lat": 28.6333873,
+"lon": 77.2074142,
+"tags": {
+"name": "Manu Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 12945909648,
+"lat": 18.9227815,
+"lon": 72.8289554,
+"tags": {
+"name": "Naval Uprising Memorial",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 12959672477,
+"lat": 13.0119157,
+"lon": 77.5934502,
+"tags": {
+"name": "Mysore Lancer's World War I Memorial",
+"historic": "memorial",
+"memorial": "obelisk"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 12989819007,
+"lat": 28.6635146,
+"lon": 77.2330732,
+"tags": {
+"name": "Partition Museum",
+"wikidata": "Q120913042",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 13031535410,
+"lat": 13.0062128,
+"lon": 77.5921272,
+"tags": {
+"name": "Aquarium Paradise",
+"name:en": "Aquarium Paradise",
+"tourism": "aquarium"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 13043476521,
+"lat": 17.4086623,
+"lon": 78.4729834,
+"tags": {
+"name": "Telangana Martyrs Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 13073587685,
+"lat": 12.9498504,
+"lon": 77.5801326,
+"tags": {
+"name": "Kempegowda",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 13288958165,
+"lat": 28.6027862,
+"lon": 77.1987685,
+"tags": {
+"name": "Teen Murti Bhavan",
+"wikidata": "Q3595320",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 13288958167,
+"lat": 28.5962198,
+"lon": 77.2215535,
+"tags": {
+"name": "Sikandar Lodhi's grave",
+"wikidata": "Q2597227",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 13288958168,
+"lat": 28.59094,
+"lon": 77.218304,
+"tags": {
+"name": "Muhammad Shah Sayyid's grave",
+"wikidata": "Q11947897",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 13335517604,
+"lat": 26.9542367,
+"lon": 75.8426342,
+"tags": {
+"name": "Caravana",
+"tourism": "attraction"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 13342090062,
+"lat": 15.4973396,
+"lon": 73.7815852,
+"tags": {
+"name": "Dolphin Boat Tours",
+"tourism": "attraction"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "node",
+"id": 13408677696,
+"lat": 26.9533991,
+"lon": 75.8461445,
+"tags": {
+"name": "Jal Mahal",
+"name:en": "Jal Mahal",
+"tourism": "attraction"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 13447617800,
+"lat": 28.6324794,
+"lon": 77.217209,
+"tags": {
+"name": "Dhoomilal Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 13464039888,
+"lat": 18.9362861,
+"lon": 72.8317872,
+"tags": {
+"name": "Paradox Museum",
+"name:en": "Paradox Museum",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 13531777499,
+"lat": 28.5898554,
+"lon": 77.2243289,
+"tags": {
+"name": "Visual Arts Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 13543816905,
+"lat": 17.4094646,
+"lon": 78.4670979,
+"tags": {
+"name": "Saifabad Mint Museum",
+"tourism": "museum"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "node",
+"id": 13565242209,
+"lat": 28.6225222,
+"lon": 77.2126107,
+"tags": {
+"name": "National Philatelic Museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 13577417278,
+"lat": 18.9565194,
+"lon": 72.8060383,
+"tags": {
+"name": "Echo Point",
+"tourism": "viewpoint"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 13592766101,
+"lat": 12.9907827,
+"lon": 80.2329209,
+"tags": {
+"name": "Heritage Centre",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 13729338544,
+"lat": 13.0714053,
+"lon": 80.2573846,
+"tags": {
+"name": "Main Building",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "node",
+"id": 13767536542,
+"lat": 15.4992361,
+"lon": 73.9134849,
+"tags": {
+"name": "Pelourinho Novo",
+"wikidata": "Q139408501",
+"historic": "monument"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "node",
+"id": 13807550229,
+"lat": 28.5935099,
+"lon": 77.262998,
+"tags": {
+"name": "Crescent",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 13915062452,
+"lat": 22.5608251,
+"lon": 88.2866641,
+"tags": {
+"name": "The Great Banyan Tree",
+"wikidata": "Q2509765",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 13942464002,
+"lat": 28.618133,
+"lon": 77.2193739,
+"tags": {
+"name": "DAG",
+"tourism": "gallery"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "node",
+"id": 14062169988,
+"lat": 22.5732145,
+"lon": 88.3499522,
+"tags": {
+"name": "Colesworthy Grant Memorial",
+"historic": "memorial",
+"memorial": "obelisk"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "node",
+"id": 14100502703,
+"lat": 18.9286396,
+"lon": 72.832281,
+"tags": {
+"name": "Moksh",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14101276024,
+"lat": 18.9553494,
+"lon": 72.8210003,
+"tags": {
+"name": "47A",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14118809918,
+"lat": 18.9625019,
+"lon": 72.9314597,
+"tags": {
+"name": "Cave 4",
+"historic": "ruins"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14154914301,
+"lat": 12.9528362,
+"lon": 77.5860312,
+"tags": {
+"name": "National Horticulture Library and Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "node",
+"id": 14181618210,
+"lat": 27.171654,
+"lon": 78.0460659,
+"tags": {
+"name": "Taj View Point",
+"tourism": "viewpoint"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "node",
+"id": 14254060105,
+"lat": 19.0640843,
+"lon": 72.8675363,
+"tags": {
+"name": "Sozni And Kal Baffi Hand Knotted Carpets",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14254060106,
+"lat": 19.0643121,
+"lon": 72.8674552,
+"tags": {
+"name": "Pichwai Painting",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14487855001,
+"lat": 18.9437279,
+"lon": 72.8256654,
+"tags": {
+"name": "Nawab House",
+"historic": "castle"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14489803802,
+"lat": 18.9429152,
+"lon": 72.8260204,
+"tags": {
+"name": "Harchandrai House",
+"historic": "castle"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14489808501,
+"lat": 18.9427226,
+"lon": 72.8260721,
+"tags": {
+"name": "STANDARD HOUSE CO-OP HOUSING society  LTD",
+"historic": "castle"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14491103801,
+"lat": 18.9447183,
+"lon": 72.8257204,
+"tags": {
+"name": "Guzder Mansion",
+"historic": "castle"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14498794501,
+"lat": 18.9447171,
+"lon": 72.8265948,
+"tags": {
+"name": "Merwan Mansion",
+"historic": "castle"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14500442901,
+"lat": 18.9430572,
+"lon": 72.8259651,
+"tags": {
+"name": "Kimtrai building",
+"historic": "castle"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14500443001,
+"lat": 18.9433112,
+"lon": 72.8258434,
+"tags": {
+"name": "DaryaNagar House",
+"historic": "castle"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14500443101,
+"lat": 18.9434126,
+"lon": 72.8256412,
+"tags": {
+"name": "Nhava House",
+"historic": "castle"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "node",
+"id": 14515773515,
+"lat": 26.9953693,
+"lon": 75.8380889,
+"tags": {
+"name": "Rampart City View",
+"tourism": "viewpoint"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "node",
+"id": 14515789725,
+"lat": 26.9953693,
+"lon": 75.8380889,
+"tags": {
+"name": "Rampart City View",
+"tourism": "viewpoint"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "relation",
+"id": 2181610,
+"lat": 26.9375014,
+"lon": 75.8157253,
+"tags": {
+"name": "Nahargah Fort",
+"historic": "fort"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "relation",
+"id": 2591473,
+"lat": 26.9860093,
+"lon": 75.8502999,
+"tags": {
+"name": "Amber Fort",
+"wikidata": "Q456817",
+"historic": "castle"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "relation",
+"id": 2833155,
+"lat": 17.4240699,
+"lon": 78.4742165,
+"tags": {
+"name": "Hussain Sagar",
+"wikidata": "Q3275994",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "relation",
+"id": 2861672,
+"lat": 18.5195478,
+"lon": 73.8553413,
+"tags": {
+"name": "Shaniwar Wada",
+"name:en": "Shaniwar Wada",
+"historic": "castle"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "relation",
+"id": 2900062,
+"lat": 22.557675,
+"lon": 88.3509486,
+"tags": {
+"name": "Indian Museum",
+"name:en": "Indian Museum",
+"wikidata": "Q1364900",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "relation",
+"id": 2914318,
+"lat": 28.5929368,
+"lon": 77.2489472,
+"tags": {
+"name": "Humayun's Tomb Complex",
+"wikidata": "Q189648",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "relation",
+"id": 3926057,
+"lat": 28.6506888,
+"lon": 77.23338,
+"tags": {
+"name": "Jama Masjid",
+"name:en": "Jama Masjid",
+"wikidata": "Q233678",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "relation",
+"id": 5284317,
+"lat": 12.9797143,
+"lon": 77.5906529,
+"tags": {
+"name": "Vidhana Soudha",
+"wikidata": "Q283257",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "relation",
+"id": 5354966,
+"lat": 28.6144278,
+"lon": 77.1994434,
+"tags": {
+"name": "Rashtrapati Bhavan",
+"name:en": "Rashtrapati Bhavan",
+"wikidata": "Q677555",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "relation",
+"id": 6411419,
+"lat": 15.4923924,
+"lon": 73.7736472,
+"tags": {
+"name": "Fort Aguada",
+"wikidata": "Q4991900",
+"tourism": "attraction",
+"historic": "fort"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "relation",
+"id": 6411420,
+"lat": 15.4923371,
+"lon": 73.7736962,
+"tags": {
+"name": "Fort Aguada",
+"name:en": "Aguada Fort",
+"historic": "castle"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "relation",
+"id": 6411430,
+"lat": 15.4913864,
+"lon": 73.7758584,
+"tags": {
+"name": "Aguada Port and Jail Complex",
+"tourism": "museum"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "relation",
+"id": 6418845,
+"lat": 18.9316563,
+"lon": 72.8379908,
+"tags": {
+"name": "बॉम्बे वाडा",
+"name:en": "Bombay Castle",
+"wikidata": "Q4940545",
+"historic": "fort"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "relation",
+"id": 6761058,
+"lat": 27.0948092,
+"lon": 77.6628094,
+"tags": {
+"name": "Jama Masjid",
+"wikidata": "Q6127154",
+"historic": "archaeological_site"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "relation",
+"id": 6761059,
+"lat": 27.0964968,
+"lon": 77.6648539,
+"tags": {
+"name": "Jodha Bai palace",
+"wikidata": "Q98360169",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "relation",
+"id": 8757021,
+"lat": 19.1587013,
+"lon": 72.8901873,
+"tags": {
+"name": "Dadasaheb Phalke Chitranagari",
+"name:en": "Dadasaheb Phalke Film City",
+"wikidata": "Q3072027",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "relation",
+"id": 9128913,
+"lat": 17.3834217,
+"lon": 78.4011203,
+"tags": {
+"name": "Golconda Fort",
+"name:en": "Golconda Fort",
+"wikidata": "Q4141623",
+"tourism": "attraction",
+"historic": "fort"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "relation",
+"id": 9343281,
+"lat": 19.2085744,
+"lon": 72.9062202,
+"tags": {
+"name": "Kanheri Caves",
+"wikidata": "Q1356198",
+"historic": "ruins"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "relation",
+"id": 15256242,
+"lat": 13.0734957,
+"lon": 80.2856554,
+"tags": {
+"name": "Victory War Memorial",
+"wikidata": "Q7927570",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "relation",
+"id": 17080654,
+"lat": 28.6117635,
+"lon": 77.2193829,
+"tags": {
+"name": "National Museum",
+"wikidata": "Q1356138",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "relation",
+"id": 18517885,
+"lat": 15.5029655,
+"lon": 73.9116895,
+"tags": {
+"name": "Churches and Convents of Goa",
+"wikidata": "Q15726428",
+"historic": "archaeological_site"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "relation",
+"id": 19917367,
+"lat": 17.2528057,
+"lon": 78.6800865,
+"tags": {
+"name": "Ramoji Film City",
+"wikidata": "Q1786944",
+"tourism": "theme_park"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 15802464,
+"lat": 12.9485872,
+"lon": 77.5856392,
+"tags": {
+"name": "Lalbagh Botanical Gardens",
+"name:en": "Lalbagh Botanical Gardens",
+"wikidata": "Q200711",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 18757723,
+"lat": 9.6182368,
+"lon": 76.3848562,
+"tags": {
+"name": "Pathiramanal",
+"wikidata": "Q7144785",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 23650094,
+"lat": 12.9607241,
+"lon": 79.9453351,
+"tags": {
+"name": "Rajiv Gandhi Memorial",
+"wikidata": "Q3531991",
+"tourism": "attraction",
+"historic": "memorial"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 25006292,
+"lat": 12.999481,
+"lon": 80.2276131,
+"tags": {
+"name": "Guindy National Park",
+"name:en": "Guindy National Park",
+"wikidata": "Q648548",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 25808365,
+"lat": 13.0504736,
+"lon": 80.2514864,
+"tags": {
+"name": "Semmozhi Poonga",
+"wikidata": "Q12068695",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 25978884,
+"lat": 9.9569348,
+"lon": 76.2597107,
+"tags": {
+"name": "Synagogue Lane",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 27044943,
+"lat": 27.1724387,
+"lon": 78.0421177,
+"tags": {
+"name": "Taj Mahal Mughal Garden",
+"tourism": "attraction"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 27139078,
+"lat": 25.2698045,
+"lon": 83.0245305,
+"tags": {
+"name": "रामनगर किला",
+"name:en": "Ramnagar Fort",
+"wikidata": "Q4492020",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Varanasi"
+},
+{
+"type": "way",
+"id": 27937605,
+"lat": 17.3511458,
+"lon": 78.4460369,
+"tags": {
+"name": "Nehru Zoological Park",
+"wikidata": "Q3493970",
+"tourism": "zoo"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 28206920,
+"lat": 12.8820641,
+"lon": 80.0934188,
+"tags": {
+"name": "Arignar Anna Zoo Park",
+"wikidata": "Q647587",
+"tourism": "zoo"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 28268610,
+"lat": 17.4204444,
+"lon": 78.4202984,
+"tags": {
+"name": "Kasu Brahmananda Reddy National Park",
+"wikidata": "Q969593",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 28404811,
+"lat": 13.0045658,
+"lon": 80.2371591,
+"tags": {
+"name": "Children's Park, Guindy",
+"wikidata": "Q648548",
+"tourism": "zoo"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 28845634,
+"lat": 18.9219628,
+"lon": 72.8345616,
+"tags": {
+"name": "Gateway of India - गेटवे ऑफ इंडिया",
+"name:en": "Gateway of India",
+"wikidata": "Q864862",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 28950421,
+"lat": 12.3007826,
+"lon": 76.6679915,
+"tags": {
+"name": "Sri Chamarajendra Zoological Garden",
+"wikidata": "Q3523523",
+"tourism": "zoo"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "way",
+"id": 29124126,
+"lat": 17.4123606,
+"lon": 78.4682516,
+"tags": {
+"name": "NTR Gardens",
+"wikidata": "Q6955496",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 31831854,
+"lat": 24.5761789,
+"lon": 73.6836464,
+"tags": {
+"name": "City Palace",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "way",
+"id": 35015788,
+"lat": 13.0124865,
+"lon": 80.2435531,
+"tags": {
+"name": "Periyar Science and Technology Centre",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 35458852,
+"lat": 12.9140218,
+"lon": 80.2532912,
+"tags": {
+"name": "VGP Universal Kingdom",
+"wikidata": "Q7906908",
+"tourism": "theme_park"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 36165294,
+"lat": 22.5449454,
+"lon": 88.3425486,
+"tags": {
+"name": "ভিক্টোরিয়া মেমোরিয়াল হল",
+"name:en": "Victoria Memorial",
+"wikidata": "Q1356352",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 37768684,
+"lat": 9.9972291,
+"lon": 76.3008336,
+"tags": {
+"name": "Jawaharlal Nehru International Stadium",
+"wikidata": "Q1684271",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 38718382,
+"lat": 18.9547377,
+"lon": 72.8118101,
+"tags": {
+"name": "Girgaum Chowpatty Beach",
+"name:en": "Girgaum Chowpatty Beach",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 38751028,
+"lat": 12.9594316,
+"lon": 77.5737587,
+"tags": {
+"name": "Tippu's Summer Palace",
+"wikidata": "Q7809034",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 38751029,
+"lat": 12.9629067,
+"lon": 77.5758016,
+"tags": {
+"name": "Bangalore Fort",
+"wikidata": "Q4855049",
+"historic": "fort"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 38871248,
+"lat": 12.9846485,
+"lon": 77.5899257,
+"tags": {
+"name": "Jawaharlal Nehru Planetarium",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 38872969,
+"lat": 13.0064986,
+"lon": 77.5911683,
+"tags": {
+"name": "Fun World",
+"tourism": "theme_park"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 39800812,
+"lat": 31.6205649,
+"lon": 74.8803008,
+"tags": {
+"name": "Jallianwala Bagh",
+"wikidata": "Q10904104",
+"tourism": "attraction",
+"historic": "memorial",
+"memorial": "obelisk"
+},
+"tbo_city": "Amritsar"
+},
+{
+"type": "way",
+"id": 39835569,
+"lat": 18.9598897,
+"lon": 72.8114983,
+"tags": {
+"name": "Mani Bhavan",
+"wikidata": "Q3634413",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 44186073,
+"lat": 28.6109287,
+"lon": 77.2206804,
+"tags": {
+"name": "Vigyan Bhavan",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 44827278,
+"lat": 28.5533643,
+"lon": 77.2586243,
+"tags": {
+"name": "Lotus Temple",
+"name:en": "Lotus Temple",
+"wikidata": "Q940843",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 49001325,
+"lat": 18.9472332,
+"lon": 72.8346005,
+"tags": {
+"name": "Crawford Market",
+"wikidata": "Q5182895",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 50284165,
+"lat": 27.1927843,
+"lon": 78.0313996,
+"tags": {
+"name": "Tomb of Itimad ud Daulah",
+"historic": "archaeological_site"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 50284168,
+"lat": 27.2054029,
+"lon": 78.0384531,
+"tags": {
+"name": "राम बाग़",
+"name:en": "Ram Bagh",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 50288686,
+"lat": 27.1795434,
+"lon": 78.0420235,
+"tags": {
+"name": "Mehtab Bagh",
+"historic": "archaeological_site"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 51939369,
+"lat": 18.9340676,
+"lon": 72.8401456,
+"tags": {
+"name": "Port Trust WW I Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 52032467,
+"lat": 12.9748337,
+"lon": 77.5958102,
+"tags": {
+"name": "Karnataka Government Museum",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 52059213,
+"lat": 12.9764986,
+"lon": 77.5986013,
+"tags": {
+"name": "Bangalore Aquarium",
+"wikidata": "Q31502",
+"tourism": "aquarium"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 52097603,
+"lat": 22.5550369,
+"lon": 88.3375222,
+"tags": {
+"name": "Vijay Durg",
+"wikidata": "Q2750027",
+"historic": "fort"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 52153188,
+"lat": 22.5784193,
+"lon": 88.3401507,
+"tags": {
+"name": "Eastern Railway Museum",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 53018554,
+"lat": 9.9583066,
+"lon": 76.2593455,
+"tags": {
+"name": "Dutch Palace",
+"name:en": "Mattancherry Dutch Palace",
+"tourism": "museum"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 53272975,
+"lat": 18.5008218,
+"lon": 73.8528743,
+"tags": {
+"name": "Sarasbaug",
+"wikidata": "Q7423180",
+"tourism": "attraction"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 53350109,
+"lat": 18.4916302,
+"lon": 73.8972763,
+"tags": {
+"name": "Shinde Chhatri",
+"wikidata": "Q7497295",
+"tourism": "attraction"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 53369531,
+"lat": 18.9791706,
+"lon": 72.83481,
+"tags": {
+"name": "Dr. Bhau Daji Lad Museum",
+"wikidata": "Q5303985",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 54224946,
+"lat": 18.9324913,
+"lon": 72.8315002,
+"tags": {
+"name": "Flora Fountain",
+"name:en": "Flora Fountain",
+"wikidata": "Q5460296",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 59156688,
+"lat": 27.1716833,
+"lon": 78.0421891,
+"tags": {
+"name": "Darwaza-i-Rauza",
+"historic": "monument"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 79304233,
+"lat": 18.9482025,
+"lon": 72.8323813,
+"tags": {
+"name": "Mangaldas Market",
+"name:en": "Mangaldas Market",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 80429794,
+"lat": 28.6557198,
+"lon": 77.2422974,
+"tags": {
+"name": "Diwan-i-Aam",
+"wikidata": "Q16829863",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 80429815,
+"lat": 28.6545238,
+"lon": 77.2434225,
+"tags": {
+"name": "Mumtaz Mahal",
+"wikidata": "Q16895550",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 80429830,
+"lat": 28.6564716,
+"lon": 77.2435764,
+"tags": {
+"name": "Diwan-e-Khaas",
+"wikidata": "Q16829867",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 80429887,
+"lat": 28.656131,
+"lon": 77.2435815,
+"tags": {
+"name": "Khas Mahal",
+"wikidata": "Q16852143",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 80429900,
+"lat": 28.6557892,
+"lon": 77.2409921,
+"tags": {
+"name": "Naubat Khana",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 80429915,
+"lat": 28.6556799,
+"lon": 77.2435275,
+"tags": {
+"name": "Rang Mahal",
+"wikidata": "Q16899120",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 80431096,
+"lat": 28.6611092,
+"lon": 77.2427909,
+"tags": {
+"name": "Salimgarh Fort",
+"wikidata": "Q2336156",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 80431098,
+"lat": 28.6708333,
+"lon": 77.228948,
+"tags": {
+"name": "Qudsia Bagh",
+"wikidata": "Q16899030",
+"historic": "castle"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 80439686,
+"lat": 28.6036311,
+"lon": 77.2469899,
+"tags": {
+"name": "National Zoological Park",
+"wikidata": "Q3364809",
+"tourism": "zoo"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 80442501,
+"lat": 28.6002567,
+"lon": 77.2265414,
+"tags": {
+"name": "Khan Market",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 80926784,
+"lat": 28.6188023,
+"lon": 77.2072349,
+"tags": {
+"name": "Parliament Museum",
+"wikidata": "Q122768925",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 83300087,
+"lat": 12.8809458,
+"lon": 80.0839329,
+"tags": {
+"name": "Hanuman Langur",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 83300088,
+"lat": 12.8840147,
+"lon": 80.0926296,
+"tags": {
+"name": "White Tiger",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 83300095,
+"lat": 12.8803223,
+"lon": 80.0838896,
+"tags": {
+"name": "Capped Langur",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 83746640,
+"lat": 12.8804747,
+"lon": 80.0848133,
+"tags": {
+"name": "Savanna Baboon",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 83947665,
+"lat": 12.8813015,
+"lon": 80.0849226,
+"tags": {
+"name": "Birds Area",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 84077149,
+"lat": 12.8837453,
+"lon": 80.0909995,
+"tags": {
+"name": "Squirrels",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 84077220,
+"lat": 12.8824342,
+"lon": 80.088855,
+"tags": {
+"name": "Otter",
+"tourism": "zoo"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 86970449,
+"lat": 12.8796394,
+"lon": 80.0906474,
+"tags": {
+"name": "Indian wild Elephant",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 86971345,
+"lat": 12.8790151,
+"lon": 80.086435,
+"tags": {
+"name": "Zebra",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 86972816,
+"lat": 12.8786781,
+"lon": 80.0867619,
+"tags": {
+"name": "Giraffe",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 89583596,
+"lat": 28.5194602,
+"lon": 77.1871599,
+"tags": {
+"name": "Jamali Kamali Mosque",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 89583599,
+"lat": 28.5196749,
+"lon": 77.1887863,
+"tags": {
+"name": "Tomb Of Balban",
+"wikidata": "Q374288",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 89583601,
+"lat": 28.519801,
+"lon": 77.1872745,
+"tags": {
+"name": "Jamali Kamali Tomb Precinct",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 89583605,
+"lat": 28.5191222,
+"lon": 77.1880426,
+"tags": {
+"name": "Ruins of 18th C settlement around Balban's Tomb",
+"historic": "ruins"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 89583607,
+"lat": 28.5206419,
+"lon": 77.1860531,
+"tags": {
+"name": "Mehrauli Archaeological Park",
+"wikidata": "Q6809814",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 97228608,
+"lat": 28.5230664,
+"lon": 77.181955,
+"tags": {
+"name": "Adham Khan's Tomb",
+"name:en": "Adham Khan's Tomb",
+"wikidata": "Q4150017",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 102684251,
+"lat": 28.514343,
+"lon": 77.2599228,
+"tags": {
+"name": "Tughlakabad Fort",
+"wikidata": "Q2511605",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 102758311,
+"lat": 28.5112583,
+"lon": 77.2634593,
+"tags": {
+"name": "Meena Bazar",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 102758313,
+"lat": 28.5125954,
+"lon": 77.259946,
+"tags": {
+"name": "Tughlakabad Baoli",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 102758314,
+"lat": 28.5129904,
+"lon": 77.2612887,
+"tags": {
+"name": "Tughlaqabad Palace Ruins",
+"historic": "ruins"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 102758345,
+"lat": 28.5092981,
+"lon": 77.2613602,
+"tags": {
+"name": "Ghiyas-ud-Din Tughlaq's Tomb",
+"wikidata": "Q1391172",
+"tourism": "attraction",
+"historic": "fort"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 102758346,
+"lat": 28.5093473,
+"lon": 77.2613042,
+"tags": {
+"name": "Ghiyas-ud-Din Tughlaq's Tomb",
+"wikidata": "Q1391172",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 102879535,
+"lat": 26.9247428,
+"lon": 75.8245732,
+"tags": {
+"name": "Jantar Mantar",
+"wikidata": "Q508634",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "way",
+"id": 103505909,
+"lat": 28.5913796,
+"lon": 77.2419762,
+"tags": {
+"name": "Nizamuddin Dargah",
+"wikidata": "Q2983384",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 103505910,
+"lat": 28.591197,
+"lon": 77.243041,
+"tags": {
+"name": "Chausath Khamba",
+"wikidata": "Q5088366",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 103602249,
+"lat": 28.5892365,
+"lon": 77.2106024,
+"tags": {
+"name": "Safdarjung's Tomb",
+"wikidata": "Q391381",
+"tourism": "attraction",
+"historic": "tomb"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 103850013,
+"lat": 28.6669875,
+"lon": 77.2323997,
+"tags": {
+"name": "William Fraser's Bungalow/Office of CAO, Northern Railway",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 105725101,
+"lat": 17.4033232,
+"lon": 78.4707169,
+"tags": {
+"name": "B M Birla Planetarium",
+"tourism": "museum"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 105726070,
+"lat": 17.4061779,
+"lon": 78.469178,
+"tags": {
+"name": "Birla Mandir",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 107441516,
+"lat": 18.9398682,
+"lon": 72.8354561,
+"tags": {
+"name": "Chhatrapati Shivaji Maharaj Terminus",
+"name:en": "Chhatrapati Shivaji Maharaj Terminus",
+"wikidata": "Q235884",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 107864706,
+"lat": 12.8816534,
+"lon": 80.0882264,
+"tags": {
+"name": "Nilgai Enclosure",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 107864709,
+"lat": 12.8813122,
+"lon": 80.0886277,
+"tags": {
+"name": "Lion Enclosure",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 107867875,
+"lat": 12.8828294,
+"lon": 80.0900114,
+"tags": {
+"name": "Sambar",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 107867876,
+"lat": 12.8822421,
+"lon": 80.0904365,
+"tags": {
+"name": "Tiger",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 107881458,
+"lat": 12.8801592,
+"lon": 80.0856066,
+"tags": {
+"name": "Chimpanzee",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 108776755,
+"lat": 24.5962495,
+"lon": 73.6733879,
+"tags": {
+"name": "Nerhu Island Park",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "way",
+"id": 108781864,
+"lat": 24.6030526,
+"lon": 73.6854683,
+"tags": {
+"name": "Saheliyon-Ki-Bari",
+"wikidata": "Q7399592",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "way",
+"id": 111334933,
+"lat": 24.5932034,
+"lon": 73.6394895,
+"tags": {
+"name": "Sajjan Garh - Monsoon Palace",
+"wikidata": "Q3321537",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "way",
+"id": 112796885,
+"lat": 18.978552,
+"lon": 72.8369749,
+"tags": {
+"name": "Veermata Jijabai Bhosale Zoo & Botanical Garden",
+"wikidata": "Q647766",
+"tourism": "zoo"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 116031164,
+"lat": 17.3574489,
+"lon": 78.4716067,
+"tags": {
+"name": "Chowmahalla Palace",
+"name:en": "Chowmahalla Palace",
+"wikidata": "Q3380670",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 116436664,
+"lat": 17.4285105,
+"lon": 78.4236901,
+"tags": {
+"name": "Annapurna Studios",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 121883110,
+"lat": 12.989442,
+"lon": 77.5881099,
+"tags": {
+"name": "National Gallery of Modern Art",
+"wikidata": "Q17077814",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 121883114,
+"lat": 12.9891753,
+"lon": 77.5879999,
+"tags": {
+"name": "National Gallery of Modern Arts",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 122375191,
+"lat": 19.3302592,
+"lon": 72.8142194,
+"tags": {
+"name": "Vasai",
+"wikidata": "Q3230299",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 128565250,
+"lat": 15.5016352,
+"lon": 73.7674004,
+"tags": {
+"name": "Sinquerim beach",
+"tourism": "attraction"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 134990320,
+"lat": 26.9534288,
+"lon": 75.8461455,
+"tags": {
+"name": "Jal Mahal",
+"name:en": "Lake Palace",
+"wikidata": "Q2757538",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "way",
+"id": 137958777,
+"lat": 22.5347111,
+"lon": 88.3637555,
+"tags": {
+"name": "Birla Industrial & Technological Museum",
+"wikidata": "Q3532605",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 143384387,
+"lat": 12.9986225,
+"lon": 77.5919947,
+"tags": {
+"name": "Bangalore Palace",
+"wikidata": "Q3520057",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 143938503,
+"lat": 12.2880891,
+"lon": 76.6736214,
+"tags": {
+"name": "Planet X",
+"tourism": "attraction"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "way",
+"id": 147025870,
+"lat": 12.909488,
+"lon": 77.3956657,
+"tags": {
+"name": "Dodda Alada Mara",
+"name:en": "Big Banyan Tree",
+"wikidata": "Q5287736",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 151377044,
+"lat": 12.4441036,
+"lon": 76.5670046,
+"tags": {
+"name": "Venugopala Swami Temple",
+"wikidata": "Q7920543",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "way",
+"id": 156595303,
+"lat": 15.498098,
+"lon": 73.7665414,
+"tags": {
+"name": "Aguada Fortress",
+"tourism": "attraction",
+"historic": "fort"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 163778520,
+"lat": 28.5931654,
+"lon": 77.2436354,
+"tags": {
+"name": "Sabz Burj",
+"wikidata": "Q41650552",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 163779658,
+"lat": 28.5937612,
+"lon": 77.2201933,
+"tags": {
+"name": "Shish Gumbad",
+"name:en": "Shish Gumbad",
+"wikidata": "Q22077087",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 164675825,
+"lat": 28.6328058,
+"lon": 77.2197098,
+"tags": {
+"name": "Rajiv Chowk Central Park",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 168873339,
+"lat": 28.6018731,
+"lon": 77.2143719,
+"tags": {
+"name": "Gandhi Smriti",
+"wikidata": "Q1381516",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 170191935,
+"lat": 26.9257298,
+"lon": 75.8236334,
+"tags": {
+"name": "Mubarak Mahal",
+"tourism": "museum"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "way",
+"id": 170860198,
+"lat": 17.3844269,
+"lon": 78.4750745,
+"tags": {
+"name": "Moazzam Jahi Market",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 187721429,
+"lat": 22.5402125,
+"lon": 88.395934,
+"tags": {
+"name": "Science City",
+"wikidata": "Q7433497",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 197954182,
+"lat": 18.497178,
+"lon": 73.8468179,
+"tags": {
+"name": "Parvati",
+"tourism": "attraction"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 201244223,
+"lat": 15.5038949,
+"lon": 73.9116361,
+"tags": {
+"name": "Archiepiscopal Palace",
+"tourism": "museum",
+"historic": "yes"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 204283631,
+"lat": 22.5850528,
+"lon": 88.346976,
+"tags": {
+"name": "Howrah Bridge",
+"name:en": "Howrah Bridge",
+"wikidata": "Q739641",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 204969698,
+"lat": 28.5059841,
+"lon": 77.268181,
+"tags": {
+"name": "Adilabad Fort",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 206808196,
+"lat": 18.9268895,
+"lon": 72.8326629,
+"tags": {
+"name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+"wikidata": "Q1071500",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 206808197,
+"lat": 18.9273272,
+"lon": 72.8316745,
+"tags": {
+"name": "Jehangir Art Gallery",
+"wikidata": "Q6176452",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 207568787,
+"lat": 17.3847942,
+"lon": 78.4750098,
+"tags": {
+"name": "Moazzam Jahi Market",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 209535268,
+"lat": 13.0542661,
+"lon": 80.2417782,
+"tags": {
+"name": "Valluvar Kottam",
+"wikidata": "Q2509435",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 211408794,
+"lat": 17.4155645,
+"lon": 78.4751006,
+"tags": {
+"name": "Buddha Statue Building complex",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 211772507,
+"lat": 13.0495084,
+"lon": 80.2803339,
+"tags": {
+"name": "Vivekanandar Illam",
+"wikidata": "Q3350092",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 213636353,
+"lat": 17.376314,
+"lon": 78.4836612,
+"tags": {
+"name": "Maze",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 214161056,
+"lat": 18.512059,
+"lon": 73.8424586,
+"tags": {
+"name": "Nanasaheb Peshwe Samadhi",
+"historic": "memorial"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 214161057,
+"lat": 18.5130381,
+"lon": 73.8409318,
+"tags": {
+"name": "Savarkar Memorial",
+"historic": "memorial"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 216651733,
+"lat": 9.9534846,
+"lon": 76.3637287,
+"tags": {
+"name": "Hill Palace Complex",
+"wikidata": "Q5762228",
+"tourism": "museum"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 217271037,
+"lat": 18.5187331,
+"lon": 73.8566623,
+"tags": {
+"name": "Lal Mahal",
+"name:en": "Lal Mahal",
+"tourism": "attraction"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 218078554,
+"lat": 18.5235942,
+"lon": 73.8451147,
+"tags": {
+"name": "Mahatma Phule Vastu Sangrahalaya",
+"tourism": "museum"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 218078556,
+"lat": 18.5269855,
+"lon": 73.850059,
+"tags": {
+"name": "Pataleshwar",
+"wikidata": "Q7144204",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 218697382,
+"lat": 18.5021257,
+"lon": 73.813473,
+"tags": {
+"name": "Chhatrapati Shivaji Maharaj",
+"historic": "memorial",
+"memorial": "statue"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 220385654,
+"lat": 28.5932863,
+"lon": 77.2506471,
+"tags": {
+"name": "हुमायूँ का मकबरा",
+"name:en": "Humayun's Tomb",
+"wikidata": "Q189648",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 220385655,
+"lat": 28.5912881,
+"lon": 77.2481959,
+"tags": {
+"name": "Arab Sarai",
+"wikidata": "Q65041322",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 220385656,
+"lat": 28.5922672,
+"lon": 77.2518983,
+"tags": {
+"name": "Barber's Tomb",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 220693076,
+"lat": 28.5930588,
+"lon": 77.2203445,
+"tags": {
+"name": "Bara Gumbad",
+"name:en": "Bara Gumbad",
+"wikidata": "Q11914956",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 223456540,
+"lat": 28.6270541,
+"lon": 77.2166038,
+"tags": {
+"name": "Samrat Yantra",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 223456559,
+"lat": 28.6270317,
+"lon": 77.2166105,
+"tags": {
+"name": "Jantar Mantar",
+"name:en": "Jantar Mantar Astronomical Observatory, Delhi",
+"wikidata": "Q2045115",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 223903620,
+"lat": 28.6568156,
+"lon": 77.2435292,
+"tags": {
+"name": "Hammam",
+"wikidata": "Q16840917",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 224684383,
+"lat": 12.7429163,
+"lon": 80.2398892,
+"tags": {
+"name": "Crocodile Bank",
+"wikidata": "Q3043083",
+"tourism": "zoo"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 225902795,
+"lat": 22.5608331,
+"lon": 88.2866732,
+"tags": {
+"name": "The Great Banyan Tree",
+"wikidata": "Q2509765",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 229590208,
+"lat": 26.9116997,
+"lon": 75.8194991,
+"tags": {
+"name": "Albert Hall Museum",
+"tourism": "museum"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "way",
+"id": 232879052,
+"lat": 18.5106663,
+"lon": 73.8495105,
+"tags": {
+"name": "Bharat Itihas Sanshodhak Mandal",
+"wikidata": "Q3635786",
+"tourism": "museum"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 233262400,
+"lat": 28.6086582,
+"lon": 77.2450597,
+"tags": {
+"name": "Sher Mandal",
+"wikidata": "Q63929741",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 236181449,
+"lat": 27.0978212,
+"lon": 77.6658343,
+"tags": {
+"name": "Daulat Khana",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 236181937,
+"lat": 27.096871,
+"lon": 77.6654148,
+"tags": {
+"name": "Miriam's House",
+"wikidata": "Q98360518",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 236182314,
+"lat": 27.0978309,
+"lon": 77.6661199,
+"tags": {
+"name": "Diwan-i Khas",
+"wikidata": "Q98360092",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 238186115,
+"lat": 17.3616023,
+"lon": 78.474641,
+"tags": {
+"name": "Charminar",
+"name:en": "Charminar",
+"wikidata": "Q1771696",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 238192345,
+"lat": 17.36518,
+"lon": 78.4827188,
+"tags": {
+"name": "Purani Haveli",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 238192600,
+"lat": 17.357295,
+"lon": 78.476429,
+"tags": {
+"name": "Moghalpura Tomb",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 238284090,
+"lat": 17.3713697,
+"lon": 78.4804413,
+"tags": {
+"name": "Salar Jung Museum",
+"wikidata": "Q1864572",
+"tourism": "museum"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 240501599,
+"lat": 13.0474151,
+"lon": 80.2395221,
+"tags": {
+"name": "Kamaraj Memorial House",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 253509394,
+"lat": 17.3953984,
+"lon": 78.3967858,
+"tags": {
+"name": "Qutub Shahi Tombs",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 264281528,
+"lat": 18.5107488,
+"lon": 73.8544846,
+"tags": {
+"name": "Raja Dinkar Kelkar Museum",
+"wikidata": "Q1134736",
+"tourism": "museum"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 264863907,
+"lat": 28.6555473,
+"lon": 77.2409804,
+"tags": {
+"name": "Red Fort",
+"name:en": "Red Fort",
+"wikidata": "Q45957",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 265419720,
+"lat": 17.4113276,
+"lon": 78.4841749,
+"tags": {
+"name": "chenna reddy memorial",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 265813745,
+"lat": 28.6459604,
+"lon": 77.2221607,
+"tags": {
+"name": "Anglo Arabic Public School",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 265818322,
+"lat": 28.6668384,
+"lon": 77.2290228,
+"tags": {
+"name": "Kashmiri Gate",
+"name:en": "Kashmiri Gate",
+"wikidata": "Q1196073",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 265972476,
+"lat": 28.6441506,
+"lon": 77.2449457,
+"tags": {
+"name": "City Wall South of Daryaganj",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 273780384,
+"lat": 12.9852007,
+"lon": 77.5918529,
+"tags": {
+"name": "Indira Gandhi Musical Fountain",
+"tourism": "attraction"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 273786646,
+"lat": 12.9859021,
+"lon": 77.5907713,
+"tags": {
+"name": "National Military Memorial",
+"tourism": "attraction",
+"historic": "memorial"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 280416231,
+"lat": 15.3746882,
+"lon": 73.838668,
+"tags": {
+"name": "Naval Aviation Museum",
+"wikidata": "Q12063607",
+"tourism": "museum"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 281501992,
+"lat": 17.4033146,
+"lon": 78.4738346,
+"tags": {
+"name": "Hill Fort",
+"wikidata": "Q5762124",
+"historic": "castle"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 289319863,
+"lat": 9.9726886,
+"lon": 76.2420155,
+"tags": {
+"name": "Fort Vypin Walkway",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 290390068,
+"lat": 18.531747,
+"lon": 73.8455143,
+"tags": {
+"name": "Sawai Gandharva Smarak",
+"tourism": "museum"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 292194565,
+"lat": 28.6097445,
+"lon": 77.2341981,
+"tags": {
+"name": "National Gallery of Modern Art",
+"wikidata": "Q1338832",
+"tourism": "gallery"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 310318567,
+"lat": 27.179872,
+"lon": 78.0213195,
+"tags": {
+"name": "Agra Fort",
+"name:en": "Agra Fort",
+"wikidata": "Q171857",
+"historic": "fort"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 312174968,
+"lat": 12.3133922,
+"lon": 76.6224549,
+"tags": {
+"name": "University Folklore Museum",
+"wikidata": "Q5464421",
+"tourism": "museum"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "way",
+"id": 318606404,
+"lat": 17.4091161,
+"lon": 78.4636325,
+"tags": {
+"name": "Khairunissa Tomb",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 320353008,
+"lat": 28.657782,
+"lon": 77.242638,
+"tags": {
+"name": "Zafar Mahal",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 325369042,
+"lat": 22.5851071,
+"lon": 88.3467617,
+"tags": {
+"name": "Howrah Bridge",
+"name:en": "Howrah Bridge",
+"wikidata": "Q739641",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 327551780,
+"lat": 12.9752179,
+"lon": 77.5964063,
+"tags": {
+"name": "Visvesvaraya Industrial and Technology Museum",
+"name:en": "Visvesvaraya Industrial and Technological Museum",
+"wikidata": "Q3537014",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 344477101,
+"lat": 13.003365,
+"lon": 80.2383892,
+"tags": {
+"name": "Chennai Snake Park",
+"wikidata": "Q5091461",
+"tourism": "zoo"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 346806298,
+"lat": 27.173145,
+"lon": 78.0406344,
+"tags": {
+"name": "Jal Mahal",
+"historic": "castle"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 348302998,
+"lat": 28.5960926,
+"lon": 77.2465688,
+"tags": {
+"name": "Sundarwala Mahal",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 348304653,
+"lat": 28.5924972,
+"lon": 77.2425207,
+"tags": {
+"name": "Barakhamba's Tomb",
+"name:en": "Barakhamba's Tomb",
+"wikidata": "Q4858263",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 348482305,
+"lat": 28.599926,
+"lon": 77.2061794,
+"tags": {
+"name": "Indira Gandhi Memorial",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 351418767,
+"lat": 28.638825,
+"lon": 77.2459116,
+"tags": {
+"name": "National Gandhi Museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 355095196,
+"lat": 13.0739026,
+"lon": 80.2630582,
+"tags": {
+"name": "Tamilnadu Police Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 355669137,
+"lat": 13.0543908,
+"lon": 80.2755928,
+"tags": {
+"name": "Mahakavi Subramania Bharati Memorial",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 356425974,
+"lat": 19.0516545,
+"lon": 72.8327799,
+"tags": {
+"name": "The Bombay Art Society",
+"tourism": "gallery"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 358782035,
+"lat": 22.5375331,
+"lon": 88.3510016,
+"tags": {
+"name": "Netaji Bhavan",
+"wikidata": "Q11325387",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 359469611,
+"lat": 22.5680469,
+"lon": 88.34502,
+"tags": {
+"name": "Calcutta Town Hall",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 359480716,
+"lat": 22.5968262,
+"lon": 88.3671931,
+"tags": {
+"name": "Shobhabazar Rajbari Nathmandir",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 359770137,
+"lat": 28.6142483,
+"lon": 77.201801,
+"tags": {
+"name": "Jaipur Column",
+"wikidata": "Q19817766",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 359830366,
+"lat": 28.6026393,
+"lon": 77.1987406,
+"tags": {
+"name": "Prime Minister Museum",
+"name:en": "Prime Minister Museum",
+"wikidata": "Q111538262",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 361691482,
+"lat": 17.4203369,
+"lon": 78.4211309,
+"tags": {
+"name": "Chiraan Palace",
+"historic": "castle"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 361709652,
+"lat": 28.6129323,
+"lon": 77.2294925,
+"tags": {
+"name": "India Gate",
+"name:en": "India Gate",
+"wikidata": "Q245347",
+"tourism": "attraction",
+"historic": "monument",
+"memorial": "war_memorial"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 362945041,
+"lat": 22.5425436,
+"lon": 88.3471386,
+"tags": {
+"name": "Nehru Children's Museum",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 362945043,
+"lat": 22.5429275,
+"lon": 88.3455118,
+"tags": {
+"name": "Academy of Fine Arts",
+"tourism": "gallery"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 369140381,
+"lat": 28.5244172,
+"lon": 77.1854503,
+"tags": {
+"name": "Qutb Minar",
+"wikidata": "Q187635",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 369460776,
+"lat": 19.2064882,
+"lon": 72.9065182,
+"tags": {
+"name": "Kanheri Cave Complex",
+"wikidata": "Q1356198",
+"tourism": "attraction",
+"historic": "archaeological_site"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 370543749,
+"lat": 28.596083,
+"lon": 77.245343,
+"tags": {
+"name": "Sunder Burj",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 370547040,
+"lat": 28.5979537,
+"lon": 77.2439228,
+"tags": {
+"name": "Lakkarwala Burj",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 375257537,
+"lat": 27.1750078,
+"lon": 78.0420989,
+"tags": {
+"name": "Taj Mahal",
+"name:en": "Taj Mahal",
+"wikidata": "Q9141",
+"tourism": "attraction",
+"historic": "tomb"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 378105192,
+"lat": 27.1928681,
+"lon": 78.0309946,
+"tags": {
+"name": "एतमाद-उद-दौला का मक़बरा",
+"name:en": "I'timād-ud-Daulah's Tomb",
+"wikidata": "Q1318766",
+"tourism": "attraction",
+"historic": "monument"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 378458224,
+"lat": 17.3992311,
+"lon": 78.4703179,
+"tags": {
+"name": "Telangana State Archaeology Museum",
+"name:en": "Telangana State Archaeology Museum",
+"tourism": "museum"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 389522750,
+"lat": 9.9638908,
+"lon": 76.242808,
+"tags": {
+"name": "Kerala Kathakali Centre",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 390485989,
+"lat": 12.9225358,
+"lon": 80.2514915,
+"tags": {
+"name": "Modern Art Gallery",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 403809790,
+"lat": 28.5947986,
+"lon": 77.2506746,
+"tags": {
+"name": "North Pavilion",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 403809792,
+"lat": 28.593717,
+"lon": 77.2467374,
+"tags": {
+"name": "Bu Halima's Tomb",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 403809796,
+"lat": 28.5921517,
+"lon": 77.2454986,
+"tags": {
+"name": "Mosque",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 407703323,
+"lat": 9.9676557,
+"lon": 76.2439316,
+"tags": {
+"name": "Fort Kochi Jail",
+"name:en": "Fort Kochi Jail",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 410063780,
+"lat": 26.9912076,
+"lon": 75.851227,
+"tags": {
+"name": "Stepwell Panna Meena",
+"wikidata": "Q97119522",
+"historic": "monument"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "way",
+"id": 411229869,
+"lat": 9.9659432,
+"lon": 76.2410559,
+"tags": {
+"name": "St Francis Church",
+"wikidata": "Q3595372",
+"tourism": "attraction",
+"historic": "church"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 427324277,
+"lat": 18.9412237,
+"lon": 72.8384994,
+"tags": {
+"name": "Bombay Fort Wall Remnant",
+"historic": "fort"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 430170196,
+"lat": 15.5002528,
+"lon": 73.9138262,
+"tags": {
+"name": "Wax World Museum",
+"name:en": "Wax De goa",
+"tourism": "museum"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 431512593,
+"lat": 19.0465923,
+"lon": 72.8676061,
+"tags": {
+"name": "सायन किल्ला",
+"name:en": "Sion Fort",
+"wikidata": "Q7525357",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 434893333,
+"lat": 18.9219635,
+"lon": 72.8345639,
+"tags": {
+"name": "Gateway of India",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 435588871,
+"lat": 17.3315252,
+"lon": 78.4660636,
+"tags": {
+"name": "Falaknuma Palace",
+"wikidata": "Q2263539",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 435831217,
+"lat": 27.1731765,
+"lon": 78.0436083,
+"tags": {
+"name": "Jal Mahal",
+"historic": "castle"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 455720627,
+"lat": 26.9261982,
+"lon": 75.8237052,
+"tags": {
+"name": "City Palace",
+"wikidata": "Q2723395",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "way",
+"id": 455721904,
+"lat": 26.9264609,
+"lon": 75.8238641,
+"tags": {
+"name": "Diwan-i-Khas",
+"historic": "monument"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "way",
+"id": 469676019,
+"lat": 22.5552308,
+"lon": 88.3311452,
+"tags": {
+"name": "James Princep Memorial",
+"historic": "monument"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 469678553,
+"lat": 22.553012,
+"lon": 88.3287993,
+"tags": {
+"name": "Lascar War Memorial",
+"wikidata": "Q15241748",
+"historic": "monument"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 476004361,
+"lat": 28.5242243,
+"lon": 77.185685,
+"tags": {
+"name": "Ala'i Darwaza",
+"wikidata": "Q61638119",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 485053609,
+"lat": 28.631373,
+"lon": 77.2178856,
+"tags": {
+"name": "National Charkha Museum",
+"wikidata": "Q64798321",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 499889060,
+"lat": 28.6259824,
+"lon": 77.2090323,
+"tags": {
+"name": "Baba Baghel Sikh Museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 500411689,
+"lat": 28.6260842,
+"lon": 77.2250119,
+"tags": {
+"name": "Agrasen ki Baoli",
+"wikidata": "Q4693773",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 500413797,
+"lat": 28.6265544,
+"lon": 77.2165508,
+"tags": {
+"name": "Ram Yantra",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 500413800,
+"lat": 28.6262973,
+"lon": 77.2165371,
+"tags": {
+"name": "Ram Yantra",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 519234909,
+"lat": 24.597038,
+"lon": 73.661143,
+"tags": {
+"name": "Rajiv Gandhi Garden",
+"name:en": "Rajiv Gandhi Garden",
+"wikidata": "Q24895427",
+"tourism": "attraction"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "way",
+"id": 544021562,
+"lat": 24.5937739,
+"lon": 73.6476525,
+"tags": {
+"name": "SajjanGarh Biological Park",
+"wikidata": "Q22080053",
+"tourism": "zoo"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "way",
+"id": 545405140,
+"lat": 28.6092238,
+"lon": 77.2443006,
+"tags": {
+"name": "Purana Qila Baoli",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 558535323,
+"lat": 17.4321945,
+"lon": 78.4652338,
+"tags": {
+"name": "Jalavihar Water Park",
+"tourism": "theme_park"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 573336195,
+"lat": 22.582127,
+"lon": 88.36021,
+"tags": {
+"name": "Marble Palace",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 584818793,
+"lat": 22.5628721,
+"lon": 88.3492381,
+"tags": {
+"name": "Shaheed Minar",
+"wikidata": "Q7461557",
+"historic": "monument"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 589501803,
+"lat": 9.9565351,
+"lon": 76.2514645,
+"tags": {
+"name": "Papavinashanathirtham",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 589578696,
+"lat": 9.9574826,
+"lon": 76.2593016,
+"tags": {
+"name": "Mattancherry Paradesi Synagogue",
+"name:en": "Mattancherry Paradesi Synagogue",
+"wikidata": "Q3495970",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 629094962,
+"lat": 19.1547465,
+"lon": 72.8951778,
+"tags": {
+"name": "Film City Temple",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 629094968,
+"lat": 19.1640399,
+"lon": 72.8887741,
+"tags": {
+"name": "Abu Village",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 632857882,
+"lat": 28.5217776,
+"lon": 77.1905415,
+"tags": {
+"name": "Azim Khan's Tomb",
+"wikidata": "Q33110105",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 632857886,
+"lat": 28.5196439,
+"lon": 77.1937648,
+"tags": {
+"name": "Qila Rai Pithora",
+"wikidata": "Q14512138",
+"historic": "fort"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 648053885,
+"lat": 28.5054881,
+"lon": 77.2677059,
+"tags": {
+"name": "Adilabad Fort",
+"historic": "fort"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 656323590,
+"lat": 12.3053965,
+"lon": 76.6556614,
+"tags": {
+"name": "Mysore Palace",
+"wikidata": "Q456575",
+"historic": "castle"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "way",
+"id": 698892682,
+"lat": 28.6584958,
+"lon": 77.2437233,
+"tags": {
+"name": "Shahi Burj",
+"wikidata": "Q16899990",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 705233057,
+"lat": 31.6199709,
+"lon": 74.8765357,
+"tags": {
+"name": "Shri Harmandir Sahib",
+"name:en": "Shri Harmandir Sahib",
+"wikidata": "Q180422",
+"tourism": "attraction"
+},
+"tbo_city": "Amritsar"
+},
+{
+"type": "way",
+"id": 722671018,
+"lat": 9.9583833,
+"lon": 76.2591534,
+"tags": {
+"name": "Mattancherry Dutch Palace Complex",
+"wikidata": "Q1267941",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 722704258,
+"lat": 9.9674566,
+"lon": 76.2411729,
+"tags": {
+"name": "Bastion Bungalow",
+"name:en": "Bastion Bungalow",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 722975378,
+"lat": 9.9686232,
+"lon": 76.246532,
+"tags": {
+"name": "Aspinwall House",
+"tourism": "attraction"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 759848626,
+"lat": 26.8988965,
+"lon": 75.8162134,
+"tags": {
+"name": "Police Shahid Smarak",
+"historic": "memorial",
+"memorial": "memorial"
+},
+"tbo_city": "Jaipur"
+},
+{
+"type": "way",
+"id": 780761850,
+"lat": 17.3725941,
+"lon": 78.4136076,
+"tags": {
+"name": "Bapu Ghat",
+"historic": "memorial"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 798978582,
+"lat": 9.9623926,
+"lon": 76.2584413,
+"tags": {
+"name": "Suresh Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 810236006,
+"lat": 12.3222738,
+"lon": 76.6174845,
+"tags": {
+"name": "Chittaranjan Palace",
+"wikidata": "Q30593359",
+"tourism": "hotel",
+"historic": "castle"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "way",
+"id": 818709474,
+"lat": 28.5246695,
+"lon": 77.1859371,
+"tags": {
+"name": "Qutub Minar Complex",
+"name:en": "Qutub Minar Complex",
+"wikidata": "Q1074330",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 839844477,
+"lat": 28.6127558,
+"lon": 77.2330441,
+"tags": {
+"name": "National War Memorial",
+"wikidata": "Q17747063",
+"historic": "memorial",
+"memorial": "war_memorial"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 895122216,
+"lat": 28.613772,
+"lon": 77.2421421,
+"tags": {
+"name": "National Handicrafts Museum",
+"name:en": "National Handicrafts Museum",
+"wikidata": "Q3630755",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 898464100,
+"lat": 27.1854932,
+"lon": 78.0244785,
+"tags": {
+"name": "Hathi Ghat",
+"tourism": "attraction"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 933350847,
+"lat": 17.3896429,
+"lon": 78.3964365,
+"tags": {
+"name": "Golconda Jail",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 933350848,
+"lat": 17.3888123,
+"lon": 78.4015625,
+"tags": {
+"name": "Golkonda Reservoir",
+"historic": "archaeological_site"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 964602899,
+"lat": 13.060781,
+"lon": 80.2826628,
+"tags": {
+"name": "Dr. M. G. Ramachandran Memorial Arch",
+"historic": "monument"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 964604228,
+"lat": 13.0716192,
+"lon": 80.2851807,
+"tags": {
+"name": "Tamil Nadu Legislative Assembly Diamond Jubilee Arch",
+"historic": "monument"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 973075081,
+"lat": 28.6092384,
+"lon": 77.2439768,
+"tags": {
+"name": "पुराना किला",
+"name:en": "Purana Qila",
+"wikidata": "Q1151529",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 973086049,
+"lat": 28.6462557,
+"lon": 77.2240104,
+"tags": {
+"name": "Ajmeri Gate",
+"tourism": "attraction",
+"historic": "city_gate"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 973086053,
+"lat": 28.6422826,
+"lon": 77.2326907,
+"tags": {
+"name": "Turkman Gate",
+"name:en": "Turkman Gate",
+"tourism": "attraction",
+"historic": "yes"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 973086054,
+"lat": 28.6411842,
+"lon": 77.2405636,
+"tags": {
+"name": "Delhi Gate",
+"name:en": "Delhi Gate",
+"wikidata": "Q5253759",
+"tourism": "attraction",
+"historic": "city_gate"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1006878175,
+"lat": 18.9783197,
+"lon": 72.8363811,
+"tags": {
+"name": "Veermata Jijabhai Sculpture",
+"historic": "monument"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 1021331582,
+"lat": 13.0494586,
+"lon": 80.2803262,
+"tags": {
+"name": "Vivekananda Heritage Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1023657482,
+"lat": 13.0120377,
+"lon": 77.5938183,
+"tags": {
+"name": "Mysore Lancer's Haifa Memorial",
+"tourism": "attraction",
+"historic": "memorial"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 1024427218,
+"lat": 28.612841,
+"lon": 77.231137,
+"tags": {
+"name": "Netaji Subhash Chandra Bose's canopy",
+"wikidata": "Q113258441",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1024434128,
+"lat": 28.6127617,
+"lon": 77.2330498,
+"tags": {
+"name": "Amar Jawan Jyoti",
+"historic": "memorial",
+"memorial": "eternal_flame"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1024448928,
+"lat": 28.6032517,
+"lon": 77.1936686,
+"tags": {
+"name": "Cenotaph",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1036372983,
+"lat": 28.5916704,
+"lon": 77.2564423,
+"tags": {
+"name": "Waste to Wonders Dinosaur Park",
+"tourism": "theme_park"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1076054313,
+"lat": 12.3038652,
+"lon": 76.6649814,
+"tags": {
+"name": "Lokaranjan Mahal",
+"tourism": "attraction"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "way",
+"id": 1076054320,
+"lat": 12.3056198,
+"lon": 76.6657773,
+"tags": {
+"name": "Srikantadatta Narasimharaja Wodeyar Snow City",
+"tourism": "attraction"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "way",
+"id": 1089790103,
+"lat": 13.0803519,
+"lon": 80.2875172,
+"tags": {
+"name": "Cornwallis Cupola",
+"historic": "monument"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1089790865,
+"lat": 13.0807315,
+"lon": 80.2876077,
+"tags": {
+"name": "Fort St. George Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1103974957,
+"lat": 13.0872278,
+"lon": 80.2857808,
+"tags": {
+"name": "Hynmers Obelisk",
+"historic": "memorial",
+"memorial": "obelisk"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1104067952,
+"lat": 13.086094,
+"lon": 80.2865875,
+"tags": {
+"name": "Madras High Court Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1124083558,
+"lat": 12.9745198,
+"lon": 77.5968502,
+"tags": {
+"name": "Museum of Art and Photography",
+"wikidata": "Q85787143",
+"tourism": "museum"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 1126975437,
+"lat": 13.0695064,
+"lon": 80.2557907,
+"tags": {
+"name": "Gallery of Contemporary Art",
+"tourism": "gallery"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1126975438,
+"lat": 13.0697106,
+"lon": 80.2560874,
+"tags": {
+"name": "National Art Gallery (Victoria Memorial Hall)",
+"tourism": "gallery"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1126975440,
+"lat": 13.0699832,
+"lon": 80.2564217,
+"tags": {
+"name": "Egmore Childrens Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1126975457,
+"lat": 13.0712663,
+"lon": 80.2567791,
+"tags": {
+"name": "சென்னை அரசு அருங்காட்சியகம்",
+"name:en": "Chennai Government Museum",
+"wikidata": "Q3536763",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1128026670,
+"lat": 28.5991759,
+"lon": 77.2451677,
+"tags": {
+"name": "Azimganj Serai",
+"historic": "ruins"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1128362740,
+"lat": 13.06944,
+"lon": 80.283109,
+"tags": {
+"name": "Cooum River Fountain",
+"historic": "ruins"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1128509239,
+"lat": 13.0605152,
+"lon": 80.2605238,
+"tags": {
+"name": "Victoria Technical Institute",
+"name:en": "Victoria Technical Institute",
+"tourism": "attraction"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1134803957,
+"lat": 9.958239,
+"lon": 76.2388424,
+"tags": {
+"name": "Indian Naval Maritime Museum",
+"tourism": "museum"
+},
+"tbo_city": "Kochi"
+},
+{
+"type": "way",
+"id": 1137558567,
+"lat": 28.6267717,
+"lon": 77.216526,
+"tags": {
+"name": "Jai Prakash Yantra",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1137558568,
+"lat": 28.6267698,
+"lon": 77.2167118,
+"tags": {
+"name": "Jai Prakash Yantra",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1137558570,
+"lat": 28.6275946,
+"lon": 77.2163745,
+"tags": {
+"name": "Misra Yantra",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1145089204,
+"lat": 18.5193872,
+"lon": 73.855355,
+"tags": {
+"name": "Shaniwar Wada",
+"name:en": "Shaniwarwada",
+"wikidata": "Q1351060",
+"historic": "fort"
+},
+"tbo_city": "Pune"
+},
+{
+"type": "way",
+"id": 1156298790,
+"lat": 12.97432,
+"lon": 77.5952261,
+"tags": {
+"name": "Venkatappa Art Gallery",
+"tourism": "gallery"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 1157886187,
+"lat": 22.6083749,
+"lon": 88.4616548,
+"tags": {
+"name": "Harinalaya",
+"tourism": "zoo"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 1158201996,
+"lat": 22.6022754,
+"lon": 88.4653941,
+"tags": {
+"name": "Solar Dome",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 1158240739,
+"lat": 22.6027854,
+"lon": 88.4663182,
+"tags": {
+"name": "Bengal Village",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 1158240743,
+"lat": 22.6023472,
+"lon": 88.4683804,
+"tags": {
+"name": "Musical Fountain",
+"tourism": "attraction"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 1158422521,
+"lat": 22.6079126,
+"lon": 88.4654173,
+"tags": {
+"name": "Butterfly Garden",
+"tourism": "zoo"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 1158422530,
+"lat": 22.6097187,
+"lon": 88.4670179,
+"tags": {
+"name": "Seven Wonders",
+"tourism": "museum"
+},
+"tbo_city": "Kolkata"
+},
+{
+"type": "way",
+"id": 1174922273,
+"lat": 28.5926022,
+"lon": 77.2479471,
+"tags": {
+"name": "Afsarwala's Tomb",
+"wikidata": "Q41650707",
+"historic": "archaeological_site"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1178009706,
+"lat": 13.0803404,
+"lon": 80.2852514,
+"tags": {
+"name": "Fort St. George",
+"wikidata": "Q1438739",
+"tourism": "attraction",
+"historic": "castle"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1192131943,
+"lat": 12.3058016,
+"lon": 76.6743145,
+"tags": {
+"name": "Regional Museum of Natural History Mysore",
+"wikidata": "Q7309109",
+"tourism": "museum"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "way",
+"id": 1198033079,
+"lat": 12.3048059,
+"lon": 76.663944,
+"tags": {
+"name": "Lokaranjan Aquarium",
+"tourism": "aquarium"
+},
+"tbo_city": "Mysuru"
+},
+{
+"type": "way",
+"id": 1218426672,
+"lat": 28.6163754,
+"lon": 77.2036447,
+"tags": {
+"name": "Uprashtrapati Bhavan",
+"wikidata": "Q7925035",
+"historic": "castle"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1232135995,
+"lat": 31.62021,
+"lon": 74.880507,
+"tags": {
+"name": "Jallianwala Bagh",
+"name:en": "Jallianwala Bagh",
+"tourism": "attraction",
+"historic": "memorial",
+"memorial": "obelisk"
+},
+"tbo_city": "Amritsar"
+},
+{
+"type": "way",
+"id": 1237662330,
+"lat": 13.0563314,
+"lon": 80.2686361,
+"tags": {
+"name": "Amir Mahal",
+"historic": "castle"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1248096979,
+"lat": 28.6131055,
+"lon": 77.2455757,
+"tags": {
+"name": "National Science Center",
+"wikidata": "Q6978272",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1289189671,
+"lat": 19.0284492,
+"lon": 72.8366494,
+"tags": {
+"name": "Veer Savarkar Smarak",
+"name:en": "Veer Savarkar Smarak",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 1327864113,
+"lat": 28.5208506,
+"lon": 77.1816516,
+"tags": {
+"name": "Gandhak Ki Baoli",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1329343138,
+"lat": 18.9260573,
+"lon": 72.8330579,
+"tags": {
+"name": "CSMVS Children’s Museum",
+"tourism": "museum"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 1349153514,
+"lat": 15.4997164,
+"lon": 73.8940901,
+"tags": {
+"name": "Solar Souto Maior",
+"tourism": "museum"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 1349157733,
+"lat": 15.4993005,
+"lon": 73.9182491,
+"tags": {
+"name": "Gate of St. Paul's College",
+"wikidata": "Q2983675",
+"tourism": "attraction",
+"historic": "ruins"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 1349252611,
+"lat": 15.4999385,
+"lon": 73.9158714,
+"tags": {
+"name": "Agro-Ecotourism Center",
+"tourism": "attraction"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 1349252643,
+"lat": 15.5055686,
+"lon": 73.9141705,
+"tags": {
+"name": "Gate of the Palace of Adil Shah",
+"historic": "ruins"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 1349265057,
+"lat": 15.4997294,
+"lon": 73.9066053,
+"tags": {
+"name": "Ruins of Church of St. Augustine",
+"wikidata": "Q30753669",
+"historic": "ruins"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 1349269967,
+"lat": 15.5029077,
+"lon": 73.9102816,
+"tags": {
+"name": "Mill Stones of Gun Powder Factory",
+"historic": "ruins"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 1349279010,
+"lat": 15.5057726,
+"lon": 73.91362,
+"tags": {
+"name": "Arch of Viceroys",
+"wikidata": "Q9627847",
+"tourism": "attraction",
+"historic": "city_gate"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 1360414109,
+"lat": 24.5675606,
+"lon": 73.6780208,
+"tags": {
+"name": "jagmandir palace",
+"historic": "castle"
+},
+"tbo_city": "Udaipur"
+},
+{
+"type": "way",
+"id": 1361098049,
+"lat": 28.5913863,
+"lon": 77.2418635,
+"tags": {
+"name": "Nizamuddin Dargah Complex",
+"wikidata": "Q2427934",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1377396798,
+"lat": 28.5937855,
+"lon": 77.2451107,
+"tags": {
+"name": "Humayun Museum",
+"tourism": "museum"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1379887485,
+"lat": 15.4778492,
+"lon": 73.8089642,
+"tags": {
+"name": "Science Center",
+"wikidata": "Q5575103",
+"tourism": "attraction"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 1394167948,
+"lat": 28.6003217,
+"lon": 77.2382214,
+"tags": {
+"name": "Lal Bangla Mausoleums",
+"tourism": "attraction",
+"historic": "tomb"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1448399388,
+"lat": 28.6428101,
+"lon": 77.2503376,
+"tags": {
+"name": "Veer Bhumi",
+"wikidata": "Q4593",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1448399390,
+"lat": 28.6440719,
+"lon": 77.2489573,
+"tags": {
+"name": "Shakti Sthal",
+"wikidata": "Q1149",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1448399391,
+"lat": 28.6488421,
+"lon": 77.2480359,
+"tags": {
+"name": "Shantivan",
+"wikidata": "Q1047",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1454838166,
+"lat": 28.6405152,
+"lon": 77.2366416,
+"tags": {
+"name": "Mahilla Haat",
+"tourism": "attraction"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1456200194,
+"lat": 17.2604454,
+"lon": 78.6808147,
+"tags": {
+"name": "Kripalu Cave",
+"tourism": "attraction"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 1467492976,
+"lat": 12.9750573,
+"lon": 77.5967483,
+"tags": {
+"name": "HAL Marut HF-24",
+"tourism": "attraction",
+"historic": "aircraft"
+},
+"tbo_city": "Bengaluru"
+},
+{
+"type": "way",
+"id": 1475176294,
+"lat": 15.2592612,
+"lon": 73.9384344,
+"tags": {
+"name": "Laterite Ruins",
+"historic": "ruins"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 1475176297,
+"lat": 15.2591038,
+"lon": 73.9384965,
+"tags": {
+"name": "Laterite Ruins",
+"historic": "ruins"
+},
+"tbo_city": "Goa"
+},
+{
+"type": "way",
+"id": 1492056631,
+"lat": 17.3746143,
+"lon": 78.4652026,
+"tags": {
+"name": "Pooja store",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 1492076035,
+"lat": 17.3735713,
+"lon": 78.4687968,
+"tags": {
+"name": "Pooja store",
+"historic": "monument"
+},
+"tbo_city": "Hyderabad"
+},
+{
+"type": "way",
+"id": 1510447381,
+"lat": 13.0708331,
+"lon": 80.2566926,
+"tags": {
+"name": "Egmore Government Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1513777624,
+"lat": 28.6621384,
+"lon": 77.2345076,
+"tags": {
+"name": "Old Magazine Gate",
+"historic": "fort"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1513777993,
+"lat": 28.6614525,
+"lon": 77.2355382,
+"tags": {
+"name": "Old Magazine Gate",
+"historic": "fort"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1552245187,
+"lat": 18.9255759,
+"lon": 72.8327135,
+"tags": {
+"name": "INS Vikrant Memorial",
+"wikidata": "Q123704510",
+"historic": "memorial",
+"memorial": "sculpture"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 1552618807,
+"lat": 13.0396627,
+"lon": 80.2794733,
+"tags": {
+"name": "Chennai Lighthouse Museum",
+"tourism": "museum"
+},
+"tbo_city": "Chennai"
+},
+{
+"type": "way",
+"id": 1564169347,
+"lat": 18.9629389,
+"lon": 72.9314225,
+"tags": {
+"name": "Elephanta Caves",
+"name:en": "Elephanta Caves",
+"wikidata": "Q649384",
+"tourism": "attraction"
+},
+"tbo_city": "Mumbai"
+},
+{
+"type": "way",
+"id": 1564172826,
+"lat": 27.0974846,
+"lon": 77.6658369,
+"tags": {
+"name": "फ़तेहपुर सीकरी",
+"name:en": "Fatehpur Sikri",
+"wikidata": "Q179046",
+"tourism": "attraction"
+},
+"tbo_city": "Agra"
+},
+{
+"type": "way",
+"id": 1594537853,
+"lat": 28.5190996,
+"lon": 77.1799122,
+"tags": {
+"name": "Zafar Mahal",
+"historic": "castle"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1594542670,
+"lat": 28.5132308,
+"lon": 77.177002,
+"tags": {
+"name": "Shamsi Talab Pavillion",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1594542671,
+"lat": 28.5142994,
+"lon": 77.1785238,
+"tags": {
+"name": "Jahaz Mahal",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+},
+{
+"type": "way",
+"id": 1594542672,
+"lat": 28.5133919,
+"lon": 77.179307,
+"tags": {
+"name": "Mughal Jharna",
+"historic": "monument"
+},
+"tbo_city": "Delhi"
+}
+]
+}

@@ -188,6 +188,94 @@ services:
     volumes: ["./databases/tbo/catalogue:/catalogue:ro"]
     depends_on: { worker: { condition: service_started } }
 
+  # ---------------------------------------------------------------- sightseeing: its own pipeline beside the hotels' (sightseeing/README.md)
+  # three sightseeing suppliers with rate plans: the same three feeds as the hotel suppliers, plus live quotes and bookings
+  sightseeing-supplier-p:
+    build: databases/sightseeing_suppliers
+    image: hackvoyage/sightseeing-supplier
+    restart: unless-stopped
+    mem_limit: 256m
+    environment: { SUPPLIER_CODE: P, SUPPLIER_NAME: "Sightseeing supplier P - activity marketplace", SEED: "201" }
+    ports: ["127.0.0.1:${SIGHTSEEING_SUPPLIER_P_PORT:-8211}:8000"]
+    volumes: [sightseeing-supplier-p:/var/lib/supplier]
+  sightseeing-supplier-q:          # the same image as P, built once
+    image: hackvoyage/sightseeing-supplier
+    pull_policy: never
+    restart: unless-stopped
+    mem_limit: 256m
+    environment: { SUPPLIER_CODE: Q, SUPPLIER_NAME: "Sightseeing supplier Q - travel agency feed", SEED: "202" }
+    ports: ["127.0.0.1:${SIGHTSEEING_SUPPLIER_Q_PORT:-8212}:8000"]
+    volumes: [sightseeing-supplier-q:/var/lib/supplier]
+    depends_on: [sightseeing-supplier-p]
+  sightseeing-supplier-r:
+    image: hackvoyage/sightseeing-supplier
+    pull_policy: never
+    restart: unless-stopped
+    mem_limit: 256m
+    environment: { SUPPLIER_CODE: R, SUPPLIER_NAME: "Sightseeing supplier R - trade wholesaler", SEED: "203" }
+    ports: ["127.0.0.1:${SIGHTSEEING_SUPPLIER_R_PORT:-8213}:8000"]
+    volumes: [sightseeing-supplier-r:/var/lib/supplier]
+    depends_on: [sightseeing-supplier-p]
+
+  # sightseeing feeds -> Kafka: topics tour.db, tour.batch, tour.stream, keyed by city. Creates the schema sightseeing at start
+  sightseeing-ingestor:
+    build: { context: sightseeing, dockerfile: ingestor/Dockerfile }
+    image: hackvoyage/sightseeing-ingestor
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      KAFKA: kafka:9092
+      PARTITIONS: "16"
+    ports: ["127.0.0.1:${SIGHTSEEING_INGESTOR_PORT:-8822}:8820"]
+    volumes: [sightseeing-stage:/data/stage]
+    depends_on: { kafka: { condition: service_healthy }, tbo-db: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8820/status', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Kafka -> schema sightseeing: read, block, score, link or new product, rate plans. Each worker owns some partitions, so some cities
+  sightseeing-worker:
+    build: sightseeing/worker
+    image: hackvoyage/sightseeing-worker
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dsightseeing"
+      KAFKA: kafka:9092
+      PARTITIONS: "16"
+      THREADS: "2"
+      MODELS_DIR: /models                  # tour model versions made by the sightseeing trainer; version 1 is baked into the image
+    volumes: ["sightseeing-models:/models:ro"]
+    deploy: { replicas: "${SIGHTSEEING_WORKERS:-2}" }
+    depends_on: { sightseeing-ingestor: { condition: service_healthy } }
+
+  # tour model versions: retrain from the unsure matches, test on real attractions, activate, roll back
+  sightseeing-trainer:
+    build: { context: ., dockerfile: sightseeing/trainer/Dockerfile }
+    image: hackvoyage/sightseeing-trainer
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo?options=-csearch_path%3Dsightseeing"
+      MODELS_DIR: /models
+      TRAIN_JOBS: "4"                      # cores a retrain may use
+    ports: ["127.0.0.1:${SIGHTSEEING_TRAINER_PORT:-8862}:8860"]
+    volumes: ["sightseeing-models:/models"]
+    depends_on: { tbo-db: { condition: service_healthy } }
+
+  # the sightseeing console: tours, suppliers and their feeds, unsure matches, tables, SQL, model versions. Creates the schema too
+  sightseeing-console:
+    build: { context: sightseeing, dockerfile: console/Dockerfile }
+    image: hackvoyage/sightseeing-console
+    restart: unless-stopped
+    environment:
+      TBO_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      INGESTOR: http://sightseeing-ingestor:8820
+      TRAINER: http://sightseeing-trainer:8860
+    ports: ["127.0.0.1:${SIGHTSEEING_CONSOLE_PORT:-8831}:8800"]
+    volumes: ["sightseeing-console:/var/lib/console"]
+    depends_on: { tbo-db: { condition: service_healthy } }
+
 volumes:
   supplier1:
   supplier2:
@@ -197,3 +285,9 @@ volumes:
   stage:
   console:
   models:
+  sightseeing-supplier-p:
+  sightseeing-supplier-q:
+  sightseeing-supplier-r:
+  sightseeing-stage:
+  sightseeing-models:
+  sightseeing-console:

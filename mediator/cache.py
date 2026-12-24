@@ -11,8 +11,9 @@ The mediator's cache, in its own Redis database (REDIS_URL ends in /1) and under
 Searches are cached per product and supplier, not per whole page: a price change drops only that product's entries, and a city search
 reuses what it can. Invalidation comes from Kafka, with an own consumer group (mediator-cache), read only:
   supplier.stream, supplier.batch, supplier.db   hotel events: "rate" (a room's price), "upsert" and "delete" (a hotel at a supplier)
-  tour.stream, tour.batch                          tour events of kind "rateplan": a listing and a date range
-Only the affected products' entries are dropped, and for tours only those with a date in the range.
+  tour.stream, tour.batch, tour.db                 tour events (sightseeing/CONTRACT.md, section 4): "rateplan" (a listing and a date range,
+                                                   "from" and "to"), "upsert" and "delete" (a tour at a supplier: its options may have changed)
+Only the affected products' entries are dropped, and for a rateplan only those with a date in its range.
 """
 import asyncio
 import json
@@ -27,7 +28,7 @@ import redis.asyncio as redis
 from confluent_kafka import Consumer
 
 TTL_S, LAST_S, INDEX_S = int(os.environ.get("MEDIATOR_TTL", 180)), 24 * 3600, 24 * 3600
-TOPICS = ["supplier.stream", "supplier.batch", "supplier.db", "tour.stream", "tour.batch"]
+TOPICS = ["supplier.stream", "supplier.batch", "supplier.db", "tour.stream", "tour.batch", "tour.db"]
 GROUP = os.environ.get("MEDIATOR_GROUP", "mediator-cache")
 
 # KEYS: gen, entry, index, last.  ARGV: gen seen before asking, value, ttl, last ttl. Writes only if nothing changed meanwhile.
@@ -174,7 +175,7 @@ def affected(db, hotel, tour):
     """Events -> [(kind, product, first date, last date)], each product once per range. Listings not in the catalogue are skipped."""
     rooms = {e["room_listing_id"] for e in hotel if e.get("kind") == "rate" and e.get("room_listing_id")}
     listings = {e["listing_id"] for e in hotel if e.get("kind") in ("upsert", "delete") and e.get("listing_id")}
-    plans = [e for e in tour if e.get("kind") == "rateplan"]
+    plans = [e for e in tour if e.get("kind") in ("rateplan", "upsert", "delete")]
     out = set()
     with psycopg.connect(db, connect_timeout=3) as c:
         if rooms or listings:
@@ -189,7 +190,7 @@ def affected(db, hotel, tour):
             except psycopg.errors.UndefinedTable:
                 where = {}
             for e in plans:
-                first, last = date_range(e)
+                first, last = date_range(e) if e.get("kind") == "rateplan" else ("", "")   # a tour itself changed: every date
                 for lid in {str(x) for x in [e.get("listing_id")] + list(e.get("listing_ids") or []) if x}:
                     for (l2, sup), p in where.items():
                         if l2 == lid and (not e.get("supplier") or e["supplier"] == sup):

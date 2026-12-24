@@ -12,6 +12,9 @@ curl -s "localhost:8870/offers?kind=hotel&city=Goa"
 curl -s "localhost:8870/offers?kind=tour&city=Goa&date=2027-02-10&adults=2&children=1"
 ```
 
+Tours come from the sightseeing suppliers P, Q and R (`databases/sightseeing_suppliers/`), through the tables the sightseeing pipeline
+fills (schema `sightseeing`). Their rate plans cover 2027.
+
 ## The mediated schema: `Offer`
 
 One row is one supplier's price for one option of one product, for one question. The JSON schema is [offer.schema.json](offer.schema.json)
@@ -30,7 +33,7 @@ One row is one supplier's price for one option of one product, for one question.
 | `price`, `currency`, `price_basis`, `taxes` | as the supplier quoted them | as the supplier quoted them |
 | `cancellation`, `free_cancel_h` | the supplier's words, and the free cancellation hours read from them | the same |
 | `payment`, `pay_later` | the supplier's words, and whether it can be paid later | the same |
-| `availability` | `available`, rooms `left`, `reason` when not | `available`, seats `left`, `reason`: does not run that weekday, closed, only N seats left, adults only |
+| `availability` | `available`, rooms `left`, `reason` when not | `available`, seats `left`, `reason` in the supplier's words: `does not run on Tue`, `closed on this date`, `only 2 seats left`, `sold out`, `no rate plan for this date` |
 | `booking` | what the wrapper needs to book: offer id and version | option id and start time |
 | `fetched_at` | when the supplier gave the price | the same |
 | `freshness` | `live`, `cached`, `last_known` or `failed` | the same |
@@ -46,7 +49,7 @@ A wrapper turns a mediated question into a supplier's own request, and the answe
 | Wrapper | Asks | Books | Reads the answer with |
 |---|---|---|---|
 | Hotels | `POST /rates {"listings": [...]}`, the hotel suppliers' API as it is | `POST /book {"key", "offer_id", "version"}`; no answer: `GET /book?key=` | the supplier's saved schema mapping (`common/mapping.py`) and the price rules of `common/offers.py` |
-| Tours | `POST /quote {"listing_ids", "date", "adults", "children"}` | `POST /book {"listing_id", "option_id", "date", "slot", "adults", "children", "ref"}` | the shared contract of the tour suppliers; currencies with the rates of `common/offers.py` |
+| Tours | `POST /quote {"listing_ids", "date", "adults", "children"}` | `POST /book {"listing_id", "option_id", "date", "slot", "adults", "children", "ref"}` | the tour suppliers' contract ([sightseeing/CONTRACT.md](../sightseeing/CONTRACT.md)); currencies with the rates of `common/offers.py`; the option's name from the tour as the supplier sent it (`supplier_listing.data`), since a quote has only its id; free cancellation hours from each supplier's own words (P: `up to 24 hours before`, Q: `at least 2 days in advance`, R: `CXL 48HRS PRIOR`) |
 
 The hotel suppliers quote one stay only: 15 January 2027, 2 nights, 2 adults. That is not changed. A hotel question for another stay is
 answered with 422 and the reason. Leave date, nights and travellers out to get that stay. Tour suppliers answer for any date and any
@@ -61,12 +64,12 @@ or more up to the next whole second unless told not to (`ceil_threshold`), which
 Tour suppliers price from rate plans, so the same tour has a different answer for each date and each mix of travellers:
 
 ```bash
-curl -s "localhost:8870/offers?kind=tour&city=Goa&date=2026-12-28&adults=2&children=2"   # high season, children's prices
-curl -s "localhost:8870/offers/tour/STUB-T03?date=2027-01-26&adults=4"                      # one product on a day it may not run
+curl -s "localhost:8870/offers?kind=tour&city=Goa&date=2027-02-10&adults=2&children=2"   # a season, children's prices
+curl -s "localhost:8870/offers?kind=tour&city=London&date=2027-01-26&adults=4"             # some do not run or are closed that day
 ```
 
-Every option and start time is a row, also when it cannot be booked: `availability.reason` then says why (`does not run on Tuesdays`,
-`closed on this date`, `only 2 seats left`, `adults only`). Each date and mix of travellers is its own cache entry. A booking drops the
+Every option and start time is a row, also when it cannot be booked: `availability.reason` then says why (`does not run on Tue`,
+`closed on this date`, `only 2 seats left`, `no rate plan for this date`). Each date and mix of travellers is its own cache entry. A booking drops the
 entries of that product and day, so the next search shows the seats that are left. A `rateplan` event drops only the dates it names.
 
 ## The query planner
@@ -74,7 +77,8 @@ entries of that product and day, so the next search shows the seats that are lef
 A question is: kind, a city or product ids, date, nights, adults, children ([planner.py](planner.py)).
 
 1. **Who sells what**, from the merged catalogue. Hotels: `tbo.hotel` ← `tbo.supplier_listing.tbo_hotel_id` ← `tbo.supplier_room`.
-   Tours: `sightseeing.product` ← `sightseeing.supplier_listing.product_id`. Only enabled suppliers.
+   Tours: `sightseeing.product` ← `sightseeing.supplier_listing.product_id`, only products that are `active` (for sale). Only enabled
+   suppliers. A tour waiting for a person (no `product_id` yet) is not offered.
 2. **The cache**, per product and supplier.
 3. **One sub-query per supplier** for everything not cached, all at the same time.
 4. **Fusion.** Per product: every offer of every supplier, in INR, sorted by price, and the best one: the cheapest that can be booked;
@@ -94,8 +98,10 @@ Redis database 1, keys starting with `med:` ([cache.py](cache.py)). The search s
 - The last live answer is kept for 24 hours, for `last_known`.
 - **Invalidation** reads Kafka with its own consumer group, `mediator-cache`, and never writes to Kafka.
   Hotel events on `supplier.stream`, `supplier.batch` and `supplier.db` (`rate`, `upsert`, `delete`) drop that hotel's entries.
-  Tour events of kind `rateplan` on `tour.stream` and `tour.batch` drop that product's entries for the dates in the event's range.
-  The range may be given as `from`/`to`, `date_from`/`date_to`, `start`/`end`, `valid_from`/`valid_to`, `dates` or `date`. No range: every date.
+  Tour events on `tour.stream`, `tour.batch` and `tour.db`: a `rateplan` drops that product's entries for the dates in its range
+  (`from`/`to` in the sightseeing suppliers' events; `date_from`/`date_to`, `start`/`end`, `valid_from`/`valid_to`, `dates` or `date`
+  are read too; no range: every date). An `upsert` or `delete` of a tour drops that product's entries for every date, so a whole
+  database merge drops every product of that supplier.
 - An answer that was asked for before a change is not cached after it: each product has a counter that a change raises, and an entry is
   only written if the counter is the same as when the question started.
 - A booking drops that product's entries for its date, because rooms or seats were taken.
@@ -141,10 +147,11 @@ An answer to `/offers` has `suppliers` (per supplier: `live`, `cache`, `late`, `
 [tests/mediator/](../tests/mediator/README.md): stub tour suppliers, fusion and currency, slow and failed suppliers, cache and
 invalidation, booking, load. Results: [tests/mediator/Results.md](../tests/mediator/Results.md).
 
+[tests/integration/](../tests/integration/README.md): the same tour checks against the real suppliers P, Q and R and the rate plan
+changes their simulators make, and the stub tests run on the whole system. Results: [tests/integration/Results.md](../tests/integration/Results.md).
+
 ## Limits
 
-- The sightseeing tables and tour suppliers come from the sightseeing pipeline. Until it is merged, the tests use stub tour suppliers
-  with the same contract.
 - Exchange rates and hotel tax are fixed (`common/offers.py`). Tour prices are taken as taxes included.
 - One mediator process. Entries in flight are not shared between two of them; the cache is.
 - Bookings go to mock suppliers. Nothing is paid.

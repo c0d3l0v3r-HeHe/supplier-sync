@@ -48,16 +48,21 @@ class Catalogue:
                 li = p["sellers"].setdefault(sup, {}).setdefault(lid, dict(product=hid, rooms={}))
                 li["rooms"][room] = (tbo_room, room_name)
             return out
+        # Only products for sale (sightseeing/CONTRACT.md: "Only products with active are for sale"), and each option's name from the tour
+        # as the supplier sent it (data.options), since a quote has only the option's id. Read through to_jsonb, so a schema without
+        # these columns (the stub tests' own tables) still works: every product active, no names.
         try:
-            rows = self.q("SELECT p.product_id, p.name, p.city, l.listing_id, l.supplier FROM sightseeing.product p "
+            rows = self.q("SELECT p.product_id, p.name, p.city, l.listing_id, l.supplier, to_jsonb(l) -> 'data' -> 'options' FROM sightseeing.product p "
                           "JOIN sightseeing.supplier_listing l ON l.product_id = p.product_id AND NOT coalesce(l.deleted, false) "
                           "JOIN sightseeing.supplier s ON s.code = l.supplier AND s.enabled "
-                          "WHERE " + ("p.city = %s" if city is not None else "p.product_id = ANY(%s)"), (city if city is not None else list(ids),))
+                          "WHERE coalesce((to_jsonb(p) ->> 'active')::boolean, true) AND "
+                          + ("p.city = %s" if city is not None else "p.product_id = ANY(%s)"), (city if city is not None else list(ids),))
         except psycopg.errors.UndefinedTable:
             return {}                                   # no sightseeing schema in this database yet
-        for pid, name, cty, lid, sup in rows:
+        for pid, name, cty, lid, sup, opts in rows:
             p = out.setdefault(pid, dict(name=name, city=cty, sellers={}))
-            p["sellers"].setdefault(sup, {})[lid] = dict(product=pid)
+            names = {str(o.get("option_id")): o.get("name") for o in opts or [] if isinstance(o, dict) and o.get("option_id") and o.get("name")}
+            p["sellers"].setdefault(sup, {})[lid] = dict(product=pid, options=names)
         return out
 
     async def products(self, kind, city=None, ids=()):

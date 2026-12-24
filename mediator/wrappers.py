@@ -11,12 +11,28 @@ keeps the time limits, rests a supplier that keeps failing, and sends the same q
 """
 import asyncio
 import json
+import re
 import time
 
 from aiohttp import ClientConnectorError, ClientError, ClientSession, ClientTimeout, ConnectionTimeoutError, TCPConnector
 
 from mapping import Mapping
 from offers import FX, convert, free_cancel
+
+# The tour suppliers' own words for free cancellation (sightseeing/CONTRACT.md: "cancellation is the supplier's own words"):
+#   P "Free cancellation up to 24 hours before the start"   Q "Cancel at least 2 days in advance for a full refund"   R "CXL 48HRS PRIOR"
+# and for none: "Non-refundable", "This booking cannot be cancelled or refunded", "NON REF".
+TOUR_CANCEL = [(re.compile(r"free cancellation (?:until|up to) (\d+) hours? before", re.I), 1),
+               (re.compile(r"cancel at least (\d+) days? in advance", re.I), 24),
+               (re.compile(r"cancel at least (\d+) hours? in advance", re.I), 1)]
+NO_CANCEL = re.compile(r"non[\s-]?ref|cannot be cancelled", re.I)
+
+
+def tour_free_cancel(t):
+    """Hours before the start until which a tour can be cancelled for free; None: it cannot."""
+    if NO_CANCEL.search(t):
+        return None
+    return next((int(m.group(1)) * k for rx, k in TOUR_CANCEL if (m := rx.search(t))), None) or free_cancel(t)
 
 LIMIT_S, CONNECT_S = 8.0, 2.0                  # a machine that is gone is noticed after 2 s, one that is slow after 8
 REST_AFTER, REST_S = 3, 20                     # after 3 failures in a row a supplier is not asked for 20 s
@@ -163,7 +179,7 @@ class TourWrapper:
         self.known = {code: (name, url) for code, name, url in rows}
 
     async def quote(self, code, listings, q):
-        """listings: {listing_id: {"product"}}. -> (state, [Offer] or None, ms)"""
+        """listings: {listing_id: {"product", "options": {option_id: name}}}. -> (state, [Offer] or None, ms)"""
         if code not in self.known:
             return "failed", None, 0
         body = dict(listing_ids=sorted(listings), date=q["date"], adults=q["adults"], children=q["children"])
@@ -191,9 +207,11 @@ class TourWrapper:
         ok = bool(x.get("available")) and inr is not None
         cancel = str(x.get("cancellation") or "")
         pay = str(x.get("payment") or "")
-        return offer("tour", q, listings[x["listing_id"]]["product"], code, x["listing_id"], f"{x['option_id']}@{x.get('slot') or ''}", slot=x.get("slot"),
-                     name=x.get("option_name") or x["option_id"], price_inr=inr, price=price, currency=cur or None, price_basis=basis, taxes=x.get("taxes", "included"),
-                     cancellation=cancel or None, free_cancel_h=free_cancel(cancel) if cancel else None, payment=pay or None, pay_later=pay.strip().lower() == "pay later",
+        li = listings[x["listing_id"]]
+        name = x.get("option_name") or (li.get("options") or {}).get(x["option_id"]) or x["option_id"]   # the quote has no name: the catalogue's
+        return offer("tour", q, li["product"], code, x["listing_id"], f"{x['option_id']}@{x.get('slot') or ''}", slot=x.get("slot"),
+                     name=name, price_inr=inr, price=price, currency=cur or None, price_basis=basis, taxes=x.get("taxes", "included"),
+                     cancellation=cancel or None, free_cancel_h=tour_free_cancel(cancel) if cancel else None, payment=pay or None, pay_later=pay.strip().lower() == "pay later",
                      availability=dict(available=ok, left=x.get("seats_left"), reason=None if ok else (x.get("reason") or "no price")),
                      booking=dict(option_id=x["option_id"], slot=x.get("slot")))
 

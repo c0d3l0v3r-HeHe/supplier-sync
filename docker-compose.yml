@@ -276,6 +276,18 @@ services:
     volumes: ["sightseeing-console:/var/lib/console"]
     depends_on: { tbo-db: { condition: service_healthy } }
 
+  # one virtual schema for hotel and tour prices: asks the suppliers through a wrapper each, fuses the answers (mediator/README.md)
+  mediator:
+    build: { context: ., dockerfile: mediator/Dockerfile }
+    image: hackvoyage/mediator
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://tbo:${TBO_DB_PASSWORD:-tbo-local}@tbo-db:5432/tbo"
+      KAFKA: kafka:9092
+      REDIS_URL: redis://redis:6379/1      # its own Redis database: the search service's keys are never touched
+    ports: ["127.0.0.1:${MEDIATOR_PORT:-8870}:8870"]
+    depends_on: { redis: { condition: service_healthy }, tbo-db: { condition: service_healthy }, kafka: { condition: service_healthy } }
+
 volumes:
   supplier1:
   supplier2:

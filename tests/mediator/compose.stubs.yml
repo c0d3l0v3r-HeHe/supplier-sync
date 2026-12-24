@@ -1,0 +1,23 @@
+# Three stub tour suppliers for the mediator's tests, added to the main file:
+#   docker compose -f docker-compose.yml -f tests/mediator/compose.stubs.yml up -d --build tourstub-p tourstub-q tourstub-r
+# (or put both files in COMPOSE_FILE in .env). setup.py registers them in the sightseeing tables.
+# THINK_MS: each one's usual answer time, like the hotel suppliers' LIVE_MS.
+x-stub: &stub
+  build: { context: tests/mediator, dockerfile: Dockerfile.stub }
+  image: hackvoyage/mediator-tour-stub
+  restart: unless-stopped
+  mem_limit: 128m
+
+services:
+  tourstub-p:
+    <<: *stub
+    environment: { SUPPLIER_CODE: STUB-P, THINK_MS: "150" }
+    ports: ["127.0.0.1:${STUB_P_PORT:-8891}:8000"]
+  tourstub-q:
+    <<: *stub
+    environment: { SUPPLIER_CODE: STUB-Q, THINK_MS: "300" }
+    ports: ["127.0.0.1:${STUB_Q_PORT:-8892}:8000"]
+  tourstub-r:
+    <<: *stub
+    environment: { SUPPLIER_CODE: STUB-R, THINK_MS: "600" }
+    ports: ["127.0.0.1:${STUB_R_PORT:-8893}:8000"]

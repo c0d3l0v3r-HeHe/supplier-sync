@@ -188,6 +188,35 @@ services:
     volumes: ["./databases/tbo/catalogue:/catalogue:ro"]
     depends_on: { worker: { condition: service_started } }
 
+  # ---------------------------------------------------------------- sightseeing: its own pipeline beside the hotels' (sightseeing/README.md)
+  # three sightseeing suppliers with rate plans: the same three feeds as the hotel suppliers, plus live quotes and bookings
+  sightseeing-supplier-p:
+    build: databases/sightseeing_suppliers
+    image: hackvoyage/sightseeing-supplier
+    restart: unless-stopped
+    mem_limit: 256m
+    environment: { SUPPLIER_CODE: P, SUPPLIER_NAME: "Sightseeing supplier P - activity marketplace", SEED: "201" }
+    ports: ["127.0.0.1:${SIGHTSEEING_SUPPLIER_P_PORT:-8211}:8000"]
+    volumes: [sightseeing-supplier-p:/var/lib/supplier]
+  sightseeing-supplier-q:          # the same image as P, built once
+    image: hackvoyage/sightseeing-supplier
+    pull_policy: never
+    restart: unless-stopped
+    mem_limit: 256m
+    environment: { SUPPLIER_CODE: Q, SUPPLIER_NAME: "Sightseeing supplier Q - travel agency feed", SEED: "202" }
+    ports: ["127.0.0.1:${SIGHTSEEING_SUPPLIER_Q_PORT:-8212}:8000"]
+    volumes: [sightseeing-supplier-q:/var/lib/supplier]
+    depends_on: [sightseeing-supplier-p]
+  sightseeing-supplier-r:
+    image: hackvoyage/sightseeing-supplier
+    pull_policy: never
+    restart: unless-stopped
+    mem_limit: 256m
+    environment: { SUPPLIER_CODE: R, SUPPLIER_NAME: "Sightseeing supplier R - trade wholesaler", SEED: "203" }
+    ports: ["127.0.0.1:${SIGHTSEEING_SUPPLIER_R_PORT:-8213}:8000"]
+    volumes: [sightseeing-supplier-r:/var/lib/supplier]
+    depends_on: [sightseeing-supplier-p]
+
 volumes:
   supplier1:
   supplier2:
@@ -197,3 +226,6 @@ volumes:
   stage:
   console:
   models:
+  sightseeing-supplier-p:
+  sightseeing-supplier-q:
+  sightseeing-supplier-r:

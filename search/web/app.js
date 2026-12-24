@@ -1,155 +1,428 @@
-const V = document.getElementById("view"), M = document.getElementById("modal");
+"use strict";
+const $ = id => document.getElementById(id);
+const V = $("view"), M = $("modal"), LB = $("lb");
 const esc = s => s == null ? "" : String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN"), num = n => Number(n || 0).toLocaleString("en-IN");
+const pct = x => Math.round((x || 0) * 100) + "%";
 const nice = a => a.replace("Ev ", "EV ");
 const BOARD = {RO: "Room only", BB: "Breakfast included", HB: "Half board"};
 const INC = {ticket: "Entry ticket", guide: "Guide", audio_guide: "Audio guide", transfer: "Hotel transfers", lunch: "Lunch", dinner: "Dinner", skip_line: "Fast-track entry"};
-const PARTS = {price: "Price", cancellation: "Cancellation", payment: "Pay later", reliability: "Supplier", listing: "Listing"};
+// The ranking: 100 points, split as in search/rank.py.
+const PARTS = [["price", "Price", 45], ["reliability", "Supplier record", 20], ["cancellation", "Cancellation", 15], ["payment", "Pay later", 10], ["listing", "Complete listing", 10]];
 const cancel = h => h == null ? "Non-refundable" : `Free cancellation until ${h} h before`;
-const stars = n => n ? `<span class="stars" title="${n} stars" aria-label="${n} stars">${"★".repeat(Math.floor(n))}${n % 1 ? "½" : ""}</span>` : `<span class="muted small">Not rated</span>`;
-const pic = (u, alt = "") => u ? `<img class="ph" loading="lazy" src="${esc(u)}" alt="${esc(alt)}">` : `<div class="ph none">No photo yet</div>`;
+const cancelS = h => h == null ? "Non-refundable" : `Free cancellation to ${h} h before`;
+const starTxt = n => n ? `${n % 1 ? n : Math.round(n)}-star` : "Stars not listed";
+const srcName = s => !s || s === "catalogue" || s === "TBO" ? "TBO" : "Supplier " + s;
 const time = m => !m ? "Duration not stated" : m % 60 ? m + " min" : m / 60 + (m === 60 ? " hour" : " hours");
-let stay = "15 to 17 January 2027 · 2 nights · 2 adults", run = 0;
+const initials = n => (n || "?").replace(/^(the|hotel)\s+/i, "").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const ICON_FIND = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+let run = 0, STATUS = null, nights = 2, view = "";
 
 async function api(path, body) {
   const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || "The server did not answer");
+  if (!r.ok) throw new Error(d.error || "The server did not answer.");
   return d;
 }
-function suppliers(s) {
-  const T = {cache: () => ["", "prices from the cache"], live: x => ["", `answered in ${(x.ms / 1000).toFixed(1)} s`], asking: () => ["wait", "asking…"], late: () => ["bad", "no answer in 8 s, showing its last prices"],
-    failed: () => ["bad", "not reachable, showing its last prices"], resting: () => ["bad", "not reachable, showing its last prices"]};
-  return Object.entries(s).sort().map(([c, x]) => { const [k, t] = T[x.state](x); return `<span class="sup ${k}"><i></i><b>Supplier ${esc(c)}</b> ${t}</span>`; }).join("");
+function setStay(s) {
+  if (!s || !s.check_in) return;
+  const a = new Date(s.check_in + "T00:00:00"), b = new Date(a); b.setDate(a.getDate() + s.nights);
+  const m = d => d.toLocaleString("en-GB", {month: "short"});
+  nights = s.nights;
+  $("stay").textContent = `${a.getDate()}${m(a) === m(b) ? "" : " " + m(a)}–${b.getDate()} ${m(b)} ${b.getFullYear()} · ${s.nights} nights · ${s.adults} adults`;
 }
-const bars = p => `<div class="bars">${Object.entries(PARTS).map(([k, l]) => `<div>${l}<b><i style="width:${p[k] * 100}%"></i></b><span>${Math.round(p[k] * 100)}</span></div>`).join("")}</div>`;
 
-// ------------------------------------------------------------------ results
-const F = {city: "Mumbai", stars: new Set(), amenity: new Set(), cancel: false, later: false, breakfast: false, max: 0, sort: ""};
-let shownN = 20;
+// A photo, or a designed placeholder when there is none or it fails to load.
+window.noPic = alt => { const d = document.createElement("div"); d.className = "nopic"; d.innerHTML = `<span>${esc(initials(alt))}</span><small>No photo</small>`; return d; };
+const img = (u, alt, extra = "") => u ? `<img ${extra} src="${esc(u)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.replaceWith(noPic(this.alt))">`
+  : `<div class="nopic"><span>${esc(initials(alt))}</span><small>No photo</small></div>`;
+
+const LIVE = {cache: () => ["", "cached", "prices from the cache"], live: x => ["", (x.ms / 1000).toFixed(1) + " s", `answered in ${(x.ms / 1000).toFixed(1)} s`],
+  asking: () => ["wait", "asking", "asking now"], late: () => ["bad", "late", "no answer in 8 s, showing its last prices"],
+  failed: () => ["bad", "down", "not reachable, showing its last prices"], resting: () => ["bad", "down", "not reachable, showing its last prices"]};
+const live = s => Object.entries(s || {}).sort().map(([c, x]) => {
+  const [k, t, long] = (LIVE[x.state] || (() => ["", x.state, x.state]))(x);
+  return `<span class="${k}" title="Supplier ${esc(c)}: ${esc(long)}"><i></i><b>${esc(c)}</b><em>${esc(t)}</em><span class="sr">: ${esc(long)}</span></span>`;
+}).join("");
+const scoreBar = p => `<span class="sbar" role="img" aria-label="${esc(PARTS.map(([k, l, w]) => `${l} ${Math.round(p[k] * w)} of ${w}`).join(", "))}">${PARTS.filter(([k]) => p[k] > 0).map(([k, , w]) => `<i style="flex:0 0 calc(${p[k] * w}% - 2px)"></i>`).join("")}<s></s></span>`;
+
+// ------------------------------------------------------------------ hotels in a city
+const F = {city: "Mumbai", stars: new Set(), amenity: new Set(), cancel: false, later: false, breakfast: false, max: 0, sort: "", q: ""};
+let shownN = 20, backY = null, amOpen = false, lastD = null;
+const filtered = () => F.stars.size || F.amenity.size || F.cancel || F.later || F.breakfast || F.max || F.q.trim();
+const skRows = n => Array.from({length: n}, () => `<li class="sk-row" aria-hidden="true"><div class="sk ph"></div><div><div class="sk" style="width:34%;height:11px"></div><div class="sk" style="width:64%;height:30px;margin-top:14px"></div><div class="sk" style="width:46%;height:12px;margin-top:14px"></div><div class="sk" style="width:72%;height:12px;margin-top:24px"></div><div class="sk" style="width:58%;height:12px;margin-top:9px"></div></div><div class="sk-p"><div class="sk" style="width:62%;height:11px"></div><div class="sk" style="width:84%;height:38px;margin-top:14px"></div><div class="sk" style="width:70%;height:11px;margin-top:12px"></div></div></li>`).join("");
+
 async function hotels() {
-  const st = await api("/api/status"), me = ++run;
-  if (!st.cities.some(c => c.city === F.city) && st.cities.length) F.city = st.cities[0].city;
-  V.innerHTML = `<div class="head"><h1>Hotels in</h1><select id="city" aria-label="City">${st.cities.map(c => `<option ${c.city === F.city ? "selected" : ""}>${esc(c.city)}</option>`).join("")}</select><span class="muted push">${stay}</span></div>
-    <div class="layout"><details class="card filt" ${innerWidth > 980 ? "open" : ""}><summary>Filters</summary><div class="filters">
-      <div><h3>Price for the stay, up to <span id="mx"></span></h3><input type="range" id="max" min="5000" max="100000" step="2500" value="${F.max || 100000}" aria-label="Highest price"></div>
-      <div><h3>Stars</h3><div class="chips">${[5, 4, 3, 2].map(n => `<button class="chip ${F.stars.has(n) ? "on" : ""}" data-star="${n}">${n} ★</button>`).join("")}</div></div>
-      <div><h3>Terms</h3>${[["cancel", "Free cancellation"], ["later", "Pay later"], ["breakfast", "Breakfast included"]].map(([k, l]) => `<label><input type="checkbox" data-k="${k}" ${F[k] ? "checked" : ""}>${l}</label>`).join("")}</div>
-      <div><h3>Amenities</h3><div id="am"></div></div></div></details>
-    <section><div class="row" style="margin-bottom:14px"><b id="n"></b><span class="push"></span>${[["", "Recommended"], ["price", "Lowest price"], ["stars", "Most stars"]].map(([k, l]) => `<button class="chip ${F.sort === k ? "on" : ""}" data-sort="${k}">${l}</button>`).join("")}</div>
-      <div class="row" id="sups" style="margin-bottom:14px"></div><div class="list" id="list"></div></section></div>`;
-  const $ = id => document.getElementById(id), mx = () => $("mx").textContent = $("max").value >= 100000 ? "any" : inr($("max").value);
+  const me = ++run; lastD = null;
+  if (!V.querySelector(".lhead")) V.innerHTML = `<section class="lhead"><div class="sk" style="width:220px;height:12px"></div><div class="sk" style="width:420px;height:96px;margin-top:20px"></div></section><div style="margin-top:96px"><ol class="ledger">${skRows(3)}</ol></div>`;
+  const st = await api("/api/status"); if (me !== run) return;
+  STATUS = st;
+  if (!st.cities.length) { V.innerHTML = `<div class="empty page"><h2>No hotels yet.</h2><p>TBO's catalogue is empty. Load it from the console, then come back.</p></div>`; return; }
+  if (!st.cities.some(c => c.city === F.city)) F.city = st.cities[0].city;
+  document.title = `Hotels in ${F.city} · TBO Voyage`;
+  const total = st.cities.reduce((a, c) => a + c.hotels, 0);
+  V.innerHTML = `<section class="lhead">
+      <p class="eyebrow">Hotels · ${st.cities.length} cities · ${num(total)} in TBO's catalogue</p>
+      <div class="lhead-row"><h1 class="big" id="cityname">${esc(F.city)}</h1><p class="lede" id="lede">Asking the suppliers for prices…</p></div>
+      <div class="cities" role="group" aria-label="City">${st.cities.map(c => `<button class="cx" type="button" data-city="${esc(c.city)}" aria-pressed="${c.city === F.city}">${esc(c.city)}<sup>${c.hotels}</sup></button>`).join("")}</div>
+    </section>
+    <div class="tools">
+      <label class="find">${ICON_FIND}<input id="q" type="search" placeholder="Find a hotel or area" autocomplete="off" value="${esc(F.q)}" aria-label="Find a hotel by name or area"></label>
+      <div class="seg" role="group" aria-label="Sort by">${[["", "Recommended"], ["price", "Lowest price"], ["stars", "Most stars"]].map(([k, l]) => `<button type="button" data-sort="${k}" aria-pressed="${F.sort === k}">${l}</button>`).join("")}</div>
+      <span class="count" id="n" aria-live="polite"></span>
+      <div class="live" id="sups" aria-label="Supplier answers"></div>
+    </div>
+    <div class="lgrid">
+      <aside class="rail" aria-label="Filters">
+        <figure class="plot"><div class="fhead"><h3>Where they are</h3><b id="plot-n"></b></div>
+          <svg id="plot" viewBox="0 0 300 200" role="img" aria-label="Positions of the hotels shown"></svg>
+          <figcaption>Placed by each hotel's coordinates. Point at a hotel in the list to find it here.</figcaption></figure>
+        <div class="fsec"><div class="fhead"><h3>Price for the stay</h3><b id="mx"></b></div><div class="hist" id="hist" aria-hidden="true"></div>
+          <input type="range" id="max" min="5000" max="100000" step="2500" value="${F.max || 100000}" aria-label="Highest price for the stay"><div class="range-l"><span>₹5,000</span><span>No limit</span></div></div>
+        <div class="fsec"><h3>Stars</h3><div class="tg" role="group" aria-label="Stars">${[5, 4, 3, 2].map(n => `<button type="button" data-star="${n}" aria-pressed="${F.stars.has(n)}">${n}★</button>`).join("")}</div></div>
+        <div class="fsec"><h3>Terms</h3>${[["cancel", "Free cancellation"], ["later", "Pay later"], ["breakfast", "Breakfast included"]].map(([k, l]) => `<label class="ck"><input type="checkbox" data-k="${k}" ${F[k] ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>
+        <div class="fsec"><h3>Amenities</h3><div id="am"></div></div>
+        <div class="clear" id="clear" ${filtered() ? "" : "hidden"}><button class="link" type="button" data-clear>Clear all filters</button></div>
+      </aside>
+      <section aria-label="Hotels"><ol class="ledger" id="list">${skRows(4)}</ol><div id="more"></div></section>
+    </div>`;
+  const mx = () => { const v = +$("max").value; $("mx").textContent = v >= 100000 ? "Any" : "≤ " + inr(v); if (lastD) hist(lastD.hotels); };
   mx();
-  $("city").onchange = e => { F.city = e.target.value; F.amenity.clear(); shownN = 20; load(); };
-  $("max").oninput = mx; $("max").onchange = e => { F.max = e.target.value >= 100000 ? 0 : +e.target.value; load(); };
-  V.querySelectorAll("[data-star]").forEach(b => b.onclick = () => { const n = +b.dataset.star; F.stars.has(n) ? F.stars.delete(n) : F.stars.add(n); b.classList.toggle("on"); load(); });
-  V.querySelectorAll("[data-k]").forEach(b => b.onchange = () => { F[b.dataset.k] = b.checked; load(); });
-  V.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => { F.sort = b.dataset.sort; V.querySelectorAll("[data-sort]").forEach(x => x.classList.toggle("on", x === b)); load(); });
-  $("am").onchange = e => { const a = e.target.dataset.a; e.target.checked ? F.amenity.add(a) : F.amenity.delete(a); load(); };
+  const reload = () => { $("clear").hidden = !filtered(); shownN = 20; load(); };
+  V.querySelectorAll("[data-city]").forEach(b => b.onclick = () => {
+    if (F.city === b.dataset.city) return;
+    F.city = b.dataset.city; F.amenity.clear(); amOpen = false;
+    V.querySelectorAll("[data-city]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("cityname").textContent = F.city; document.title = `Hotels in ${F.city} · TBO Voyage`;
+    $("list").innerHTML = skRows(4); $("more").innerHTML = ""; $("lede").textContent = "Asking the suppliers for prices…"; lastD = null; reload();
+  });
+  $("max").oninput = mx; $("max").onchange = e => { F.max = +e.target.value >= 100000 ? 0 : +e.target.value; reload(); };
+  V.querySelectorAll("[data-star]").forEach(b => b.onclick = () => { const n = +b.dataset.star; F.stars.has(n) ? F.stars.delete(n) : F.stars.add(n); b.setAttribute("aria-pressed", F.stars.has(n)); reload(); });
+  V.querySelectorAll("[data-k]").forEach(b => b.onchange = () => { F[b.dataset.k] = b.checked; reload(); });
+  V.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => { F.sort = b.dataset.sort; V.querySelectorAll("[data-sort]").forEach(x => x.setAttribute("aria-pressed", x === b)); reload(); });
+  $("am").onchange = e => { const a = e.target.dataset.a; if (!a) return; e.target.checked ? F.amenity.add(a) : F.amenity.delete(a); reload(); };
+  $("am").onclick = e => { if (e.target.id === "am-more") { amOpen = !amOpen; amKey = ""; if (lastD) amen(lastD.amenities); } };
+  let qt; $("q").oninput = e => { clearTimeout(qt); qt = setTimeout(() => { F.q = e.target.value; $("clear").hidden = !filtered(); shownN = 20; if (lastD) paint(lastD); }, 110); };
+  const list = $("list"), dot = id => $("plot").querySelector(`[data-id="${CSS.escape(id)}"]`);
+  let hot = null;
+  const mark = el => { const a = el && el.closest(".row"); const id = a && a.dataset.id; if (id === hot) return; if (hot) { const d = dot(hot); if (d) d.classList.remove("on"); } hot = id; if (id) { const d = dot(id); if (d) { d.classList.add("on"); d.parentNode.appendChild(d); } } };
+  list.onmouseover = e => mark(e.target); list.onfocusin = e => mark(e.target); list.onmouseleave = () => mark(null);
+  $("plot").onclick = e => { const id = e.target.dataset && e.target.dataset.id; if (id) location.hash = "#/hotel/" + encodeURIComponent(id); };
 
-  let turn = 0;
+  let turn = 0, amKey = "";
   async function load() {
     const my = ++turn, q = new URLSearchParams({city: F.city, stream: 1, sort: F.sort, max: F.max || "", stars: [...F.stars].join(), amenity: [...F.amenity].join(), cancel: +F.cancel, later: +F.later, breakfast: +F.breakfast});
-    if (!$("list").children.length) $("list").innerHTML = `<div class="card empty muted">Asking the suppliers…</div>`;
     try {
-      const r = await fetch("/api/search?" + q), rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
-      if (!r.ok) throw new Error((await new Response(new ReadableStream({start(c) { rd.read().then(x => { c.enqueue(x.value); c.close(); }); }})).json()).error);
+      const r = await fetch("/api/search?" + q);
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "The search did not answer.");
+      const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
       for (;;) {
         const {done, value} = await rd.read(); if (done) break;
         buf += dec.decode(value, {stream: true}); const lines = buf.split("\n"); buf = lines.pop();
         if (my !== turn || me !== run) return rd.cancel();
         if (lines.length) paint(JSON.parse(lines[lines.length - 1]));
       }
-    } catch (e) { if (my === turn && me === run) $("list").innerHTML = `<div class="card empty">${esc(e.message)}</div>`; }
+    } catch (e) {
+      if (my !== turn || me !== run) return;
+      $("list").innerHTML = `<li class="empty"><h2>The search stopped.</h2><p>${esc(e.message)}</p><button class="btn" type="button" data-retry>Try again</button></li>`;
+      $("more").innerHTML = ""; $("lede").textContent = "No answer from the search.";
+      $("list").querySelector("[data-retry]").onclick = () => { $("list").innerHTML = skRows(4); load(); };
+    }
   }
+  function amen(all) {
+    const key = all.join("|") + amOpen; if (key === amKey) return; amKey = key;
+    const shown = amOpen ? all : all.slice(0, 8).concat(all.slice(8).filter(a => F.amenity.has(a)));
+    $("am").innerHTML = shown.map(a => `<label class="ck"><input type="checkbox" data-a="${esc(a)}" ${F.amenity.has(a) ? "checked" : ""}><span>${esc(nice(a))}</span></label>`).join("")
+      + (all.length > 8 ? `<button class="link am-more" type="button" id="am-more" aria-expanded="${amOpen}">${amOpen ? "Show fewer" : `Show all ${all.length}`}</button>` : "");
+  }
+  function hist(hs) {
+    const lo = 5000, w = 5000, B = 19, c = Array(B).fill(0), cap = +$("max").value;
+    hs.forEach(h => c[Math.min(B - 1, Math.max(0, Math.floor((h.offer.total - lo) / w)))]++);
+    const m = Math.max(1, ...c);
+    $("hist").innerHTML = c.map((n, i) => `<i class="${lo + i * w < cap ? "in" : ""}" style="height:${n ? Math.max(8, n / m * 100) : 0}%"></i>`).join("");
+  }
+  function plot(hs) {
+    const svg = $("plot"), pts = hs.filter(h => h.lat != null && h.lon != null);
+    $("plot-n").textContent = pts.length ? `${pts.length}` : "";
+    if (!pts.length) { svg.innerHTML = `<text x="150" y="103" text-anchor="middle">No positions to show</text>`; return; }
+    const W = 300, H = 200, P = 16, la = pts.map(h => h.lat), lo = pts.map(h => h.lon);
+    const kx = Math.cos((Math.min(...la) + Math.max(...la)) / 2 * Math.PI / 180);
+    const x0 = Math.min(...lo), y0 = Math.max(...la), sw = (Math.max(...lo) - x0) * kx || .01, sh = (y0 - Math.min(...la)) || .01;
+    const s = Math.min((W - 2 * P) / sw, (H - 2 * P) / sh), ox = (W - sw * s) / 2, oy = (H - sh * s) / 2;
+    const X = h => ox + (h.lon - x0) * kx * s, Y = h => oy + (y0 - h.lat) * s;
+    const groups = {}; pts.forEach(h => { if (h.locality) (groups[h.locality] = groups[h.locality] || []).push(h); });
+    const boxes = [], labels = Object.entries(groups).filter(([, g]) => g.length > 2).sort((a, b) => b[1].length - a[1].length).slice(0, 8).map(([n, g]) => {
+      const cx = g.reduce((a, h) => a + X(h), 0) / g.length, cy = g.reduce((a, h) => a + Y(h), 0) / g.length - 9, w = n.length * 5.9 + 6;
+      const anc = cx < w / 2 + 6 ? "start" : cx > W - w / 2 - 6 ? "end" : "middle", x0 = anc === "start" ? cx : anc === "end" ? cx - w : cx - w / 2;
+      const b = [x0, cy - 9, x0 + w, cy + 3];
+      if (boxes.length >= 4 || b[1] < 0 || boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return "";
+      boxes.push(b); return `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="${anc}">${esc(n)}</text>`;
+    }).join("");
+    const grid = [1, 2, 3].map(i => `<line class="g" x1="${i * W / 4}" y1="0" x2="${i * W / 4}" y2="${H}"/><line class="g" x1="0" y1="${i * H / 4}" x2="${W}" y2="${i * H / 4}"/>`).join("");
+    svg.innerHTML = grid + pts.slice().reverse().map(h => `<circle class="d ${h === hs[0] ? "top" : ""}" data-id="${esc(h.id)}" cx="${X(h).toFixed(1)}" cy="${Y(h).toFixed(1)}" r="${h === hs[0] ? 5.5 : 3.6}"><title>${esc(h.name)}, ${inr(h.offer.total)}</title></circle>`).join("") + labels;
+    hot = null;
+  }
+  const row = (h, i) => `<li><a class="row" href="#/hotel/${encodeURIComponent(h.id)}" data-id="${esc(h.id)}">
+      <div class="ph">${img(h.photo, h.name)}${h.n_photos > 1 ? `<span class="nph">${h.n_photos} photos</span>` : ""}</div>
+      <div><div class="meta"><span class="rank">${String(i + 1).padStart(2, "0")}</span><span>${starTxt(h.stars)}</span><span>${esc([h.locality, h.city].filter(Boolean).join(", "))}</span></div>
+        <h2>${esc(h.name)}</h2>
+        <p class="am">${esc(h.amenities.slice(0, 5).map(nice).join(" / "))}${h.amenities.length > 5 ? ` <span>+${h.amenities.length - 5} more</span>` : ""}</p>
+        <ul class="why">${h.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+        <div class="score" title="Ranking score: ${esc(PARTS.map(([k, l, w]) => `${l} ${Math.round(h.parts[k] * w)}/${w}`).join(", "))}"><b>${Math.round(h.score)}</b><span>/100</span>${scoreBar(h.parts)}</div></div>
+      <div class="pcol"><span class="eyebrow">${h.n_offers > 1 ? `Best of ${h.n_offers} offers` : "1 offer"}</span>
+        <div class="price">${inr(h.offer.total)}</div><span class="per">${nights} nights, taxes included</span>
+        <p class="room">${esc(h.offer.room)}<br><span>${esc(BOARD[h.offer.board] || h.offer.board)}</span></p>
+        ${h.offer.old ? `<span class="flag" title="The supplier did not answer in time. This is its last price.">Last known price</span>` : ""}${h.offer.left ? `<span class="left">${h.offer.left} left at ${esc(h.offer.supplier)}</span>` : ""}
+        <div class="codes" aria-label="Suppliers with a price: ${esc(h.suppliers.join(", "))}">${h.suppliers.slice().sort().map(c => `<span class="code ${c === h.offer.supplier ? "best" : ""}" title="Supplier ${esc(c)}${c === h.offer.supplier ? ", best offer" : ""}">${esc(c)}</span>`).join("")}</div></div></a></li>`;
   function paint(d) {
-    $("n").textContent = `${d.hotels.length} of ${d.total} hotels`; $("sups").innerHTML = suppliers(d.suppliers);
-    $("am").innerHTML = d.amenities.slice(0, 40).map(a => `<label><input type="checkbox" data-a="${esc(a)}" ${F.amenity.has(a) ? "checked" : ""}>${esc(nice(a))}</label>`).join("");
-    $("list").innerHTML = d.hotels.slice(0, shownN).map(h => `<a class="card hotel" href="#/hotel/${esc(h.id)}">${pic(h.photo, h.name)}
-      <div class="mid"><div class="row">${stars(h.stars)}<span class="muted small">${esc([h.locality, h.city].filter(Boolean).join(", "))}</span></div><h2>${esc(h.name)}</h2>
-        <div class="muted small">${esc(h.amenities.slice(0, 5).map(nice).join(" · "))}</div><ul class="why small">${h.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
-      <div class="end"><div class="row"><span class="muted small">${h.suppliers.length > 1 ? h.suppliers.length + " suppliers compared" : "1 supplier"}</span><span class="score" title="Score out of 100">${Math.round(h.score)}</span></div>
-        <div><div class="price">${inr(h.offer.total)}</div><div class="muted small">2 nights, taxes included</div><div class="small">${esc(h.offer.room)}<br>${BOARD[h.offer.board] || ""}</div>${h.offer.old ? '<span class="tag r">Last known price</span>' : ""}</div></div></a>`).join("")
-      + (d.hotels.length > shownN ? `<button class="btn soft" id="more">Show more</button>` : "") || `<div class="card empty">${d.done ? "No hotel fits these filters." : "Asking the suppliers…"}</div>`;
-    const more = $("more"); if (more) more.onclick = () => { shownN += 20; paint(d); };
+    lastD = d; setStay(d.stay);
+    const q = F.q.trim().toLowerCase(), hs = q ? d.hotels.filter(h => (h.name + " " + (h.locality || "")).toLowerCase().includes(q)) : d.hotels;
+    $("sups").innerHTML = live(d.suppliers); amen(d.amenities); hist(d.hotels); plot(hs);
+    $("lede").innerHTML = `${d.total} hotels in ${esc(d.city || F.city)}. <b>${d.hotels.length}</b> ${d.hotels.length === 1 ? "has" : "have"} a price for this stay${F.stars.size || F.amenity.size || F.cancel || F.later || F.breakfast || F.max ? " and fit your filters" : ""}${d.done ? "" : ", more coming"}.`;
+    $("n").innerHTML = q ? `<b>${hs.length}</b> match “${esc(F.q.trim())}”` : `<b>${hs.length}</b> of ${d.total}`;
+    if (!hs.length) {
+      $("more").innerHTML = "";
+      $("list").innerHTML = d.done ? `<li class="empty"><h2>Nothing fits.</h2><p>No hotel in ${esc(F.city)}${q ? ` called “${esc(F.q.trim())}”` : ""} has a price for this stay with these filters.</p>${filtered() ? `<button class="btn ghost" type="button" data-clear>Clear all filters</button>` : ""}</li>` : skRows(4);
+      return;
+    }
+    $("list").innerHTML = hs.slice(0, shownN).map(row).join("");
+    const left = hs.length - shownN;
+    $("more").innerHTML = left > 0 ? `<div class="more-w"><button class="btn ghost" type="button" id="more-b">Show ${Math.min(20, left)} more<span>${left} left</span></button></div>` : "";
+    if (left > 0) $("more-b").onclick = () => { shownN += 20; paint(lastD); };
+    if (backY != null && d.done) { const y = backY; backY = null; requestAnimationFrame(() => scrollTo(0, y)); }
   }
+  V.onclick = e => {
+    if (!e.target.closest("[data-clear]")) return;
+    F.stars.clear(); F.amenity.clear(); F.cancel = F.later = F.breakfast = false; F.max = 0; F.q = ""; amKey = "";
+    $("q").value = ""; $("max").value = 100000; mx();
+    V.querySelectorAll("[data-star]").forEach(b => b.setAttribute("aria-pressed", false)); V.querySelectorAll("[data-k]").forEach(b => b.checked = false);
+    reload();
+  };
   load();
 }
 
 // ------------------------------------------------------------------ one hotel
+const skDetail = () => `<div class="band"><div class="crumbs"><div class="sk" style="width:240px;height:11px"></div></div><div class="hhead"><div><div class="sk" style="width:180px;height:11px"></div><div class="sk" style="width:70%;height:84px;margin-top:20px"></div><div class="sk" style="width:46%;height:14px;margin-top:20px"></div></div><div class="sk" style="height:236px;border-radius:8px"></div></div><div class="gal n5"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>`;
+
 async function hotel(id) {
-  V.innerHTML = `<div class="card empty muted">Asking the suppliers…</div>`;
-  const me = ++run, h = await api("/api/hotel/" + encodeURIComponent(id)); if (me !== run) return;
-  const top = h.rates.flatMap(r => r.offers).sort((a, b) => b.score - a.score)[0], ph = h.photos.slice(0, 5);
-  const filled = [...new Set([...h.photos, ...h.amenities].map(x => x.source).filter(x => x !== "catalogue"))].sort();
-  V.innerHTML = `<div class="head"><div><div class="row">${stars(h.stars)}<span class="muted">${esc(h.address)}</span></div><h1 style="margin-top:6px">${esc(h.name)}</h1></div><a class="btn soft push" href="#/compare/${esc(h.id)}">How this listing was built</a></div>
-    <div class="gallery n${ph.length}">${(ph.length ? ph : [{}]).map(p => pic(p.url, h.name)).join("")}</div>
-    <div class="two"><section><div class="row" style="margin-bottom:14px"><h2 style="font-size:26px">Rooms</h2><span class="muted push">${stay}</span></div><div class="row" style="margin-bottom:14px">${suppliers(h.suppliers)}</div>
-      ${h.rates.map((r, i) => `<div class="card room"><div class="row"><h3>${esc(r.room)}</h3><span class="tag">${BOARD[r.board] || esc(r.board)}</span>${r.offers.length > 1 ? `<span class="muted small push">same room at ${r.offers.length} suppliers</span>` : ""}</div>
-        ${r.offers.map((o, j) => `<div class="offer"><span class="code" title="Supplier ${esc(o.supplier)}">${esc(o.supplier)}</span><div>${j === 0 && r.offers.length > 1 ? '<span class="tag b">Best of these</span> ' : ""}<span class="small">${cancel(o.cancel_h)} · ${o.pay_later ? "pay later" : "pay now"}${o.left ? ` · ${o.left} left` : ""}</span>
-          <div class="muted small">${o.old ? "Last known price, checked again before booking" : esc(o.reasons.filter(x => !/cancellation|Pay later/.test(x)).join(" · "))}</div></div><div class="price">${inr(o.total)}</div><button class="btn ${j ? "soft" : ""}" data-r="${i}" data-o="${j}">Book</button></div>`).join("")}</div>`).join("") || `<div class="card empty">No room is available for these dates.</div>`}</section>
-    <aside class="list">${top ? `<div class="card"><h3 style="font-size:19px;margin-bottom:12px">Why we suggest supplier ${esc(top.supplier)}</h3>${bars(top.parts)}<p class="muted small" style="margin:12px 0 0">${esc(top.room)}, ${inr(top.total)}. Supplier ${esc(top.supplier)} confirmed ${Math.round((h.reliability[top.supplier] || {}).confirmed * 100)}% of ${num((h.reliability[top.supplier] || {}).n)} earlier bookings.</p></div>` : ""}
-      <div class="card"><h3 style="font-size:19px;margin-bottom:12px">Amenities</h3><div class="chips">${h.amenities.map(a => `<span class="tag">${esc(nice(a.name))}</span>`).join("") || '<span class="muted">None listed</span>'}</div></div>
-      <div class="card"><h3 style="font-size:19px;margin-bottom:8px">Contact</h3>${esc(h.phone) || '<span class="muted">No phone listed</span>'}<p class="muted small" style="margin:10px 0 0">${filled.length ? `Photos and details from TBO and supplier${filled.length > 1 ? "s" : ""} ${filled.join(", ")}.` : "Photos and details from TBO."}</p></div></aside></div>`;
+  const me = ++run; V.innerHTML = skDetail(); V.style.removeProperty("--tint");
+  const [h, st] = await Promise.all([api("/api/hotel/" + encodeURIComponent(id)), STATUS ? STATUS : api("/api/status").catch(() => null)]);
+  if (me !== run) return;
+  if (st) STATUS = st; setStay(h.stay);
+  document.title = `${h.name} · TBO Voyage`;
+  const KIND = Object.fromEntries(((STATUS || {}).suppliers || []).map(s => [s.code, (s.name.split(" - ")[1] || "").trim()]));
+  const offers = h.rates.flatMap(r => r.offers), top = offers.slice().sort((a, b) => b.score - a.score)[0];
+  const RT = Object.fromEntries(h.room_types.map(r => [r.id, r]));
+  const cols = [...new Set(offers.map(o => o.supplier))].sort();
+  const sups = [...new Set([...h.listed_by, ...cols])].sort();
+  const ph = h.photos, k = Math.min(5, ph.length), extra = ph.length - k;
+  const from = h.source === "catalogue" ? ["TBO's catalogue"] : [];
+  const built = from.concat(h.listed_by.map(c => "supplier " + c));
+  const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const osm = h.lat != null ? `https://www.openstreetmap.org/?mlat=${h.lat}&mlon=${h.lon}#map=17/${h.lat}/${h.lon}` : "";
+  const coord = h.lat != null ? `${Math.abs(h.lat).toFixed(4)}° ${h.lat >= 0 ? "N" : "S"}, ${Math.abs(h.lon).toFixed(4)}° ${h.lon >= 0 ? "E" : "W"}` : "";
+  const fromSup = h.amenities.filter(a => a.source !== "catalogue").length;
+
+  const cell = (r, i, c) => {
+    const o = r.offers.find(x => x.supplier === c); if (!o) return `<td><span class="na">Not offered</span></td>`;
+    const j = r.offers.indexOf(o), lo = Math.min(...r.offers.map(x => x.total)), many = r.offers.length > 1;
+    const isTop = many && j === 0, isLow = many && o.total === lo && j !== 0;
+    return `<td><button class="cell ${isTop ? "top" : ""}" type="button" data-r="${i}" data-o="${j}" aria-label="Check supplier ${esc(c)}'s price for ${esc(r.room)}, ${esc(BOARD[r.board] || r.board)}: ${inr(o.total)}">
+      ${isTop || isLow || o.old ? `<span class="marks">${isTop ? `<span class="tag s">Top score</span>` : ""}${isLow ? `<span class="tag">Lowest</span>` : ""}${o.old ? `<span class="flag">Last known</span>` : ""}</span>` : ""}
+      <span class="pl"><span class="p price">${inr(o.total)}</span><span class="sc" title="Ranking score">${Math.round(o.score)}<small>/100</small></span></span><span class="t">${cancelS(o.cancel_h)}<br>${o.pay_later ? "Pay later" : "Pay now"}${o.left ? ` · ${o.left} left` : ""}</span><span class="go">Check price →</span></button></td>`;
+  };
+  const spread = r => {
+    if (r.offers.length < 2) return "";
+    const t = r.offers.map(o => o.total), lo = Math.min(...t), hi = Math.max(...t);
+    return `<div class="spread"><span class="eyebrow">Spread ${inr(hi - lo)}</span><div class="trk" aria-hidden="true">${r.offers.slice().sort((a, b) => b.total - a.total).map(o => `<i class="${o.total === lo ? "lo" : ""}" style="left:${hi > lo ? (o.total - lo) / (hi - lo) * 100 : 50}%" title="Supplier ${esc(o.supplier)}: ${inr(o.total)}">${esc(o.supplier)}</i>`).join("")}</div></div>`;
+  };
+  const terms = c => {
+    const os = offers.filter(o => o.supplier === c); if (!os.length) return "";
+    const can = [...new Set(os.map(o => o.cancel_h))].sort((a, b) => (b ?? -1) - (a ?? -1)).map(cancel);
+    const pl = os.filter(o => o.pay_later).length;
+    return `<tr><th scope="row"><span class="code">${esc(c)}</span>Supplier ${esc(c)}</th><td>${can.map(esc).join("<br>")}</td><td>${pl === os.length ? "Pay later" : pl ? `Pay later on ${pl} of ${os.length} offers` : "Pay when booking"}</td><td>${os.length} offer${os.length > 1 ? "s" : ""}</td></tr>`;
+  };
+
+  V.innerHTML = `<div class="band" id="band">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/" data-go-city="${esc(h.city)}">Hotels</a><span aria-hidden="true">/</span><a href="#/" data-go-city="${esc(h.city)}">${esc(h.city)}</a>${h.locality ? `<span aria-hidden="true">/</span><span>${esc(h.locality)}</span>` : ""}</nav>
+      <header class="hhead">
+        <div><p class="eyebrow">${esc([starTxt(h.stars), h.chain].filter(Boolean).join(" · "))}</p><h1>${esc(h.name)}</h1><p class="addr">${esc(h.address || [h.locality, h.city].filter(Boolean).join(", "))}</p></div>
+        ${top ? `<aside class="ticket" id="ticket" aria-label="Best offer">
+          <div class="tk-a"><p class="eyebrow">Best offer · ${Math.round(top.score)} of 100 points</p><p class="price">${inr(top.total)}<small>${h.stay ? h.stay.nights : nights} nights, taxes included</small></p></div>
+          <div class="tk-b"><p>${esc(top.room)} · ${esc(BOARD[top.board] || top.board)}</p><p class="tk-s">Supplier ${esc(top.supplier)} · ${esc(cancelS(top.cancel_h))} · ${top.pay_later ? "pay later" : "pay now"}</p>
+            <div class="tk-act"><button class="btn" type="button" data-top>Check this price</button><button class="btn ghost" type="button" data-jump="rooms">All ${offers.length} offers</button></div></div></aside>`
+        : `<aside class="ticket none" id="ticket"><div class="tk-a" style="height:auto"><p class="eyebrow">No price for this stay</p><p style="margin-top:10px;color:var(--ink-2)">None of the suppliers has a room here for these dates.</p></div></aside>`}
+      </header>
+      ${k ? `<div class="gal n${k}">${ph.slice(0, k).map((p, i) => `<figure><button type="button" data-ph="${i}" aria-label="Open photo ${i + 1} of ${ph.length}, from ${esc(srcName(p.source))}">${img(p.url, `${h.name}, photo ${i + 1}`, i === 0 ? 'id="hero" loading="eager"' : "")}</button><figcaption>Photo from ${esc(srcName(p.source))}</figcaption>${i === k - 1 && extra > 0 ? `<button class="all" type="button" data-ph="${k}">+${extra} more</button>` : ""}</figure>`).join("")}</div>`
+        : `<div class="gal n1" style="height:280px">${img("", h.name)}</div>`}
+    </div>
+    <nav class="subnav" aria-label="On this page">
+      <button type="button" data-jump="rooms">Rooms and prices</button><button type="button" data-jump="amen">Amenities</button><button type="button" data-jump="where">Location</button><button type="button" data-jump="terms">Policies</button>
+      <a class="sn-ext" href="#/compare/${encodeURIComponent(h.id)}">How this listing was built →</a>
+      ${top ? `<div class="sn-price" id="snp"><span class="price"><small>Best offer</small>${inr(top.total)}</span><button class="btn sm" type="button" data-top tabindex="-1">Check price</button></div>` : ""}
+    </nav>
+    <section class="sec" id="rooms"><div class="sec-h"><span class="sn">01</span><h2>Rooms and prices</h2><div class="live" aria-label="Supplier answers">${live(h.suppliers)}</div></div>
+          ${h.rates.length ? `<p class="sec-lede">${offers.length} offer${offers.length > 1 ? "s" : ""} for ${h.rates.length} room${h.rates.length > 1 ? "s" : ""} from ${cols.length} supplier${cols.length > 1 ? "s" : ""}, for the whole stay with taxes. Pick a price to ask the supplier whether it still holds.</p>
+          <table class="mx"><thead><tr><th scope="col">Room</th>${cols.map(c => `<th scope="col"><b>Supplier ${esc(c)}</b>${esc(KIND[c] || "")}</th>`).join("")}</tr></thead>
+            <tbody>${h.rates.map((r, i) => { const t = RT[r.room_type] || {}; return `<tr><th scope="row"><div class="rname">${esc(r.room)}</div><div class="rmeta">${esc([t.size && `${Math.round(t.size)} m²`, t.guests && `Up to ${t.guests} guests`, BOARD[r.board] || r.board].filter(Boolean).join(" · "))}</div>${spread(r)}</th>${cols.map(c => cell(r, i, c)).join("")}</tr>`; }).join("")}</tbody></table>`
+          : `<div class="empty" style="padding:24px 0 8px"><h2 style="font-size:34px">No room for these dates.</h2><p>None of the suppliers has a room here for this stay.</p></div>`}
+    </section>
+    <div class="hbody">
+      <div>
+        <section class="sec" id="amen"><div class="sec-h"><span class="sn">02</span><h2>Amenities</h2><span class="eyebrow">${h.amenities.length} listed</span></div>
+          ${h.amenities.length ? `<ul class="amen">${h.amenities.map(a => `<li>${esc(nice(a.name))}${a.source !== "catalogue" ? `<span title="Filled in from supplier ${esc(a.source)}">via ${esc(a.source)}</span>` : ""}</li>`).join("")}</ul>
+            ${fromSup ? `<p class="note">“via” marks the ${fromSup} amenit${fromSup > 1 ? "ies" : "y"} that a supplier added. TBO's own details are never replaced.</p>` : ""}` : `<p class="muted">No amenities are listed for this hotel.</p>`}
+        </section>
+        <section class="sec" id="where"><div class="sec-h"><span class="sn">03</span><h2>Location</h2></div>
+          <div class="loc"><div><p class="where">${esc(h.address || "Address not listed")}</p>${osm ? `<a class="btn ghost sm ext" href="${esc(osm)}" target="_blank" rel="noopener">Open in OpenStreetMap ↗</a>` : ""}</div>
+            <dl class="facts">${h.locality ? `<div><dt>Area</dt><dd>${esc(h.locality)}</dd></div>` : ""}<div><dt>City</dt><dd>${esc(h.city)}</dd></div>${coord ? `<div><dt>Coordinates</dt><dd class="mono">${coord}</dd></div>` : ""}<div><dt>Phone</dt><dd>${h.phone ? `<a href="tel:${esc(h.phone.replace(/\s/g, ""))}">${esc(h.phone)}</a>` : `<span class="muted">Not listed</span>`}</dd></div></dl></div>
+        </section>
+        <section class="sec" id="terms"><div class="sec-h"><span class="sn">04</span><h2>Policies</h2></div>
+          <p class="sec-lede">Check-in ${h.stay ? new Date(h.stay.check_in + "T00:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}) : ""}, ${h.stay ? h.stay.nights : nights} nights, ${h.stay ? h.stay.adults : 2} adults. Every price includes taxes. Terms differ between suppliers, even for the same room.</p>
+          ${cols.length ? `<table class="pol"><thead><tr><th scope="col">Supplier</th><th scope="col">Cancellation</th><th scope="col">Payment</th><th scope="col">Offers</th></tr></thead><tbody>${cols.map(terms).join("")}</tbody></table>` : ""}
+        </section>
+      </div>
+      <aside class="side">
+        ${top ? `<div class="blk"><p class="eyebrow">Why supplier ${esc(top.supplier)} ranks first</p><h3>${Math.round(top.score)} of 100 points</h3>
+          <div class="brk">${PARTS.map(([key, l, w]) => `<div><span>${l}</span><b><i style="width:${top.parts[key] * 100}%"></i></b><em>${+(top.parts[key] * w).toFixed(1)}<small>/${w}</small></em></div>`).join("")}</div></div>` : ""}
+        <div class="blk"><p class="eyebrow">Supplier record</p><table class="rec"><tbody>${sups.map(c => { const r = h.reliability[c] || {}; return `<tr><th scope="row"><span class="code ${top && c === top.supplier ? "best" : ""}">${esc(c)}</span>Supplier ${esc(c)}<small>${esc(KIND[c] || "")}</small></th><td>${r.n ? `${pct(r.confirmed)} confirmed<small>of ${num(r.n)} bookings</small>` : `<span class="muted">No record</span>`}</td><td>${r.ms ? `${(r.ms / 1000).toFixed(1)} s<small>to answer</small>` : ""}</td></tr>`; }).join("")}</tbody></table></div>
+        <div class="blk"><p class="eyebrow">One listing, ${built.length} source${built.length > 1 ? "s" : ""}</p><p>Merged from ${esc(list(built))}. <a class="link" href="#/compare/${encodeURIComponent(h.id)}">See how</a></p></div>
+      </aside>
+    </div>`;
+
+  const hero = $("hero");
+  if (hero) { const t = () => tint(hero); hero.complete ? t() : hero.addEventListener("load", t, {once: true}); }
   V.querySelectorAll("[data-r]").forEach(b => b.onclick = () => check(h, h.rates[b.dataset.r].offers[b.dataset.o]));
+  V.querySelectorAll("[data-top]").forEach(b => b.onclick = () => check(h, top));
+  V.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => lightbox(ph, +b.dataset.ph, h.name));
+  V.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => $(b.dataset.jump).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
+  V.querySelectorAll("[data-go-city]").forEach(a => a.onclick = () => { F.city = a.dataset.goCity; backY = null; });
+  // Section highlight in the sub-nav, and the price that appears once the ticket scrolls away.
+  const secs = ["rooms", "amen", "where", "terms"].map($), nav = V.querySelectorAll(".subnav [data-jump]");
+  const spy = new IntersectionObserver(() => {
+    let cur = secs[0]; secs.forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s; });
+    nav.forEach(b => b.classList.toggle("on", b.dataset.jump === cur.id));
+  }, {rootMargin: "-120px 0px -55% 0px", threshold: [0, 1]});
+  secs.forEach(s => spy.observe(s));
+  const snp = $("snp");
+  if (snp) new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; snp.classList.toggle("show", on); snp.querySelector("button").tabIndex = on ? 0 : -1; }).observe($("ticket"));
+}
+function tint(im) {
+  try {
+    const c = document.createElement("canvas"); c.width = c.height = 24;
+    const x = c.getContext("2d", {willReadFrequently: true}), w = im.naturalWidth, hh = im.naturalHeight;
+    x.drawImage(im, w * .28, hh * .2, w * .44, hh * .55, 0, 0, 24, 24);
+    const d = x.getImageData(0, 0, 24, 24).data; let r = 0, g = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) { const R = d[i], G = d[i + 1], B = d[i + 2]; if (Math.max(R, G, B) - Math.min(R, G, B) < 28) continue; r += R; g += G; b += B; n++; }
+    if (n > 30) V.style.setProperty("--tint", `rgb(${r / n | 0} ${g / n | 0} ${b / n | 0})`);
+  } catch (e) { /* the page keeps its neutral band */ }
 }
 
-// ------------------------------------------------------------------ live check, then booking
-function box(html) { M.hidden = false; M.innerHTML = `<div class="box" role="dialog" aria-modal="true">${html}</div>`; const c = M.querySelector("[data-x]"); if (c) c.onclick = close; }
-function close() { M.hidden = true; }
+// ------------------------------------------------------------------ photos, full screen
+function lightbox(ps, i, name) {
+  const back = document.activeElement;
+  const show = () => {
+    const p = ps[i];
+    LB.innerHTML = `<div class="lb-stage"><img src="${esc(p.url)}" alt="${esc(name)}, photo ${i + 1} of ${ps.length}"></div>
+      <div class="lb-bar"><button type="button" data-d="-1" aria-label="Previous photo">←</button><span>${i + 1} / ${ps.length} · Photo from ${esc(srcName(p.source))}</span><button type="button" data-d="1" aria-label="Next photo">→</button><button class="x" type="button" data-close aria-label="Close photos">✕</button></div>`;
+    LB.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { i = (i + +b.dataset.d + ps.length) % ps.length; show(); LB.querySelector(`[data-d="${b.dataset.d}"]`).focus(); });
+    LB.querySelector("[data-close]").onclick = shut;
+  };
+  const shut = () => { LB.hidden = true; LB.innerHTML = ""; LB.onkeydown = null; if (back) back.focus(); };
+  LB.hidden = false; LB.setAttribute("role", "dialog"); LB.setAttribute("aria-modal", "true"); LB.setAttribute("aria-label", `Photos of ${name}`);
+  show(); LB.querySelector("[data-close]").focus();
+  LB.onclick = e => { if (e.target === LB || e.target.classList.contains("lb-stage")) shut(); };
+  LB.onkeydown = e => {
+    if (e.key === "Escape") shut();
+    else if (e.key === "ArrowRight" || e.key === "ArrowLeft") { i = (i + (e.key === "ArrowRight" ? 1 : -1) + ps.length) % ps.length; show(); LB.querySelector("[data-close]").focus(); }
+    else trap(e, LB);
+  };
+}
+function trap(e, root) {
+  if (e.key !== "Tab") return;
+  const f = [...root.querySelectorAll("button, a[href], input, select")].filter(x => !x.disabled && x.offsetParent !== null); if (!f.length) return;
+  if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+  else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+}
+
+// ------------------------------------------------------------------ live price check
+let lastFocus = null;
+function box(html) {
+  if (M.hidden) lastFocus = document.activeElement;
+  M.hidden = false; M.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-labelledby="bx-t" tabindex="-1">${html}</div>`;
+  M.querySelectorAll("[data-x]").forEach(b => b.onclick = close);
+  (M.querySelector("[data-focus]") || M.querySelector(".box")).focus();
+}
+function close() { M.hidden = true; M.innerHTML = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); lastFocus = null; }
 M.onclick = e => { if (e.target === M && !M.dataset.busy) close(); };
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !M.dataset.busy) close(); });
-const what = o => `<div class="card" style="background:var(--bg)"><b>${esc(o.room)}</b>, ${BOARD[o.board] || ""}<br><span class="muted">Supplier ${esc(o.supplier)} · ${cancel(o.cancel_h)}</span><div class="price" style="margin-top:6px">${inr(o.total)}</div></div>`;
-const offerNext = (n, intro) => n ? `<p style="margin:0">${intro} The next best supplier for the same room:</p>${what(n)}` : `<p style="margin:0">${intro} No other supplier has this room now.</p>`;
+document.addEventListener("keydown", e => {
+  if (!LB.hidden) return;
+  if (!M.hidden) { if (e.key === "Escape" && !M.dataset.busy) close(); else trap(e, M); }
+});
+const what = (o, label) => `<div class="ocard">${label ? `<p class="eyebrow">${label}</p>` : ""}<div class="ocard-r"><div><b>${esc(o.room)}</b><span>${esc(BOARD[o.board] || o.board || "")} · Supplier ${esc(o.supplier)}</span><span>${esc(cancel(o.cancel_h))} · ${o.pay_later ? "pay later" : "pay now"}</span></div><div class="price">${inr(o.total)}</div></div></div>`;
+const demo = (go, label) => go ? `<button class="link" type="button" id="go">${label} for ${inr(go.total)}</button>` : "";
+const FINE = `<p class="fine">Prices are for the whole stay with taxes. A demo booking goes to a mock supplier, and nothing is charged.</p>`;
 
 async function check(h, o) {
-  box(`<h2>Asking supplier ${esc(o.supplier)}</h2><p class="muted" style="margin:0">Checking that the room and the price still hold.</p>`);
-  let d; try { d = await api("/api/check", {hotel: h.id, offer: o}); } catch (e) { return box(`<h2>Not possible right now</h2><p>${esc(e.message)}</p><button class="btn soft" data-x>Close</button>`); }
-  const secs = ` <span class="muted small">Checked in ${(d.ms / 1000).toFixed(1)} s.</span>`;
-  const go = d.offer || d.next;
-  box({same: () => `<h2>Still available</h2><p style="margin:0">The price has not changed.${secs}</p>${what(d.offer)}`,
-    changed: () => `<h2>The price has changed</h2><p style="margin:0">It was ${inr(o.total)}.${secs}</p>${what(d.offer)}`,
-    sold_out: () => `<h2>Just sold out</h2>${offerNext(d.next, `Supplier ${esc(o.supplier)} has no more of these.`)}`,
-    no_answer: () => `<h2>No answer</h2>${offerNext(d.next, `Supplier ${esc(o.supplier)} did not answer.`)}`}[d.state]()
-    + `<div class="row">${go ? `<button class="btn" id="go">Book for ${inr(go.total)}</button>` : ""}<button class="btn soft" data-x>Not now</button></div><p class="muted small" style="margin:0">Demo booking at a mock supplier. Nothing is charged.</p>`);
-  if (go) document.getElementById("go").onclick = () => book(h, go);
+  box(`<p class="eyebrow">Supplier ${esc(o.supplier)} · ${esc(o.room)}</p><h2 id="bx-t">Checking the price…</h2><div class="prog" role="progressbar" aria-label="Waiting for the supplier"><i></i></div><p>The supplier is asked for this exact room and stay. It has up to 8 seconds to answer.</p><div class="bx-act"><button class="btn ghost" type="button" data-x data-focus>Cancel</button></div>`);
+  const mine = M.firstChild;
+  let d; try { d = await api("/api/check", {hotel: h.id, offer: o}); } catch (e) { if (M.firstChild !== mine) return; return box(`<p class="eyebrow">Supplier ${esc(o.supplier)}</p><h2 id="bx-t">Not possible right now</h2><p>${esc(e.message)}</p><div class="bx-act"><button class="btn" type="button" data-x data-focus>Close</button></div>`); }
+  if (M.hidden || M.firstChild !== mine) return;
+  const secs = `Checked with supplier ${esc(o.supplier)} in ${(d.ms / 1000).toFixed(1)} s`, go = d.offer || d.next;
+  const body = {
+    same: () => `<p class="eyebrow">${secs}</p><h2 id="bx-t">The price holds.</h2>${what(d.offer)}`,
+    changed: () => `<p class="eyebrow">${secs}</p><h2 id="bx-t">The price has changed.</h2><p class="was">Was <s>${inr(o.total)}</s> · now ${inr(d.offer.total)}</p>${what(d.offer)}`,
+    sold_out: () => `<p class="eyebrow">${secs}</p><h2 id="bx-t">Just sold out at supplier ${esc(o.supplier)}.</h2>${d.next ? what(d.next, `Next best for the same room · supplier ${esc(d.next.supplier)}`) : "<p>No other supplier has this room now.</p>"}`,
+    no_answer: () => `<p class="eyebrow">Supplier ${esc(o.supplier)} · no answer in time</p><h2 id="bx-t">Supplier ${esc(o.supplier)} did not answer.</h2>${d.next ? what(d.next, `Next best for the same room · supplier ${esc(d.next.supplier)}`) : "<p>No other supplier has this room now.</p>"}`,
+  }[d.state];
+  box((body ? body() : `<h2 id="bx-t">No answer</h2>`) + `<div class="bx-act"><button class="btn" type="button" data-x data-focus>Done</button>${demo(go, "Try a demo booking")}</div>${FINE}`);
+  if (go) $("go").onclick = () => book(h, go);
 }
 async function book(h, o) {
   const key = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-  M.dataset.busy = 1; box(`<h2>Booking</h2><p class="muted" style="margin:0">Waiting for supplier ${esc(o.supplier)} to confirm.</p>`);
+  M.dataset.busy = 1; box(`<p class="eyebrow">Demo booking · supplier ${esc(o.supplier)}</p><h2 id="bx-t">Waiting for the supplier…</h2><div class="prog"><i></i></div><p>Waiting for supplier ${esc(o.supplier)} to confirm.</p>`);
   let d; try { d = await api("/api/book", {key, hotel: h.id, offer: o}); } catch (e) { d = {state: "error", msg: e.message}; }
   delete M.dataset.busy;
-  const n = d.next;
-  box(d.state === "confirmed" ? `<h2>Booked</h2><p style="margin:0">Supplier ${esc(d.supplier)} confirmed. Reference <b>${esc(d.ref)}</b>.</p>${what(o)}<button class="btn soft" data-x>Close</button>`
-    : d.state === "unknown" ? `<h2>Not confirmed yet</h2><p style="margin:0">Supplier ${esc(d.supplier)} did not answer in time. We do not book elsewhere, so you cannot end up with two rooms.</p><button class="btn soft" data-x>Close</button>`
-    : d.state === "error" ? `<h2>Not booked</h2><p style="margin:0">${esc(d.msg)}</p><button class="btn soft" data-x>Close</button>`
-    : `<h2>${{failed: "The supplier declined", sold_out: "Just sold out", changed: "The price has just changed"}[d.state]}</h2>${offerNext(n, "Nothing was booked.")}<div class="row">${n ? `<button class="btn" id="go">Book for ${inr(n.total)}</button>` : ""}<button class="btn soft" data-x>Not now</button></div>`);
-  if (n) document.getElementById("go").onclick = () => book(h, n);
+  const n = d.next, ok = `<div class="bx-act"><button class="btn" type="button" data-x data-focus>Close</button></div>`;
+  box(d.state === "confirmed" ? `<p class="eyebrow">Demo booking · mock supplier</p><h2 id="bx-t">Confirmed.</h2><p>Supplier ${esc(d.supplier)} confirmed. Reference <b class="mono">${esc(d.ref)}</b>.</p>${what(o)}${ok}`
+    : d.state === "unknown" ? `<p class="eyebrow">Demo booking</p><h2 id="bx-t">Not confirmed yet.</h2><p>Supplier ${esc(d.supplier)} did not answer in time. Nothing is booked elsewhere, so there can never be two rooms.</p>${ok}`
+    : d.state === "error" ? `<p class="eyebrow">Demo booking</p><h2 id="bx-t">Not booked.</h2><p>${esc(d.msg)}</p>${ok}`
+    : `<p class="eyebrow">Demo booking · nothing was booked</p><h2 id="bx-t">${{failed: "The supplier declined.", sold_out: "Just sold out.", changed: "The price has just changed."}[d.state] || "Not booked."}</h2>${n ? what(n, `Next best for the same room · supplier ${esc(n.supplier)}`) : "<p>No other supplier has this room now.</p>"}<div class="bx-act"><button class="btn" type="button" data-x data-focus>Done</button>${demo(n, "Try it")}</div>`);
+  if (n && $("go")) $("go").onclick = () => book(h, n);
 }
 
 // ------------------------------------------------------------------ sightseeing
 const TF = {city: "Agra", place: "", inc: new Set(), private: false};
 async function tours() {
   const me = ++run, d = await api("/api/tours?city=" + encodeURIComponent(TF.city)); if (me !== run) return;
-  const has = d.cities.some(c => c.city === TF.city);
-  if (!has && d.cities.length) { TF.city = d.cities[0].city; return tours(); }
-  if (!d.cities.length) { V.innerHTML = `<div class="head"><h1>Sightseeing</h1></div><div class="card empty">No tours yet. Merge a tour supplier in the console under Sightseeing.</div>`; return; }
-  const show = () => {
-    const list = d.tours.filter(t => (!TF.place || t.attraction_ids.includes(TF.place)) && [...TF.inc].every(i => t.inclusions.includes(i)) && (!TF.private || t.private));
-    document.getElementById("tl").innerHTML = list.slice(0, 60).map(t => `<article class="card tour"><div><h2>${esc(t.title)}</h2><div class="chips" style="margin:11px 0"><span class="tag b">${time(t.minutes)}</span><span class="tag">${t.private ? "Private" : "Shared"}</span>${t.access === "premium" ? '<span class="tag">Premium access</span>' : ""}${t.inclusions.map(i => `<span class="tag g">${INC[i] || esc(i)}</span>`).join("")}</div>
-        <ul class="why small">${t.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
-      <div class="offers">${t.offers.map((o, i) => `<div title="${esc(o.title)}"><span class="code">${esc(o.supplier)}</span><span class="small">${i === 0 && t.offers.length > 1 ? "<b>Best choice</b><br>" : ""}${cancel(o.cancel_h)} · ${o.pay_later ? "pay later" : "pay now"}</span><span class="price" style="font-size:20px">${inr(o.total)}</span></div>`).join("")}</div></article>`).join("") || `<div class="card empty">No tour fits these filters.</div>`;
-    document.getElementById("tn").textContent = `${list.length} different tours, ${list.reduce((a, t) => a + t.offers.length, 0)} supplier offers`;
-  };
+  setStay(d.stay); document.title = "Sightseeing · TBO Voyage";
+  if (!d.cities.length) { V.innerHTML = `<div class="empty page"><h2>No tours yet.</h2><p>Merge a tour supplier in the console under Sightseeing, then come back.</p></div>`; return; }
+  if (!d.cities.some(c => c.city === TF.city)) { TF.city = d.cities[0].city; return tours(); }
   const used = d.places.filter(p => p.tours);
-  V.innerHTML = `<div class="head"><h1>Sightseeing in</h1><select id="tc" aria-label="City">${d.cities.map(c => `<option ${c.city === TF.city ? "selected" : ""}>${esc(c.city)}</option>`).join("")}</select><span class="muted push">Prices for 2 adults, taxes included</span></div>
-    <div class="layout"><details class="card filt" ${innerWidth > 980 ? "open" : ""}><summary>Filters</summary><div class="filters"><div><h3>Place</h3><select id="tp" style="width:100%;border:0;background:var(--soft);border-radius:12px;padding:10px" aria-label="Place"><option value="">All places</option>${used.map(p => `<option value="${esc(p.id)}" ${TF.place === p.id ? "selected" : ""}>${esc(p.name)} (${p.tours})</option>`).join("")}</select></div>
-      <div><h3>Must include</h3>${Object.entries(INC).filter(([k]) => k !== "ticket").map(([k, l]) => `<label><input type="checkbox" data-i="${k}" ${TF.inc.has(k) ? "checked" : ""}>${l}</label>`).join("")}</div>
-      <div><h3>Group</h3><label><input type="checkbox" id="pv" ${TF.private ? "checked" : ""}>Private only</label></div></div></details>
-    <section><b id="tn"></b><div class="list" id="tl" style="margin-top:14px"></div><p class="muted small">Places: Wikidata, and data © OpenStreetMap contributors.</p></section></div>`;
-  document.getElementById("tc").onchange = e => { TF.city = e.target.value; TF.place = ""; tours(); };
-  document.getElementById("tp").onchange = e => { TF.place = e.target.value; show(); };
-  document.getElementById("pv").onchange = e => { TF.private = e.target.checked; show(); };
+  const show = () => {
+    const ts = d.tours.filter(t => (!TF.place || t.attraction_ids.includes(TF.place)) && [...TF.inc].every(i => t.inclusions.includes(i)) && (!TF.private || t.private));
+    $("tn").innerHTML = `<b>${ts.length}</b> tours · ${ts.reduce((a, t) => a + t.offers.length, 0)} supplier offers`;
+    $("tl").innerHTML = ts.slice(0, 60).map((t, n) => `<li class="trow"><div>
+        <div class="meta"><span class="rank">${String(n + 1).padStart(2, "0")}</span><span>${time(t.minutes)}</span><span>${t.private ? "Private" : "Shared"}</span>${t.access === "premium" ? "<span>Premium access</span>" : ""}</div>
+        <h2>${esc(t.title)}</h2>${t.places && t.places.length ? `<p class="am">${esc(t.places.join(" / "))}</p>` : ""}
+        <ul class="why">${t.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+        <div class="chips">${t.inclusions.map(i => `<span class="tag">${esc(INC[i] || i)}</span>`).join("")}</div></div>
+      <div class="toffers">${t.offers.map((o, i) => `<div class="to" title="${esc(o.title)}"><span class="code ${i === 0 && t.offers.length > 1 ? "best" : ""}">${esc(o.supplier)}</span><span class="t">${i === 0 && t.offers.length > 1 ? "<b>Best choice</b>" : ""}${esc(cancelS(o.cancel_h))} · ${o.pay_later ? "pay later" : "pay now"}</span><span class="price">${inr(o.total)}</span></div>`).join("")}</div></li>`).join("")
+      || `<li class="empty"><h2>Nothing fits.</h2><p>No tour in ${esc(TF.city)} matches these filters.</p></li>`;
+  };
+  V.innerHTML = `<section class="lhead"><p class="eyebrow">Sightseeing · ${d.cities.length} cities</p>
+      <div class="lhead-row"><h1 class="big">${esc(TF.city)}</h1><p class="lede">${d.tours.length} tours to ${used.length} places, each compared across tour suppliers. Prices for 2 adults, taxes included.</p></div></section>
+    <div class="tools" style="margin-top:30px">
+      <label class="sel">City<select id="tc">${d.cities.map(c => `<option ${c.city === TF.city ? "selected" : ""}>${esc(c.city)}</option>`).join("")}</select></label>
+      <label class="sel">Place<select id="tp"><option value="">All places</option>${used.map(p => `<option value="${esc(p.id)}" ${TF.place === p.id ? "selected" : ""}>${esc(p.name)} (${p.tours})</option>`).join("")}</select></label>
+      <span class="count" id="tn" aria-live="polite"></span></div>
+    <div class="lgrid"><aside class="rail" aria-label="Filters">
+        <div class="fsec" style="border-top:0;padding-top:0"><h3>Must include</h3>${Object.entries(INC).filter(([k]) => k !== "ticket").map(([k, l]) => `<label class="ck"><input type="checkbox" data-i="${k}" ${TF.inc.has(k) ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>
+        <div class="fsec"><h3>Group</h3><label class="ck"><input type="checkbox" id="pv" ${TF.private ? "checked" : ""}><span>Private tours only</span></label></div></aside>
+      <section aria-label="Tours"><ol class="ledger" id="tl"></ol><p class="credit">Places: Wikidata, and data © OpenStreetMap contributors.</p></section></div>`;
+  $("tc").onchange = e => { TF.city = e.target.value; TF.place = ""; tours(); };
+  $("tp").onchange = e => { TF.place = e.target.value; show(); };
+  $("pv").onchange = e => { TF.private = e.target.checked; show(); };
   V.querySelectorAll("[data-i]").forEach(b => b.onchange = () => { b.checked ? TF.inc.add(b.dataset.i) : TF.inc.delete(b.dataset.i); show(); });
   show();
 }
@@ -157,35 +430,67 @@ async function tours() {
 // ------------------------------------------------------------------ before and after
 async function compare() {
   const me = ++run, d = await api("/api/compare"); if (me !== run) return;
-  const S = d.steps, a = S[0], z = S[S.length - 1], pct = (x, k) => Math.round(100 * x[k] / x.hotels) + "%";
+  document.title = "Before and after · TBO Voyage";
+  const S = d.steps, a = S[0], z = S[S.length - 1], p = (x, k) => x.hotels ? Math.round(100 * x[k] / x.hotels) : 0, pc = (x, k) => p(x, k) + "%";
   const cols = [["hotels", "Hotels", num], ["bookable", "With prices", num], ["several", "At 2+ suppliers", num], ["phone", "Phone", null], ["stars", "Stars", null], ["with_photos", "Photos", null], ["with_amenities", "Amenities", null], ["photos", "All photos", num], ["rooms", "Room types", num]];
-  V.innerHTML = `<div class="head"><h1>Before and after merging</h1></div>
-    ${S.length > 1 ? `<div class="kpis">${[["Hotels", num(a.hotels), num(z.hotels)], ["Hotels with prices", num(a.bookable), num(z.bookable)], ["Hotels with a photo", pct(a, "with_photos"), pct(z, "with_photos")], ["Hotels with a phone number", pct(a, "phone"), pct(z, "phone")]].map(([l, x, y]) => `<div class="card kpi"><div class="v"><s>${x}</s>${y}</div><div class="muted">${l}</div></div>`).join("")}</div>`
-      : `<div class="card" style="margin-bottom:18px">Nothing has been merged yet. This is TBO's catalogue alone. Press Merge in the console and come back.</div>`}
-    <div class="card wide"><table><thead><tr><th></th>${cols.map(c => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${S.map(s => `<tr><td>${esc(s.label)}</td>${cols.map(([k, , f]) => `<td>${f ? f(s[k]) : pct(s, k)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-    <h2 style="margin:34px 0 14px;font-size:27px">See it on one hotel</h2><div class="pick">${d.hotels.map(h => `<a href="#/compare/${esc(h.id)}"><b>${esc(h.name)}</b><div class="muted small">${esc(h.city)} · TBO and ${h.suppliers} supplier${h.suppliers > 1 ? "s" : ""}</div><div class="small" style="margin-top:7px">Photos ${h.photos_before} → ${h.photos_now} · Amenities ${h.amenities_before} → ${h.amenities_now}</div></a>`).join("") || '<span class="muted">Shown after the first merge.</span>'}</div>`;
+  V.innerHTML = `<section class="lhead"><p class="eyebrow">Before and after merging</p>
+      <div class="lhead-row"><h1 class="big md">What merging added</h1><p class="lede">TBO's catalogue on its own, then after each supplier was merged in. The same hotels, counted the same way.</p></div></section>
+    ${S.length > 1 ? `<div class="kp">${[["Hotels", num(a.hotels), num(z.hotels)], ["Hotels with prices", num(a.bookable), num(z.bookable)], ["Hotels with a photo", pc(a, "with_photos"), pc(z, "with_photos")], ["Hotels with a phone number", pc(a, "phone"), pc(z, "phone")]]
+      .map(([l, x, y]) => `<div><p class="eyebrow">${l}</p><p class="v num">${y}</p><p class="was">Before: ${x}</p></div>`).join("")}</div>`
+      : `<div class="empty page"><h2>Nothing merged yet.</h2><p>This is TBO's catalogue alone. Press Merge in the console and come back.</p></div>`}
+    <div class="tblw"><table class="tbl"><thead><tr><th scope="col">Step</th>${cols.map(c => `<th scope="col">${c[1]}</th>`).join("")}</tr></thead>
+      <tbody>${S.map((s, i) => `<tr class="${i === S.length - 1 && S.length > 1 ? "now" : ""}"><th scope="row">${esc(s.label)}</th>${cols.map(([k, , f]) => f ? `<td>${f(s[k])}</td>` : `<td><span class="pc">${pc(s, k)}<i style="--w:${p(s, k)}%"></i></span></td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <section class="sec" style="padding-bottom:104px"><div class="sec-h" style="border-top:0"><h2>See it on one hotel</h2><span class="eyebrow">${d.hotels.length ? `${d.hotels.length} hotels where suppliers filled gaps` : ""}</span></div>
+      ${d.hotels.length ? `<ol class="picks">${d.hotels.map(h => `<li><a href="#/compare/${encodeURIComponent(h.id)}"><span class="pk-n">${esc(h.name)}</span><span class="pk-c">${esc(h.city)} · TBO and ${h.suppliers} supplier${h.suppliers > 1 ? "s" : ""}</span>
+        <span class="pk-d">Photos ${h.photos_before} → <b>${h.photos_now}</b></span><span class="pk-d">Amenities ${h.amenities_before} → <b>${h.amenities_now}</b></span><span class="arr" aria-hidden="true">→</span></a></li>`).join("")}</ol>` : `<p class="muted">Shown after the first merge.</p>`}</section>`;
 }
 async function compareOne(id) {
   const me = ++run, d = await api("/api/compare/" + encodeURIComponent(id)); if (me !== run) return;
-  const strip = ps => `<div class="strip">${ps.length ? ps.map(p => `<img src="${esc(p.url || p)}" alt="" loading="lazy" ${p.source ? `title="${p.source === "catalogue" ? "TBO" : "Supplier " + esc(p.source)}"` : ""}>`).join("") : '<div class="none">No photo</div>'}</div>`;
-  const line = (k, v) => `<div class="f"><dt>${k}</dt><dd>${v == null || v === "" ? '<span class="miss">missing</span>' : esc(v)}</dd></div>`;
-  const src = s => s === "TBO" || s === "catalogue" ? '<span class="tag">TBO</span>' : s ? `<span class="tag b">Supplier ${esc(s)}</span>` : "";
-  const part = (t, x, extra = "") => `<div class="card"><div class="row"><b>${t}</b><span class="muted small push">${extra}</span></div>${strip(x.photos)}<dl>${line("Name", x.name)}${line("Address", x.address)}${line("Phone", x.phone)}${line("Stars", x.stars)}${line("Amenities", x.amenities.join(", "))}${line("Rooms", x.rooms.join(" · "))}</dl></div>`;
-  const F_ = d.after.fields, n = d.suppliers.length;
-  V.innerHTML = `<div class="head"><h1>${esc(F_.name.value)}</h1><a class="btn soft push" href="#/hotel/${esc(d.id)}">See rooms and prices</a></div>
-    <div class="merge"><div class="frag"><h2 style="font-size:24px">Before: ${n + (d.before ? 1 : 0)} separate listing${n + (d.before ? 1 : 0) > 1 ? "s" : ""}</h2>${d.before ? part("TBO's catalogue", d.before) : ""}${d.suppliers.map(s => part(`Supplier ${esc(s.supplier)}`, {...s.hotel, photos: s.photos, amenities: s.amenities, rooms: s.rooms}, s.prob ? `${Math.round(s.prob * 1000) / 10}% match` : "")).join("")}</div>
-    <div class="frag"><h2 style="font-size:24px">After: one hotel</h2><div class="card after">${strip(d.after.photos)}<dl>${Object.entries({Name: F_.name, Address: F_.address, Phone: F_.phone, Stars: F_.stars}).map(([k, f]) => `<div class="f"><dt>${k}</dt><dd>${f.value == null || f.value === "" ? '<span class="miss">missing</span>' : esc(f.value)} ${src(f.source)}</dd></div>`).join("")}</dl>
-      <h3 style="font-size:18px;margin:14px 0 9px">Amenities</h3><div class="chips">${d.after.amenities.map(a => `<span class="tag ${a.source === "catalogue" ? "" : "b"}" title="${a.source === "catalogue" ? "TBO" : "Supplier " + esc(a.source)}">${esc(a.name)}</span>`).join("")}</div>
-      <h3 style="font-size:18px;margin:16px 0 4px">Room types</h3>${d.after.rooms.map(r => `<div class="row" style="padding:5px 0">${esc(r.name)}<span class="push">${src(r.source)}</span></div>`).join("")}<p class="muted small" style="margin:14px 0 0">Blue: filled in by a supplier. TBO's own details are never replaced.</p></div></div></div>`;
+  const strip = ps => `<div class="strip">${ps.length ? ps.map(p => `<img src="${esc(p.url || p)}" alt="" loading="lazy" ${p.source ? `title="Photo from ${esc(srcName(p.source))}"` : ""}>`).join("") : `<div class="nopic"><small>No photo</small></div>`}</div>`;
+  const val = v => v == null || v === "" ? `<span class="miss">Missing</span>` : esc(v);
+  const line = (k, v) => `<div><dt>${k}</dt><dd>${val(v)}</dd></div>`;
+  const src = s => s === "TBO" || s === "catalogue" ? `<span class="tag">TBO</span>` : s ? `<span class="tag s">Supplier ${esc(s)}</span>` : "";
+  const part = (t, x, extra = "") => `<article class="lst"><header><b>${t}</b><span class="eyebrow">${extra}</span></header>${strip(x.photos)}<dl class="kv">${line("Name", x.name)}${line("Address", x.address)}${line("Phone", x.phone)}${line("Stars", x.stars)}${line("Amenities", x.amenities.join(", "))}${line("Rooms", x.rooms.join(" · "))}</dl></article>`;
+  const A = d.after.fields, n = d.suppliers.length + (d.before ? 1 : 0);
+  document.title = `${A.name.value} · Before and after · TBO Voyage`;
+  V.innerHTML = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#/compare">Before and after</a><span aria-hidden="true">/</span><span>${esc(d.city)}</span></nav>
+    <header class="chead"><div><p class="eyebrow" style="margin-top:14px">${n} listing${n > 1 ? "s" : ""} became one hotel</p><h1 class="big md" style="margin-top:14px">${esc(A.name.value)}</h1></div><a class="btn ghost" href="#/hotel/${encodeURIComponent(d.id)}">Rooms and prices →</a></header>
+    <div class="merge">
+      <section><div class="sec-h"><span class="sn">Before</span><h2>${n} separate listing${n > 1 ? "s" : ""}</h2></div>
+        ${d.before ? part("TBO's catalogue", d.before) : ""}${d.suppliers.map(s => part(`Supplier ${esc(s.supplier)}`, {...s.hotel, photos: s.photos, amenities: s.amenities, rooms: s.rooms}, s.prob ? `${Math.round(s.prob * 1000) / 10}% match` : "")).join("")}</section>
+      <section class="after"><div class="sec-h"><span class="sn">After</span><h2>One hotel</h2></div><div class="card">${strip(d.after.photos)}
+        <dl class="kv">${Object.entries({Name: A.name, Address: A.address, Phone: A.phone, Stars: A.stars}).map(([k, f]) => `<div><dt>${k}</dt><dd>${val(f.value)} ${src(f.source)}</dd></div>`).join("")}</dl>
+        <h3>Amenities</h3><div class="chips" style="margin-top:0">${d.after.amenities.map(a => `<span class="tag ${a.source === "catalogue" ? "" : "s"}" title="From ${esc(srcName(a.source))}">${esc(a.name)}</span>`).join("")}</div>
+        <h3>Room types</h3><dl class="kv" style="margin-top:0">${d.after.rooms.map(r => `<div style="grid-template-columns:1fr auto"><dd>${esc(r.name)}</dd><dd>${src(r.source)}</dd></div>`).join("")}</dl>
+        <p class="legend">Blue marks what a supplier filled in. TBO's own details are never replaced.</p></div></section>
+    </div>`;
 }
 
-// ------------------------------------------------------------------ start
-async function route() {
+// ------------------------------------------------------------------ theme and routing
+const setMode = t => { document.documentElement.dataset.theme = t; localStorage.setItem("tv-theme", t); $("mode-l").textContent = t === "dark" ? "Light" : "Dark"; $("mode").setAttribute("aria-label", `Switch to ${t === "dark" ? "light" : "dark"} theme`); };
+setMode(document.documentElement.dataset.theme || "light");
+$("mode").onclick = () => setMode(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+async function route(first) {
   const [, a, b] = location.hash.slice(1).split("/");
+  const next = a === "hotel" ? "hotel" : a === "tours" ? "tours" : a === "compare" ? (b ? "compareOne" : "compare") : "list";
+  if (view === "list" && next === "hotel") backY = scrollY;
+  else if (next !== "list") backY = null;
   const tab = a === "tours" || a === "compare" ? a : "hotels";
-  document.querySelectorAll("nav a").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
-  scrollTo(0, 0); close();
-  try { await (a === "hotel" ? hotel(decodeURIComponent(b)) : a === "tours" ? tours() : a === "compare" ? (b ? compareOne(decodeURIComponent(b)) : compare()) : hotels()); }
-  catch (e) { V.innerHTML = `<div class="card empty" style="margin-top:20px"><h2>Not available right now</h2><p>${esc(e.message)}</p><button class="btn" onclick="route()">Try again</button></div>`; }
+  document.querySelectorAll("nav.main a").forEach(x => { x.classList.toggle("on", x.dataset.tab === tab); x.toggleAttribute("aria-current", x.dataset.tab === tab); });
+  if (!(next === "list" && backY != null)) scrollTo(0, 0);
+  if (!M.hidden) close();
+  if (!LB.hidden) { LB.hidden = true; LB.innerHTML = ""; }
+  V.style.removeProperty("--tint"); V.onclick = null;
+  if (next !== "list" || view !== "list") V.innerHTML = "";
+  view = next;
+  try { await (next === "hotel" ? hotel(decodeURIComponent(b)) : next === "tours" ? tours() : next === "compare" ? compare() : next === "compareOne" ? compareOne(decodeURIComponent(b)) : hotels()); }
+  catch (e) {
+    const gone = /^unknown/i.test(e.message);
+    V.innerHTML = gone ? `<div class="empty page"><h2>No such ${next === "hotel" || next === "compareOne" ? "hotel" : "page"}.</h2><p>It may have been merged into another listing, or the link is wrong.</p><a class="btn" href="#/">See all hotels</a></div>`
+      : `<div class="empty page"><h2>Not available right now.</h2><p>${esc(e.message)}</p><button class="btn" type="button" id="again">Try again</button></div>`;
+    if (!gone) $("again").onclick = () => route();
+  }
+  if (!first) V.focus({preventScroll: true});
 }
-addEventListener("hashchange", route); route();
+addEventListener("hashchange", () => route()); route(true);

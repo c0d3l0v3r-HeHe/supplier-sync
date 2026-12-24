@@ -11,6 +11,7 @@
   5-dependencies       which service depends on which: HTTP, Kafka, SQL, and start-up order
   6-model-loop         review queue -> retrain -> candidate -> activate -> workers switch
   7-remote-workers     workers on another computer: install, the agent calls in, pair, download the image, owner's limits
+  8-sightseeing-mediator  the sightseeing pipeline and the mediator beside the hotel side, on the same Kafka, PostgreSQL and Redis
 
 Short labels, large text: for engineers who read the code next. Same colours as make_diagram.py.
 """
@@ -453,7 +454,51 @@ def remote_workers():
     return s.save("7-remote-workers")
 
 
+# ---------------------------------------------------------------------------------------------------------- 8  sightseeing and mediator
+def sightseeing_mediator():
+    s = page(2010, 1300, "C4 · 8 · Sightseeing and the mediator",
+             "Beside the hotel side (diagram 2), on the same Kafka, PostgreSQL and Redis, with their own topics, schemas and Redis database.")
+    person(s, 380, 110, 300, "TBO operations")
+    person(s, 1580, 110, 320, "Seller of tours")
+    group(s, 340, 260, 1590, 800, "TBO Supplier Sync · main computer")
+    box(s, 380, 290, 300, "Sightseeing console", ["`Python · :8831"])
+    box(s, 1180, 290, 300, "Redis", ["`db 1 · med:*"], "store")
+    box(s, 1580, 290, 320, "Mediator", ["`Python · :8870", "`wrappers, planner"], "accent")
+    box(s, 380, 500, 300, "Sightseeing ingestor", ["`Python · :8822"])
+    box(s, 780, 500, 300, "Kafka", ["`tour.db · tour.batch", "`tour.stream · × 16"], "kafka")
+    box(s, 1180, 500, 300, "Tour workers", ["`Rust · rdkafka"], "accent", tag="×2")
+    box(s, 1580, 500, 320, "PostgreSQL", ["`schema sightseeing", "`schema mediator"], "store")
+    box(s, 380, 780, 300, "Sightseeing trainer", ["`Python · :8862"])
+    box(s, 1180, 780, 300, "Models volume", ["`tour_model_v<N>.json"], "store")
+    box(s, 40, 290, 250, "Hotel suppliers", ["`A · B · C"], "supplier")
+    box(s, 40, 500, 250, "Tour suppliers", ["`P · Q · R", "`:8211-8213"], "supplier")
+
+    arrow(s, [(530, 194), (530, 288)], "browser", at=(530, 214))
+    arrow(s, [(1740, 194), (1740, 288)], "offers, book", at=(1740, 214))
+    arrow(s, [(290, 542), (378, 542)], "feeds", at=(320, 515))
+    arrow(s, [(680, 542), (778, 542)], "produce", color=VIOLET)
+    arrow(s, [(1080, 542), (1178, 542)], "consume", color=VIOLET)
+    arrow(s, [(1480, 542), (1578, 542)], "SQL")
+    arrow(s, [(530, 374), (530, 498)], "merge", at=(530, 440))
+    arrow(s, [(380, 340), (360, 340), (360, 820), (378, 820)], "retrain", at=(360, 700))
+    arrow(s, [(660, 374), (660, 475), (1560, 475), (1560, 525), (1578, 525)], "SQL", at=(1250, 475))
+    arrow(s, [(1330, 584), (1330, 778)], "read", at=(1330, 690))
+    arrow(s, [(680, 822), (1178, 822)], "write", at=(930, 822))
+    arrow(s, [(530, 864), (530, 960), (1700, 960), (1700, 612)], "SQL", at=(1100, 960))
+    arrow(s, [(1578, 332), (1482, 332)], "cache")
+    arrow(s, [(1740, 400), (1740, 498)], "catalogue, bookings", at=(1740, 452))
+    arrow(s, [(930, 500), (930, 430), (1640, 430), (1640, 402)], "rateplan, upsert, delete · group mediator-cache", at=(1250, 430), color=VIOLET)
+    arrow(s, [(1902, 370), (1960, 370), (1960, 1090), (165, 1090), (165, 612)], "POST /quote, /book", at=(1300, 1090))
+    arrow(s, [(1902, 320), (1985, 320), (1985, 1115), (20, 1115), (20, 332), (38, 332)], "POST /rates, /book", at=(700, 1115))
+    s.text(40, 1175, "The mediator asks the suppliers of the products a question names, all at once (8 s, 2 s to connect), and fuses their answers in INR.",
+           18, MUTED)
+    s.text(40, 1205, "A rate plan change on Kafka drops only that product's cached prices for its dates. The traveller site does not use it yet.", 18, MUTED)
+    legend(s, 40, 1245, ["ui", "accent", "compute", "kafka", "store", "supplier"])
+    footer(s, "sightseeing and mediator")
+    return s.save("8-sightseeing-mediator")
+
+
 if __name__ == "__main__":
     for f in (context(), containers(), kafka_pipeline(), worker_components(), worker_batch(), worker_matching(), dependencies(), model_loop(),
-              remote_workers()):
+              remote_workers(), sightseeing_mediator()):
         print(f.name, "->", to_png(f) or "no Chrome: SVG only")

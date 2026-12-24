@@ -1,6 +1,6 @@
 # TBO Voyage: many suppliers, one hotel list
 
-Hotels from several suppliers become one clean list in TBO's database, and a traveller sees each hotel once, with the best offer and the reason for it. Sightseeing tours work the same way. Built for TBO VoyageHack 4.0, "Multi Supplier Optimization".
+Hotels from several suppliers become one clean list in TBO's database, and a traveller sees each hotel once, with the best offer and the reason for it. Sightseeing tours work the same way: a second pipeline, with its own console, merges three tour suppliers that have rate plans. A mediator asks the suppliers for prices and seats for any date and number of travellers, and returns one table of offers for hotels and tours. Built for TBO VoyageHack 4.0, "Multi Supplier Optimization".
 
 ![Suppliers to database](docs/architecture.png)
 
@@ -29,12 +29,36 @@ docker compose up -d --build
 
 No settings are needed. To change ports or the database password, copy `.env.example` to `.env` and edit it; the tests read the same file.
 
+**Your own PostgreSQL** instead of the bundled one: in the console, Settings → Database → **Save & connect** with **Use for the whole system**. Every service starts again on it within seconds; an empty database gets TBO's schema and catalogue first, then you merge the suppliers. Local and network PostgreSQL only, without TLS ([databases/tbo/README.md](databases/tbo/README.md#your-own-postgresql-for-the-whole-system)).
+
 | Open | What |
 |---|---|
 | <http://localhost:8830> | **Console**: merge suppliers, decide unsure matches, map a supplier's schema |
+| <http://localhost:8831> | **Sightseeing console**: tour suppliers P, Q and R, their rate plans, unsure tour matches, tour model versions |
 | <http://localhost:8840> | **Traveller site**: hotels, sightseeing, before and after |
+| <http://localhost:8870/offers?kind=tour&city=Goa&date=2027-02-10&adults=2> | **Mediator** (an API): prices and seats from the suppliers, for hotels and tours |
 
-The database starts with TBO's own catalogue only. In the console, go to **Suppliers** and press **Merge** for A, B and C, and the same under **Sightseeing**. **Before and after** on the traveller site shows what changed. `docker compose down` stops everything, and `down -v` also returns it to the starting data.
+The database starts with TBO's own catalogue only. In the console, go to **Suppliers** and press **Merge** for A, B and C, and the same under **Sightseeing**. **Before and after** on the traveller site shows what changed. In the sightseeing console, press **Merge** for P, Q and R under **Suppliers**. Both consoles run at the same time.
+
+Every port is open to this computer only. Each can be changed in `.env`:
+
+| Port | Service | `.env` |
+|---|---|---|
+| 8830 | Console | `CONSOLE_PORT` |
+| 8831 | Sightseeing console | `SIGHTSEEING_CONSOLE_PORT` |
+| 8840 | Traveller site and its API | `SEARCH_PORT` |
+| 8870 | Mediator | `MEDIATOR_PORT` |
+| 8820 | Ingestor (hotels) | `INGESTOR_PORT` |
+| 8822 | Sightseeing ingestor | `SIGHTSEEING_INGESTOR_PORT` |
+| 8850 | Tours (tour suppliers X, Y, Z) | `TOURS_PORT` |
+| 8860 | Trainer (hotel model) | `TRAINER_PORT` |
+| 8862 | Sightseeing trainer (tour model) | `SIGHTSEEING_TRAINER_PORT` |
+| 8201-8203 | Hotel suppliers A, B, C | `SUPPLIER1_PORT` ... |
+| 8211-8213 | Sightseeing suppliers P, Q, R | `SIGHTSEEING_SUPPLIER_P_PORT` ... |
+| 5434 | PostgreSQL (TBO's database) | `TBO_DB_PORT` |
+| 29092 | Kafka, for other computers | fixed in `docker-compose.yml` |
+
+`docker compose down` stops everything, and `down -v` also returns it to the starting data.
 
 The hotel matcher's model has versions. Version 1 comes with the workers. After at least 25 decisions under **Unsure matches**, **Retrain** there makes a candidate; **Settings → Matcher model** compares the versions, tests any of them on real hotels (OpenStreetMap ↔ Wikidata), and activates one or rolls back. The workers switch between two batches.
 
@@ -57,14 +81,16 @@ The other computer's owner sets, on its own page, how many cores, which cores, t
 | `ingestor/` | Reads the suppliers' databases, batch APIs and streams, and puts everything on Kafka, keyed by city. Runs the merges |
 | `worker/` | Rust. Matches, merges and enriches hotels, and writes them to PostgreSQL. Also removes duplicate photos. `worker bulk-merge` merges whole dumps in one process, without Kafka, for comparison |
 | `search/` | Live prices, cache, ranking, booking, and the traveller site |
-| `tours/` | Reads and matches sightseeing tours |
+| `tours/` | Reads and matches sightseeing tours of suppliers X, Y and Z (whole lists, no Kafka) |
+| `sightseeing/` | The hotel pipeline's design for tours: suppliers P, Q and R with rate plans, an ingestor, Rust tour workers, a tour model trainer and the sightseeing console. [sightseeing/README.md](sightseeing/README.md); what a seller of tours needs: [CONTRACT.md](sightseeing/CONTRACT.md) |
+| `mediator/` | One virtual table of prices and availability (`Offer`) over all suppliers: a wrapper per kind of supplier, a query planner, a cache in Redis that Kafka events invalidate, booking with the next best supplier. [mediator/README.md](mediator/README.md) |
 | `console/` | The developer console |
 | `trainer/` | Retrains the hotel model from people's review decisions, as a candidate; versions, activate, roll back, test on real hotels. Features come from the Rust worker (`worker features`), so there is one implementation |
 | `node-agent/` | Runs workers on another computer of the local network: the agent and its own page (limits, pause), the install commands, `remote.sh` to open this computer to the network |
 | `common/` | Schema mapping and price reading, shared by the services |
-| `databases/` | TBO's PostgreSQL and catalogue, three mock hotel suppliers, three mock tour suppliers; `real/` has real hotels from OpenStreetMap and Wikidata, with their licences |
-| `tests/` | Accuracy, failures, outages, live prices, schema mapping, search load, the comparison with ordinary workers; scaling and accuracy of whole-database merges, the batch API and the stream; and the testing plan |
-| `docs/` | The two diagrams above; `c4/` has the C4 diagrams (context, containers, Kafka, the Rust worker's components and code, the retrain loop, workers on other computers); `design-history/` has the three designs we compared before building this one |
+| `databases/` | TBO's PostgreSQL and catalogue, three mock hotel suppliers, two sets of three mock tour suppliers (X, Y, Z and, with rate plans, P, Q, R); `real/` has real hotels and attractions from OpenStreetMap and Wikidata, with their licences |
+| `tests/` | Accuracy, failures, outages, live prices, schema mapping, search load, the comparison with ordinary workers; scaling and accuracy of whole-database merges, the batch API and the stream; the sightseeing pipeline, the mediator, and all of them together; and the testing plan |
+| `docs/` | The two diagrams above; `c4/` has the C4 diagrams (context, containers, Kafka, the Rust worker's components and code, the retrain loop, workers on other computers, sightseeing and the mediator); `design-history/` has the three designs we compared before building this one |
 
 Each folder's main file explains itself at the top.
 
@@ -81,6 +107,10 @@ Each folder's main file explains itself at the top.
 **Ranking** gives up to 100 points: price 45, the supplier's booking history 20, cancellation 15, paying later 10, a complete listing 10. The page shows the reasons.
 
 **Tours** are the same product only if city, attractions, inclusions, private or shared, access and duration all agree. A tour with lunch is never merged with one without.
+
+**The sightseeing pipeline** does for tours what the hotel side does: P, Q and R send whole databases, batches and streams; the sightseeing ingestor puts them on Kafka (`tour.db`, `tour.batch`, `tour.stream`, keyed by city); Rust workers apply the same hard rules, score the other pairs with a random forest, and save tours, products, rate plans and Kafka offsets in one transaction (schema `sightseeing`). Rate plans are kept as the suppliers send them, one row per date range. The diagram: [docs/c4/8-sightseeing-mediator.png](docs/c4/8-sightseeing-mediator.png).
+
+**The mediator** keeps no prices of its own. A question (hotels or tours, a city or products, date, travellers) goes to every supplier of those products at once through that supplier's wrapper, for 8 s at most, and the answers come back as rows of one table, in INR, with the best offer per product. A supplier that is late or down gets its last known prices, marked as old. Answers are cached in Redis (database 1) per product, supplier and question; a rate plan change on Kafka drops only that product's entries for its dates, and a booking drops that day. The hotel suppliers quote one stay only, so hotel questions are for that stay. The traveller site does not use the mediator yet.
 
 ## Why this design: compare the engineering, not the milliseconds
 
@@ -184,6 +214,9 @@ python3 tests/outages.py             # each part down for 20 s
 python3 tests/failures.py --reset    # crashes and bad data; empties TBO's database first
 python3 tests/simple_workers.py      # the comparison with ordinary workers
 python3 tests/tours.py               # tour matching alone
+python3 tests/sightseeing/evaluate.py --compare   # the sightseeing pipeline: accuracy, integrity, TBO equal to each supplier
+python3 tests/integration/tours_real.py   # the mediator on the real tour suppliers and their changes
+python3 tests/integration/mediator_stubs.py   # the mediator's own tests on the whole system
 sh tests/fresh.sh                    # empties everything, starts and merges all
 sh tests/fresh.sh --empty            # empties everything and starts; TBO's own catalogue only, nothing merged
 ```
@@ -193,7 +226,9 @@ sh tests/fresh.sh --empty            # empties everything and starts; TBO's own 
 - Suppliers, prices, photos and booking history are simulated. Every supplier quotes one stay: 15 January 2027, 2 nights, 2 adults. Exchange rates and tax are fixed.
 - Bookings go to mock suppliers. Nothing is paid.
 - A changed schema mapping applies to new events at once, and to everything else at the supplier's next merge.
-- Tours are read as whole lists and do not go through Kafka. Their prices are not checked live.
+- The first tour matcher (`tours/`, suppliers X, Y and Z) reads whole lists, without Kafka, and does not check prices live. The sightseeing pipeline (P, Q and R) goes through Kafka, and the mediator asks its suppliers live. Their rate plans cover 2027.
+- The traveller site does not use the sightseeing pipeline or the mediator yet. The mediator is an API only.
+- The mediator is one process: questions in flight are shared within it, not between two of them.
 - The number of Kafka partitions is fixed once the topics exist.
 - There is no login. All ports are open to this computer only, unless `node-agent/remote.sh on` opens Kafka, TBO's database, the trainer and the console's agent port to the local network. Kafka and the trainer have no password, and while it is on anyone on that network can reach the trainer's controls (train, activate, roll back), so do that only on a trusted network and switch it off afterwards.
 - Workers on other computers save every change over the network: on home Wi-Fi they were slower than the workers here ([tests/two_computers/Analysis.md](tests/two_computers/Analysis.md)).

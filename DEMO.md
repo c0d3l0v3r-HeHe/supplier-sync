@@ -54,9 +54,27 @@ After at least 25 decisions, **Retrain** makes a candidate model from them. **Se
 
 ## 6. Sightseeing (optional)
 
-Console → **Sightseeing**: merge tour suppliers X, Y and Z. A tour with lunch is never merged with one without. Traveller site → **Sightseeing** shows each tour once.
+Console → **Sightseeing**: merge tour suppliers X, Y and Z (the first, simpler tour matcher). A tour with lunch is never merged with one without. Traveller site → **Sightseeing** shows each tour once.
 
-## 7. Live changes (optional)
+## 7. Sightseeing pipeline and the mediator (optional)
+
+The second sightseeing side works like the hotels: tour suppliers P, Q and R with rate plans, Kafka, Rust workers, its own console.
+
+```bash
+curl -X POST localhost:8822/merge/P; curl -X POST localhost:8822/merge/Q; curl -X POST localhost:8822/merge/R
+```
+
+The sightseeing console, <http://localhost:8831>: **Tours** shows each tour once with the suppliers that sell it and their rate plans; **Unsure matches** works as for hotels.
+
+The mediator answers prices for any date and number of travellers, asking the suppliers live:
+
+```bash
+curl -s "localhost:8870/offers?kind=tour&city=Goa&date=2027-02-10&adults=2&children=1" | python3 -m json.tool | head -60
+```
+
+Each product has every supplier's options and start times in INR, the best offer, and why a row cannot be booked (`does not run on Tue`, `closed on this date`, `only 2 seats left`). Ask the same again: it comes from the cache (`"from_cache"`). The suppliers keep changing their rate plans; a change drops only that tour's cached prices for the dates it covers (`localhost:8870/status`, under `invalidation`).
+
+## 8. Live changes (optional)
 
 The suppliers keep changing prices while all this runs; the batch API and stream feeds on **Suppliers** show them arriving. A price changed at a supplier reaches TBO in about 40 ms (median).
 
